@@ -211,7 +211,7 @@ export class Traffic {
       mesh.castShadow = true;
       this.scene.add(mesh);
       const v = {
-        id: this.nextId++, e, s, mesh, kind, length: proto.length, width: proto.width, radius: proto.radius, bike: !!proto.bike,
+        id: this.nextId++, e, s, mesh, kind, length: proto.length, width: proto.width, radius: proto.radius, bike: !!proto.bike, lamps: proto.geo.userData.lamps,
         lane: Math.floor(this.rand() * laneCount(e.r)), jitter: this.rand() * 1.2,
         maxSpeed: proto.maxSpeed * (0.82 + this.rand() * 0.32),
         v: initial ? 3 + this.rand() * 5 : 6, x, y, h: e.from[2], heading: e.dir, visHeading: e.dir,

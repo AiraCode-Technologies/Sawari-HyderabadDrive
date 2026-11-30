@@ -94,7 +94,7 @@ export function createSteeringGuide() {
       const dt = horizon / (N - 1);
       let x = car.x, y = car.y, hd = car.heading, h = car.h;
       const dir = car.gear === 'R' ? -1 : 1;
-      const yaw = (dir * speed / CAR.wheelbase) * Math.tan(car.steer);
+      const yaw = (dir * speed / (car.S?.wheelbase ?? CAR.wheelbase)) * Math.tan(car.steer);
       let state = 'ok';
       for (let i = 0; i < N; i++) {
         if (i > 0) {

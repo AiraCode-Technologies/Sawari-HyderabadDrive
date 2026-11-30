@@ -128,8 +128,11 @@ export class Audio {
     if (!this.ctx) return;
     const t = this.ctx.currentTime, P = this.prev;
     const set = (param, v, tc) => param.setTargetAtTime(v, t, tc);
-    const { rpm, throttle = 0, speed = 0, slip = 0, brake = 0, latAcc = 0, shifting = false, handbrake = false, inside = false, reverse = false } = st;
-    const r = Math.max(0, Math.min(1, (rpm - 850) / 5350)); // 0 idle .. 1 redline
+    const { throttle = 0, speed = 0, slip = 0, brake = 0, latAcc = 0, shifting = false, handbrake = false, inside = false, reverse = false } = st;
+    // each vehicle's own rev range (a diesel SUV revs to 4,600, the motorbike to 9,500); the
+    // motorbike's single cylinder fires less often per turn: `pitch` scales the firing rate
+    const idle = st.idle ?? 850, redline = st.redline ?? 6200, rpm = st.rpm * (st.pitch ?? 1);
+    const r = Math.max(0, Math.min(1, (st.rpm - idle) / (redline - idle))); // 0 idle .. 1 redline
     const load = shifting ? 0.15 : throttle;
     const overrun = throttle < 0.05 && rpm > 1500; // coasting down on the engine
 

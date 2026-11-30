@@ -2,7 +2,7 @@
 // live site only). Each event is pushed to the data layer; GTM's GA4 tags pick them up by
 // name. No personal data: route ids, scores, times and how something was shared.
 //
-//   drive_start        route, time_of_day, traffic, device ('touch' | 'keyboard'), challenge
+//   drive_start        route, vehicle (car | suv | pickup | bike), time_of_day, traffic, device ('touch' | 'keyboard'), challenge
 //   drive_finish       route, score, seconds, faults, challenge_result ('won' | 'lost' | none)
 //   share_card         route, score, method ('shared' | 'downloaded' | ...)
 //   challenge_panel    route, score               (the share row under "Challenge a friend" opened)

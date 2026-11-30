@@ -1,19 +1,9 @@
-import { CAR } from './carModel.js';
+import { specOf } from './specs.js';
 import { clamp, segDist, angleDiff } from '../util.js';
 
 const G = 9.81;
-// A typical Indian compact sedan (about 1.25 t, 1.2 L petrol, front-wheel drive).
-const M = 1250; // kg
-const IZ = 1900; // yaw inertia, kg m^2
-const A = 1.12; // centre of mass to front axle, m
-const B = CAR.wheelbase - A; // to rear axle
-const HCG = 0.55; // centre of mass height
-const CF = 72000, CR = 82000; // cornering stiffness per axle, N/rad
-const RW = CAR.wheelR;
-const GEARS = [3.55, 1.95, 1.32, 1.02, 0.84, 0.71];
-const REVERSE = 3.3, FINAL = 4.07, EFF = 0.88;
-const IDLE = 850, REDLINE = 6200;
-const DRAG = 0.5 * 1.2 * 0.32 * 2.1; // 1/2 rho Cd A
+// Everything about the vehicle (mass, axles, tyres, engine, gearbox, steering, size) comes
+// from its spec (specs.js): the car, SUV, pickup and motorbike each drive as themselves.
 // grip and rolling resistance by surface
 const SURF = {
   asphalt: { mu: 1.0, crr: 0.013 },
@@ -22,19 +12,19 @@ const SURF = {
   verge: { mu: 0.62, crr: 0.06 }, // dirt and grass off the road
 };
 
-// Engine torque (N m) against rpm: about 115 N m at 4000 rpm.
-function torque(rpm) {
-  const x = (rpm - 4000) / 3600;
-  return Math.max(55, 115 * (1 - x * x * 0.8));
-}
-
 // Dynamic bicycle model with tyre slip and load transfer, blended into a
 // kinematic model at walking pace, plus an automatic gearbox, ABS braking,
 // per-wheel ground contact with a sprung body, kerbs, speed breakers, flyover
 // parapets and impulse-based collisions.
 export class CarPhysics {
-  constructor(index) {
+  constructor(index, spec = specOf('car')) {
     this.index = index;
+    this.S = spec;
+    // collision circles along the body, sized to it (a motorbike is one narrow column of them)
+    const R = spec.width / 2 + 0.02, half = Math.max(0, spec.length / 2 - R);
+    const n = Math.max(2, Math.ceil((2 * half) / (R * 1.4)) + 1);
+    this.circleR = R;
+    this.circles = Array.from({ length: n }, (_, k) => half - (2 * half * k) / (n - 1));
     this.x = 0; this.y = 0; this.h = 0; this.vh = 0;
     this.heading = 0; // bearing, 0 = north, clockwise positive
     this.vx = 0; // forward speed, m/s
@@ -48,7 +38,7 @@ export class CarPhysics {
     this.gear = 'D';
     this.autoGear = 1;
     this.shiftTimer = 0;
-    this.rpm = IDLE;
+    this.rpm = spec.idle;
     this.wheelSpin = 0;
     this.reverseTimer = 0;
     this.surface = null;
@@ -61,7 +51,7 @@ export class CarPhysics {
   }
 
   place(x, y, h, heading) {
-    Object.assign(this, { x, y, h, heading, vx: 0, vy: 0, r: 0, vh: 0, steer: 0, gear: 'D', autoGear: 1, rpm: IDLE });
+    Object.assign(this, { x, y, h, heading, vx: 0, vy: 0, r: 0, vh: 0, steer: 0, gear: 'D', autoGear: 1, rpm: this.S.idle });
     this.surface = this.index.surface(x, y, h);
     this.body = { pitch: 0, roll: 0, heave: 0, vp: 0, vr: 0, vh: 0 };
   }
@@ -91,6 +81,9 @@ export class CarPhysics {
 
   step(dt, input) {
     const events = [];
+    const S = this.S, M = S.mass, IZ = S.iz, A = S.a, B = S.wheelbase - S.a, HCG = S.hcg, CF = S.cf, CR = S.cr, RW = S.wheelR;
+    const GEARS = S.gears, REVERSE = S.reverse, FINAL = S.final, EFF = S.eff, IDLE = S.idle, REDLINE = S.redline, DRAG = S.drag;
+    const WB = S.wheelbase, TRACK = S.track, revK = REDLINE / 6200; // shift points scale with the rev range
 
     // ---- gearbox: hold brake at a standstill to engage reverse; throttle to go back to D
     const stopped = Math.abs(this.vx) < 0.25;
@@ -114,7 +107,7 @@ export class CarPhysics {
 
     // ---- steering: speed sensitive, rate limited
     const sp = Math.abs(this.vx);
-    const maxSteer = 0.6 / (1 + sp / 12);
+    const maxSteer = S.maxSteer / (1 + sp / 12);
     this.steer += clamp(input.steer * maxSteer - this.steer, -2.0 * dt, 2.0 * dt);
     const d = this.steer;
 
@@ -124,30 +117,32 @@ export class CarPhysics {
     const wheelRpm = (Math.abs(this.vx) / RW) * (60 / (2 * Math.PI));
     let rpm = wheelRpm * ratio * FINAL;
     // torque converter: the engine can run above wheel speed when pulling away
-    const slipRpm = IDLE + throttle * 2200;
+    const slipRpm = IDLE + throttle * 2200 * revK;
     if (rpm < slipRpm) rpm = rpm + (slipRpm - rpm) * (1 - Math.min(1, sp / 6));
     rpm = clamp(rpm, IDLE, REDLINE + 200);
     this.rpm += (rpm - this.rpm) * Math.min(1, dt * 10);
     if (this.gear === 'D') {
       this.shiftTimer = Math.max(0, this.shiftTimer - dt);
-      const up = 2400 + throttle * 3400, down = 1300 + throttle * 1300;
+      const up = (2400 + throttle * 3400) * revK, down = (1300 + throttle * 1300) * revK;
       if (this.shiftTimer === 0 && this.autoGear < GEARS.length && wheelRpm * GEARS[this.autoGear - 1] * FINAL > up) { this.autoGear++; this.shiftTimer = 0.3; }
       else if (this.shiftTimer === 0 && this.autoGear > 1 && wheelRpm * GEARS[this.autoGear - 1] * FINAL < down) { this.autoGear--; this.shiftTimer = 0.25; }
     }
     let Fdrive = 0;
-    if (throttle > 0 && this.shiftTimer < 0.15 && this.rpm < REDLINE) Fdrive = (torque(this.rpm) * ratio * FINAL * EFF * throttle) / RW;
-    if (this.gear === 'R' && this.vx < -6) Fdrive = 0;
+    if (throttle > 0 && this.shiftTimer < 0.15 && this.rpm < REDLINE) Fdrive = (S.torque(this.rpm) * ratio * FINAL * EFF * throttle) / RW;
+    if (this.gear === 'R' && this.vx < -(S.reverseMax ?? 6)) Fdrive = 0;
 
     // ---- loads on each axle, with longitudinal weight transfer
-    const Fzf = Math.max(0.2 * M * G, (M * G * B) / CAR.wheelbase - (M * this.ax * HCG) / CAR.wheelbase);
-    const Fzr = Math.max(0.2 * M * G, (M * G * A) / CAR.wheelbase + (M * this.ax * HCG) / CAR.wheelbase);
-    // front-wheel drive: traction limited by front-axle grip
-    const tractionMax = mu * Fzf;
+    const Fzf = Math.max(0.2 * M * G, (M * G * B) / WB - (M * this.ax * HCG) / WB);
+    const Fzr = Math.max(0.2 * M * G, (M * G * A) / WB + (M * this.ax * HCG) / WB);
+    // traction limited by the driven axle's grip (front-wheel drive car and SUV; the pickup
+    // and the motorbike drive the rear wheel)
+    const rearDrive = S.drive === 'rear';
+    const tractionMax = mu * (rearDrive ? Fzr : Fzf);
     const spinning = Fdrive > tractionMax;
     Fdrive = Math.min(Fdrive, tractionMax);
 
     // ---- braking with ABS (never more than the tyres can take)
-    let Fbrake = brake * 1.05 * M * G;
+    let Fbrake = brake * S.brakeG * M * G;
     Fbrake = Math.min(Fbrake, mu * (Fzf + Fzr) * 0.98);
     let FbRear = handbrake ? mu * Fzr * 0.85 : 0;
 
@@ -156,8 +151,8 @@ export class CarPhysics {
     const af = Math.atan2(this.vy + A * this.r, vxs) - d * Math.sign(this.vx || 1);
     const ar = Math.atan2(this.vy - B * this.r, vxs);
     // friction circle: longitudinal use eats into lateral grip
-    const frontLong = Math.min(1, (Fdrive + Fbrake * 0.65) / (mu * Fzf + 1));
-    const rearLong = Math.min(1, (Fbrake * 0.35 + FbRear) / (mu * Fzr + 1));
+    const frontLong = Math.min(1, ((rearDrive ? 0 : Fdrive) + Fbrake * 0.65) / (mu * Fzf + 1));
+    const rearLong = Math.min(1, ((rearDrive ? Fdrive : 0) + Fbrake * 0.35 + FbRear) / (mu * Fzr + 1));
     const fyfMax = mu * Fzf * Math.sqrt(Math.max(0.05, 1 - frontLong * frontLong));
     const fyrMax = mu * Fzr * Math.sqrt(Math.max(0.05, 1 - rearLong * rearLong)) * (handbrake ? 0.45 : 1);
     const Fyf = clamp(-CF * af, -fyfMax, fyfMax);
@@ -188,7 +183,7 @@ export class CarPhysics {
 
     // at walking pace tyres do not slip: blend into the kinematic model
     const k = clamp((sp - 1.5) / 3, 0, 1);
-    const rKin = (this.vx * Math.tan(d)) / CAR.wheelbase;
+    const rKin = (this.vx * Math.tan(d)) / WB;
     this.r = rKin + (this.r - rKin) * k;
     this.vy = rKin * B * (1 - k) + this.vy * k;
     if (sp < 0.05 && throttle === 0) { this.vy *= 0.8; this.r *= 0.8; }
@@ -229,7 +224,7 @@ export class CarPhysics {
 
     // ---- ground contact under each wheel; the body rides on springs
     this.surface = this.index.surface(this.x, this.y, this.h);
-    const hw = CAR.track / 2;
+    const hw = TRACK / 2; // (a motorbike: both wheels on the centre line)
     const wp = [[A, -hw], [A, hw], [-B, -hw], [-B, hw]];
     const zs = wp.map(([f, l]) => this.supportAt(this.x + fx * f + rx * l, this.y + fy * f + ry * l));
     const centre = (zs[0] + zs[1] + zs[2] + zs[3]) / 4;
@@ -243,14 +238,16 @@ export class CarPhysics {
     }
     this.wheelZ = zs.map((z) => z - this.h);
     const frontZ = (zs[0] + zs[1]) / 2, rearZ = (zs[2] + zs[3]) / 2, leftZ = (zs[0] + zs[2]) / 2, rightZ = (zs[1] + zs[3]) / 2;
-    const slopePitch = Math.atan2(frontZ - rearZ, CAR.wheelbase);
-    const slopeRoll = Math.atan2(leftZ - rightZ, CAR.track); // + = left side higher
+    const slopePitch = Math.atan2(frontZ - rearZ, WB);
+    const slopeRoll = TRACK > 0 ? Math.atan2(leftZ - rightZ, TRACK) : 0; // + = left side higher
     this.pitch += (slopePitch - this.pitch) * Math.min(1, dt * 12);
     this.roll += (slopeRoll - this.roll) * Math.min(1, dt * 12);
     // sprung body: pitch from braking/acceleration, roll from cornering, bounce
     const b = this.body;
     // + pitch = nose up: squat under acceleration, dive under braking
-    const tp = clamp(this.ax * 0.0055, -0.035, 0.03), tr = clamp(this.latAcc * 0.009, -0.06, 0.06);
+    // (a car's body rolls out of a bend; a motorbike leans into it, as far as the turn needs)
+    const tp = clamp(this.ax * 0.0055, -0.035, 0.03);
+    const tr = S.bike ? clamp(-Math.atan(this.latAcc / G), -0.75, 0.75) : clamp(this.latAcc * 0.009, -0.06, 0.06);
     b.vp += ((tp - b.pitch) * 160 - b.vp * 14) * dt;
     b.pitch += b.vp * dt;
     b.vr += ((tr - b.roll) * 140 - b.vr * 12) * dt;
@@ -303,8 +300,8 @@ export class CarPhysics {
   // Three circles along the car against nearby obstacles.
   collide(events, onRoad) {
     const fx = Math.sin(this.heading), fy = Math.cos(this.heading);
-    const R = 0.92;
-    for (const off of [1.35, 0, -1.35]) {
+    const R = this.circleR;
+    for (const off of this.circles) {
       let cx = this.x + fx * off, cy = this.y + fy * off;
       for (const w of this.index.wallsNear(cx, cy, R + 1)) {
         if (this.h > w.top - 0.15) continue; // drives over it, or it is below a deck

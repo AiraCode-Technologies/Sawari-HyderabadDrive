@@ -6,7 +6,15 @@
     <atom:link href="https://sawari.airacode.online/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Route guides, licence help and road skills for driving in Hyderabad.</description>
     <language>en-in</language>
-    <lastBuildDate>Tue, 24 Nov 2026 03:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 25 Nov 2026 03:30:00 +0000</lastBuildDate>
+    <item>
+      <title>Sawari 1.14.0: drive an SUV, a pickup or a motorbike, and a fuller city</title>
+      <link>https://sawari.airacode.online/blog/sawari-1-14-0-release-notes.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/sawari-1-14-0-release-notes.html</guid>
+      <pubDate>Wed, 25 Nov 2026 03:30:00 +0000</pubDate>
+      <category>Release notes</category>
+      <description>Sawari 1.14.0 lets you drive an SUV, a pickup truck or a motorbike, fills empty plots with buildings and lawns, and seats every lamp properly in the bodywork.</description>
+    </item>
     <item>
       <title>Sawari 1.13.0: busier roads, zebra crossings and cleaner junctions</title>
       <link>https://sawari.airacode.online/blog/sawari-1-13-0-release-notes.html</link>

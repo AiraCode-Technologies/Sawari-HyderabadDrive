@@ -23,7 +23,7 @@ export function footpathRoad(r, ri) {
 export function footpathRoads(world, terrain) {
   return world.roads
     .map((r, ri) => ({ r, ri }))
-    .filter(({ r }) => rankOf(r) >= 3 && r.p.length >= 2 && (world.sf ? !(r.u && r.u.some((v) => v)) : r.p.every((q) => q[2] - terrain.at(q[0], q[1]) < 0.8)))
+    .filter(({ r }) => rankOf(r) >= 3 && r.kerb !== false && r.p.length >= 2 && (world.sf ? !(r.u && r.u.some((v) => v)) : r.p.every((q) => q[2] - terrain.at(q[0], q[1]) < 0.8)))
     .map(({ r, ri }) => footpathRoad(r, ri))
     .filter((p) => p.len > 15);
 }
@@ -59,7 +59,7 @@ export function walkable(index, p, side) {
   for (let i = 1; i < r.p.length; i++) {
     const segLen = p.cum[i] - p.cum[i - 1];
     const n = Math.max(1, Math.ceil(segLen / 1.5));
-    const median = side === -1 && r.m && (r.m[i - 1] > 0 || r.m[i] > 0);
+    const median = side === -1 && !!r.m; // a divided road's inner edge: median or opening
     for (let k = 1; k <= n; k++) {
       const t0 = (k - 1) / n, t1 = k / n;
       let ok = !median && !!index;

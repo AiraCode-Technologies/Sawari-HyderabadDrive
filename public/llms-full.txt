@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (66 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (67 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -6283,6 +6283,63 @@ Yes. OpenStreetMap data is available under the Open Database Licence, which lets
 
 **Why does the map have gaps in some areas?**
 OpenStreetMap is mapped by volunteers, and coverage varies from street to street. Where buildings or other details are missing, Sawari fills in plausible ones, and the about page lists what is estimated.
+
+---
+
+# Sawari 1.14.0: drive an SUV, a pickup or a motorbike, and a fuller city
+
+URL: https://sawari.airacode.online/blog/sawari-1-14-0-release-notes.html
+Category: Release notes · Published 2026-11-25 · Updated 2026-11-25
+
+Version 1.14.0 adds three new vehicles to drive, fills the empty plots around every route, and tidies up Necklace Road.
+
+## Choose your vehicle
+
+The start page now has a **Vehicle** option, with a detailed model for each:
+
+- **Car**: the compact sedan you know.
+
+- **SUV**: taller, heavier and stronger, with roof rails and cladding. You sit higher and see further.
+
+- **Pickup truck**: a double-cab with an open load bed. It is long, so slow down for tight Old City corners.
+
+- **Motorbike**: a 150 cc commuter with its rider. It is light and quick, and leans into bends. From the rider's view you look over the handlebar at the speedometer.
+
+Each has its own size, weight, engine, gearbox and steering, and its own driver's view and chase camera. Collisions, the traffic around you and the people on the footpaths all go by its real outline.
+
+## Lamps set into the bodywork
+
+On every vehicle, yours and the traffic's, the headlamps, tail lamps, indicators and number plates now sit in the bodywork like real ones, instead of standing out from it. Traffic vehicles now have indicator lamps too. At night each glow sits on a vehicle's own lamps and matches their size: a scooter's small headlamp, a bus's broad ones.
+
+## A fuller city
+
+Empty plots behind the roadside buildings, which used to be bare earth, are now built up with houses and apartment blocks, set square to their streets. They never stand on a road, under a flyover, on the railway's verge or beside the lake.
+
+## Necklace Road
+
+## Less bare ground
+
+Necklace Road runs between Hussain Sagar and the MMTS railway, and a lot of that land isn't mapped, so it used to show as plain brown earth. Within 80 m of the road, a little over a third of the ground was bare. Now it is about one eighth:
+
+- Between the road and the lake there are planted lawns with trees, as on the real lakeside promenade.
+
+- The railway runs through a green verge with shrubs and trees, and where the line runs right beside the road, the open land between them is green too.
+
+- A car park that showed only as a grid of lanes on bare earth is now paved.
+
+Tank Bund and the lakeside stretches of the other routes get the same lawns.
+
+## Median openings
+
+Where a divided road opens its median for a junction or a U-turn, the opening used to be 28 m long and full of odd pieces: raised footpaths in the middle of the road, bare earth between them, and a lamp post standing where cars turn. Openings are now as long as the crossing road needs, they are paved across, and nothing stands in them.
+
+## No more patches on the road
+
+Where a short link joined the road, it was sometimes drawn on top of it in its own shade of asphalt, so a dark rectangle sat across your lane. The longer road now always stays on top, and short links have no footpaths or verges of their own.
+
+## Try it
+
+Drive Necklace Road (https://sawari.airacode.online/play.html?route=necklace-road), or read the Necklace Road driving guide (https://sawari.airacode.online/blog/necklace-road-driving-guide.html) first.
 
 ---
 

@@ -93,8 +93,9 @@ export class Hud {
     }
     $.cluster.classList.toggle('over', s.kmh > s.limit + 3);
     $.speedFill.style.strokeDasharray = `${Math.min(100, (s.kmh / 140) * 100)} 100`;
-    $.rpmFill.style.strokeDasharray = `${Math.min(100, (s.rpm / 7000) * 100)} 100`;
-    $.rpmFill.classList.toggle('red', s.rpm > 5500);
+    const red = s.redline || 6200; // the vehicle's own rev range
+    $.rpmFill.style.strokeDasharray = `${Math.min(100, (s.rpm / (red + 800)) * 100)} 100`;
+    $.rpmFill.classList.toggle('red', s.rpm > red - 700);
     const gearText = s.gear === 'R' ? 'R' : s.kmh < 0.5 && !s.throttle ? 'N' : `D${s.gearNum}`;
     if (gearText !== this.lastGear) { $.gearNow.textContent = gearText; this.lastGear = gearText; }
     for (const g of $.gears) g.classList.toggle('on', g.dataset.g === gearText[0]);

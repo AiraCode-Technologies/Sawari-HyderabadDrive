@@ -247,7 +247,7 @@ export class Pedestrians {
 
     const pf = player.fwd;
     // the player's car, as other vehicles see it
-    const me = { x: player.x, y: player.y, h: player.h, visHeading: player.heading, length: 4.3, width: 1.8, v: player.v, yawOff: 0 };
+    const me = { x: player.x, y: player.y, h: player.h, visHeading: player.heading, length: player.S?.length ?? 4.3, width: player.S?.width ?? 1.8, v: player.v, yawOff: 0 };
     const cars = vehicles.concat(me);
     const P = this.people;
     for (const m of P) {
@@ -323,9 +323,11 @@ export class Pedestrians {
 
   // the player's car reaching a pedestrian (on a footpath or a crossing)
   hitByPlayer(m, player, pf, t, events) {
-    for (const o of [1.3, 0, -1.3]) {
+    // the vehicle's own outline (physics.js: circles sized to the car, SUV, pickup or motorbike)
+    const reach = (player.circleR ?? 0.92) + 0.23;
+    for (const o of player.circles || [1.3, 0, -1.3]) {
       const cx = player.x + pf.x * o, cy = player.y + pf.y * o;
-      if (Math.hypot(m.x - cx, m.y - cy) < 1.15 && Math.abs(m.h - player.h) < 1.5 && Math.abs(player.v) > 0.8) {
+      if (Math.hypot(m.x - cx, m.y - cy) < reach && Math.abs(m.h - player.h) < 1.5 && Math.abs(player.v) > 0.8) {
         if (!(m.hitT > t)) events.push({ type: 'collision', what: 'pedestrian', speed: Math.abs(player.v) * 3 });
         m.hitT = t + 1;
         if (!m.cross) {

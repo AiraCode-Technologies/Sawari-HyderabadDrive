@@ -67,7 +67,29 @@ export function buildProps(world, group, quality, T, index) {
   // corner of a junction mouth where turning cars sweep over the kerb (median poles stand
   // between the two carriageways and keep only the general clearance).
   const ownRoad = (x, y) => { const s = index.surface(x, y, T.at(x, y), 4, 2.5); return s ? s.seg.ri : -1; };
-  const clearCorner = (l) => l[3] === 1 || !onCarriageway(l[0], l[1], 2.5, 10.5, ownRoad(l[0], l[1]));
+  const clearCorner = (l) => {
+    if (l[3] !== 1) {
+      const own = ownRoad(l[0], l[1]);
+      if (own >= 0 && world.roads[own].conn) return false; // a link through a median has no lamps of its own
+      return !onCarriageway(l[0], l[1], 2.5, 10.5, own);
+    }
+    // a median pole: only the divided road's two halves may come near it (not a road crossing
+    // through an opening), and the median must actually be there
+    const g = T.at(l[0], l[1]);
+    let halves = 0;
+    for (const s of index.grid.query(l[0], l[1], 3)) {
+      const ex = s.bx - s.ax, ey = s.by - s.ay, l2 = ex * ex + ey * ey || 1e-9;
+      const t = Math.max(0, Math.min(1, ((l[0] - s.ax) * ex + (l[1] - s.ay) * ey) / l2));
+      const d = Math.hypot(l[0] - s.ax - ex * t, l[1] - s.ay - ey * t), sh = s.ah + (s.bh - s.ah) * t;
+      if (sh < g - 2.5 || sh > g + 10.5 || d > s.w / 2 + 2.5) continue;
+      const r = world.roads[s.ri];
+      if (!r.m) return false;
+      const m = r.m[s.i - 1] + (r.m[s.i] - r.m[s.i - 1]) * t;
+      if (!(r.m[s.i - 1] > 0 && r.m[s.i] > 0) || m < 0.3) return false; // the median is open here
+      halves++;
+    }
+    return halves > 0;
+  };
   const lights = world.lights.filter((l) => (l[4] !== undefined ? !index.blocksRoad(l[0], l[1], -0.35, l[4] - 1.5, l[4] + 1.5) : !onCarriageway(l[0], l[1], 0.4, 10.5) && clearCorner(l))).map((l) => ({ x: l[0], y: l[1], a: l[2], t: l[3] ?? 0, g: l[4] ?? standAt(l[0], l[1]), deck: l[4] !== undefined }));
   const single = lights.filter((l) => l.t === 0), double = lights.filter((l) => l.t === 1);
   const lamp = new THREE.MeshLambertMaterial({ color: '#e8e8e2', emissive: '#55524a' });

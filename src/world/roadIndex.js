@@ -15,8 +15,17 @@ export class RoadIndex {
     this.roads = world.roads;
     this.grid = new Grid(25);
     this.segs = [];
+    // A short road joined to other roads at both ends (a link through a median, a slip
+    // between two roads) is part of the junction: no kerb or footpath of its own.
+    const roadsAtPoint = new Map(); // "x,y" -> how many roads pass through that point
+    for (const r of world.roads) for (const k of new Set(r.p.map((q) => `${q[0]},${q[1]}`))) roadsAtPoint.set(k, (roadsAtPoint.get(k) || 0) + 1);
+    const touches = (q) => (roadsAtPoint.get(`${q[0]},${q[1]}`) || 0) > 1;
     world.roads.forEach((r, ri) => {
-      r.kerb = rankOf(r) >= 3;
+      let len = 0;
+      for (let i = 1; i < r.p.length; i++) len += Math.hypot(r.p[i][0] - r.p[i - 1][0], r.p[i][1] - r.p[i - 1][1]);
+      const connector = len < 30 && touches(r.p[0]) && touches(r.p[r.p.length - 1]);
+      r.conn = connector;
+      r.kerb = rankOf(r) >= 3 && !connector;
       for (let i = 1; i < r.p.length; i++) {
         const a = r.p[i - 1], b = r.p[i];
         // width: tapered where the road eases into a wider deck (r.wv), else the road's own

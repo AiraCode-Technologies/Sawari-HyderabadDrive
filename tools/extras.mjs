@@ -390,13 +390,24 @@ export function buildExtras(X) {
   };
   measure(true);
   measure(false);
-  // medians break at junctions: clear points within 14 m of one
+  // Medians break at junctions: the opening is as long as the widest road crossing there
+  // needs, plus room to turn (a 4.5 m link through the median opens about 11 m, a main
+  // cross road about 20 m; it used to be 28 m everywhere, leaving long bare gaps)
+  const widthAtNode = new Map();
+  for (const r of roads) r.keys.forEach((k) => widthAtNode.set(k, Math.max(widthAtNode.get(k) || 0, r.width)));
   for (const r of roads) {
     if (!r.median.some((m) => m > 0)) continue;
     const s = [0];
     for (let i = 1; i < r.pts.length; i++) s.push(s[i - 1] + dist(r.pts[i - 1], r.pts[i]));
-    const jun = r.keys.map((k, i) => (degree(k) > 2 ? s[i] : null)).filter((v) => v !== null);
-    r.median = r.median.map((m, i) => (jun.some((js) => Math.abs(js - s[i]) < 14) ? 0 : m));
+    const jun = [];
+    r.keys.forEach((k, i) => {
+      if (degree(k) <= 2) return;
+      // the widest other road through this junction point
+      let w = 0;
+      for (const o of roads) if (o !== r && o.keys.includes(k)) w = Math.max(w, o.width);
+      jun.push([s[i], Math.max(8, Math.min(14, w / 2 + 3.5))]); // at least 16 m: the two halves' openings overlap
+    });
+    r.median = r.median.map((m, i) => (jun.some(([js, half]) => Math.abs(js - s[i]) < half) ? 0 : m));
   }
 
   // ---------- U-turn openings in long medians ----------

@@ -2,7 +2,8 @@
 
 A browser 3D driving game on five famous Hyderabad routes, built with Three.js on real
 OpenStreetMap streets in a simple low-poly style. Left-hand traffic, a right-hand-drive
-car, traffic signals, AI traffic and turn-by-turn guidance.
+car (or an SUV, a pickup truck or a motorbike), traffic signals, AI traffic and turn-by-turn
+guidance.
 
 ## Run it
 
@@ -104,6 +105,25 @@ npm run build
 | Charminar and Pathergatti | Old City | 2.1 km | Charminar Road, round the Charminar, then Pathergatti Road |
 | Cyber Towers to Jubilee Hills | HITEC City | 7.2 km | HITEC City Road, the Durgam Cheruvu cable bridge, Road No. 45 and Road No. 36 |
 | Banjara Hills Road No. 1 | Banjara Hills | 2.6 km | Road No. 1 from Masab Tank |
+
+## Vehicles
+
+The start page's **Vehicle** option picks what you drive (`play.html?vehicle=bike` too):
+
+| Vehicle | Size | Drives like |
+| --- | --- | --- |
+| Car | 4.3 × 1.78 m | compact petrol sedan, front-wheel drive, revs to 6,200 |
+| SUV | 4.45 × 1.84 m | mid-size diesel SUV: heavier, taller, more torque, revs to 4,600 |
+| Pickup truck | 5.25 × 1.86 m | double-cab diesel, rear-wheel drive, long wheelbase: slow down for tight corners |
+| Motorbike | 2.05 × 0.78 m | 150 cc commuter with its rider: light, quick, leans into bends |
+
+Everything that depends on the vehicle (size, wheels, weight, engine, gearbox, steering,
+collision outline, the driver's eye, the chase camera, the headlamp beams, the engine's rev
+range in the sound and the HUD) is in `src/car/specs.js`; the models are in
+`src/car/carModel.js` (car) and `src/car/vehicleModels.js` (SUV, pickup, motorbike). Every lamp,
+lens and plate, on these and on the traffic (`src/vehicles.js`), is seated on the body's own
+surface, a few millimetres proud, and the traffic's night glows sit on each vehicle's own head
+and tail lamps, sized to them.
 
 ## Controls
 

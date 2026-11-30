@@ -15,7 +15,7 @@ import { addTiled, mergeByMaterial } from '../util.js';
 const GROUND = {
   base: '#a69d78', residential: '#a59c7e', commercial: '#a09b8d', industrial: '#9c988f', construction: '#a8987b',
   park: '#7f9b57', grass: '#91a25f', wood: '#5f7b3f', scrub: '#95965f', rock: '#9b968b', sand: '#c9ba90',
-  cemetery: '#8d9566', farm: '#9ba761', bed: '#5d6a5f',
+  cemetery: '#8d9566', farm: '#9ba761', bed: '#5d6a5f', parking: '#8f8d87', verge: '#8c9a58',
 };
 const GROUND_KEYS = Object.keys(GROUND);
 
@@ -28,7 +28,7 @@ export function buildWorld(world, quality, terrain, index) {
   {
     const { x0, y0, d, nx, ny } = T;
     const cls = new Uint8Array(nx * ny); // index into GROUND_KEYS
-    const order = ['residential', 'commercial', 'industrial', 'construction', 'farm', 'cemetery', 'grass', 'scrub', 'sand', 'wood', 'rock'];
+    const order = ['residential', 'commercial', 'industrial', 'construction', 'farm', 'cemetery', 'verge', 'scrub', 'grass', 'sand', 'wood', 'rock', 'parking'];
     for (const k of order)
       for (const l of world.landuse || []) if (l.k === k) rasterize(l.p, x0, y0, d, nx, ny, (i, j) => (cls[j * nx + i] = GROUND_KEYS.indexOf(k)));
     for (const p of world.parks) rasterize(p, x0, y0, d, nx, ny, (i, j) => (cls[j * nx + i] = GROUND_KEYS.indexOf('park')));

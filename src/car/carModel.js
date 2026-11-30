@@ -6,7 +6,7 @@ import { mergeByMaterial } from '../util.js';
 export const CAR = { length: 4.3, width: 1.78, wheelbase: 2.6, track: 1.52, wheelR: 0.32, eye: new THREE.Vector3(0.37, 1.14, 0.32) };
 
 // Extrude a side profile (shape x = forward, y = up) across the car's width.
-function profileMesh(shape, width, mat, bevel = 0.05, segs = 3) {
+export function profileMesh(shape, width, mat, bevel = 0.05, segs = 3) {
   const g = new THREE.ExtrudeGeometry(shape, {
     depth: width - bevel * 2,
     bevelEnabled: true,
@@ -22,6 +22,31 @@ function profileMesh(shape, width, mat, bevel = 0.05, segs = 3) {
   return new THREE.Mesh(g, mat);
 }
 
+// Where a side profile's front (end = +1) or back (end = -1) surface is at height y, and the
+// tilt of that surface. Lamps, lenses and plates are seated on it with `seat` below, so they
+// sit in the body like real ones (a few millimetres proud) instead of standing off it.
+export function surfaceAt(shape, y, end) {
+  const pts = shape.getPoints(16);
+  let best = null;
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    if ((a.y - y) * (b.y - y) > 0 || a.y === b.y) continue;
+    const t = (y - a.y) / (b.y - a.y), x = a.x + (b.x - a.x) * t;
+    if (!best || (end > 0 ? x > best.x : x < best.x)) {
+      const up = b.y > a.y ? 1 : -1; // the tangent taken going up
+      best = { x, tilt: Math.atan2(-(b.x - a.x) * up, (b.y - a.y) * up) };
+    }
+  }
+  return best || { x: end > 0 ? 2 : -2, tilt: 0 };
+}
+// Position (z) and tilt (rotation about x) for a part `depth` thick whose outer face stands
+// `proud` metres out of the profile's front or back surface at height y.
+export function seat(shape, y, end, depth, proud = 0.004) {
+  const f = surfaceAt(shape, y, end);
+  const zs = -f.x;
+  return { z: end > 0 ? zs - proud + depth / 2 : zs + proud - depth / 2, tilt: f.tilt };
+}
+
 // Nose and bonnet, from the bumper to the base of the windscreen.
 function noseCurve(s) {
   s.quadraticCurveTo(2.29, 0.52, 2.21, 0.67);
@@ -29,7 +54,7 @@ function noseCurve(s) {
   s.quadraticCurveTo(1.32, 0.87, 0.96, 0.92);
 }
 
-function canvasTexture(w, h, draw) {
+export function canvasTexture(w, h, draw) {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
@@ -41,7 +66,7 @@ function canvasTexture(w, h, draw) {
 }
 
 // Telangana registration plate.
-function plateTexture(text) {
+export function plateTexture(text) {
   return canvasTexture(256, 64, (g, w, h) => {
     g.fillStyle = '#f7f7f2';
     g.fillRect(0, 0, w, h);
@@ -60,7 +85,7 @@ function plateTexture(text) {
   });
 }
 
-function grilleTexture() {
+export function grilleTexture() {
   const t = canvasTexture(256, 64, (g, w, h) => {
     g.fillStyle = '#0b0c0e';
     g.fillRect(0, 0, w, h);
@@ -83,9 +108,9 @@ function grilleTexture() {
 
 // Tyre with a rounded sidewall, five twin-spoke alloy, brake disc and calliper.
 // `side` is -1 for left wheels, +1 for right, so the spoke face points outwards.
-function wheel(mats, side, front) {
+export function wheel(mats, side, front, size = CAR.wheelR) {
   const spin = new THREE.Group();
-  const R = CAR.wheelR;
+  const R = CAR.wheelR; // built at the car's size, then scaled (below) to `size`
   const profile = [
     [0.212, -0.108], [0.285, -0.114], [0.31, -0.104], [R, -0.07], [R + 0.003, 0], [R, 0.07], [0.31, 0.104], [0.285, 0.114], [0.212, 0.108],
   ].map(([r, y]) => new THREE.Vector2(r, y));
@@ -126,10 +151,39 @@ function wheel(mats, side, front) {
   const caliper = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.12, 0.09), mats.caliper);
   caliper.position.set(side * 0.05, 0.1, front ? 0.08 : -0.08);
   steer.add(caliper);
+  if (size !== CAR.wheelR) {
+    // the same wheel, larger (SUV, pickup): scale everything but keep the steering pivot
+    const k = size / CAR.wheelR, holder = new THREE.Group();
+    holder.scale.setScalar(k);
+    while (steer.children.length) holder.add(steer.children[0]);
+    steer.add(holder);
+  }
   return { steer, spin };
 }
+export function wheelMaterials() {
+  return {
+    tyre: new THREE.MeshStandardMaterial({ color: '#161616', roughness: 0.92 }),
+    rim: new THREE.MeshStandardMaterial({ color: '#cfd3d8', metalness: 0.9, roughness: 0.22 }),
+    rimInner: new THREE.MeshStandardMaterial({ color: '#5b6066', metalness: 0.8, roughness: 0.4, side: THREE.DoubleSide }),
+    disc: new THREE.MeshStandardMaterial({ color: '#8c8f93', metalness: 0.9, roughness: 0.45 }),
+    caliper: new THREE.MeshStandardMaterial({ color: '#c41e1e', roughness: 0.4 }),
+  };
+}
+// The lamp materials every drivable vehicle shares (game.js and lighting.js drive them).
+export function lampMaterials() {
+  return {
+    headMat: new THREE.MeshStandardMaterial({ color: '#f4f6f8', emissive: '#c9d4de', emissiveIntensity: 0.6, roughness: 0.1 }),
+    drlMat: new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 1.6 }),
+    tailMat: new THREE.MeshStandardMaterial({ color: '#7a0b0b', emissive: '#5a0303', emissiveIntensity: 1, roughness: 0.25 }),
+    revMat: new THREE.MeshStandardMaterial({ color: '#d8d8d8', emissive: '#000000', roughness: 0.2 }),
+    indMat: {
+      left: new THREE.MeshStandardMaterial({ color: '#b86b00', emissive: '#000000', roughness: 0.3 }),
+      right: new THREE.MeshStandardMaterial({ color: '#b86b00', emissive: '#000000', roughness: 0.3 }),
+    },
+  };
+}
 
-function shadowBlob() {
+export function shadowBlob(length = 5.1, width = 2.5) {
   const tex = canvasTexture(128, 256, (g, w, h) => {
     const grd = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, h / 2);
     grd.addColorStop(0, 'rgba(0,0,0,0.55)');
@@ -139,7 +193,7 @@ function shadowBlob() {
     g.fillRect(0, 0, w, h);
   });
   const m = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.5, 5.1),
+    new THREE.PlaneGeometry(width, length),
     new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -10, polygonOffsetUnits: -10 }),
   );
   m.rotation.x = -Math.PI / 2;
@@ -159,14 +213,7 @@ export function createCarModel(color = '#c8202a') {
   const plastic = new THREE.MeshStandardMaterial({ color: '#1a1b1e', roughness: 0.75 });
   const chrome = new THREE.MeshStandardMaterial({ color: '#eceef0', metalness: 1, roughness: 0.12 });
   const glass = new THREE.MeshPhysicalMaterial({ color: '#0f1820', metalness: 0.1, roughness: 0.03, transparent: true, opacity: 0.8, envMapIntensity: 1.5 });
-  const mats = {
-    tyre: new THREE.MeshStandardMaterial({ color: '#161616', roughness: 0.92 }),
-    rim: new THREE.MeshStandardMaterial({ color: '#cfd3d8', metalness: 0.9, roughness: 0.22 }),
-    rimInner: new THREE.MeshStandardMaterial({ color: '#5b6066', metalness: 0.8, roughness: 0.4, side: THREE.DoubleSide }),
-    disc: new THREE.MeshStandardMaterial({ color: '#8c8f93', metalness: 0.9, roughness: 0.45 }),
-    caliper: new THREE.MeshStandardMaterial({ color: '#c41e1e', roughness: 0.4 }),
-    gloss,
-  };
+  const mats = { ...wheelMaterials(), gloss };
   const W = CAR.width;
   const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => {
     const m = new THREE.Mesh(geo, mat);
@@ -256,51 +303,56 @@ export function createCarModel(color = '#c8202a') {
     }
   }
 
-  // ---- front: grille, headlight clusters with LED strips, fog lamps, plate
+  // ---- front: grille, headlight clusters with LED strips, fog lamps, plate. Every lamp, lens
+  // and plate is seated on the body's own surface (`seat`), a few millimetres proud, never
+  // standing off it, and kept inside the rounded corners.
+  const on = (geo, mat, x, y, end, depth, proud = 0.004, ry = 0) => {
+    const q = seat(lower, y, end, depth, proud);
+    return add(geo, mat, x, y, q.z, q.tilt, ry);
+  };
+  const flat = (geo, mat, x, y, end, proud = 0.004) => {
+    // a flat face (grille, plate): a plane just out of the surface, facing out
+    const q = seat(lower, y, end, 0, proud);
+    return add(geo, mat, x, y, q.z, q.tilt, end > 0 ? Math.PI : 0);
+  };
   const grilleMat = new THREE.MeshStandardMaterial({ map: grilleTexture(), roughness: 0.6 });
-  add(new THREE.PlaneGeometry(0.86, 0.16), grilleMat, 0, 0.6, -2.272, 0, Math.PI);
-  add(new THREE.BoxGeometry(0.9, 0.022, 0.03), chrome, 0, 0.69, -2.255);
-  add(new THREE.BoxGeometry(0.9, 0.022, 0.03), chrome, 0, 0.51, -2.27);
-  add(new THREE.CylinderGeometry(0.045, 0.045, 0.012, 20), chrome, 0, 0.6, -2.282, Math.PI / 2);
+  flat(new THREE.PlaneGeometry(0.72, 0.15), grilleMat, 0, 0.58, 1, 0.003);
+  on(new THREE.BoxGeometry(0.74, 0.022, 0.03), chrome, 0, 0.665, 1, 0.03, 0.006);
+  on(new THREE.BoxGeometry(0.74, 0.022, 0.03), chrome, 0, 0.5, 1, 0.03, 0.006);
+  on(new THREE.CylinderGeometry(0.045, 0.045, 0.012, 20).rotateX(Math.PI / 2), chrome, 0, 0.58, 1, 0.012, 0.008);
   add(new THREE.BoxGeometry(1.15, 0.1, 0.06), plastic, 0, 0.37, -2.24);
   add(new THREE.BoxGeometry(1.5, 0.03, 0.12), plastic, 0, 0.29, -2.2);
   const plateF = new THREE.MeshStandardMaterial({ map: plateTexture('TS 09 EH 4521'), roughness: 0.5 });
-  add(new THREE.PlaneGeometry(0.52, 0.13), plateF, 0, 0.45, -2.282, 0, Math.PI);
+  flat(new THREE.PlaneGeometry(0.52, 0.13), plateF, 0, 0.45, 1, 0.005);
 
-  const headMat = new THREE.MeshStandardMaterial({ color: '#f4f6f8', emissive: '#c9d4de', emissiveIntensity: 0.6, roughness: 0.1 });
-  const drlMat = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 1.6 });
-  const tailMat = new THREE.MeshStandardMaterial({ color: '#7a0b0b', emissive: '#5a0303', emissiveIntensity: 1, roughness: 0.25 });
-  const revMat = new THREE.MeshStandardMaterial({ color: '#d8d8d8', emissive: '#000000', roughness: 0.2 });
-  const indMat = {
-    left: new THREE.MeshStandardMaterial({ color: '#b86b00', emissive: '#000000', roughness: 0.3 }),
-    right: new THREE.MeshStandardMaterial({ color: '#b86b00', emissive: '#000000', roughness: 0.3 }),
-  };
+  const { headMat, drlMat, tailMat, revMat, indMat } = lampMaterials();
   for (const s of [-1, 1]) {
     const ind = s < 0 ? indMat.left : indMat.right;
-    // headlight cluster wrapping round the corner
-    const housing = add(new THREE.BoxGeometry(0.42, 0.11, 0.05), gloss, s * 0.56, 0.715, -2.175, -0.3, s * 0.16);
-    housing.scale.set(1, 1, 1);
-    for (const k of [0, 1]) add(new THREE.SphereGeometry(0.036, 14, 10), headMat, s * (0.46 + k * 0.13), 0.72, -2.2 + k * 0.02);
-    add(new THREE.BoxGeometry(0.38, 0.016, 0.02), drlMat, s * 0.56, 0.665, -2.205, 0, s * 0.16);
-    add(new THREE.BoxGeometry(0.15, 0.07, 0.04), ind, s * 0.76, 0.7, -2.125, 0, s * 0.35);
-    // fog lamp
-    add(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 16), headMat, s * 0.62, 0.38, -2.235, Math.PI / 2);
-    // side repeater on the front wing
-    add(new THREE.BoxGeometry(0.016, 0.055, 0.15), ind, s * (W / 2 + 0.01), 0.78, -1.5);
-    // rear cluster wrapping round, reversing lamp, indicator
-    add(new THREE.BoxGeometry(0.42, 0.13, 0.08), tailMat, s * 0.6, 0.83, 2.155, 0, -s * 0.25);
-    add(new THREE.BoxGeometry(0.12, 0.05, 0.03), revMat, s * 0.62, 0.74, 2.2);
-    add(new THREE.BoxGeometry(0.2, 0.085, 0.04), ind, s * 0.74, 0.94, 2.17, 0, -s * 0.3);
+    // headlight cluster: a black housing set into the nose, two round lenses, the DRL strip
+    // beneath and the indicator at its outer end, all within the body's rounded corners
+    // (on the upright part of the nose, beside the grille, where a lamp faces the road)
+    on(new THREE.BoxGeometry(0.36, 0.1, 0.05), gloss, s * 0.58, 0.61, 1, 0.05, 0.004);
+    for (const k of [0, 1]) on(new THREE.CylinderGeometry(0.033, 0.033, 0.02, 18).rotateX(Math.PI / 2), headMat, s * (0.47 + k * 0.11), 0.615, 1, 0.02, 0.008);
+    on(new THREE.BoxGeometry(0.32, 0.016, 0.02), drlMat, s * 0.58, 0.548, 1, 0.02, 0.006);
+    on(new THREE.BoxGeometry(0.07, 0.055, 0.02), ind, s * 0.715, 0.612, 1, 0.02, 0.008);
+    // fog lamp in the bumper
+    on(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 16).rotateX(Math.PI / 2), headMat, s * 0.6, 0.4, 1, 0.02, 0.005);
+    // side repeater on the front wing, set into the panel
+    add(new THREE.BoxGeometry(0.012, 0.05, 0.13), ind, s * (W / 2 + 0.002), 0.78, -1.5);
+    // rear cluster, reversing lamp, indicator: all set into the tail
+    on(new THREE.BoxGeometry(0.38, 0.12, 0.05), tailMat, s * 0.55, 0.83, -1, 0.05, 0.004);
+    on(new THREE.BoxGeometry(0.11, 0.05, 0.03), revMat, s * 0.58, 0.74, -1, 0.03, 0.004);
+    on(new THREE.BoxGeometry(0.16, 0.06, 0.03), ind, s * 0.6, 0.93, -1, 0.03, 0.004);
   }
-  add(new THREE.BoxGeometry(0.75, 0.025, 0.02), tailMat, 0, 0.86, 2.215); // light bar
-  add(new THREE.BoxGeometry(0.3, 0.025, 0.03), tailMat, 0, 1.36, 0.97); // high-level brake light
+  on(new THREE.BoxGeometry(0.58, 0.025, 0.02), tailMat, 0, 0.86, -1, 0.02, 0.004); // light bar
+  add(new THREE.BoxGeometry(0.3, 0.025, 0.03), tailMat, 0, 1.36, 0.97); // high-level brake light (inside the rear glass)
 
   // ---- rear: plate, diffuser, exhaust, badge
   const plateR = new THREE.MeshStandardMaterial({ map: plateTexture('TS 09 EH 4521'), roughness: 0.5 });
-  add(new THREE.PlaneGeometry(0.52, 0.13), plateR, 0, 0.62, 2.245);
+  flat(new THREE.PlaneGeometry(0.52, 0.13), plateR, 0, 0.62, -1, 0.005);
   add(new THREE.BoxGeometry(1.3, 0.09, 0.08), plastic, 0, 0.33, 2.17);
   add(new THREE.CylinderGeometry(0.035, 0.035, 0.12, 14), chrome, -0.52, 0.3, 2.2, Math.PI / 2);
-  add(new THREE.BoxGeometry(0.16, 0.03, 0.01), chrome, 0, 0.78, 2.215);
+  on(new THREE.BoxGeometry(0.16, 0.03, 0.01), chrome, 0, 0.78, -1, 0.01, 0.003);
 
   // ---- wheels
   const wheels = [];
@@ -351,7 +403,7 @@ export function createCarModel(color = '#c8202a') {
 }
 
 // ---------- interior: dashboard, gauges, steering wheel (right-hand drive) ----------
-function createInterior() {
+export function createInterior() {
   const group = new THREE.Group();
   // two-tone cabin, as in most Indian hatchbacks and sedans: dark upper dash,
   // beige lower dash, door cards, pillars and headliner

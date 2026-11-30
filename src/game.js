@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { buildWorld, paintSignalHead } from './world/build.js';
 import { RoadIndex } from './world/roadIndex.js';
 import { Terrain } from './world/terrain.js';
-import { createCarModel, CAR } from './car/carModel.js';
+import { createVehicleModel } from './car/vehicleModels.js';
+import { specOf } from './car/specs.js';
 import { CarPhysics } from './car/physics.js';
 import { Input } from './input.js';
 import { TouchControls } from './touch.js';
@@ -120,23 +121,25 @@ export class Game {
     this.steerGuide.mesh.visible = settings.guides !== 'off';
     scene.add(this.steerGuide.mesh);
 
-    // car
-    this.car = createCarModel(settings.color);
+    // the vehicle: car, SUV, pickup or motorbike (specs.js), its model and its physics
+    this.spec = specOf(settings.vehicle);
+    this.car = createVehicleModel(this.spec.id, settings.color);
     scene.add(this.car.root);
-    this.phys = new CarPhysics(this.index);
+    this.phys = new CarPhysics(this.index, this.spec);
     const st = world.route.start;
     const d0 = world.route.drive;
     const heading = Math.atan2(d0[1][0] - d0[0][0], d0[1][1] - d0[0][1]);
     this.phys.place(st.x, st.y, st.h, heading);
 
     this.traffic = new Traffic(world, scene, settings.traffic, world.signals, this.index);
+    Object.assign(this.traffic.me, { length: this.spec.length, width: this.spec.width }); // the player's size, as traffic sees it
     this.people = new Pedestrians(world, scene, settings.traffic, this.terrain, this.index);
     this.rules = new Rules(this.nav, world.signals);
     this.input = new Input(r.domElement);
     // phones and tablets drive with on-screen controls
     if (settings.touch) this.touchUi = new TouchControls(root, this.input, { wheel: settings.wheel });
     this.portrait = matchMedia('(orientation: portrait)');
-    this.rig = new CameraRig(this.camera);
+    this.rig = new CameraRig(this.camera, this.spec);
     if (settings.camera === 'cockpit') this.rig.toggle();
     this.hud = new Hud(root, world);
     this.audio = new Audio();
@@ -373,7 +376,7 @@ export class Game {
     if (this.rig.mode === 'cockpit') this.car.interior.display.draw(this.screenState(), now || 0);
     const ph = this.phys, driving = this.state === 'driving';
     this.audio.update({
-      rpm: ph.rpm, throttle: driving ? (ph.gear === 'R' ? input.brake : input.throttle) : 0, speed: Math.abs(ph.v), slip: ph.slip,
+      rpm: ph.rpm, idle: this.spec.idle, redline: this.spec.redline, pitch: this.spec.bike ? 0.55 : 1, throttle: driving ? (ph.gear === 'R' ? input.brake : input.throttle) : 0, speed: Math.abs(ph.v), slip: ph.slip,
       brake: driving ? ph.brakeAmt || 0 : 0, latAcc: ph.latAcc || 0, shifting: ph.shiftTimer > 0.12, handbrake: driving && !!ph.handbrakeOn,
       inside: this.rig.mode === 'cockpit', reverse: ph.gear === 'R',
     });
@@ -381,7 +384,7 @@ export class Game {
       kmh, limit: this.phys.surface?.road.s ?? this.rules.limit ?? 30, gear: this.phys.gear === 'R' ? 'R' : 'D', time: this.time,
       remaining: this.nav.remaining, progress: this.nav.progress, progressPct: (this.nav.progress / this.nav.length) * 100,
       faults: this.rules.faults.length, next: this.nav.next(), blinkLeft: blink.left, blinkRight: blink.right,
-      rpm: this.phys.rpm, gearNum: this.phys.autoGear || 1, throttle: this.state === 'driving' ? input.throttle : 0,
+      rpm: this.phys.rpm, redline: this.spec.redline, gearNum: this.phys.autoGear || 1, throttle: this.state === 'driving' ? input.throttle : 0,
       lights: this.lighting.headlights, hazard: this.hazard, handbrake: this.state === 'driving' && input.handbrake,
     });
   }
@@ -470,8 +473,10 @@ export class Game {
     c.wheels.forEach((w, i) => {
       if (w.front) w.steer.rotation.y = -p.steer;
       w.spin.rotation.x = -p.wheelSpin;
-      // each wheel follows the ground under it (kerbs, humps, cross-slope)
-      w.steer.position.y = CAR.wheelR + clamp(p.wheelZ[i] - b.heave, -0.12, 0.14);
+      // each wheel follows the ground under it (kerbs, humps, cross-slope); a motorbike's two
+      // wheels follow the front and rear contact points
+      const zi = this.spec.bike ? (w.front ? 0 : 2) : i;
+      w.steer.position.y = this.spec.wheelR + clamp(p.wheelZ[zi] - b.heave, -0.12, 0.14);
     });
     c.interior.wheelSpin.rotation.z = -(p.steer / 0.6) * 2.6;
   }

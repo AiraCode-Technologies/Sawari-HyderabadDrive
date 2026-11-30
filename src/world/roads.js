@@ -91,6 +91,8 @@ export function buildRoads(world, group, quality, T, index, junctions) {
   };
   roadLayers(world.roads);
   for (const r of world.roads) delete r.fpk; // recorded afresh below (a second drive rebuilds the world)
+  const lens = world.roads.map((r) => { let L = 0; for (let i = 1; i < r.p.length; i++) L += Math.hypot(r.p[i][0] - r.p[i - 1][0], r.p[i][1] - r.p[i - 1][1]); return Math.round(L); });
+  const lenOf = (ri) => lens[ri];
   world.roads.forEach((r, ri) => {
     const pts = r.p;
     if (pts.length < 2) return;
@@ -124,17 +126,36 @@ export function buildRoads(world, group, quality, T, index, junctions) {
     // where this road overlaps a bigger road's carriageway (a junction), its surface dips a
     // few centimetres under, so graded heights never let it show through the bigger road
     const myLayer = LAYERS ? LAYERS[ri] : 0;
+    const myLen = lenOf(ri);
     const dip = pts.map((q) => {
+      // a short connector (a link through a median) lies wholly under the roads it joins and
+      // the paving of the opening: no patch of its own anywhere
+      if (r.conn) return 0.15;
       for (const sg of index.grid.query(q[0], q[1], 0)) {
         if (sg.ri === ri) continue;
         const o = world.roads[sg.ri], ro = rankOf(o);
-        if (ro < rank || (ro === rank && (LAYERS ? LAYERS[sg.ri] : 0) <= myLayer)) continue;
+        if (ro < rank) continue;
+        // same class: the longer road stays on top, so a short link through a median or a
+        // slip road never lays its own patch of asphalt over the road it joins
+        if (ro === rank && (lenOf(sg.ri) < myLen || (lenOf(sg.ri) === myLen && (LAYERS ? LAYERS[sg.ri] : 0) <= myLayer))) continue;
         const ex = sg.bx - sg.ax, ey = sg.by - sg.ay, l2 = ex * ex + ey * ey || 1e-9;
         const t = Math.max(0, Math.min(1, ((q[0] - sg.ax) * ex + (q[1] - sg.ay) * ey) / l2));
         if (Math.hypot(q[0] - sg.ax - ex * t, q[1] - sg.ay - ey * t) < sg.w / 2 + 0.3 && Math.abs(sg.ah + (sg.bh - sg.ah) * t - q[2]) < 1) return 0.06;
       }
       return 0;
     });
+    // the median's half-width carried across each opening (from the median either side)
+    const mFill = r.m ? r.m.map((m, i) => {
+      if (m > 0) return m;
+      let p = i, n = i;
+      while (p >= 0 && !(r.m[p] > 0)) p--;
+      while (n < r.m.length && !(r.m[n] > 0)) n++;
+      const mp = p >= 0 ? r.m[p] : 0, mn = n < r.m.length ? r.m[n] : 0;
+      // only a real opening: median on both sides, and short (where the two halves part
+      // company, or the road ends, there is nothing to pave between them)
+      if (mp && mn && cum[n] - cum[p] < 40) return mp + (mn - mp) * ((cum[i] - cum[p]) / ((cum[n] - cum[p]) || 1));
+      return 0;
+    }) : null;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], c = pts[i], oa = off[i - 1], oc = off[i];
       const va = cum[i - 1] / 5, vc = cum[i] / 5;
@@ -158,15 +179,18 @@ export function buildRoads(world, group, quality, T, index, junctions) {
       const liftA = a[2] - gAt(a[0], a[1]), liftC = c[2] - gAt(c[0], c[1]);
       // a structure (deck or ramp) per the data; older data: guess from the height above ground
       const elevated = world.sf ? !!(r.u && (r.u[i - 1] || r.u[i])) : Math.max(liftA, liftC) > 0.8;
-      if (!elevated) {
+      // (a short connector is part of the junction: no strip or verges, they lay over the opening)
+      if (!elevated && !r.conn) {
         // a flush paved strip under everything (shows at junctions and on minor roads)
         // under the carriageway itself, then the verges in short pieces that stop wherever
         // another road's carriageway lies (side roads and junction mouths keep their asphalt)
         const w2 = rank >= 2 ? hw + sw : hw + 0.4;
         const sideCol = rank >= 3 ? cSide : cShoulder;
+        // (always under this road's own asphalt, even where that dips under a bigger road)
+        const sa = Math.min(0.01, ta - 0.02), sc = Math.min(0.01, tc - 0.02);
         side.quad(
-          P(a[0] + oa.nx * hw, a[1] + oa.ny * hw, a[2] + 0.01), P(a[0] - oa.nx * hw, a[1] - oa.ny * hw, a[2] + 0.01),
-          P(c[0] - oc.nx * hw, c[1] - oc.ny * hw, c[2] + 0.01), P(c[0] + oc.nx * hw, c[1] + oc.ny * hw, c[2] + 0.01), sideCol,
+          P(a[0] + oa.nx * hw, a[1] + oa.ny * hw, a[2] + sa), P(a[0] - oa.nx * hw, a[1] - oa.ny * hw, a[2] + sa),
+          P(c[0] - oc.nx * hw, c[1] - oc.ny * hw, c[2] + sc), P(c[0] + oc.nx * hw, c[1] + oc.ny * hw, c[2] + sc), sideCol,
           [[0, cum[i - 1] / 2], [hw / 2, cum[i - 1] / 2], [hw / 2, cum[i] / 2], [0, cum[i] / 2]], UP);
         {
           const segLen = cum[i] - cum[i - 1];
@@ -199,7 +223,35 @@ export function buildRoads(world, group, quality, T, index, junctions) {
         // carriageway crosses (side roads, junction mouths) or a median runs
         if (r.kerb) {
           for (const s of [1, -1]) {
-            if (s === -1 && r.m && (r.m[i - 1] > 0 || r.m[i] > 0)) continue;
+            if (s === -1 && r.m) {
+              // one half of a divided road: its inner edge is the median, never a footpath. Where
+              // the median opens (a junction, a U-turn) the opening is paved out to the centre
+              // line, where the other half's paving meets it.
+              if (!(r.m[i - 1] > 0 && r.m[i] > 0)) {
+                const fa = mFill[i - 1], fc = mFill[i];
+                if (fa > 0.3 || fc > 0.3) {
+                  // from this half's edge (at its height) to the centre line, at the height halfway
+                  // to the other half, so the two halves' paving meets without a step
+                  const mid = (q, o, f) => {
+                    const fx = q[0] - o.nx * (hw + 2 * f + 1), fy = q[1] - o.ny * (hw + 2 * f + 1);
+                    const tw = index.carriagewayAt(fx, fy, q[2], 0.5, -1.5, 1.5, ri);
+                    if (!tw) return q[2];
+                    const ex = tw.bx - tw.ax, ey = tw.by - tw.ay, l2 = ex * ex + ey * ey || 1e-9;
+                    const t = Math.max(0, Math.min(1, ((fx - tw.ax) * ex + (fy - tw.ay) * ey) / l2));
+                    return (q[2] + tw.ah + (tw.bh - tw.ah) * t) / 2;
+                  };
+                  // (just under any road crossing the opening; a few millimetres apart for the two halves,
+                  // which overlap a little past the centre line so no crack shows between them)
+                  const dz = 0.012 + (ri % 2) * 0.004, ea = fa + 0.35, ec = fc + 0.35;
+                  const h0 = a[2] + top - dz, h1 = c[2] + top - dz;
+                  const m0 = mid(a, oa, fa) + top - dz, m1 = mid(c, oc, fc) + top - dz;
+                  asphalt.quad(P(a[0] - oa.nx * hw, a[1] - oa.ny * hw, h0), P(a[0] - oa.nx * (hw + ea), a[1] - oa.ny * (hw + ea), m0),
+                    P(c[0] - oc.nx * (hw + ec), c[1] - oc.ny * (hw + ec), m1), P(c[0] - oc.nx * hw, c[1] - oc.ny * hw, h1), base,
+                    [[0, cum[i - 1] / 5], [fa / 5, cum[i - 1] / 5], [fc / 5, cum[i] / 5], [0, cum[i] / 5]], UP);
+                }
+              }
+              continue;
+            }
             const segLen = cum[i] - cum[i - 1];
             const n = Math.max(1, Math.ceil(segLen / 1.5));
             const at = (t, l) => {
@@ -245,7 +297,7 @@ export function buildRoads(world, group, quality, T, index, junctions) {
             }
           }
         }
-      } else {
+      } else if (elevated) {
         // parapets on both edges and the deck/embankment sides beneath them; where
         // the opposite carriageway runs alongside (r.m), the inner edge gets the
         // shared central barrier instead, so the two decks' railings never clash

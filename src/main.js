@@ -6,7 +6,7 @@ import { openFeedback } from './feedback.js';
 const app = document.getElementById('app');
 const COLORS = ['#c8202a', '#f1f1ee', '#1f4f9a', '#a9aeb4', '#202326', '#d9822b'];
 const SETTINGS_VERSION = 2;
-const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left' };
+const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car' };
 
 function loadSettings() {
   try {
@@ -46,6 +46,13 @@ if (TOUCH && firstVisit) Object.assign(settings, { quality: 'low', traffic: 'med
 const params = new URLSearchParams(location.search);
 const wanted = params.get('route');
 if (wanted) settings.route = wanted;
+// play.html?vehicle=bike starts on that vehicle (car, suv, pickup, bike)
+if (['car', 'suv', 'pickup', 'bike'].includes(params.get('vehicle'))) settings.vehicle = params.get('vehicle');
+// development checks may set the time of day and traffic directly
+if (import.meta.env.DEV) {
+  if (['morning', 'noon', 'evening', 'night'].includes(params.get('time'))) settings.time = params.get('time');
+  if (['off', 'low', 'medium', 'high', 'dense'].includes(params.get('traffic'))) settings.traffic = params.get('traffic');
+}
 // a friend's challenge link: the same route, time of day and traffic, and the score to beat
 const challenge = readChallenge(params);
 if (challenge) {
@@ -143,7 +150,8 @@ function menu() {
       </div>
       <div class="section-title">Options</div>
       <div class="options">
-        <div class="option"><label>Car colour</label><div class="seg" data-set="color">${COLORS.map((c) => `<button class="swatch ${settings.color === c ? 'on' : ''}" data-v="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
+        <div class="option"><label>Vehicle</label>${seg('vehicle', [['car', 'Car'], ['suv', 'SUV'], ['pickup', 'Pickup truck'], ['bike', 'Motorbike']])}</div>
+        <div class="option"><label>Colour</label><div class="seg" data-set="color">${COLORS.map((c) => `<button class="swatch ${settings.color === c ? 'on' : ''}" data-v="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
         <div class="option"><label>Time of day</label>${seg('time', [['morning', 'Morning'], ['noon', 'Midday'], ['evening', 'Evening'], ['night', 'Night']])}</div>
         <div class="option"><label>Traffic</label>${seg('traffic', [['off', 'None'], ['low', 'Light'], ['medium', 'Normal'], ['high', 'Busy'], ['dense', 'Dense']])}</div>
         <div class="option"><label>Route band and steering guide</label>${seg('guides', [['on', 'Show'], ['off', 'Hide']])}</div>
@@ -253,7 +261,7 @@ async function play(id) {
     });
     game.start();
     track('route_loaded', { route: id, load_ms: Math.round(performance.now() - t0), device: TOUCH ? 'touch' : 'keyboard' });
-    track('drive_start', { route: id, time_of_day: settings.time, traffic: settings.traffic, device: TOUCH ? 'touch' : 'keyboard', challenge: settings.challenge?.route === id });
+    track('drive_start', { route: id, vehicle: settings.vehicle, time_of_day: settings.time, traffic: settings.traffic, device: TOUCH ? 'touch' : 'keyboard', challenge: settings.challenge?.route === id });
     if (import.meta.env.DEV) window.__game = game; // handle for automated browser tests
   } catch (err) {
     console.error(err);

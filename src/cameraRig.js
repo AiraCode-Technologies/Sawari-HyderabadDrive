@@ -1,12 +1,14 @@
 import * as THREE from 'three';
-import { CAR } from './car/carModel.js';
+import { specOf } from './car/specs.js';
 
 const _q = new THREE.Quaternion(), _lookQ = new THREE.Quaternion(), _euler = new THREE.Euler();
 
-// Chase view behind the car, or the driver's eye in the right-hand seat.
+// Chase view behind the vehicle, or the driver's eye (the right-hand seat; the rider's helmet).
 export class CameraRig {
-  constructor(camera) {
+  constructor(camera, spec = specOf('car')) {
     this.camera = camera;
+    this.spec = spec;
+    this.eye = new THREE.Vector3(...spec.eye);
     this.mode = 'chase';
     this.pos = new THREE.Vector3();
     this.look = new THREE.Vector3();
@@ -28,9 +30,9 @@ export class CameraRig {
       // update the car root first: the eye must use this frame's car pose, the same one
       // the cabin is drawn with, or the dashboard judders against the camera
       carObj.body.updateWorldMatrix(true, false);
-      cam.position.copy(CAR.eye).applyMatrix4(carObj.body.matrixWorld);
+      cam.position.copy(this.eye).applyMatrix4(carObj.body.matrixWorld);
       _q.setFromRotationMatrix(carObj.body.matrixWorld);
-      _lookQ.setFromEuler(_euler.set(-0.04 + look.pitch, look.yaw, 0, 'YXZ'));
+      _lookQ.setFromEuler(_euler.set((this.spec.cockpitPitch ?? -0.04) + look.pitch, look.yaw, 0, 'YXZ'));
       cam.quaternion.copy(_q).multiply(_lookQ);
       return;
     }
@@ -39,9 +41,10 @@ export class CameraRig {
     // orbit the camera around the car by the look offset
     const ob = phys.heading - look.yaw;
     const bx = Math.sin(ob), by = Math.cos(ob);
-    const back = 6.4, up = 2.35;
+    // farther back and higher for a bigger vehicle, closer for the motorbike
+    const { back, up, lookUp } = this.spec.chase;
     const target = new THREE.Vector3(phys.x - bx * back, phys.h + up + look.pitch * 3, -(phys.y - by * back));
-    const lookAt = new THREE.Vector3(phys.x + fx * 3, phys.h + 1.1, -(phys.y + fy * 3));
+    const lookAt = new THREE.Vector3(phys.x + fx * 3, phys.h + lookUp, -(phys.y + fy * 3));
     if (this.first) {
       this.pos.copy(target);
       this.look.copy(lookAt);

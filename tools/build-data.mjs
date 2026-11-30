@@ -1408,6 +1408,85 @@ function buildRoute(def) {
     }
   }
 
+  // ---- empty plots behind the frontage (estimated) ----
+  // OSM leaves whole blocks of the city unmapped; behind the street frontage they used to
+  // show as bare earth. Every open plot near the route gets buildings, set square to the
+  // nearest street, never on a road, a footpath, water, a park or green land, the railway's
+  // verge or a lakefront (those are lawns, see "ground cover" below).
+  let infill = 0;
+  const lakeLawns = []; // open lakeside plots made lawns (trees are added with the others)
+  {
+    const greenLand = X.landuse.filter((l) => ['grass', 'wood', 'scrub', 'cemetery', 'farm', 'rock', 'sand'].includes(l.k));
+    const nearWater = (q) => {
+      for (let k = 0; k < 8; k++) {
+        const a = (k * Math.PI) / 4;
+        for (const d of [30, 60, 95]) if (inWater([q[0] + Math.cos(a) * d, q[1] + Math.sin(a) * d])) return true;
+      }
+      return inWater(q);
+    };
+    const nearestRoadDir = (q) => {
+      let best = null, bd = 70;
+      for (const [r, i] of roadGrid.near(q[0], q[1], 70)) {
+        const d = segDist(q, r.pts[i - 1], r.pts[i]);
+        if (d < bd) { bd = d; best = bearing(r.pts[i - 1], r.pts[i]); }
+      }
+      return best;
+    };
+    const [bx0, by0] = [Math.min(...routePts.map((p) => p[0])) - 200, Math.min(...routePts.map((p) => p[1])) - 200];
+    const [bx1, by1] = [Math.max(...routePts.map((p) => p[0])) + 200, Math.max(...routePts.map((p) => p[1])) + 200];
+    // clear of every road and its footpaths at any height: a plot under a ramp or a flyover
+    // would stand in its way (clearOfCorridors only looks at roads on the ground)
+    const clearOfAllRoads = (q) => {
+      for (const [r, i] of roadGrid.near(q[0], q[1], 25)) if (segDist(q, r.pts[i - 1], r.pts[i]) < corridor(r) + 0.5) return false;
+      return true;
+    };
+    const STEP = 15;
+    for (let gx = bx0; gx < bx1; gx += STEP)
+      for (let gy = by0; gy < by1; gy += STEP) {
+        const c0 = [gx + (rand() - 0.5) * 4, gy + (rand() - 0.5) * 4];
+        const DBG = process.env.DEBUG_INFILL && process.env.DEBUG_INFILL.split(';').some((t) => { const [a, b] = t.split(',').map(Number); return Math.hypot(a - c0[0], b - c0[1]) < 9; });
+        const why = (r) => { if (DBG) console.log('      infill', def.id, Math.round(c0[0]), Math.round(c0[1]), r); };
+        if (routeDist(c0) > 180) { why('far'); continue; }
+        if (railDist(c0) < 30) { why('rail'); continue; } // the verge's edge
+        if (parksNear.some((pk) => pointInPolygon(c0, pk))) { why('park'); continue; }
+        if (greenLand.some((l) => pointInPolygon(c0, l.p))) { why('green'); continue; }
+        if (!clearOfCorridors(c0)) { why('corridor'); continue; }
+        if (nearWater(c0)) {
+          // a lakeside plot stays open: a lawn, with a tree or two (planted with the other trees)
+          why('water');
+          if (!inWater(c0)) {
+            const h = STEP / 2 + 0.5;
+            X.landuse.push({ k: 'grass', p: [[c0[0] - h, c0[1] - h], [c0[0] + h, c0[1] - h], [c0[0] + h, c0[1] + h], [c0[0] - h, c0[1] + h]].map((q) => [r1(q[0]), r1(q[1])]) });
+            lakeLawns.push(c0);
+          }
+          continue;
+        }
+        const dir = nearestRoadDir(c0);
+        if (dir === null) { why('noroad'); continue; } // far from any street: open land
+        const fx = Math.sin(dir), fy = Math.cos(dir), nx = Math.cos(dir), ny = -Math.sin(dir);
+        // a full-size plot if it fits, else a smaller house tucked in
+        let ring = null;
+        for (const [w, d] of [[9 + rand() * 6, 9 + rand() * 7], [8, 8], [6, 6.5]]) {
+          const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [c0[0] + fx * (w / 2) * a + nx * (d / 2) * b, c0[1] + fy * (w / 2) * a + ny * (d / 2) * b]);
+          if (!corners.every(clearOfCorridors) || !corners.every(clearOfAllRoads) || !clearOfAllRoads(c0) || corners.some(inWater) || corners.some((q) => railDist(q) < 30)) continue;
+          const rg = polygonArea(corners) < 0 ? corners.slice().reverse() : corners;
+          if (overlapsKept(rg) || ringHitsRoad(rg)) continue;
+          ring = rg;
+          break;
+        }
+        if (!ring) { why('nofit'); continue; }
+        why('BUILT');
+        const levels = oldCity ? 1 + Math.floor(rand() * 3) : def.id === 'hitec-city' ? 3 + Math.floor(rand() * 6) : 2 + Math.floor(rand() * 4);
+        const flats = levels >= 4;
+        const b = { p: ring.map((q) => [r1(q[0]), r1(q[1])]), h: r1(levels * 3.3 + 0.6), c: Math.floor(rand() * 6), f: 1, k: flats ? BUILDING_CLASS.apartments : BUILDING_CLASS.house };
+        buildings.push(b);
+        keep(b);
+        bGrid.addBox(Math.min(...ring.map((q) => q[0])), Math.min(...ring.map((q) => q[1])), Math.max(...ring.map((q) => q[0])), Math.max(...ring.map((q) => q[1])), ring);
+        infill++;
+      }
+    console.log(`   ${infill} buildings on empty plots behind the frontage`);
+  }
+
   // ---- temples, mosques and churches from OSM places of worship ----
   // A mapped point inside (or right beside) a building gives that building its
   // architecture; a point with no building gets a modest one of its own where
@@ -1658,6 +1737,9 @@ function buildRoute(def) {
   for (const r of roadsNear) {
     if (r.rank < 2 || r.lh.some((v) => v > 1)) continue;
     const len = polylineLength(r.pts);
+    // a short link joined to roads at both ends (through a median, a slip) is part of the
+    // junction: no lamps or trees of its own (they stood in the middle of the opening)
+    if (len < 30 && degree(r.keys[0]) > 1 && degree(r.keys.at(-1)) > 1) continue;
     const travel = r.reverse ? -1 : 1; // +1 when drawing order is the travel direction
     const sw = r.rank >= 3 ? 2.4 : 1.4;
     for (let s = 6; s < len - 3; s += 8) {
@@ -1742,6 +1824,137 @@ function buildRoute(def) {
         }
       }
     }
+  }
+
+  // ---- ground cover where OSM maps nothing (it used to show as bare earth) ----
+  // Beside a lake the land between a main road and the water is a planted lawn (Necklace
+  // Road and Tank Bund are lined with them); the railway runs through a scrubby green verge;
+  // a mapped car park is paved. Each becomes a land-use area (the ground is coloured from
+  // these), and the lawns and verges get trees and shrubs.
+  {
+    let lawns = 0, verges = 0, parking = 0, lawnTrees = 0, vergeShrubs = 0;
+    const quad = (a, b, dir, o0, o1, side) => {
+      const nxA = Math.cos(dir) * side, nyA = -Math.sin(dir) * side;
+      return [[a[0] + nxA * o0, a[1] + nyA * o0], [b[0] + nxA * o0, b[1] + nyA * o0], [b[0] + nxA * o1, b[1] + nyA * o1], [a[0] + nxA * o1, a[1] + nyA * o1]].map((q) => [r1(q[0]), r1(q[1])]);
+    };
+    const scatter = (ring, n, ok, put) => {
+      const xs = ring.map((q) => q[0]), ys = ring.map((q) => q[1]);
+      for (let k = 0, tries = 0; k < n && tries < n * 5; tries++) {
+        const q = [Math.min(...xs) + rand() * (Math.max(...xs) - Math.min(...xs)), Math.min(...ys) + rand() * (Math.max(...ys) - Math.min(...ys))];
+        if (!pointInPolygon(q, ring) || !ok(q)) continue;
+        put(q);
+        k++;
+      }
+    };
+    const plantable = (q, clear = 2.5) => clearOfRoads(q, clear) && !inWater(q) && !inBuildingAt(q) && railDist(q, 20) > 6;
+    // lakefront lawns: 10 m strips from the back of the footpath to the water's edge
+    for (const r of roadsNear) {
+      if (r.rank < 3 || r.lh.some((v) => v > 0.6)) continue;
+      const len = polylineLength(r.pts);
+      const o0 = corridor(r) + 0.2;
+      for (let s = 0; s + 10 <= len; s += 10) {
+        const A = pointAlong(r.pts, s), B = pointAlong(r.pts, s + 10);
+        if (routeDist(A.p) > 400) continue;
+        for (const side of [-1, 1]) {
+          const nx = Math.cos(A.dir) * side, ny = -Math.sin(A.dir) * side;
+          let reach = 0, toRail = 0, built = false;
+          // (up to 90 m to the water; on open shore with nothing built, up to 160 m)
+          for (let k = o0 + 4; k <= 160; k += 4) {
+            const q = [A.p[0] + nx * k, A.p[1] + ny * k];
+            if (railDist(q, 20) < 17) { toRail = k; break; } // the railway's verge starts here
+            if (inBuildingAt(q) || !clearOfRoads(q, 0.5)) built = true; // (a lawn runs on past a kiosk or a promenade lane)
+            if (built && k > 90) break;
+            if (inWater(q)) { reach = k + 3; break; } // a little past the edge: no dry seam
+          }
+          // the open land between the road and a railway running alongside: green verge too
+          if (!reach && !built && toRail >= o0 + 8) {
+            const ring = quad(A.p, B.p, A.dir, o0, toRail + 1, side);
+            X.landuse.push({ k: 'verge', p: ring });
+            verges++;
+            scatter(ring, Math.round(((toRail - o0) * 10) / 220), (q) => plantable(q), (q) => {
+              if (rand() < 0.55) { X.shrubs.push([r1(q[0]), r1(q[1]), r1(0.6 + rand() * 0.7)]); vergeShrubs++; }
+              else { const roll = rand(); trees.push([r1(q[0]), r1(q[1]), r1(0.7 + rand() * 0.5), roll < 0.5 ? 0 : roll < 0.8 ? 1 : 2]); lawnTrees++; }
+            });
+            continue;
+          }
+          if (reach < o0 + 6) continue;
+          const ring = quad(A.p, B.p, A.dir, o0, reach, side);
+          X.landuse.push({ k: 'grass', p: ring });
+          lawns++;
+          // a tree every ~250 m² or so, more near the road (the promenade's shade)
+          scatter(ring, Math.round(((reach - o0) * 10) / 260), (q) => plantable(q), (q) => {
+            const roll = rand();
+            trees.push([r1(q[0]), r1(q[1]), r1(0.7 + rand() * 0.6), roll < 0.35 ? 0 : roll < 0.6 ? 1 : roll < 0.8 ? 3 : 2]);
+            lawnTrees++;
+          });
+        }
+      }
+    }
+    // railway verges: 30 m either side of the track (roads and buildings stand on it; no shrubs at stations: platforms)
+    const stationPts = X.stations.map((s) => [s.x, s.y]);
+    for (const l of X.rails) {
+      if (l.e) continue; // every line on the ground (the same ones buildings keep clear of)
+      const len = polylineLength(l.p);
+      for (let s = 0; s + 10 <= len; s += 10) {
+        const A = pointAlong(l.p, s), B = pointAlong(l.p, s + 10);
+        if (routeDist(A.p) > 500) continue;
+        for (const side of [-1, 1]) {
+          const ring = quad(A.p, B.p, A.dir, 3, 30, side);
+          X.landuse.push({ k: 'verge', p: ring });
+          verges++;
+          if (stationPts.some((q) => dist(q, A.p) < 70)) continue;
+          scatter(ring, 2, (q) => plantable(q, 2) && railDist(q, 20) > 4, (q) => { X.shrubs.push([r1(q[0]), r1(q[1]), r1(0.6 + rand() * 0.7)]); vergeShrubs++; });
+        }
+      }
+    }
+    // car parks: paved
+    for (const e of raw) {
+      if (e.type !== 'way' || e.tags?.amenity !== 'parking' || !e.geometry || e.geometry.length < 4) continue;
+      const ring = geo(e.geometry);
+      if (dist(ring[0], ring.at(-1)) > 0.5 || routeDist(centroid(ring)) > KEEP) continue;
+      X.landuse.push({ k: 'parking', p: ring.slice(0, -1).map((q) => [r1(q[0]), r1(q[1])]) });
+      parking++;
+    }
+    // a grid of service lanes with nothing built between them (a car park drawn only as its
+    // aisles): the area they span is paved too
+    {
+      const svc = roadsNear.filter((r) => r.cls === 'service' && r.lh.every((v) => v <= 0.6) && routeDist(r.pts[0]) < KEEP);
+      const parent = svc.map((_, i) => i);
+      const find = (i) => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+      for (let i = 0; i < svc.length; i++)
+        for (let j = i + 1; j < svc.length; j++)
+          if (svc[i].pts.some((p) => svc[j].pts.some((q) => dist(p, q) < 12))) parent[find(i)] = find(j);
+      const groups = new Map();
+      svc.forEach((r, i) => { const g = find(i); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(r); });
+      for (const rs of groups.values()) {
+        if (rs.length < 5) continue;
+        // convex hull of the lanes, pulled in to the outer lanes' edges
+        const pts = rs.flatMap((r) => r.pts.map((q) => [q[0], q[1]])).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+        const lo = [], hi = [];
+        for (const p of pts) { while (lo.length >= 2 && cross(lo.at(-2), lo.at(-1), p) <= 0) lo.pop(); lo.push(p); }
+        for (const p of pts.slice().reverse()) { while (hi.length >= 2 && cross(hi.at(-2), hi.at(-1), p) <= 0) hi.pop(); hi.push(p); }
+        const hull = lo.slice(0, -1).concat(hi.slice(0, -1));
+        const area = Math.abs(polygonArea(hull));
+        if (hull.length < 3 || area < 2500) continue;
+        const c = centroid(hull);
+        if (parksNear.some((pk) => pointInPolygon(c, pk)) || inWater(c)) continue;
+        let built = 0;
+        for (const ring of bGrid.near(c[0], c[1], Math.sqrt(area))) if (pointInPolygon(centroid(ring), hull)) built++;
+        if (built * 600 > area) continue; // a campus or housing with service lanes, not a car park
+        X.landuse.push({ k: 'parking', p: hull.map((q) => [r1(q[0]), r1(q[1])]) });
+        parking++;
+      }
+    }
+    for (const c of lakeLawns) {
+      if (rand() > 0.45) continue;
+      const q = [c[0] + (rand() - 0.5) * 10, c[1] + (rand() - 0.5) * 10];
+      if (!plantable(q)) continue;
+      const roll = rand();
+      trees.push([r1(q[0]), r1(q[1]), r1(0.7 + rand() * 0.6), roll < 0.35 ? 0 : roll < 0.6 ? 1 : roll < 0.8 ? 3 : 2]);
+      lawnTrees++;
+    }
+    console.log(`   ground cover: ${lawns} lakefront lawn strips (${lawnTrees} trees), ${verges} railway verge strips (${vergeShrubs} shrubs), ${parking} car parks`);
   }
 
   // ---- traffic signals ----
@@ -1904,6 +2117,12 @@ function buildRoute(def) {
     const shrunk = (p, m) => { const c = centroid(p); return p.map((q) => { const dx = q[0] - c[0], dy = q[1] - c[1], L = Math.hypot(dx, dy) || 1; return [q[0] - (dx / L) * m, q[1] - (dy / L) * m]; }); };
     // buildings overlapping each other (their walls flickered): the smaller one goes
     const gone = new Set();
+    // an estimated building (frontage, plots) touching any road's carriageway, at any height
+    for (const b of bOut) {
+      if (!b.f) continue;
+      const pts = b.p.concat(b.p.map((q, i) => { const n = b.p[(i + 1) % b.p.length]; return [(q[0] + n[0]) / 2, (q[1] + n[1]) / 2]; }), [centroid(b.p)]);
+      if (pts.some((q) => [...roadGrid.near(q[0], q[1], 15)].some(([r, i]) => segDist(q, r.pts[i - 1], r.pts[i]) < r.width / 2))) gone.add(b);
+    }
     const byArea = bOut.slice().sort((x, y) => Math.abs(polygonArea(y.p)) - Math.abs(polygonArea(x.p)));
     for (const b of byArea) {
       if (gone.has(b)) continue;

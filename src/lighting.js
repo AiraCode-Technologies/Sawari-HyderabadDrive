@@ -87,26 +87,36 @@ export class Lighting {
     // the player's headlights: two spot lamps (kept, with intensity 0 when off)
     if (this.dark) {
       this.beams = [];
-      for (const s of [-1, 1]) {
+      // from the vehicle's own headlamps (one on the motorbike)
+      for (const [bx, by, bz] of game.spec?.beams || [[-0.62, 0.72, -2.0], [0.62, 0.72, -2.0]]) {
         const spot = new THREE.SpotLight('#fff3dc', 0, 70, 0.42, 0.55, 1.4);
-        spot.position.set(s * 0.62, 0.72, -2.0);
-        spot.target.position.set(s * 0.9, 0, -22);
+        spot.position.set(bx, by, bz);
+        spot.target.position.set(bx * 1.45, 0, bz - 20);
         game.car.root.add(spot, spot.target);
         this.beams.push(spot);
       }
       // traffic lamps: white pairs in front, red pairs behind
       this.maxLamps = 400;
-      const mk = (color, size) => {
+      // each glow sits on a real lamp of the vehicle and is as big as that lamp allows (a
+      // scooter's small headlamp, a bus's broad one): sizes per point, in metres
+      const mk = (color) => {
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(this.maxLamps * 3), 3));
+        g.setAttribute('size', new THREE.BufferAttribute(new Float32Array(this.maxLamps), 1));
         g.setDrawRange(0, 0);
-        const p = new THREE.Points(g, new THREE.PointsMaterial({ size, map: tex, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+        const mat = new THREE.ShaderMaterial({
+          uniforms: { map: { value: tex }, color: { value: new THREE.Color(color) }, scale: { value: 400 } },
+          vertexShader: 'attribute float size; uniform float scale; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = size * scale / -mv.z; gl_Position = projectionMatrix * mv; }',
+          fragmentShader: 'uniform sampler2D map; uniform vec3 color; void main() { vec4 t = texture2D(map, gl_PointCoord); gl_FragColor = vec4(color * t.rgb, t.a); }',
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        });
+        const p = new THREE.Points(g, mat);
         p.frustumCulled = false;
         scene.add(p);
         return p;
       };
-      this.front = mk('#fff1d6', 1.6);
-      this.rear = mk('#ff3020', 0.9);
+      this.front = mk('#fff1d6');
+      this.rear = mk('#ff3020');
     }
     this.setHeadlights(this.headlights);
   }
@@ -122,20 +132,27 @@ export class Lighting {
   update() {
     if (!this.front) return;
     const vs = this.game.traffic.vehicles;
-    const fp = this.front.geometry.attributes.position.array, rp = this.rear.geometry.attributes.position.array;
+    const F = this.front.geometry.attributes, Rr = this.rear.geometry.attributes;
     let nf = 0, nr = 0;
+    // perspective scale for the glow sizes (as three.js does for points: half the canvas height)
+    const sc = this.game.renderer.domElement.height / 2 / Math.tan((this.game.camera.fov * Math.PI) / 360);
+    this.front.material.uniforms.scale.value = this.rear.material.uniforms.scale.value = sc;
     for (const v of vs) {
-      if (nf + 2 > this.maxLamps) break;
-      const fx = Math.sin(v.visHeading ?? v.heading), fy = Math.cos(v.visHeading ?? v.heading), rx = fy, ry = -fx;
-      const L = (v.length || 2) / 2, W = v.bike ? 0 : (v.width || 1.7) / 2 - 0.25, h = v.h + (v.bike ? 0.95 : 0.7);
-      for (const s of v.bike ? [0] : [-1, 1]) {
-        fp.set([v.x + fx * L + rx * W * s, h, -(v.y + fy * L + ry * W * s)], nf++ * 3);
-        rp.set([v.x - fx * L + rx * W * s, h + 0.1, -(v.y - fy * L + ry * W * s)], nr++ * 3);
+      if (!v.lamps || nf + v.lamps.front.length > this.maxLamps || nr + v.lamps.rear.length > this.maxLamps) continue;
+      const hd = (v.visHeading ?? v.heading) + (v.yawOff || 0);
+      const fx = Math.sin(hd), fy = Math.cos(hd), rx = fy, ry = -fx;
+      // lamp positions in the vehicle's own frame (forward = -z, right = +x): exactly on its lamps
+      for (const [lx, ly, lz, ls] of v.lamps.front) {
+        F.position.array.set([v.x + fx * -lz + rx * lx, v.h + ly, -(v.y + fy * -lz + ry * lx)], nf * 3);
+        F.size.array[nf++] = ls * 2.8; // (a car: about the same glow as before; a scooter smaller, a bus larger)
+      }
+      for (const [lx, ly, lz, ls] of v.lamps.rear) {
+        Rr.position.array.set([v.x + fx * -lz + rx * lx, v.h + ly, -(v.y + fy * -lz + ry * lx)], nr * 3);
+        Rr.size.array[nr++] = ls * 2.0;
       }
     }
     this.front.geometry.setDrawRange(0, nf);
     this.rear.geometry.setDrawRange(0, nr);
-    this.front.geometry.attributes.position.needsUpdate = true;
-    this.rear.geometry.attributes.position.needsUpdate = true;
+    F.position.needsUpdate = F.size.needsUpdate = Rr.position.needsUpdate = Rr.size.needsUpdate = true;
   }
 }
