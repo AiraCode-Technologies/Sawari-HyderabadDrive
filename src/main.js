@@ -6,6 +6,14 @@ import { openFeedback } from './feedback.js';
 const app = document.getElementById('app');
 const COLORS = ['#c8202a', '#f1f1ee', '#1f4f9a', '#a9aeb4', '#202326', '#d9822b'];
 const SETTINGS_VERSION = 2;
+// the vehicles on the start page: a picture of each in the chosen colour (public/img/vehicles)
+const VEHICLE_CARDS = [
+  ['car', 'Car', 'Compact sedan, easy in traffic'],
+  ['suv', 'SUV', 'Taller and heavier, strong diesel'],
+  ['pickup', 'Pickup truck', 'Long double cab: slow for tight turns'],
+  ['bike', 'Motorbike', 'Light and quick, leans into bends'],
+];
+const vehiclePic = (v, color) => `/img/vehicles/${v}-${String(color).replace('#', '')}.webp`;
 const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car' };
 
 function loadSettings() {
@@ -150,7 +158,7 @@ function menu() {
       </div>
       <div class="section-title">Options</div>
       <div class="options">
-        <div class="option"><label>Vehicle</label>${seg('vehicle', [['car', 'Car'], ['suv', 'SUV'], ['pickup', 'Pickup truck'], ['bike', 'Motorbike']])}</div>
+        <div class="option vehicle-option"><label>Vehicle</label><div class="seg vehicle-pick" data-set="vehicle">${VEHICLE_CARDS.map(([v, name, about]) => `<button type="button" class="vehicle-card ${settings.vehicle === v ? 'on' : ''}" data-v="${v}" aria-label="${name}: ${about}"><img src="${vehiclePic(v, settings.color)}" alt="" width="440" height="260" /><b>${name}</b><span>${about}</span></button>`).join('')}</div></div>
         <div class="option"><label>Colour</label><div class="seg" data-set="color">${COLORS.map((c) => `<button class="swatch ${settings.color === c ? 'on' : ''}" data-v="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
         <div class="option"><label>Time of day</label>${seg('time', [['morning', 'Morning'], ['noon', 'Midday'], ['evening', 'Evening'], ['night', 'Night']])}</div>
         <div class="option"><label>Traffic</label>${seg('traffic', [['off', 'None'], ['low', 'Light'], ['medium', 'Normal'], ['high', 'Busy'], ['dense', 'Dense']])}</div>
@@ -181,6 +189,8 @@ function menu() {
       const name = opt.parentElement.dataset.set;
       settings[name] = opt.dataset.v;
       opt.parentElement.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === opt));
+      // the vehicle pictures follow the chosen colour
+      if (name === 'color') el.querySelectorAll('.vehicle-card').forEach((b) => (b.querySelector('img').src = vehiclePic(b.dataset.v, settings.color)));
     }
     if (e.target.closest('[data-feedback]')) openFeedback({ route: settings.route, where: 'start page' });
     if (e.target.closest('[data-start]')) {

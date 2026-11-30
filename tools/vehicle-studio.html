@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>studio</title></head>
+<body style="margin:0;background:transparent">
+<pre id="out"></pre>
+<script type="module">
+// Development page (not part of the site; open /tools/vehicle-studio.html under npm run dev):
+// renders each drivable vehicle in each colour as a
+// studio picture with a transparent background, for the start page's vehicle cards.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { createVehicleModel } from '/src/car/vehicleModels.js';
+const COLORS = ['#c8202a', '#f1f1ee', '#1f4f9a', '#a9aeb4', '#202326', '#d9822b'];
+const W = 560, H = 340;
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setSize(W, H);
+r.setClearColor(0x000000, 0);
+r.toneMapping = THREE.ACESFilmicToneMapping;
+r.outputColorSpace = THREE.SRGBColorSpace;
+r.shadowMap.enabled = true;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(r);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.HemisphereLight('#ffffff', '#6b6458', 1.1));
+const sun = new THREE.DirectionalLight('#fff4e2', 2.4);
+sun.position.set(-4, 7, -5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 });
+scene.add(sun);
+// a soft floor that only receives the shadow
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.28 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+const out = {};
+for (const id of ['car', 'suv', 'pickup', 'bike']) {
+  for (const color of COLORS) {
+    const v = createVehicleModel(id, color);
+    v.root.traverse((o) => { if (o.isMesh && o.material?.transparent && o.material.map && !o.material.color) o.visible = false; });
+    scene.add(v.root);
+    // frame the front three-quarter view to the vehicle's size
+    const box = new THREE.Box3().setFromObject(v.body);
+    const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+    const d = Math.max(size.z, size.x * 2.2, size.y * 2.4) * 1.75;
+    cam.position.set(c.x - d * 0.62, c.y + d * 0.28, c.z - d * 0.78);
+    cam.lookAt(c.x, c.y - size.y * 0.05, c.z);
+    r.render(scene, cam);
+    out[`${id}|${color}`] = r.domElement.toDataURL('image/png');
+    scene.remove(v.root);
+  }
+}
+document.getElementById('out').textContent = JSON.stringify(out);
+document.title = 'done';
+</script>
+</body></html>

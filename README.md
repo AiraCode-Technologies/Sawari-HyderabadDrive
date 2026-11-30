@@ -125,6 +125,11 @@ lens and plate, on these and on the traffic (`src/vehicles.js`), is seated on th
 surface, a few millimetres proud, and the traffic's night glows sit on each vehicle's own head
 and tail lamps, sized to them.
 
+The start page shows each vehicle as a card with its picture in the chosen colour
+(`public/img/vehicles/<vehicle>-<colour>.webp`). The pictures are rendered from the game's own
+models by `tools/vehicle-studio.html` (open it under `npm run dev`; it prints the images as
+data URLs to crop and save as WebP): re-render them whenever a model or the colours change.
+
 ## Controls
 
 | Key | Action |
