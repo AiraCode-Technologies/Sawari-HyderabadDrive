@@ -49,6 +49,7 @@ export const VEHICLES = {
   },
   bike: {
     id: 'bike', label: 'Motorbike', bike: true,
+    collideScale: 0.85, // its collision outline 15% slimmer than the bike: room to pass between things
     length: 2.05, width: 0.78, height: 1.15, wheelbase: 1.32, track: 0, wheelR: 0.31,
     eye: [0, 1.66, -0.02], // (in the rider's helmet)
     mass: 230, iz: 48, a: 0.64, hcg: 0.68, cf: 11000, cr: 13000,

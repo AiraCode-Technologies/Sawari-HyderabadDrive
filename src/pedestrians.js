@@ -247,7 +247,7 @@ export class Pedestrians {
 
     const pf = player.fwd;
     // the player's car, as other vehicles see it
-    const me = { x: player.x, y: player.y, h: player.h, visHeading: player.heading, length: player.S?.length ?? 4.3, width: player.S?.width ?? 1.8, v: player.v, yawOff: 0 };
+    const me = { x: player.x, y: player.y, h: player.h, visHeading: player.heading, length: player.S?.length ?? 4.3, width: (player.S?.width ?? 1.8) * (player.S?.collideScale ?? 1), v: player.v, yawOff: 0 };
     const cars = vehicles.concat(me);
     const P = this.people;
     for (const m of P) {

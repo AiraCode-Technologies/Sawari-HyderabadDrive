@@ -132,7 +132,7 @@ export class Game {
     this.phys.place(st.x, st.y, st.h, heading);
 
     this.traffic = new Traffic(world, scene, settings.traffic, world.signals, this.index);
-    Object.assign(this.traffic.me, { length: this.spec.length, width: this.spec.width }); // the player's size, as traffic sees it
+    Object.assign(this.traffic.me, { length: this.spec.length, width: this.spec.width * (this.spec.collideScale ?? 1) }); // the player's size, as traffic sees it
     this.people = new Pedestrians(world, scene, settings.traffic, this.terrain, this.index);
     this.rules = new Rules(this.nav, world.signals);
     this.input = new Input(r.domElement);

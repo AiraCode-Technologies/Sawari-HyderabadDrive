@@ -496,13 +496,27 @@ function createBike(color) {
   body.add(rider);
   const jacket = new THREE.MeshStandardMaterial({ color: '#2d3440', roughness: 0.8 });
   const jeans = new THREE.MeshStandardMaterial({ color: '#2c3e5a', roughness: 0.85 });
-  const helmet = new THREE.MeshPhysicalMaterial({ color: '#d8d8d8', roughness: 0.3, clearcoat: 1 });
-  const visor = new THREE.MeshPhysicalMaterial({ color: '#111318', roughness: 0.05, metalness: 0.3 });
+  const helmet = new THREE.MeshPhysicalMaterial({ color: '#eef0f2', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const visor = new THREE.MeshPhysicalMaterial({ color: '#0d1116', roughness: 0.04, metalness: 0.5, clearcoat: 1 });
+  const trimBlack = new THREE.MeshStandardMaterial({ color: '#16181b', roughness: 0.6 });
   const skin = new THREE.MeshStandardMaterial({ color: '#8d5b3c', roughness: 0.8 });
   put(rider, new THREE.BoxGeometry(0.38, 0.52, 0.24), jacket, 0, 1.3, 0.22, -0.32);
   put(rider, new THREE.CylinderGeometry(0.05, 0.05, 0.08, 10), skin, 0, 1.58, 0.12);
-  put(rider, new THREE.SphereGeometry(0.15, 18, 14), helmet, 0, 1.7, 0.08);
-  put(rider, new THREE.SphereGeometry(0.152, 18, 10, -0.9, 1.8, 1.1, 0.9), visor, 0, 1.7, 0.08, 0, Math.PI);
+  // a full-face helmet: a shell longer front to back, a smoked visor across the front, the chin
+  // bar below it, a black rim round the neck, visor pivots, a rear vent and a stripe over the
+  // top in the bike's colour (Sphere angles: phi 3/2 pi faces forward, -z)
+  const hel = new THREE.Group();
+  hel.position.set(0, 1.69, 0.08);
+  hel.scale.set(0.96, 1, 1.12);
+  rider.add(hel);
+  const HR = 0.15, F = Math.PI * 1.5;
+  put(hel, new THREE.SphereGeometry(HR, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.6), helmet, 0, 0, 0); // shell, down to below the ears
+  put(hel, new THREE.SphereGeometry(HR + 0.003, 28, 10, F - 0.82, 1.64, Math.PI * 0.4, Math.PI * 0.2), visor, 0, 0, 0); // visor
+  put(hel, new THREE.SphereGeometry(HR, 24, 6, F - 0.95, 1.9, Math.PI * 0.6, Math.PI * 0.14), helmet, 0, 0, 0); // chin bar
+  put(hel, new THREE.CylinderGeometry(HR * 0.93, HR * 0.86, 0.035, 24, 1, true), trimBlack, 0, -HR * 0.38, 0).material.side = THREE.DoubleSide; // rim round the neck
+  for (const sx of [-1, 1]) put(hel, new THREE.CylinderGeometry(0.018, 0.018, 0.01, 12), trimBlack, sx * (HR + 0.002), 0.005, -0.02, 0, 0, Math.PI / 2); // visor pivots
+  put(hel, new THREE.BoxGeometry(0.05, 0.02, 0.05), trimBlack, 0, HR * 0.62, HR * 0.72, -0.7); // rear vent
+  put(hel, new THREE.TorusGeometry(HR + 0.002, 0.011, 6, 36, Math.PI - 0.62).rotateZ(0.42), m.paint, 0, 0, 0, 0, Math.PI / 2); // stripe, from above the visor to the nape
   for (const s of [-1, 1]) {
     tube(rider, 0.05, jacket, [s * 0.19, 1.48, 0.2], [s * 0.24, 1.2, -0.05]); // upper arm
     tube(rider, 0.045, jacket, [s * 0.24, 1.2, -0.05], [s * 0.3, 1.1, -0.32]); // forearm to the grip

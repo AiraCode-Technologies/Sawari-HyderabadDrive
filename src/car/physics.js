@@ -21,7 +21,7 @@ export class CarPhysics {
     this.index = index;
     this.S = spec;
     // collision circles along the body, sized to it (a motorbike is one narrow column of them)
-    const R = spec.width / 2 + 0.02, half = Math.max(0, spec.length / 2 - R);
+    const R = (spec.width / 2 + 0.02) * (spec.collideScale ?? 1), half = Math.max(0, spec.length / 2 - R);
     const n = Math.max(2, Math.ceil((2 * half) / (R * 1.4)) + 1);
     this.circleR = R;
     this.circles = Array.from({ length: n }, (_, k) => half - (2 * half * k) / (n - 1));
