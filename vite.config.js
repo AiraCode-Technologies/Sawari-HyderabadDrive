@@ -15,7 +15,14 @@ if (!commit) {
   }
 }
 const VERSION = `${pkg.version}${commit ? ` · ${commit.slice(0, 7)}` : ''}`;
-const version = { name: 'sawari-version', transformIndexHtml: (html) => html.replaceAll('%SAWARI_VERSION%', VERSION) };
+const version = {
+  name: 'sawari-version',
+  transformIndexHtml: (html) => html.replaceAll('%SAWARI_VERSION%', VERSION),
+  // /version.json: what open pages compare themselves with, to offer an update (src/updates.js)
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ version: VERSION }) });
+  },
+};
 
 // Multi-page site: the website pages in English (root) and in Hindi, Urdu and
 // Telugu (/hi/, /ur/, /te/), the blog (/blog/), a 404 page, plus the game itself (play.html).
@@ -29,6 +36,7 @@ for (const f of readdirSync(resolve(__dirname, 'blog')).filter((f) => f.endsWith
 
 export default defineConfig({
   plugins: [version],
+  define: { __SAWARI_VERSION__: JSON.stringify(VERSION) },
   build: {
     chunkSizeWarningLimit: 900,
     rollupOptions: { input },

@@ -67,6 +67,14 @@ Environment Variables); the names match airacode.online's, so its Resend key wor
 | `CONTACT_FROM_EMAIL` | `Sawari <contact@airacode.online>` (its domain must be verified in Resend) |
 | `CONTACT_FALLBACK_FROM_EMAIL` | `Sawari <onboarding@resend.dev>` |
 
+### Updates while a page is open
+
+Every build publishes `/version.json` (`vite.config.js`; never cached, see `vercel.json`). Open
+pages, the website and the game alike, check it every few minutes and whenever the tab comes
+back into view (`src/updates.js`). When the site has been updated, a popup in the page's
+language offers to load the new version (a reload). The game shows it only on the start page
+and the results screen, never while driving, counting down or paused.
+
 ### AI assistants (GEO)
 
 The build also writes `public/llms.txt` (what Sawari is, with a link to every page and post) and

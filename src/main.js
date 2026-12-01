@@ -2,6 +2,7 @@ import { Game } from './game.js';
 import { readChallenge, fmt } from './share.js';
 import { track } from './analytics.js';
 import { openFeedback } from './feedback.js';
+import { watchForUpdates } from './updates.js';
 
 const app = document.getElementById('app');
 const COLORS = ['#c8202a', '#f1f1ee', '#1f4f9a', '#a9aeb4', '#202326', '#d9822b'];
@@ -71,6 +72,8 @@ if (challenge) {
 }
 let index = null;
 let game = null;
+// a new version of the site: offered on the start page and the results screen, never mid-drive
+watchForUpdates({ canShow: () => !game || game.state === 'finished' });
 const cache = new Map();
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

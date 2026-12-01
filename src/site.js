@@ -3,6 +3,11 @@
 // before the page paints, so there is no flash of the wrong theme.)
 // Every language is its own static page (/, /hi/, /ur/, /te/), so search engines
 // can index each one; the language menu simply links between them.
+import { watchForUpdates } from './updates.js';
+
+// a newer version of the site: offer to load it (nothing to interrupt on these pages)
+watchForUpdates();
+
 const KEY = 'hyd-site-theme';
 const LKEY = 'sawari-lang';
 const root = document.documentElement;
