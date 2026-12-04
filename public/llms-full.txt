@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (77 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (87 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -580,6 +580,187 @@ Stopping in a running lane is unsafe and can get you fined. If you want to enjoy
 
 **Can I practise Tank Bund Road before driving it?**
 Yes. Sawari has a free Tank Bund Road route in your browser on a phone, tablet, laptop or desktop. It is practice only and does not replace lessons with a licensed instructor.
+
+---
+
+# Hill starts and slopes: driving uphill and downhill with confidence
+
+URL: https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html
+Category: Learning to drive · Published 2026-12-01 · Updated 2026-12-01
+
+Hyderabad is not flat: the roads of Banjara Hills and Jubilee Hills climb over granite ridges, and every flyover ramp is a slope. A smooth hill start, a steady climb and a controlled descent are skills every driver needs, and they are part of most driving tests.
+
+## The handbrake hill start (manual car)
+
+- With the car held on the handbrake, press the clutch and select first gear.
+
+- Add a little throttle, a bit more than on the flat.
+
+- Bring the clutch up slowly until the engine note drops and the bonnet lifts slightly: that is the biting point.
+
+- Check your mirrors and blind spot, indicate if pulling out.
+
+- Release the handbrake. The car should move forward, not back. Bring the clutch up smoothly and add throttle.
+
+If the car starts to roll back, press the brake, reapply the handbrake and start again. If it stalls, the same: handbrake on, then restart.
+
+## Automatic cars on slopes
+
+An automatic is easier: many have hill-hold assist that keeps the brakes on for a moment after you lift your foot. Move your foot from the brake to the throttle promptly and the car pulls away. On steep slopes, use the handbrake as you would in a manual. More in driving an automatic (https://sawari.airacode.online/blog/how-to-drive-automatic-car-india.html).
+
+## Driving uphill
+
+- Choose a lower gear before the climb, not halfway up when the engine is labouring.
+
+- Keep a bigger gap: the car ahead may roll back when it stops.
+
+- Near the crest you cannot see what is beyond. Keep left and slow down.
+
+## Driving downhill
+
+- Use a lower gear so the engine holds the car back, and brake in firm, short applications rather than riding the brakes.
+
+- Speed builds quickly downhill; watch the speedometer.
+
+- Leave more room to stop: braking distances are longer going down. See stopping distances (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html).
+
+## Practise on Road No. 1 in Sawari
+
+The Banjara Hills Road No. 1 (https://sawari.airacode.online/routes.html#banjara-hills) route in Sawari (https://sawari.airacode.online/play.html) climbs from Masab Tank with real gradients from the terrain data. Try it in the heavy pickup truck (https://sawari.airacode.online/blog/pickup-truck-driving-tips.html) to feel how a slope slows a heavy vehicle, then read our Road No. 1 guide (https://sawari.airacode.online/blog/banjara-hills-road-no-1-driving-guide.html).
+
+## Frequently asked questions
+
+**How do I stop my car rolling back on a hill?**
+Hold it on the handbrake. Bring the clutch up until the engine note drops and the car pulls against the brake, add a little throttle, then release the handbrake as the car starts to move.
+
+**Do automatic cars roll back on hills?**
+Most modern automatics hold the car briefly on a slope with hill-hold assist, and the creep helps too. Still, move your foot from brake to throttle promptly.
+
+**Should I use a lower gear going downhill?**
+Yes, on long or steep descents. A lower gear lets the engine hold the car back, so you do not overheat the brakes by riding them all the way down.
+
+**Is there a hill start in the driving test?**
+Many driving tests include starting on a slope. Practise it until you can move off without rolling back or stalling.
+
+---
+
+# Learning to drive as an adult in Hyderabad: it is never too late
+
+URL: https://sawari.airacode.online/blog/learning-to-drive-as-an-adult.html
+Category: Learning to drive · Published 2026-12-01 · Updated 2026-12-01
+
+Plenty of people in Hyderabad learn to drive in their thirties, forties or later: after a move, a new job or a new baby. It is never too late. Adults learn well when they take it step by step: good lessons, quiet roads first, and lots of short, regular practice.
+
+## Getting over nerves
+
+Nervousness is normal, and it is useful: it makes you careful. What helps is familiarity. Learn the controls on a quiet road until they are automatic, so your attention is free for the traffic. Practise the same short routes until they feel easy, then add a new one.
+
+## Choosing lessons
+
+- Choose a recognised driving school with dual-control cars and a patient instructor.
+
+- Ask for lessons at quiet times at first: early mornings or Sunday mornings.
+
+- Book regular sessions, two or three a week, rather than occasional long ones.
+
+- Get your learner's licence first; our guide to getting a driving licence in Hyderabad (https://sawari.airacode.online/blog/how-to-get-driving-licence-hyderabad.html) covers the steps.
+
+## Automatic or manual?
+
+An automatic takes away clutch control and stalling, which makes city traffic much less stressful for a nervous learner. If you will only ever drive your own automatic car, it is a good choice. If you may drive other cars, learning manual is worth it. Read driving an automatic (https://sawari.airacode.online/blog/how-to-drive-automatic-car-india.html) for the differences.
+
+## Building up to city traffic
+
+- Empty roads or a large ground: starting, stopping, steering, reversing.
+
+- Quiet residential streets: junctions, turns and parking.
+
+- Main roads at quiet hours: lanes, signals and speed.
+
+- Busier roads with your instructor: Tank Bund, then the bigger corridors.
+
+- Flyovers, the ORR and night driving once the basics are second nature.
+
+Our guide for beginners in Hyderabad (https://sawari.airacode.online/blog/driving-in-hyderabad-for-beginners.html) covers what to expect at each stage.
+
+## Practise without pressure in Sawari
+
+Sawari (https://sawari.airacode.online/play.html) lets you drive real Hyderabad routes in your browser, with traffic you can turn up from None to Dense. Start with Tank Bund Road (https://sawari.airacode.online/routes.html#tank-bund) and no traffic, then add more as you grow confident. It does not replace lessons, but it makes the roads familiar before you drive them for real. Read more in why a free driving simulator helps (https://sawari.airacode.online/blog/free-online-driving-simulator-india.html).
+
+## Frequently asked questions
+
+**Is it harder to learn to drive as an adult?**
+Adults are often more nervous than teenagers, but they are also more careful and better at understanding risk. With good lessons and regular practice, most adults learn well.
+
+**How many lessons does an adult beginner need?**
+It varies widely. Many learners need 20 to 30 hours of driving before they are confident in city traffic. Regular short sessions work better than occasional long ones.
+
+**Should I learn on an automatic?**
+An automatic is easier and removes clutch control, which helps nervous learners. If you may also drive manual cars, learning on a manual first gives you both skills.
+
+**Can a simulator help me get over nerves?**
+Yes. Practising routes, junctions and traffic in a simulator like Sawari, without any risk, builds familiarity before you drive on the real road.
+
+---
+
+# Mirrors and blind spots: set them right and check them every time
+
+URL: https://sawari.airacode.online/blog/mirrors-and-blind-spots.html
+Category: Learning to drive · Published 2026-12-01 · Updated 2026-12-01
+
+Mirrors only help if they are set correctly and checked at the right moments. Set them before you drive, check them every few seconds, and before every lane change look over your shoulder too, because no mirror covers the blind spot.
+
+## Setting your mirrors
+
+- **Inside mirror:** frame the whole rear window, with the horizon in the middle.
+
+- **Side mirrors:** you should just see the edge of your own car on the inner side; the rest of the mirror shows the lane beside you. The horizon sits about a third of the way up.
+
+- Set them every time you get in, especially if someone else drove the car.
+
+## Where the blind spots are
+
+Even with well-set mirrors there is an area beside and just behind you that you cannot see, on both sides. In Hyderabad that is exactly where motorbikes and scooters ride. Larger vehicles have bigger blind spots: thick pillars on an SUV (https://sawari.airacode.online/blog/driving-an-suv-in-the-city.html), the long body of a pickup, and the area right in front of a tall bonnet.
+
+## Mirror, signal, manoeuvre
+
+- **Mirror:** check the inside and the relevant side mirror.
+
+- **Signal:** indicate in good time.
+
+- **Blind spot:** a quick look over your shoulder.
+
+- **Manoeuvre:** make the move smoothly, then cancel the indicator.
+
+It is the routine examiners watch for; see RTA driving test tips (https://sawari.airacode.online/blog/telangana-rta-driving-test-tips.html). Our guide to indicators and lane discipline (https://sawari.airacode.online/blog/indicators-and-lane-discipline.html) goes further.
+
+## When to check, apart from lane changes
+
+- Every few seconds while driving, so you always know what is around you.
+
+- Before slowing down or stopping, to see who is close behind.
+
+- Before opening your door: look in the mirror and over your shoulder for two-wheelers. Open with the hand furthest from the door, which turns your body to look.
+
+Doors opened into the path of two-wheelers cause serious injuries. Always check before opening a door on the traffic side.
+
+## Practise looking around in Sawari
+
+In Sawari (https://sawari.airacode.online/play.html) choose the driver's seat view and drag the mouse to look around, as you would turn your head. With Dense traffic on, two-wheelers ride beside you just as they do in Hyderabad, so you learn to look before you move.
+
+## Frequently asked questions
+
+**How should I set my side mirrors?**
+Set them so you can just see the side of your own car at the inner edge, with most of the mirror showing the lane beside you. Some drivers set them a little further out to shrink the blind spot.
+
+**What is a blind spot?**
+An area beside and just behind your car that you cannot see in any mirror. A two-wheeler or even a car can be hidden there.
+
+**When should I look over my shoulder?**
+Before changing lanes, before pulling out from the kerb, before merging, and before opening your door into the road.
+
+**What is mirror-signal-manoeuvre?**
+The routine for every change of direction: check your mirrors, signal your intention, check the blind spot, then make the move.
 
 ---
 
@@ -2528,6 +2709,352 @@ It can help with habits such as indicating, keeping left and stopping at the lin
 
 ---
 
+# Car breakdown on the road: what to do, step by step
+
+URL: https://sawari.airacode.online/blog/car-breakdown-what-to-do.html
+Category: Road skills · Published 2026-12-01 · Updated 2026-12-01
+
+If your car breaks down, your first job is safety, not the car. Get off the road, make yourself visible, get people away from the traffic, and then call for help. The car can wait; you cannot be replaced.
+
+## Get off the road
+
+As soon as you notice a problem (a warning light, a strange noise, steam, a flat tyre), indicate and move left, as far off the carriageway as you safely can. Do not stop on a bend, a flyover or just over a crest, where others cannot see you in time. If the car stops in a lane, switch on the hazard lights immediately.
+
+## Be seen
+
+- Switch on the hazard lights. At night, keep the sidelights on too.
+
+- Place the warning triangle well behind the car, about 50 metres on a city road and further on a highway, walking along the verge facing traffic.
+
+- If you have a reflective vest, wear it.
+
+Our guide to lights and hazards (https://sawari.airacode.online/blog/headlights-high-beam-hazard-lights.html) explains when to use them.
+
+## Get people to safety
+
+On a busy or fast road, get everyone out on the left, away from traffic, and wait well away from the car, behind a barrier if there is one. Never stand between the car and the traffic. Keep children and pets under control.
+
+On the Outer Ring Road and highways, people standing beside broken-down cars are at serious risk. Stay behind the barrier and well back from the lane.
+
+## Call for help
+
+- **Emergency (injury, fire, danger):** call 112.
+
+- **Breakdown:** call your insurer's or carmaker's roadside assistance; the number is on your policy or in the owner's manual.
+
+- **National highways:** the NHAI helpline is 1033.
+
+Tell them exactly where you are: a landmark, the kilometre stone or your phone's map location.
+
+## Common causes and quick checks
+
+- **Flat tyre:** change it only on firm, level ground well clear of traffic.
+
+- **Overheating:** common in Hyderabad's summer. Stop, switch off, and never open a hot radiator cap.
+
+- **Flat battery:** a jump start or roadside help gets you going.
+
+Most breakdowns can be prevented with regular checks; see our maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html). And if there has been a collision, read what to do after an accident (https://sawari.airacode.online/blog/what-to-do-after-car-accident-hyderabad.html).
+
+## Frequently asked questions
+
+**What is the first thing to do when my car breaks down?**
+Get as far off the road as you can, switch on the hazard lights, and if it is safe, get everyone out on the side away from traffic.
+
+**Should I stay in the car on a highway?**
+Usually no. On a fast road it is safer to stand well away behind the barrier or on the verge, away from the traffic. In heavy rain or at night, use your judgement and stay visible.
+
+**Which number do I call for help?**
+Call 112 in an emergency. For a simple breakdown, call your insurer's or carmaker's roadside assistance; on national highways, the NHAI helpline is 1033.
+
+**Can I change a flat tyre on the highway?**
+Only if the car is well clear of the traffic, on firm level ground. If not, call for roadside help instead of working next to fast traffic.
+
+---
+
+# Driving in traffic jams: staying calm and smooth in stop-and-go Hyderabad
+
+URL: https://sawari.airacode.online/blog/driving-in-traffic-jams-tips.html
+Category: Road skills · Published 2026-12-01 · Updated 2026-12-01
+
+Every Hyderabad driver spends hours in stop-and-go traffic. The secret to driving well in a jam is to be smooth and patient: crawl gently, keep a small but real gap, stay in your lane and watch for two-wheelers squeezing past.
+
+## Crawl smoothly, without riding the clutch
+
+In a manual car, the clutch wears fastest when it is held half-pressed. Move off in first gear, let the clutch out fully and creep on tickover, braking gently. If the queue stops for more than a few seconds, select neutral and hold the car with the brake or handbrake. An automatic makes jams far easier: the car creeps on its own when you lift off the brake. See driving an automatic (https://sawari.airacode.online/blog/how-to-drive-automatic-car-india.html).
+
+## Keep a small gap, even when stopped
+
+When you stop, leave enough room to see the rear tyres of the car ahead touching the road. That small gap lets you steer round it if it stalls, and stops a rear-end shunt pushing you into it. Once moving, a two-second gap (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html) is still the rule, even at 20 km/h.
+
+## Stay in your lane
+
+Jumping between lanes rarely gains more than a car length, and it is where most low-speed scrapes happen. Choose a lane early for where you are going, and stay in it. Indicate clearly if you do need to move, and move only into a real gap.
+
+## Watch for two-wheelers and autos
+
+- Motorbikes and scooters filter between lanes in a jam. Check your mirrors before moving even a little sideways, and before opening a door.
+
+- Autos dart into gaps and stop suddenly for passengers. Expect it.
+
+- Pedestrians cross between stationary cars. Look carefully before moving off.
+
+Our guide to sharing the road (https://sawari.airacode.online/blog/sharing-the-road-autos-buses-two-wheelers.html) covers each of them.
+
+## Stay calm and comfortable
+
+Getting angry does not move the queue. Leave earlier, keep water in the car, and use the time for a podcast or music at a sensible volume. Avoid the worst hours where you can; see Hyderabad's traffic hotspots and peak hours (https://sawari.airacode.online/blog/hyderabad-traffic-hotspots-peak-hours.html).
+
+Smooth driving in a jam also saves fuel: every hard start and stop burns more than a gentle crawl.
+
+## Practise in dense traffic in Sawari
+
+In Sawari (https://sawari.airacode.online/play.html) set Traffic to **Dense** on the start page and drive HITEC City (https://sawari.airacode.online/routes.html#hitec-city) or the Old City (https://sawari.airacode.online/routes.html#charminar). About 120 vehicles drive around you: cars, autos, buses and scores of two-wheelers. It is a safe place to practise keeping gaps and moving off smoothly.
+
+## Frequently asked questions
+
+**Should I keep the clutch pressed in a traffic jam?**
+No. Holding the clutch half-pressed wears it out. In a manual car, use first gear and release the clutch fully when moving, or select neutral with the handbrake on if you are stopped for long.
+
+**How much gap should I leave in a jam?**
+When stopped, enough to see the rear tyres of the car ahead touching the road. That leaves room to steer round it if it breaks down.
+
+**Is it worth changing lanes in a jam?**
+Rarely. Constant lane changes save little time and cause most of the scrapes in slow traffic. Pick a lane and stay in it.
+
+**How can I practise driving in heavy traffic?**
+In Sawari, set the traffic to Dense and drive HITEC City or the Old City. About 120 vehicles move around you, so you can practise smooth crawling and gaps safely.
+
+---
+
+# Fuel-saving driving tips: spend less on petrol and diesel in India
+
+URL: https://sawari.airacode.online/blog/fuel-saving-driving-tips-india.html
+Category: Road skills · Published 2026-12-01 · Updated 2026-12-01
+
+How you drive changes your fuel bill as much as what you drive. Smooth acceleration, early gear changes, a steady speed and correctly inflated tyres can cut fuel use noticeably, and they make the drive calmer and safer too.
+
+## Accelerate smoothly, brake less
+
+Hard acceleration and late braking waste fuel. Look well ahead: if the signal is red or the traffic is slowing, lift off early and coast instead of braking at the last moment. Every time you brake you throw away energy you paid for.
+
+## Use the right gear
+
+Change up early, around 2,000 rpm in a diesel and 2,500 rpm in a petrol car, and use the highest gear the engine is comfortable in. Labouring the engine in too high a gear is not efficient either. Many cars show a gear-shift hint on the dashboard; follow it.
+
+## Steady speed and the right speed
+
+- Keep a steady speed on open roads; cruise control helps on the highway.
+
+- Above about 80 km/h, air resistance rises quickly. Driving at 90 instead of 110 km/h on the highway saves a lot of fuel and barely adds time.
+
+- In town, smooth flowing driving beats racing from signal to signal.
+
+## Look after the car
+
+- **Tyre pressure:** check monthly with cold tyres. Under-inflated tyres waste fuel and wear out sooner.
+
+- **Servicing:** clean air filters, the right engine oil and healthy spark plugs keep the engine efficient. See our maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html).
+
+- **Weight and drag:** clear out the boot and remove empty roof carriers.
+
+## Idling and the AC
+
+An idling engine uses fuel for nothing. On long waits switch off, and do not warm the engine up standing still: drive gently for the first few minutes instead. Use the AC sensibly: Hyderabad summers need it, but set it to a comfortable temperature rather than full cold. In jams, smooth crawling helps too; see driving in traffic jams (https://sawari.airacode.online/blog/driving-in-traffic-jams-tips.html).
+
+## Practise smooth driving in Sawari
+
+In Sawari (https://sawari.airacode.online/play.html) the rev counter and the engine sound respond to every input. Drive Tank Bund Road (https://sawari.airacode.online/routes.html#tank-bund) aiming to keep the revs low and the speed steady, anticipating signals instead of braking hard. Thinking about a switch? Read about electric cars in Hyderabad (https://sawari.airacode.online/blog/electric-cars-in-hyderabad.html).
+
+## Frequently asked questions
+
+**Does driving with the AC on use more fuel?**
+Yes, the compressor uses engine power, more so in town. At low speed with the windows down it costs less; at highway speed, open windows add drag, so the AC is usually as efficient.
+
+**What speed gives the best mileage?**
+Most cars are most efficient at a steady 50 to 80 km/h in a high gear. Above that, air resistance grows quickly and fuel use rises.
+
+**Does tyre pressure affect mileage?**
+Yes. Under-inflated tyres increase rolling resistance and wear. Check the pressure monthly, when the tyres are cold, using the figures on the door pillar.
+
+**Should I switch off the engine at signals?**
+On long waits, a minute or more, switching off saves fuel. Many new cars do it automatically with start-stop.
+
+---
+
+# Merging onto fast roads: slip roads, flyover ramps and the ORR
+
+URL: https://sawari.airacode.online/blog/merging-onto-fast-roads.html
+Category: Road skills · Published 2026-12-01 · Updated 2026-12-01
+
+Merging is where slow traffic meets fast traffic, and it needs a plan: use the slip road to match the speed of the main road, find a gap early, indicate, and slot in smoothly. Stopping at the end of a slip road is the most dangerous thing you can do.
+
+## Use the slip road to match speed
+
+A slip road (an on-ramp) is there for one thing: getting up to the speed of the traffic you are joining. Accelerate firmly along it. Joining a road at 70 km/h at 40 km/h forces everyone behind to brake. On the Outer Ring Road (https://sawari.airacode.online/blog/hyderabad-outer-ring-road-guide.html) the slip roads are long; use all of them.
+
+## Find a gap early
+
+- Indicate as soon as you are on the slip road.
+
+- Check your mirror and look over your shoulder at the main road.
+
+- Pick a gap and adjust your speed to arrive at it, speeding up or easing off.
+
+- Move across smoothly, then cancel the indicator.
+
+Never stop at the end of a slip road unless there is truly no gap at all. From a standstill you need a far bigger gap to join safely.
+
+## Merging onto flyovers
+
+Hyderabad's flyovers often merge two carriageways at the top or bottom of a ramp, with little room. Look early, choose your lane before the ramp, and keep to the speed limit on the curves. Our guide to driving on flyovers (https://sawari.airacode.online/blog/driving-on-flyovers-hyderabad.html) has more.
+
+## Letting others merge
+
+When you are on the main road and see someone merging, help if it is safe: ease off a little to open a gap, or move to the next lane. Where two lanes become one, take turns: one car from each lane, like a zip. It is the fastest way for everyone.
+
+## Exiting a fast road
+
+- Move into the left lane well before your exit.
+
+- Indicate early, then slow down on the exit lane, not on the main road.
+
+- If you miss the exit, take the next one. Never brake hard or cut across.
+
+## Practise merges in Sawari
+
+The HITEC City (https://sawari.airacode.online/routes.html#hitec-city) route in Sawari (https://sawari.airacode.online/play.html) has flyover ramps and the Durgam Cheruvu cable bridge, where carriageways split and merge. Drive it with Busy or Dense traffic and practise finding gaps.
+
+## Frequently asked questions
+
+**Should I stop at the end of a slip road?**
+Only if there is truly no gap. Stopping makes merging much harder and more dangerous. Use the slip road to speed up to the traffic's speed and find a gap while moving.
+
+**Who has priority when merging?**
+Traffic already on the main road has priority. The merging driver must find a gap and fit in without forcing others to brake.
+
+**How do I let others merge?**
+If it is safe, ease off slightly or move to the next lane to leave a gap. Zip merging, one from each lane in turn, keeps traffic flowing.
+
+**What if I miss my exit?**
+Carry on to the next exit. Never stop, reverse or cut across lanes at the last moment on a fast road.
+
+---
+
+# Phones and distracted driving: why a quick look is never quick
+
+URL: https://sawari.airacode.online/blog/phone-use-and-distracted-driving.html
+Category: Road skills · Published 2026-12-01 · Updated 2026-12-01
+
+A glance at your phone feels like a moment, but at 60 km/h your car travels about 17 metres every second. A two-second look at a message means driving over 30 metres without seeing the road. Put the phone away, set navigation before you start, and let calls wait.
+
+## Why phones are so dangerous
+
+Driving needs your eyes, your hands and your mind. A phone takes all three: you look down, you hold it, and your attention is on the message. Reaction times grow sharply, and you miss things right in front of you. Read about stopping distances (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html) to see how much distance a delay costs.
+
+## What the law says
+
+Using a hand-held mobile phone while driving is an offence under the Motor Vehicles Act. Hyderabad Traffic Police catch it on the road and from camera images, and the fine arrives as an e-challan. See our e-challan guide (https://sawari.airacode.online/blog/hyderabad-e-challan-guide.html) to check and pay challans.
+
+## Navigation without distraction
+
+- Fix the phone in a holder where you can see it without looking far down.
+
+- Set the destination before you move off.
+
+- Turn on spoken directions so you rarely need to look at the screen.
+
+- If you need to change the route, pull over safely first.
+
+## Other distractions
+
+- Eating, adjusting the music, or reaching for something on the floor.
+
+- Arguments and loud passengers, especially with a new driver.
+
+- Looking at an accident or a hoarding instead of the road ahead.
+
+Before you set off: phone on silent or in a drive mode, navigation set, music chosen, mirrors adjusted. Then just drive.
+
+## On a two-wheeler
+
+A phone tucked into a helmet while riding is extremely dangerous: one hand off the bars, and your attention gone at the worst moment. Pull over to take calls. See our motorbike riding tips (https://sawari.airacode.online/blog/motorbike-riding-tips-hyderabad.html).
+
+## Practise focused driving in Sawari
+
+Sawari (https://sawari.airacode.online/play.html) gives spoken turn-by-turn directions, like a navigation app, so you can practise following a route by ear with your eyes on the road. Every fault (speeding, red lights, missing indicators) is listed in your debrief.
+
+## Frequently asked questions
+
+**Is it illegal to use a phone while driving in India?**
+Yes. Using a hand-held phone while driving is an offence under the Motor Vehicles Act, and Hyderabad Traffic Police issue challans for it, often from camera images.
+
+**Can I use the phone for navigation?**
+Yes, if the phone is in a fixed holder and you set the destination before you drive. Use voice directions so you do not need to look at the screen.
+
+**Is a hands-free call safe?**
+Safer than holding the phone, but any conversation takes some of your attention. Keep calls short, or pull over for important ones.
+
+**How far do I travel while looking at my phone?**
+At 60 km/h a car covers about 17 metres every second. A two-second glance at a message means over 30 metres driven blind.
+
+---
+
+# Summer car care in Hyderabad: beating the heat on the road
+
+URL: https://sawari.airacode.online/blog/summer-car-care-hyderabad.html
+Category: Road skills · Published 2026-12-01 · Updated 2026-12-01
+
+Hyderabad's summer, from March to June, regularly brings temperatures above 40°C. Heat is hard on engines, tyres, batteries and people. A few checks before the season and some simple habits keep you moving and safe.
+
+## Cooling system and overheating
+
+The engine's cooling system works hardest in summer traffic. Check the coolant level (with the engine cold) and top up with the correct coolant, not plain water. Watch the temperature gauge in jams. If it climbs towards the red, switch off the AC, and if it keeps rising, pull over and switch off.
+
+Never open the radiator cap on a hot engine. The coolant is under pressure and can cause serious burns.
+
+## Tyres in the heat
+
+Hot roads and under-inflated tyres are a bad mix: the tyre flexes more, heats up and can fail. Check the pressure monthly with cold tyres, using the figures on the door pillar, and look for cracks and bulges. Do not let air out because the tyres are hot; the pressure rises when warm and that is normal.
+
+## Battery and AC
+
+- Heat shortens battery life. If the car starts slowly, have the battery tested before it lets you down.
+
+- Get the AC serviced before summer. A weak AC usually means low refrigerant or a dirty filter.
+
+- To cool a hot car quickly, open the windows for a minute to let the hot air out, then close them and use recirculate.
+
+## Parking and the cabin
+
+- Park in the shade when you can, and use a sunshade on the windscreen.
+
+- Do not leave lighters, spray cans, power banks or medicines in a parked car.
+
+- Steering wheels and seat belt buckles get hot enough to burn; cover them.
+
+Never leave a child or a pet in a parked car, not even for a minute. In Hyderabad's summer the inside of a closed car becomes dangerously hot very quickly.
+
+## Look after yourself
+
+Heat makes drivers tired and irritable. Carry water, avoid the hottest hours for long drives, and take breaks. If something does go wrong, our guide to what to do in a breakdown (https://sawari.airacode.online/blog/car-breakdown-what-to-do.html) will help, and the maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html) keeps problems away. When the rains come, switch to monsoon driving (https://sawari.airacode.online/blog/monsoon-driving-hyderabad.html).
+
+## Frequently asked questions
+
+**What should I do if my car overheats?**
+Pull over safely, switch off the AC, and switch off the engine. Wait for it to cool before checking the coolant, and never open a hot radiator cap. Call for help if the warning stays on.
+
+**Should I lower tyre pressure in summer?**
+No. Keep to the pressure on the door pillar, checked when the tyres are cold. Under-inflated tyres run hotter and are more likely to fail.
+
+**How do I cool a hot car quickly?**
+Open the windows for the first minute to let the hot air out, then close them and run the AC on recirculate.
+
+**Is it safe to leave a child in a car for a minute?**
+No. In Hyderabad's summer a closed car heats up dangerously within minutes, even in partial shade. Never leave children or pets in a parked car.
+
+---
+
 # Driving an SUV in the city: size, blind spots and braking
 
 URL: https://sawari.airacode.online/blog/driving-an-suv-in-the-city.html
@@ -4374,6 +4901,61 @@ No. Only use openings meant for turning, usually marked with a U-turn sign, and 
 
 **What if my car cannot make the U-turn in one go?**
 Take the turn as wide as the opening safely allows. If it still will not fit, stop, wait until it is clear and reverse a short distance only when you are certain nothing is coming.
+
+---
+
+# Festival traffic in Hyderabad: Ganesh, Bonalu, Ramzan and Diwali
+
+URL: https://sawari.airacode.online/blog/festival-traffic-hyderabad.html
+Category: Hyderabad roads · Published 2026-12-01 · Updated 2026-12-01
+
+Hyderabad celebrates with crowds, processions and late-night markets, and that changes the roads. During the big festivals, plan ahead: check the announced diversions, avoid procession routes, leave earlier and expect pedestrians everywhere.
+
+## Ganesh Chaturthi and the immersion
+
+Ganesh Chaturthi brings large idols and processions across the city, ending with the immersion, much of it at Hussain Sagar. On the main immersion days, the roads around the lake, including Tank Bund (https://sawari.airacode.online/blog/tank-bund-road-driving-guide.html) and parts of Necklace Road, are restricted to processions for long hours, with diversions across central Hyderabad. If you do not need to be there, keep well away.
+
+## Bonalu
+
+Bonalu, in the month of Ashada (usually July), sees processions to temples across the twin cities, including Secunderabad and the Old City. Roads near the main temples close or slow down on the main days. Expect crowds of pedestrians and drive at walking pace near the temples.
+
+## Ramzan nights in the Old City
+
+During Ramzan the streets around the Charminar become one of the busiest night markets in India, with food stalls and shoppers late into the night. Driving through is slow and stressful. Park outside the area and walk in, or take an auto. Our Old City driving guide (https://sawari.airacode.online/blog/charminar-old-city-driving-guide.html) explains the streets.
+
+## Diwali, Sankranti and New Year
+
+- **Diwali:** heavy traffic around markets in the days before; firecrackers on the roads at night. Drive slowly in residential streets.
+
+- **Sankranti:** many people travel home, so highways out of the city are busy just before and after.
+
+- **New Year's Eve:** flyovers are sometimes closed at night and drink-driving checks are everywhere.
+
+## How to plan your drive
+
+- Check the diversions announced by the Hyderabad Traffic Police (https://www.htp.gov.in).
+
+- Travel early in the day, before processions start.
+
+- Use the metro for trips into crowded areas; see our metro guide for drivers (https://sawari.airacode.online/blog/hyderabad-metro-guide-for-drivers.html).
+
+- Keep the fuel tank reasonably full and carry water: diversions add distance.
+
+Learn the central routes calmly first in Sawari (https://sawari.airacode.online/play.html): the Tank Bund (https://sawari.airacode.online/routes.html#tank-bund) and Charminar (https://sawari.airacode.online/routes.html#charminar) routes cover the roads most affected by festivals.
+
+## Frequently asked questions
+
+**Where are traffic diversions announced in Hyderabad?**
+The Hyderabad Traffic Police announce diversions for festivals and processions on their website and social media, usually a day or two before.
+
+**Is Tank Bund closed during Ganesh immersion?**
+During the main immersion days, roads around Hussain Sagar, including Tank Bund, are restricted or closed to regular traffic for the processions. Plan another route.
+
+**When is the Old City busiest during Ramzan?**
+In the evenings and late at night, when the streets around Charminar fill with shoppers and food stalls. Park outside the area and walk in if you can.
+
+**How can I avoid festival traffic?**
+Check the announced diversions, travel early in the day, avoid procession routes and use the metro for trips into crowded areas.
 
 ---
 
