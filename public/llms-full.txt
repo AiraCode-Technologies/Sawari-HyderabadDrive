@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (87 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (97 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -580,6 +580,154 @@ Stopping in a running lane is unsafe and can get you fined. If you want to enjoy
 
 **Can I practise Tank Bund Road before driving it?**
 Yes. Sawari has a free Tank Bund Road route in your browser on a phone, tablet, laptop or desktop. It is practice only and does not replace lessons with a licensed instructor.
+
+---
+
+# Buying a used car in Hyderabad: checks, test drive and RC transfer
+
+URL: https://sawari.airacode.online/blog/buying-a-used-car-hyderabad.html
+Category: Learning to drive · Published 2026-12-05 · Updated 2026-12-05
+
+A good used car can save you a lot of money, and a bad one can cost you even more. Before you pay, check the papers and any pending challans, inspect the car in daylight, take a proper test drive, and make sure the registration and insurance are transferred to your name.
+
+## Check the papers first
+
+Look at the documents before you fall in love with the car:
+
+- **Registration certificate (RC).** The seller should be the registered owner, or have clear authority to sell. Match the chassis number and engine number on the RC with those on the car.
+
+- **Hypothecation.** If the RC shows a bank loan, the loan must be closed and the bank's no-objection certificate obtained before the sale goes through.
+
+- **Insurance.** A valid policy, and ideally its claim history. Many claims can point to past accidents. Our guide to car insurance basics (https://sawari.airacode.online/blog/car-insurance-basics-india.html) explains what to look for.
+
+- **PUC certificate** and the service book or service records.
+
+- **Number of owners** on the RC. Fewer is usually better.
+
+- **Both keys** and the original owner's manual.
+
+## Pending challans
+
+Traffic challans are linked to the vehicle number. Before you pay, enter the number on the Hyderabad Traffic Police e-challan website and ask the seller to clear anything pending. Our Hyderabad e-challan guide (https://sawari.airacode.online/blog/hyderabad-e-challan-guide.html) shows how to check. A long list of challans also tells you something about how the car was driven.
+
+## Inspect the car in daylight
+
+- **Body:** uneven gaps between panels, paint that does not quite match and overspray on rubber seals suggest accident repairs.
+
+- **Underneath:** rust, oil leaks and damage to the underbody. In Hyderabad, also look for signs of flood damage: silt in the boot or under the carpets, a damp smell and corrosion on seat rails and wiring.
+
+- **Tyres:** uneven wear can mean alignment or suspension problems. Check the spare too.
+
+- **Engine:** start it cold. Listen for knocks, look for smoke from the exhaust, and check that all warning lights go out.
+
+- **Inside:** AC, power windows, lights, wipers, horn, locks and the infotainment. A worn steering wheel, pedals and seat on a car with low kilometres can mean the odometer is not telling the truth.
+
+If you are not confident, pay a trusted mechanic or an inspection service to check the car. It costs little compared with a bad purchase.
+
+## A proper test drive
+
+Drive for at least 20 to 30 minutes on a mix of roads: a quiet street, a busy main road, a speed breaker or two and, if you can, a slope or flyover ramp. Check that:
+
+- The car pulls straight and stops straight under firm braking.
+
+- The clutch bites at a normal height and gears change cleanly, or an automatic shifts smoothly.
+
+- There are no knocks over bumps and no vibration through the steering.
+
+- The engine temperature stays steady in slow traffic, with the AC on.
+
+## Paying and transferring ownership
+
+Agree the price, then complete the paperwork before or as you pay in full. Ownership is transferred through the Telangana Transport Department using the transfer forms signed by both buyer and seller, along with the RC, insurance, PUC and identity and address proofs. The procedure and fees change from time to time, so check them on the Telangana Transport Department website (https://transport.telangana.gov.in). Get a signed sale agreement and delivery note with the date and time of handover, and transfer the insurance policy to your name too, or a claim may be refused. A car from another state also needs a no-objection certificate from its original RTA and Telangana registration.
+
+## Choosing the right car for you
+
+Size matters as much as condition. A big SUV is harder to park in the Old City than a hatchback; our guide to choosing between a hatchback, sedan or SUV (https://sawari.airacode.online/blog/hatchback-sedan-or-suv-first-car.html) helps you decide. To feel the difference before you buy, try the car and the SUV in Sawari (https://sawari.airacode.online/play.html), the free Hyderabad driving simulator, on the same route.
+
+## Frequently asked questions
+
+**What documents should I check when buying a used car?**
+The registration certificate (RC), a valid insurance policy, a valid PUC certificate, the service history, both sets of keys and the seller's identity. Check that the chassis and engine numbers on the car match the RC.
+
+**How do I check pending challans on a used car?**
+Enter the registration number on the Hyderabad Traffic Police e-challan website before you pay. Ask the seller to clear any pending challans first, as they are linked to the vehicle.
+
+**What if the car still has a loan on it?**
+If the RC shows a hypothecation (a bank loan), the seller must close the loan and get a no-objection certificate from the bank, and the hypothecation must be removed. Do not pay in full until this is done.
+
+**Who transfers the RC to my name?**
+The transfer is done through the Telangana Transport Department, using the ownership transfer forms signed by the buyer and seller. Check the current procedure and fees on the department's website, and make sure the transfer is completed promptly.
+
+---
+
+# How to drive a manual car: clutch control, changing gears and not stalling
+
+URL: https://sawari.airacode.online/blog/how-to-drive-a-manual-car-clutch-control.html
+Category: Learning to drive · Published 2026-12-05 · Updated 2026-12-05
+
+Most cars on Hyderabad's roads still have a manual gearbox, and the skill that makes or breaks a manual driver is clutch control. Once you can find the biting point by feel, moving off, changing gear and crawling in traffic all become smooth, and stalling becomes rare.
+
+## What the clutch actually does
+
+The clutch connects the engine to the wheels. Press the pedal down and the engine is disconnected, so you can change gear or stand still without stalling. Let it up and the two are joined. The **biting point** is the short zone in between, where the clutch starts to take up the drive and the car wants to creep forward. Every car's biting point is in a slightly different place, so spend your first few minutes in any new car finding it.
+
+## Moving off without stalling
+
+- Press the clutch fully down and select first gear.
+
+- Check your mirrors and blind spot, and indicate if you are pulling out.
+
+- Add a little accelerator, enough to raise the engine note slightly.
+
+- Lift the clutch slowly until you feel the car settle and the engine note drop a little. That is the biting point.
+
+- Release the handbrake, keep the clutch still for a second as the car starts moving, then let it up smoothly the rest of the way.
+
+If the car judders, hold the clutch where it is and add a touch more throttle. If the engine races, you have too much throttle or the clutch is too low. Stalling is not dangerous on a flat road: press the clutch, select neutral or keep first, restart and try again calmly.
+
+## Changing gears smoothly
+
+Change up when the engine starts to sound busy, and change down when it labours or when you need more pull for a climb or an overtake. A smooth change goes like this: ease off the accelerator, press the clutch fully, move the lever to the next gear without forcing it, let the clutch up steadily, then add throttle again.
+
+- Look at the road, not the gear lever. Learn the pattern by feel with the car parked.
+
+- Use the palm of your hand and guide the lever; it finds the gate on its own.
+
+- You do not have to go through every gear. Slowing for a junction, you can go from fourth straight to second.
+
+- Keep your left foot off the pedal between changes. Riding the clutch wears it out.
+
+## Clutch control in slow traffic
+
+Stop-and-go traffic on roads like the HITEC City corridor is where manual drivers get tired. A few habits help:
+
+- In a slow crawl, use first gear and the biting point to creep, rather than constantly pressing and releasing the accelerator.
+
+- If traffic has stopped for more than a few seconds, select neutral and use the brake or handbrake, rather than holding the clutch down.
+
+- Leave a gap in front so you can roll gently instead of starting and stopping every metre. Our guide to driving in traffic jams (https://sawari.airacode.online/blog/driving-in-traffic-jams-tips.html) has more.
+
+## Slopes, flyover ramps and parking
+
+Slopes are where clutch control matters most, because the car rolls back if you are slow to find the biting point. The handbrake method is the safe way: hold the car on the handbrake, find the biting point with a little extra throttle, and release the handbrake as the car pulls against it. Our guide to hill starts and slopes (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html) covers this step by step. For parking, slow precise moves at the biting point give you far more control than the accelerator.
+
+## Practise the road, not just the pedals
+
+The pedals are learned in a real car, but knowing the road ahead makes clutch work much calmer, because you change gear early instead of in a rush. Sawari (https://sawari.airacode.online/play.html) lets you drive real Hyderabad routes in your browser. Its car has an automatic gearbox, so it will not teach you the clutch, but it does let you learn where the junctions, humps and climbs come before you drive them for real. If the clutch still feels like too much, read driving an automatic in India (https://sawari.airacode.online/blog/how-to-drive-automatic-car-india.html): many adult learners choose one.
+
+## Frequently asked questions
+
+**Why does my car keep stalling?**
+Usually because the clutch comes up too quickly, or there is too little accelerator as it bites. Lift the clutch slowly to the biting point, add a little throttle, and hold the pedal there for a moment before letting it up fully.
+
+**Is it bad to rest my foot on the clutch?**
+Yes. Even light pressure can make the clutch slip and wear out early. Keep your left foot on the floor or the dead pedal unless you are changing gear or stopping.
+
+**Should I press the clutch when braking?**
+Brake first, and press the clutch only just before the engine would labour, at around walking pace in most cars, or when you change down. Pressing it early takes away engine braking.
+
+**How long does it take to learn clutch control?**
+Most learners get the basics in a few hours of practice on a quiet road. Smooth starts in heavy traffic and on slopes take longer, often a few weeks of regular driving.
 
 ---
 
@@ -2706,6 +2854,543 @@ Rules and office practice on this can change, so check with the Telangana Transp
 
 **Does practising on a driving simulator help with the RTA test?**
 It can help with habits such as indicating, keeping left and stopping at the line, but it cannot teach clutch control or the feel of a real car. Use it alongside lessons with a licensed instructor, not instead of them.
+
+---
+
+# Drink driving in Hyderabad: the legal limit, breath tests and why it is never worth it
+
+URL: https://sawari.airacode.online/blog/drink-driving-hyderabad.html
+Category: Road skills · Published 2026-12-05 · Updated 2026-12-05
+
+In India the legal limit for drivers is 30 mg of alcohol per 100 ml of blood, which is low enough that even a drink or two can put you over it. Hyderabad Traffic Police run regular breath-test checks, especially at night and at weekends. The simple rule is: if you are driving, do not drink.
+
+## The legal limit
+
+The Motor Vehicles Act sets the limit at **30 mg of alcohol per 100 ml of blood**, measured at the roadside with a breath analyser. There is no reliable way to know how many drinks keep you under it: it depends on your weight, what you have eaten, how fast you drank and the strength of the drink. The same rule applies to two-wheeler riders, and driving under the influence of drugs is an offence too.
+
+## Breath-test checks in Hyderabad
+
+Hyderabad Traffic Police are known for frequent drink-driving checks, which they often call "drunk and drive" special drives. They are most common:
+
+- Late in the evening and at night, especially Friday and Saturday.
+
+- Around New Year, festivals and big events.
+
+- On roads near pubs, restaurants and party areas, such as Jubilee Hills, Banjara Hills and the HITEC City and Gachibowli areas.
+
+At a check, an officer asks you to blow into a breath analyser. If you are under the limit, you continue. If you are over it, the vehicle may be held and a case booked, which generally goes to court. Penalties under the Motor Vehicles Act can include a large fine, a prison term and suspension of your licence, and they are higher for repeat offences. The exact amounts change from time to time, so check the current rules with the Hyderabad Traffic Police rather than relying on old figures. See our Hyderabad traffic rules guide (https://sawari.airacode.online/blog/hyderabad-traffic-rules-guide.html) for the other rules that are most enforced.
+
+## What alcohol does to your driving
+
+The fine is the smallest part of the problem. Even a small amount of alcohol:
+
+- **Slows your reactions**, so you travel further before you even start braking.
+
+- **Narrows your attention**, so you miss the scooter coming from the side or the pedestrian stepping out.
+
+- **Makes you overconfident**, so you drive faster and take gaps you would normally leave.
+
+- **Affects judgement of distance and speed**, which matters at every overtake and U-turn.
+
+Combine that with night driving, tiredness and unlit vehicles, and the risk climbs sharply. Our guide to night driving in Hyderabad (https://sawari.airacode.online/blog/night-driving-hyderabad-tips.html) covers the other dangers after dark.
+
+## The morning after
+
+Your body clears alcohol slowly, and nothing speeds it up: not coffee, not a shower, not sleep. After a late, heavy night you can still be over the limit at breakfast time. If you had a lot to drink, leave the car at home the next morning too, or wait until much later in the day.
+
+## How to get home instead
+
+- **Choose a designated driver** before the evening starts, someone who stays off alcohol entirely.
+
+- **Book a cab or auto** through an app, or use the metro if you are near a line.
+
+- **Use a driver service**: several apps and agencies in Hyderabad send a driver to take you home in your own car.
+
+- **Stay over** if you are at a friend's place, and drive home the next day once you are clear.
+
+Never get into a car with a driver who has been drinking, and do not let a friend drive after drinking. Take their keys if you have to.
+
+## Sober practice only
+
+If you want to practise night driving or a route you do not know, do it sober and rested. Sawari (https://sawari.airacode.online/play.html) lets you drive real Hyderabad roads by night in your browser, so you can learn the junctions and flyovers before you drive them late in the evening for real.
+
+## Frequently asked questions
+
+**What is the legal alcohol limit for driving in India?**
+The limit is 30 mg of alcohol per 100 ml of blood, which breath analysers measure through your breath. For many people even one or two drinks can take them close to or over it, so the only safe amount is none.
+
+**What happens if I am caught drink driving in Hyderabad?**
+A drink-driving case is usually dealt with in court rather than as a simple fine. Penalties under the Motor Vehicles Act can include a heavy fine, imprisonment and suspension of your licence. Check the current rules with the Hyderabad Traffic Police.
+
+**How long after drinking can I drive?**
+There is no reliable formula. Alcohol leaves the body slowly and at different rates for different people, and you can still be over the limit the next morning after a heavy night. If you have been drinking, do not drive.
+
+**Can I refuse a breath test?**
+You are expected to cooperate with a breath test when the police ask. Refusing does not make the problem go away and can lead to further action, so take the test.
+
+---
+
+# Driver fatigue: how to spot drowsy driving and stay alert on long drives
+
+URL: https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html
+Category: Road skills · Published 2026-12-05 · Updated 2026-12-05
+
+Tiredness is one of the quietest dangers on the road. A drowsy driver reacts late, drifts out of lane and can fall asleep for a few seconds without knowing it. The only real cure is sleep: plan your long drives around rest, take regular breaks, and stop as soon as the warning signs appear.
+
+## Why fatigue is so dangerous
+
+A tired driver behaves a lot like a drunk one: slower reactions, poorer judgement and narrower attention. The worst danger is the **microsleep**, a few seconds when your eyes close or glaze over and your brain switches off. At 80 km/h, four seconds is close to 90 metres with nobody steering. On a highway, that is enough to drift into a lorry or off the road, often without any braking at all.
+
+## The warning signs
+
+Stop driving if you notice any of these:
+
+- Yawning repeatedly, heavy eyelids or rubbing your eyes.
+
+- Not remembering the last few kilometres.
+
+- Drifting within your lane, or onto the rumble strips or the shoulder.
+
+- Missing a turn, a sign or an exit.
+
+- Your head nodding, or your speed creeping up and down without reason.
+
+- Feeling restless, irritable or unable to keep your thoughts on the road.
+
+Opening the window and turning up the music do not fix any of this. They might buy you a few minutes, which you should use to find somewhere safe to stop.
+
+## Before a long drive
+
+- **Sleep properly the night before.** Do not start a drive to Bengaluru or Vijayawada after a short night.
+
+- **Start early in the day**, not at the end of a full working day.
+
+- **Avoid the low hours**: the early hours before dawn and the early afternoon dip after lunch.
+
+- **Share the driving** if another licensed driver is with you, and swap before you are tired, not after.
+
+- **Eat light.** A heavy meal makes the afternoon dip worse.
+
+- Check whether any of your medicines warn against driving.
+
+## Breaks on the road
+
+Plan a stop of at least 15 minutes every two hours or so. On the long highway runs from Hyderabad there are plenty of fuel stations, dhabas and food courts; our guides to the Hyderabad to Bengaluru drive (https://sawari.airacode.online/blog/hyderabad-to-bengaluru-drive.html) and weekend road trips (https://sawari.airacode.online/blog/weekend-road-trips-from-hyderabad.html) cover where to plan them. Use the break properly: get out, walk, stretch and drink water.
+
+If you feel sleepy, the most effective quick fix is a short nap of 15 to 20 minutes in a safe place, ideally after a cup of coffee, which starts to work as you wake. Then drive on only if you feel truly alert. If you do not, find somewhere to sleep for the night.
+
+## Fatigue in the city too
+
+Drowsy driving is not only a highway problem. Long commutes after a night shift, late drives home from the airport and early morning starts all carry the same risk. The ORR at night, with its long straight stretches and little to look at, is especially lulling. If you work nights, consider a cab home after the shift, or a nap before you drive. Our guide to night driving in Hyderabad (https://sawari.airacode.online/blog/night-driving-hyderabad-tips.html) has more on staying sharp after dark.
+
+## Passengers can help
+
+A passenger who stays awake and talks can spot the signs before the driver admits them. Agree before you start that anyone can call a break, and that the driver will listen.
+
+## Practise when you are fresh
+
+The same rule applies to practice. A short, focused session is worth more than a long, tired one. If you are using Sawari (https://sawari.airacode.online/play.html) to learn a Hyderabad route, drive it when you are rested, and stop when your attention starts to wander.
+
+## Frequently asked questions
+
+**How often should I take a break on a long drive?**
+A common rule is a break of at least 15 minutes every two hours, and sooner if you feel tired. Get out of the car, walk around and drink some water.
+
+**Does coffee keep you awake while driving?**
+Coffee helps for a while, but it takes time to work and does not remove the need for sleep. Combined with a short nap it works better, and it is never a substitute for stopping when you are really tired.
+
+**What is a microsleep?**
+A microsleep is a few seconds of sleep that you may not even notice. At 80 km/h, four seconds is close to 90 metres travelled with nobody steering.
+
+**What is the most dangerous time for drowsy driving?**
+The early hours, roughly from midnight to dawn, and the early afternoon after a heavy lunch, when the body naturally dips. Plan long drives to avoid those hours where you can.
+
+---
+
+# Driving in fog and mist: winter mornings in Hyderabad and on the highway
+
+URL: https://sawari.airacode.online/blog/driving-in-fog-winter-mornings-hyderabad.html
+Category: Road skills · Published 2026-12-05 · Updated 2026-12-05
+
+Hyderabad does not get the thick, day-long fog of Delhi or Punjab, but winter mornings often bring mist and sudden patches of fog, especially around lakes, on the city's edges and on the Outer Ring Road. The rules are simple: dipped lights, a lower speed, a much bigger gap and no sudden moves.
+
+## When and where to expect fog
+
+Mist is most common on clear, still winter mornings, roughly from December to January, and usually lifts an hour or two after sunrise. It tends to be thickest:
+
+- Near water: around Hussain Sagar, Osman Sagar, Himayat Sagar and the many smaller lakes.
+
+- On open land on the outskirts, where the ORR and the highways leave the built-up city.
+
+- In dips and low stretches of road, where cold air collects.
+
+The danger is the patch: you drive out of clear air into thick fog in a second, at the same speed as everyone around you.
+
+## Lights: be seen, do not dazzle yourself
+
+- **Dipped headlights** on, even after sunrise. In mist, being seen matters more than seeing.
+
+- **No high beam.** It lights up the fog in front of you like a wall and makes things worse.
+
+- **Fog lamps**, if fitted, help in real fog. Switch them off when it clears so you do not dazzle others.
+
+- **Not hazard lights while moving.** They hide your indicators. Our guide to headlights, high beam and hazard lights (https://sawari.airacode.online/blog/headlights-high-beam-hazard-lights.html) explains when hazards do help.
+
+## Speed and following distance
+
+A good rule is that you should always be able to stop within the distance you can see is clear. In fog that may be only 30 or 40 metres, which means a far lower speed than usual. Increase your gap to the vehicle in front well beyond the normal two seconds; our guide to stopping distance (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html) shows how quickly that gap is used up.
+
+- Do not follow tail lamps closely just to keep your bearings. If they stop, so do you, with no room to spare.
+
+- Check your speedometer. Fog makes you feel slower than you are.
+
+- Brake early and gently, so the driver behind sees your brake lights in good time.
+
+## Keeping your windscreen clear
+
+Fog outside and breath inside quickly mist up the glass. Use the demister with the air directed at the windscreen, switch on the AC (it dries the air, even in winter), and take air from outside rather than recirculating. Use the rear demister too. Clean the inside of the glass the evening before: a greasy film mists up far faster.
+
+## Fog on the ORR and highways
+
+Fast roads are where fog causes the worst crashes, often involving several vehicles. On the Outer Ring Road (https://sawari.airacode.online/blog/hyderabad-outer-ring-road-guide.html) and highways:
+
+- Keep to a lane and stay in it. Change lanes only when you are sure.
+
+- Watch for slow lorries and stopped vehicles, which may have no lights at all.
+
+- Do not stop on the carriageway or the shoulder unless you must. If the fog is too thick, leave at an exit or pull into a fuel station and wait.
+
+- If you can, simply leave later. Most winter mist has gone by mid-morning.
+
+## Junctions and two-wheelers
+
+In the city, the risk is at junctions and crossings, where pedestrians, cyclists and two-wheelers appear late out of the mist. Slow down early, use the horn briefly where you cannot see round a corner, and look twice. Riders should wear something bright and keep their headlamp on.
+
+## Learn the road before the bad mornings
+
+Fog is far less stressful on a road you already know, because you know where the bends, junctions and humps are. Sawari (https://sawari.airacode.online/play.html) has no weather, but it lets you learn real Hyderabad routes, such as Tank Bund Road (https://sawari.airacode.online/routes.html#tank-bund) beside Hussain Sagar, in clear conditions first.
+
+## Frequently asked questions
+
+**Should I use high beam in fog?**
+No. High beam reflects off the fog straight back at you and makes it harder to see. Use dipped headlights, and fog lamps if your car has them.
+
+**Should I drive with hazard lights on in fog?**
+Generally no. Hazard lights hide your indicators, so drivers behind cannot tell when you turn or change lanes. Use dipped headlights and fog lamps instead, and keep hazards for when you are stopped.
+
+**Does Hyderabad get fog?**
+Hyderabad does not get the dense fog of north India, but winter mornings, roughly December to January, often bring mist and patches of fog, especially near lakes, on the outskirts and on the ORR.
+
+**What should I do if fog becomes too thick to see?**
+Slow right down and, if you can do it safely, leave the road at an exit, fuel station or wide clearing. Do not stop on the carriageway or the hard shoulder of a fast road unless you have to.
+
+---
+
+# Emergency braking, skids and brake failure: what to do when things go wrong
+
+URL: https://sawari.airacode.online/blog/emergency-braking-skids-brake-failure.html
+Category: Road skills · Published 2026-12-05 · Updated 2026-12-05
+
+Emergencies on the road happen in a second, and there is no time to think. Knowing in advance how to brake hard, how to recover a skid and what to do if the brakes fail means your hands and feet do the right thing. The best plan, though, is to leave enough space that you rarely need any of it.
+
+## Emergency braking with ABS
+
+ABS (anti-lock braking) has been compulsory on new cars in India since 2019, so most cars on Hyderabad's roads have it. It stops the wheels locking under hard braking, so you can still steer. To use it:
+
+- **Stamp** on the brake pedal, hard and fast.
+
+- **Stay** on it. The pedal will pulse and you may hear a grinding noise. That is normal. Do not lift off.
+
+- **Steer** around the danger if there is space, with smooth movements.
+
+In a manual car, press the clutch as well so the engine does not stall. Many newer motorbikes have ABS too, and smaller ones often have combined braking instead, but a bike can still fall if braked hard while leaned over: brake upright, then turn.
+
+## Emergency braking without ABS
+
+In an older car without ABS, stamping on the brake locks the wheels: the car slides straight on, and steering does nothing. Instead, brake firmly to just short of locking. If the wheels lock (you will hear the tyres squeal and feel the steering go light), release the pedal slightly to let them turn, then squeeze again. This is called cadence braking.
+
+## Recovering from a skid
+
+Skids are most likely on wet roads, especially the first rain after a dry spell, when oil on the surface turns slippery, and on gravel, sand or mud. Our guide to monsoon driving in Hyderabad (https://sawari.airacode.online/blog/monsoon-driving-hyderabad.html) covers the conditions that cause them.
+
+### Front wheels sliding (understeer)
+
+You turn the wheel but the car carries straight on. Ease off the accelerator and unwind the steering slightly so the tyres can grip again. Turning more does not help.
+
+### Rear wheels sliding (oversteer)
+
+The back of the car swings out. Ease off the accelerator, look where you want to go and steer gently that way. As the car straightens, straighten the wheel too, or it will swing back the other way.
+
+### Aquaplaning
+
+On standing water, the tyres can ride on a film of water and the steering goes light. Do not brake or steer sharply. Hold the wheel straight, ease off the accelerator and let the car slow until the tyres grip again.
+
+## If your brakes fail
+
+Total brake failure is rare in a maintained car, but brakes can fade after long downhill braking or fail through a fluid leak. If the pedal goes soft or sinks to the floor:
+
+- **Pump the pedal** quickly and firmly. This can build up some pressure again.
+
+- **Change down** one gear at a time to slow the car with the engine. In an automatic, select a lower gear or manual mode.
+
+- **Use the handbrake gradually.** Pull it steadily, not sharply, holding the release button so you can ease off if the rear wheels lock.
+
+- **Warn others** with the hazard lights and the horn.
+
+- **Steer for safety**: an uphill side road, open ground or, as a last resort, scraping along a barrier.
+
+Do not switch off the engine while moving: you can lose power steering and brake assistance, and the steering may lock.
+
+## If the accelerator sticks
+
+A floor mat can jam the pedal down. Press the clutch in a manual, or shift to N in an automatic, then brake firmly and stop. Switch off once stopped, and fix the mat in place with its clips before you drive again.
+
+## Prevention beats reaction
+
+Almost every emergency stop is easier with more space. Keep at least a two-second gap (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html), more in the rain, and look well ahead. Have the brakes, brake fluid and tyres checked at every service, and get anything that feels different looked at straight away. Sawari (https://sawari.airacode.online/play.html), the free Hyderabad driving simulator, models tyre grip, weight transfer and ABS, so you can feel how much distance a hard stop takes at different speeds, safely in your browser.
+
+## Frequently asked questions
+
+**How do I brake hard in a car with ABS?**
+Press the brake pedal hard and keep pressing, even when you feel it pulse and hear a grinding noise. That is the ABS working. Keep steering around the danger; ABS lets the wheels keep turning so you can steer.
+
+**What should I do if my car skids?**
+Ease off the accelerator, do not brake hard, and look and steer gently where you want the car to go. Small, smooth corrections work; big, sudden ones make the skid worse.
+
+**What do I do if my brakes fail?**
+Pump the brake pedal, change down through the gears to use engine braking, and apply the handbrake gradually. Switch on the hazard lights, use the horn, and steer for a safe place to run off speed.
+
+**Do all cars in India have ABS?**
+ABS has been compulsory on new passenger cars in India since 2019, so most cars on the road now have it. Many older cars do not; check your owner's manual or look for the ABS warning light when you start the car.
+
+---
+
+# How to change a flat tyre: a step-by-step guide, plus tubeless punctures and tyre care
+
+URL: https://sawari.airacode.online/blog/how-to-change-a-flat-tyre.html
+Category: Road skills · Published 2026-12-05 · Updated 2026-12-05
+
+Changing a flat tyre takes about twenty minutes once you have done it once. Stop somewhere safe and level, loosen the wheel nuts before you jack the car up, fit the spare, and get the punctured tyre repaired and the nuts checked as soon as you can.
+
+## First, stop somewhere safe
+
+A tyre going flat usually shows itself as a pull to one side, a flapping noise or a soft, wallowing feel. Hold the steering firmly, do not brake hard, and slow down gently. Indicate and move left, well off the carriageway, onto firm, level ground. Avoid bends, flyovers and narrow roads where others cannot pass you safely.
+
+On the ORR, a highway or a flyover, do not change a tyre next to fast traffic. Switch on the hazard lights, get everyone out on the side away from traffic and behind the barrier, and call for roadside help. Our guide to what to do when your car breaks down (https://sawari.airacode.online/blog/car-breakdown-what-to-do.html) covers this.
+
+## What you need
+
+Most cars carry these in the boot, under the floor panel. Check now, not on the day you need them:
+
+- The spare wheel, with air in it.
+
+- The jack and its handle.
+
+- The wheel brace (wheel spanner), plus the locking-nut key if your car has locking wheel nuts.
+
+- Your warning triangle, a torch, and gloves or a cloth.
+
+## Changing the tyre, step by step
+
+- **Secure the car.** Pull the handbrake on firmly, select first or reverse in a manual or P in an automatic, and switch on the hazard lights. Put the warning triangle well behind the car. Get passengers out and away from the road.
+
+- **Chock a wheel** if you can: a stone or block against the wheel diagonally opposite the flat stops the car rolling.
+
+- **Take out the spare and tools.** Put the spare flat on the ground under the car's side near the jack point; if the jack slips, the car lands on it, not on the ground.
+
+- **Loosen the nuts first.** With the wheel still on the ground, turn each nut anticlockwise about half a turn. If they are stiff, push down on the brace with your foot, keeping your balance.
+
+- **Jack up the car** at the jack point nearest the flat. The owner's manual shows where; there is usually a notch or mark on the sill. Raise it until the flat tyre is a few centimetres off the ground.
+
+- **Remove the nuts and the wheel.** Keep the nuts together so none roll away. Never put any part of your body under the car while it is on the jack.
+
+- **Fit the spare.** Line up the holes, push the wheel on, and screw the nuts in by hand.
+
+- **Lower and tighten.** Lower the car until the tyre touches the ground, then tighten the nuts in a star pattern, opposite nuts one after the other. Lower fully and give each nut a final firm turn.
+
+- **Pack up.** Put the flat tyre and tools in the boot, and collect the triangle.
+
+## After the change
+
+- Check the spare's pressure at the first fuel station.
+
+- If it is a thin space-saver spare, drive gently and keep to the speed on its label.
+
+- Have the nuts checked at a tyre shop, and get the flat repaired or replaced quickly so you have a spare again.
+
+## Tubeless punctures
+
+Most cars now have tubeless tyres, which usually lose air slowly when a nail goes in. If the tyre is only low, not flat, you can often drive gently to the nearest puncture shop, of which Hyderabad has plenty, and have it plugged in a few minutes. A puncture on the sidewall cannot be safely repaired; that tyre needs replacing.
+
+## Preventing flats
+
+Many flats start with under-inflation, which makes the tyre flex and heat up, especially in summer. Check pressures every fortnight when the tyres are cold, look for nails, cuts and bulges, and replace tyres as the tread wears low. Our car maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html) and summer car care guide (https://sawari.airacode.online/blog/summer-car-care-hyderabad.html) cover tyres along with the rest of the car.
+
+## Know where you can stop
+
+Knowing a road well means knowing where the safe places to pull over are, and where there are none. Driving a route first in Sawari (https://sawari.airacode.online/play.html), the free Hyderabad driving simulator, helps you learn its flyovers, narrow stretches and wide shoulders before you are on it for real.
+
+## Frequently asked questions
+
+**Can I drive on a punctured tubeless tyre?**
+A tubeless tyre often loses air slowly, so you may be able to drive gently to a nearby puncture shop. If the tyre is flat or nearly flat, stop: driving on it ruins the tyre and can damage the wheel.
+
+**How fast can I drive on a spare tyre?**
+A full-size spare can be driven normally once its pressure is right. A thin space-saver spare is only for short distances at a reduced speed; check the sticker on the wheel or your owner's manual for its limit.
+
+**How tight should wheel nuts be?**
+Tighten them firmly by hand with the wheel brace in a star pattern, then have them checked with a torque wrench at a tyre shop as soon as you can. Recheck them after the first few kilometres.
+
+**How often should I check tyre pressure?**
+At least once a fortnight and before any long drive, with the tyres cold. Use the pressure on the sticker inside the driver's door or in the manual, not the maximum printed on the tyre.
+
+---
+
+# Riding with a pillion: how to carry a passenger safely on a motorbike or scooter
+
+URL: https://sawari.airacode.online/blog/riding-with-a-pillion-passenger.html
+Category: Road skills · Published 2026-12-05 · Updated 2026-12-05
+
+Carrying a passenger changes how a two-wheeler behaves. It brakes later, accelerates more slowly and feels heavier in corners. Ride gently, make sure your pillion wears a fastened helmet and sits properly, and never carry more than one person behind you.
+
+## The basics: helmet and the right seat
+
+- **Helmet for both.** The law requires the pillion to wear a helmet as well as the rider. Hyderabad Traffic Police photograph helmetless pillions and send e-challans just as they do for riders. A spare helmet under the seat or in the boot means you are never caught without one.
+
+- **Proper footrests and a grab handle.** The pillion needs their own footrests, folded down, and something to hold.
+
+- **Only one pillion.** Three on a bike is illegal and dangerous: the steering goes light and the bike becomes hard to stop.
+
+## How a good pillion sits
+
+Brief your passenger before you start, especially if they rarely ride:
+
+- Wait until the rider is ready and has the bike steady, then get on from the left side.
+
+- Sit close behind the rider, feet on the footrests the whole time, never on the road at stops.
+
+- Hold the rider's waist or the grab handle firmly.
+
+- Keep still. Follow the rider's lean in corners by looking over their shoulder on the inside of the bend.
+
+- Do not signal, wave or point. Tap the rider if you need to stop.
+
+**Side-saddle riding** is common in India but makes balance harder and the passenger easier to throw off. If your pillion sits side-saddle, ride even more gently, and make sure loose saris, dupattas and bags are tucked well away from the rear wheel and chain.
+
+## Riding with the extra weight
+
+### Braking
+
+More weight means more distance to stop. Leave a bigger gap than usual, brake earlier and squeeze both brakes progressively. Brake smoothly so your pillion does not slide forward into you. Our guide to stopping distance (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html) explains why a few extra metres matter.
+
+### Moving off and accelerating
+
+Use a little more throttle and a smooth clutch on moving off, especially uphill and on flyover ramps. Overtakes take longer, so leave more room before committing.
+
+### Corners and speed breakers
+
+Slow down before the bend, not in it. Take humps and potholes slowly and straight: a jolt that you barely feel can lift your passenger off the seat.
+
+## Carrying children
+
+Children are the most vulnerable pillions. Central rules introduced in 2022 require young children riding pillion to wear a properly fitting helmet and a safety harness that keeps them attached to the rider, and they limit the speed when a child is on board. Check the exact age range and limits with the Hyderabad Traffic Police. Beyond the law:
+
+- Never seat a small child in front of the rider on the tank or on the floorboard of a scooter.
+
+- A child behind you must be able to reach the footrests and hold on securely.
+
+- If the trip is long or the roads are busy, consider an auto or cab instead.
+
+## Luggage and pillion together
+
+Shopping bags on the handlebar and a passenger on the back is a common sight, and a common cause of falls. Bags on the handlebar affect steering. Use a top box, saddle bags or a properly tied load on the carrier, and keep the total within what your bike's manual allows.
+
+## Practise the route on your own first
+
+Ride a new route alone before you carry anyone on it, so you know where the humps, bad patches and tricky junctions are. In Sawari (https://sawari.airacode.online/play.html) you can choose the motorbike and ride real Hyderabad routes in your browser to learn the road first. Read our motorbike riding tips for Hyderabad (https://sawari.airacode.online/blog/motorbike-riding-tips-hyderabad.html) for the habits that keep solo riders safe too.
+
+## Frequently asked questions
+
+**Does the pillion rider have to wear a helmet in Hyderabad?**
+Yes. The law requires a helmet for both the rider and the pillion passenger, and Hyderabad Traffic Police issue e-challans for a helmetless pillion as well as a helmetless rider.
+
+**How many people can ride on a two-wheeler?**
+One rider and one pillion. Carrying a third person, however small, is against the rules and makes the bike much harder to control.
+
+**Can a child ride as a pillion?**
+Central rules introduced in 2022 require a safety harness and a properly fitting helmet for young children riding pillion, and limit the speed when carrying them. Check the current rules with the Hyderabad Traffic Police before you carry a child.
+
+**Should the pillion lean in corners?**
+The pillion should simply sit still and follow the rider's lean, looking over the rider's shoulder on the inside of the bend. They should not lean the other way or shift about.
+
+---
+
+# Seat belts and airbags in India: why the back seat needs a belt too
+
+URL: https://sawari.airacode.online/blog/seat-belts-and-airbags-india.html
+Category: Road skills · Published 2026-12-05 · Updated 2026-12-05
+
+A seat belt is the single most effective safety feature in your car, and it protects only the people who wear it. In India the rules require belts for everyone in the car, including the back seat, and airbags are designed to work with belts, not instead of them.
+
+## Why belts matter, even at city speeds
+
+In a crash, the car stops suddenly but your body keeps moving at the speed you were going. Even at 40 km/h, which feels slow on a Hyderabad main road, an unbelted person hits the steering wheel, the windscreen or the seat in front with enormous force. A belt spreads that force across the strongest parts of your body, the hips and chest, and keeps you in your seat.
+
+## The back seat is not safe without a belt
+
+Many people still think the back seat is safe enough without a belt. It is not. In a frontal crash, an unbelted rear passenger is thrown forward into the front seat, and can crush the belted person sitting in it. The rules require rear passengers to wear the belts fitted in the car, and this applies in cabs too. Make it a habit: nobody's journey starts until every belt in the car is clicked. Our Hyderabad traffic rules guide (https://sawari.airacode.online/blog/hyderabad-traffic-rules-guide.html) lists belts among the rules the police check most.
+
+## Wearing a belt properly
+
+- **Lap belt low**, across the hip bones, not across the soft stomach.
+
+- **Diagonal belt across the shoulder and chest**, never under the arm or behind the back.
+
+- **No slack.** Pull the belt snug. Bulky jackets or a reclined seat let you slide under it.
+
+- **Adjust the height** if your car has a height adjuster, so the belt crosses the middle of your shoulder, not your neck.
+
+- **One belt per person.** Never put a child on your lap with the belt round both of you.
+
+Children need proper child seats or boosters until the adult belt fits them properly. Our guide to driving with children (https://sawari.airacode.online/blog/driving-with-children-safely.html) covers which seat to use and when.
+
+## How airbags work with belts
+
+An airbag inflates in a fraction of a second in a serious frontal or side crash, and deflates almost immediately. It is a cushion that works best when a belt is already holding you in the right position. New cars sold in India must now have front airbags for both the driver and the front passenger, and many have side and curtain airbags as well. But an airbag opens with great force. Without a belt, you may be thrown into it as it opens, or slide under it.
+
+## Sitting safely near airbags
+
+- Sit upright with some distance between your chest and the steering wheel, ideally around 25 cm, while still reaching the pedals comfortably.
+
+- Hold the wheel at the sides, not across the middle, so your arms are not over the airbag.
+
+- Front passengers should not put their feet on the dashboard. If the airbag opens, it drives their knees towards their face.
+
+- Never fit a rear-facing child seat in front of an active passenger airbag.
+
+- Do not hang things from or stick things to the airbag covers.
+
+## Belt alarm clips and other bad habits
+
+Clips that plug into the buckle to silence the belt reminder, or belts buckled behind the seat, defeat the car's safety systems. If you are wearing your belt, you do not need them. Buckling up takes two seconds, and it is a habit worth building from your very first drive, as we say in our guide to defensive driving in India (https://sawari.airacode.online/blog/defensive-driving-tips-india.html).
+
+## Build the habit
+
+Good habits are built by repetition: belt on, mirrors, then move. Use any practice session, real or in Sawari (https://sawari.airacode.online/play.html), the free Hyderabad driving simulator, to rehearse that same order before every drive.
+
+## Frequently asked questions
+
+**Is a rear seat belt compulsory in India?**
+Yes. The rules require passengers in the rear seats to wear seat belts where they are fitted, not just the driver and front passenger. Enforcement has focused on the front seats, but the rule applies to everyone in the car.
+
+**Do I need a seat belt if my car has airbags?**
+Yes. Airbags are designed to work together with seat belts. Without a belt you can be thrown into the airbag as it opens, or past it, and be badly hurt.
+
+**Are seat belt alarm stoppers legal?**
+They defeat a safety feature and are a bad idea. The government has moved against their sale, and a clip in the buckle means you are not wearing your belt, which is an offence.
+
+**Where should a pregnant woman wear the seat belt?**
+The lap part goes low, under the bump and across the hips, and the diagonal part goes between the breasts and to the side of the bump. Never place the belt across the bump itself.
 
 ---
 
@@ -4901,6 +5586,79 @@ No. Only use openings meant for turning, usually marked with a U-turn sign, and 
 
 **What if my car cannot make the U-turn in one go?**
 Take the turn as wide as the opening safely allows. If it still will not fit, stop, wait until it is clear and reverse a short distance only when you are certain nothing is coming.
+
+---
+
+# Road works and traffic diversions in Hyderabad: driving through construction zones
+
+URL: https://sawari.airacode.online/blog/road-works-and-diversions-hyderabad.html
+Category: Hyderabad roads · Published 2026-12-05 · Updated 2026-12-05
+
+Hyderabad is always building something: flyovers, underpasses, metro extensions, wider roads and new drains. That means barricades, narrowed lanes and diversions on many daily routes. Slow down, merge early and in turn, follow the official diversion boards, and give the workers room.
+
+## Why work zones catch drivers out
+
+A work zone changes the road you thought you knew. A lane ends suddenly behind a barricade, the road surface turns to gravel or steel plates, and a junction you always used may be closed for months. Problems come from drivers who are still driving the old road in their heads. Expect the unexpected and drop your speed as soon as you see the first barricade.
+
+## Lanes that narrow or end
+
+- **Read the signs early.** Arrows and "lane closed" boards usually appear well before the barricade.
+
+- **Merge in turn.** When two lanes become one, take turns, one from each lane. Indicate, and do not race to the front or block the gap.
+
+- **Do not change lanes inside the zone** unless you have to. Pick your lane before it narrows.
+
+- **Watch for two-wheelers** squeezing through on both sides as the road narrows.
+
+Our guide to indicators and lane discipline (https://sawari.airacode.online/blog/indicators-and-lane-discipline.html) covers merging and signalling in more detail.
+
+## Surfaces, pits and plates
+
+Work zones often have temporary surfaces: loose gravel, milled asphalt, steel plates over trenches and uneven edges where new road meets old. These give less grip and can upset a bike.
+
+- Brake before rough patches, not on them.
+
+- Cross steel plates and edges slowly and straight, especially in the wet, when plates are very slippery.
+
+- Avoid running a wheel along an edge between two levels; it can pull the steering.
+
+- Leave more space in front: dust and stones are thrown up by the vehicles ahead.
+
+## Metro and flyover works
+
+Elevated works such as metro extensions and new flyovers often take the middle of the road for their pillars, leaving traffic on narrow lanes on either side, with cranes and workers above and beside you. Keep well within your lane, do not stop under a crane or a working area, and never drive into a zone that is barricaded off, even if it looks empty. Our guide to Hyderabad's flyovers and underpasses (https://sawari.airacode.online/blog/hyderabad-flyovers-and-underpasses.html) covers the elevated roads already built.
+
+## At night
+
+Work zones are far more dangerous after dark. Barricades may be unlit or have weak reflectors, a pit may sit just past a corner, and night shifts often bring heavy machines onto the road. Use dipped headlights, slow down well before the zone, and watch for workers in dark clothes.
+
+## Planning around diversions
+
+- **Check before you leave.** Hyderabad Traffic Police announce major planned diversions, for works, events and processions, through their official website and social media.
+
+- **Follow the official boards** and the police on duty over your map app, which may not yet know about a new closure.
+
+- **Do not cut through colonies** to dodge a jam. Narrow residential streets cannot take main-road traffic, and you may end up stuck.
+
+- **Allow extra time.** Works near busy corridors make the usual traffic hotspots and peak hours (https://sawari.airacode.online/blog/hyderabad-traffic-hotspots-peak-hours.html) even worse.
+
+## Learn the road as it is now
+
+Sawari (https://sawari.airacode.online/play.html) builds its routes from OpenStreetMap, so roads like the HITEC City route (https://sawari.airacode.online/routes.html#hitec-city) follow their real layout as mapped. It cannot show today's barricades, but knowing a route's lanes and junctions well makes a diversion much easier to handle when you meet one.
+
+## Frequently asked questions
+
+**Where can I find traffic diversions in Hyderabad?**
+Hyderabad Traffic Police announce major planned diversions in advance through their official website and social media accounts, and live map apps show most closures. Check before you leave if your route passes major works.
+
+**Why are there so many road works in Hyderabad?**
+The city is still building: flyovers, underpasses, metro extensions, road widening, drains and pipelines. Each project can close lanes or junctions for months.
+
+**Should I follow a diversion board or my map app?**
+Follow the official diversion boards and any traffic police on duty. Map apps can lag behind a new closure and sometimes send you into narrow streets that cannot take the extra traffic.
+
+**What is the biggest danger in a construction zone?**
+Sudden changes: a lane that ends, a barricade that has moved, a pit or a steel plate on the road, and workers or machines very close to the traffic. Slow down and leave more space.
 
 ---
 
@@ -7513,6 +8271,10 @@ Where a divided road opens its median for a junction or a U-turn, the opening us
 ## No more patches on the road
 
 Where a short link joined the road, it was sometimes drawn on top of it in its own shade of asphalt, so a dark rectangle sat across your lane. The longer road now always stays on top, and short links have no footpaths or verges of their own.
+
+## Ten new driving guides
+
+Added in 1.14.5: ten new articles on the blog: driving a manual car (https://sawari.airacode.online/blog/how-to-drive-a-manual-car-clutch-control.html), fog on winter mornings (https://sawari.airacode.online/blog/driving-in-fog-winter-mornings-hyderabad.html), drink driving (https://sawari.airacode.online/blog/drink-driving-hyderabad.html), riding with a pillion (https://sawari.airacode.online/blog/riding-with-a-pillion-passenger.html), changing a flat tyre (https://sawari.airacode.online/blog/how-to-change-a-flat-tyre.html), seat belts and airbags (https://sawari.airacode.online/blog/seat-belts-and-airbags-india.html), driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html), emergency braking, skids and brake failure (https://sawari.airacode.online/blog/emergency-braking-skids-brake-failure.html), road works and diversions (https://sawari.airacode.online/blog/road-works-and-diversions-hyderabad.html) and buying a used car (https://sawari.airacode.online/blog/buying-a-used-car-hyderabad.html).
 
 ## Try it
 
