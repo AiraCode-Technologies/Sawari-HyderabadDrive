@@ -9125,6 +9125,14 @@ It uses a little more of your device, so you can switch back to Standard on the 
 
 Sawari Plus unlocks every premium pack, including the ones we add later: ₹199 for 90 days, or ₹499 for life. The 90-day pass doesn't renew by itself.
 
+## Also in this version
+
+- **Every popup has a close button** (×) in its top-right corner: the pause screen (closing it carries on driving), the controls, your results (back to the route list), feedback and the new-version message.
+
+- **News and offers** can now appear in a strip at the top of the website and the start page. You can close it.
+
+- **What drivers say**: the home page shows what players have told us, with their permission.
+
 ## Sign in only if you want to
 
 To buy a pack, sign in with Google on the start page. Your packs then work on any device where you sign in with the same account. If you never sign in, nothing changes. Payments go through Razorpay, and we never see your card or UPI details.
