@@ -1,10 +1,11 @@
 {
   "_readme": [
-    "Blog ads and affiliate links. Nothing shows until you fill in the IDs and URLs below.",
-    "The driving game (play.html) never shows ads; only blog posts do.",
-    "adsense.client: your AdSense publisher ID, like ca-pub-1234567890123456 (AdSense > Account > Settings > Account information).",
-    "adsense.slots: ad unit IDs from AdSense > Ads > By ad unit > Display ads (one 'In-article' unit and one 'End of article' unit). Leave a slot empty to hide it.",
-    "affiliates: post slug -> links. A link shows only when its url is filled in. Use the tracking link your affiliate network gives you."
+    "Blog ads and affiliate links. The driving game (play.html) never shows ads; only blog posts do.",
+    "adsense: publisher ID and the two ad unit IDs (inArticle, endOfArticle).",
+    "library: every product or service we link to. A product has 3 picks, cheapest first, plus a search link; a service is one url.",
+    "Pick urls: Amazon.in links carry tag sawari-21; \"cuelinks:<page url>\" becomes a Cuelinks deep link with cuelinksId.",
+    "affiliates: blog post slug -> library ids. Posts not listed use categoryDefaults for their category.",
+    "The build fails if any blog post ends up with no affiliate link, or a product lacks 3 picks or a search link."
   ],
   "adsense": {
     "client": "ca-pub-7391347597198934",
@@ -16,277 +17,596 @@
   },
   "affiliates": {
     "how-to-change-a-flat-tyre": [
-      {
-        "name": "Portable tyre inflator",
-        "text": "A 12 V tyre inflator that plugs into the car, for slow punctures and pressure checks.",
-        "search": "https://www.amazon.in/s?k=portable+tyre+inflator+for+car&tag=sawari-21",
-        "picks": [
-          {
-            "name": "Qubo Smart Tyre Inflator Pro",
-            "url": "https://www.amazon.in/dp/B0B51GYDS6?tag=sawari-21",
-            "why": "Set the pressure you want and it stops by itself."
-          },
-          {
-            "name": "Michelin 009519 Programmable Digital Inflator",
-            "url": "https://www.amazon.in/dp/B00KMZZJWC?tag=sawari-21",
-            "why": "Preset pressure with auto shut-off, from a trusted tyre brand."
-          },
-          {
-            "name": "Xiaomi Portable Air Compressor 2 Pro",
-            "url": "https://www.amazon.in/dp/B0DKJS2G5T?tag=sawari-21",
-            "why": "Cordless and battery powered, so there is no cable to run."
-          }
-        ]
-      },
-      {
-        "name": "Tubeless puncture repair kit",
-        "text": "Plugs and tools to fix a tubeless puncture at the roadside.",
-        "search": "https://www.amazon.in/s?k=tubeless+tyre+puncture+repair+kit+car&tag=sawari-21",
-        "picks": [
-          {
-            "name": "Stanley STHT80891-0 Tubeless Tyre Repair Kit",
-            "url": "https://www.amazon.in/dp/B085S7NJ2V?tag=sawari-21",
-            "why": "Reamer, inserter and plugs: fix a puncture without removing the wheel."
-          },
-          {
-            "name": "amiciAuto Tubeless Puncture Repair Kit with 2-in-1 tool",
-            "url": "https://www.amazon.in/dp/B078RJ46JR?tag=sawari-21",
-            "why": "Combined reamer and inserter in a tidy bag for the boot."
-          },
-          {
-            "name": "Stanley Repair Kit + Digital Tyre Pressure Gauge combo",
-            "url": "https://www.amazon.in/dp/B088MVHXP1?tag=sawari-21",
-            "why": "Plug the hole, then check the pressure after you reinflate."
-          }
-        ]
-      }
+      "tyre-inflator",
+      "puncture-kit"
     ],
     "car-dashboard-warning-lights": [
-      {
-        "name": "OBD-II car scanner",
-        "text": "Reads the fault code behind a check-engine light on your phone.",
-        "search": "https://www.amazon.in/s?k=OBD2+scanner+bluetooth+car&tag=sawari-21",
-        "picks": [
-          {
-            "name": "Vgate iCar Pro Bluetooth 4.0",
-            "url": "https://www.amazon.in/dp/B0CCP8BDF9?tag=sawari-21",
-            "why": "Low battery drain; works with Car Scanner and Torque on Android."
-          },
-          {
-            "name": "Veepeak OBDCheck BLE+",
-            "url": "https://www.amazon.in/dp/B076XVQMVS?tag=sawari-21",
-            "why": "Reliable connection with both iPhone and Android apps."
-          },
-          {
-            "name": "OBDLink MX+",
-            "url": "https://www.amazon.in/dp/B07JFRFJG6?tag=sawari-21",
-            "why": "Enthusiast grade, with extra maker-specific diagnostics."
-          }
-        ]
-      }
-    ],
-    "car-insurance-basics-india": [
-      {
-        "name": "Compare car insurance",
-        "text": "Compare comprehensive and third-party quotes from several insurers.",
-        "url": ""
-      }
+      "obd-scanner"
     ],
     "what-to-do-after-car-accident-hyderabad": [
-      {
-        "name": "Dash camera",
-        "text": "A front dash camera records what happened, which helps with insurance claims.",
-        "search": "https://www.amazon.in/s?k=dash+camera+for+car+front&tag=sawari-21",
-        "picks": [
-          {
-            "name": "70mai Dash Cam 3 M200",
-            "url": "https://www.amazon.in/dp/B0CV86K3QQ?tag=sawari-21",
-            "why": "Sony STARVIS 2 sensor: clear 1080p video, good at night for the price."
-          },
-          {
-            "name": "Qubo Car Dashcam Pro 3K",
-            "url": "https://www.amazon.in/dp/B0G64T8HFX?tag=sawari-21",
-            "why": "Front and rear cameras with GPS, a screen and service in India."
-          },
-          {
-            "name": "70mai A510 3K Dual Channel",
-            "url": "https://www.amazon.in/dp/B0CVH2K929?tag=sawari-21",
-            "why": "3K front and rear, GPS logging, and collision and lane alerts."
-          }
-        ]
-      }
-    ],
-    "buying-a-used-car-hyderabad": [
-      {
-        "name": "Certified used cars",
-        "text": "Browse inspected used cars with paperwork and RC transfer handled.",
-        "url": ""
-      },
-      {
-        "name": "Check a car's history",
-        "text": "Look up registration, insurance and challan history before you buy.",
-        "url": ""
-      }
-    ],
-    "self-drive-car-rental-hyderabad": [
-      {
-        "name": "Self-drive car rental",
-        "text": "Hourly and daily self-drive cars across Hyderabad.",
-        "url": ""
-      }
-    ],
-    "fastag-guide-hyderabad": [
-      {
-        "name": "Buy or recharge a FASTag",
-        "text": "Get a new FASTag or recharge an existing one online.",
-        "url": ""
-      }
+      "dash-cam",
+      "first-aid"
     ],
     "driving-into-sun-glare": [
-      {
-        "name": "Polarised sunglasses",
-        "text": "Cut glare on morning and evening drives.",
-        "search": "https://www.amazon.in/s?k=polarized+sunglasses+for+driving&tag=sawari-21",
-        "picks": [
-          {
-            "name": "Fastrack Sporty Polarised Sunglasses",
-            "url": "https://www.amazon.in/dp/B0DTZ1JDTS?tag=sawari-21",
-            "why": "Polarised with full UV protection; the wrap shape blocks side glare."
-          },
-          {
-            "name": "Polaroid PLD 2065/S Polarised",
-            "url": "https://www.amazon.in/dp/B08H8X2RYX?tag=sawari-21",
-            "why": "Grey polarised lens that keeps traffic-light colours true."
-          },
-          {
-            "name": "Ray-Ban RB3025 Aviator Polarised",
-            "url": "https://www.amazon.in/dp/B01I7F1FEY?tag=sawari-21",
-            "why": "The classic aviator with a glass G-15 polarised lens."
-          }
-        ]
-      }
+      "sunglasses"
     ],
     "monsoon-driving-hyderabad": [
-      {
-        "name": "Wiper blades",
-        "text": "Fresh wiper blades before the monsoon make a big difference to visibility.",
-        "search": "https://www.amazon.in/s?k=car+wiper+blades&tag=sawari-21",
-        "picks": [
-          {
-            "name": "Bosch Clear Advantage frameless blade",
-            "url": "https://www.amazon.in/dp/B06X6J4BDN?tag=sawari-21",
-            "why": "Frameless beam blade with a quick-clip adapter for most cars."
-          },
-          {
-            "name": "Michelin Stealth Ultra hybrid blade",
-            "url": "https://www.amazon.in/dp/B00DYSDHCI?tag=sawari-21",
-            "why": "Hinged hybrid design that stays pressed to curved windscreens."
-          },
-          {
-            "name": "Bosch AeroTwin Performance flat blade",
-            "url": "https://www.amazon.in/dp/B07BYRZQK2?tag=sawari-21",
-            "why": "Original-equipment grade, with a spoiler that grips at highway speed."
-          }
-        ]
-      }
+      "wiper-blades"
     ],
     "car-maintenance-checklist-puc": [
-      {
-        "name": "Car care kit",
-        "text": "Tyre gauge, microfibre cloths and basics for weekly checks.",
-        "search": "https://www.amazon.in/s?k=car+care+kit+tyre+pressure+gauge+microfiber&tag=sawari-21",
-        "picks": [
-          {
-            "name": "Amazon Basics Microfiber Cleaning Cloths (pack of 4)",
-            "url": "https://www.amazon.in/dp/B0CWS1DXWQ?tag=sawari-21",
-            "why": "Scratch-free cloths for the dash, glass and drying."
-          },
-          {
-            "name": "Michelin 12290 Digital Tyre Pressure Gauge",
-            "url": "https://www.amazon.in/dp/B074MX2168?tag=sawari-21",
-            "why": "Reads PSI, bar or kPa, with a light for checks after dark."
-          },
-          {
-            "name": "3M Large Car Care Kit",
-            "url": "https://www.amazon.in/dp/B00SIM4IBY?tag=sawari-21",
-            "why": "Shampoo, wax, tyre and dashboard dressing in one box."
-          }
-        ]
-      }
+      "car-care",
+      "car-vacuum"
     ],
     "motorbike-riding-tips-hyderabad": [
-      {
-        "name": "ISI-marked full-face helmet",
-        "text": "Choose an ISI-marked helmet that fits snugly.",
-        "search": "https://www.amazon.in/s?k=ISI+full+face+helmet&tag=sawari-21",
-        "picks": [
-          {
-            "name": "Steelbird SBH-17 Terminator (ISI)",
-            "url": "https://www.amazon.in/dp/B09NYF7HPH?tag=sawari-21",
-            "why": "ISI certified and well ventilated, with thousands of ratings."
-          },
-          {
-            "name": "SMK Stellar (ISI, DOT, ECE 22.06)",
-            "url": "https://www.amazon.in/dp/B0FHBWT6ZN?tag=sawari-21",
-            "why": "Triple certified, with an anti-fog visor option."
-          },
-          {
-            "name": "LS2 FF800 Storm (ISI, ECE 22.06)",
-            "url": "https://www.amazon.in/dp/B0CD4BXGN5?tag=sawari-21",
-            "why": "Touring full-face helmet with ECE 22.06 and BIS certification."
-          }
-        ]
-      }
+      "rider-helmet",
+      "rain-gear",
+      "riding-gloves"
     ],
     "riding-with-a-pillion-passenger": [
-      {
-        "name": "Helmet for your pillion",
-        "text": "An ISI-marked helmet for the person riding behind you.",
-        "search": "https://www.amazon.in/s?k=ISI+helmet+half+face&tag=sawari-21",
-        "picks": [
-          {
-            "name": "Vega Atom open-face (ISI)",
-            "url": "https://www.amazon.in/dp/B07RFQRF46?tag=sawari-21",
-            "why": "Light and ISI certified, an easy everyday helmet for a passenger."
-          },
-          {
-            "name": "Studds Downtown open-face (ISI)",
-            "url": "https://www.amazon.in/dp/B00NQ2XT98?tag=sawari-21",
-            "why": "Two visors and a removable, washable liner."
-          },
-          {
-            "name": "Axor Retro Jet open-face (ISI, DOT)",
-            "url": "https://www.amazon.in/dp/B0CGS67KKV?tag=sawari-21",
-            "why": "Fibreglass composite shell with ISI and DOT certification."
-          }
-        ]
-      }
+      "pillion-helmet"
     ],
     "driving-with-children-safely": [
-      {
-        "name": "Child car seat",
-        "text": "A car seat suited to your child's age and weight.",
-        "search": "https://www.amazon.in/s?k=child+car+seat&tag=sawari-21",
-        "picks": [
-          {
-            "name": "LuvLap Galaxy Convertible Car Seat",
-            "url": "https://www.amazon.in/dp/B08T658RPP?tag=sawari-21",
-            "why": "Rear- or forward-facing from birth to 7 years, with side-impact guards."
-          },
-          {
-            "name": "R for Rabbit Jack N Jill Grand ISOFIX 360",
-            "url": "https://www.amazon.in/dp/B0C9DJ4LQ9?tag=sawari-21",
-            "why": "ISOFIX fitting and a seat that rotates for easy loading."
-          },
-          {
-            "name": "Joie i-Spin 360 (R129 i-Size)",
-            "url": "https://www.amazon.in/dp/B0CK4V6YPB?tag=sawari-21",
-            "why": "ISOFIX and i-Size (R129) certified, rotating 360 degrees."
-          }
-        ]
-      }
+      "child-seat"
+    ],
+    "summer-car-care-hyderabad": [
+      "sunshade"
+    ],
+    "car-breakdown-what-to-do": [
+      "warning-triangle",
+      "first-aid"
+    ],
+    "phone-use-and-distracted-driving": [
+      "phone-mount",
+      "car-charger"
+    ],
+    "buying-a-used-car-hyderabad": [
+      "obd-scanner"
+    ],
+    "car-insurance-basics-india": [
+      "dash-cam"
+    ],
+    "weekend-road-trips-from-hyderabad": [
+      "mmt-hotels",
+      "goibibo-hotels",
+      "gostops"
+    ],
+    "hyderabad-to-bengaluru-drive": [
+      "mmt-hotels",
+      "goibibo-hotels",
+      "car-charger"
+    ],
+    "hyderabad-to-vijayawada-drive": [
+      "mmt-hotels",
+      "goibibo-hotels",
+      "first-aid"
+    ],
+    "driving-to-hyderabad-airport": [
+      "cleartrip",
+      "mmt-hotels"
+    ],
+    "hussain-sagar-places-to-visit-by-car": [
+      "itc-hotels",
+      "mmt-hotels"
+    ],
+    "driving-in-hyderabad-for-nris-and-visitors": [
+      "mmt-hotels",
+      "cleartrip",
+      "phone-mount"
+    ],
+    "self-drive-car-rental-hyderabad": [
+      "phone-mount",
+      "mmt-hotels"
+    ],
+    "driver-fatigue-drowsy-driving": [
+      "mmt-hotels",
+      "goibibo-hotels"
+    ],
+    "hyderabad-parking-guide": [
+      "dash-cam"
+    ],
+    "stopped-by-traffic-police-what-to-do": [
+      "dash-cam"
+    ],
+    "road-rage-how-to-stay-calm": [
+      "dash-cam"
+    ],
+    "night-driving-hyderabad-tips": [
+      "dash-cam"
+    ],
+    "play-sawari-on-phone-and-tablet": [
+      "game-controller"
     ]
   },
   "amazonTag": "sawari-21",
-  "cuelinksVerification": "VERIFY-CL-FNLQOKDY"
+  "cuelinksVerification": "VERIFY-CL-FNLQOKDY",
+  "library": {
+    "tyre-inflator": {
+      "kind": "product",
+      "name": "Portable tyre inflator",
+      "text": "A 12 V tyre inflator that plugs into the car, for slow punctures and pressure checks.",
+      "search": "https://www.amazon.in/s?k=portable+tyre+inflator+for+car&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Qubo Smart Tyre Inflator Pro",
+          "url": "https://www.amazon.in/dp/B0B51GYDS6?tag=sawari-21",
+          "why": "Set the pressure you want and it stops by itself."
+        },
+        {
+          "name": "Michelin 009519 Programmable Digital Inflator",
+          "url": "https://www.amazon.in/dp/B00KMZZJWC?tag=sawari-21",
+          "why": "Preset pressure with auto shut-off, from a trusted tyre brand."
+        },
+        {
+          "name": "Xiaomi Portable Air Compressor 2 Pro",
+          "url": "https://www.amazon.in/dp/B0DKJS2G5T?tag=sawari-21",
+          "why": "Cordless and battery powered, so there is no cable to run."
+        }
+      ]
+    },
+    "puncture-kit": {
+      "kind": "product",
+      "name": "Tubeless puncture repair kit",
+      "text": "Plugs and tools to fix a tubeless puncture at the roadside.",
+      "search": "https://www.amazon.in/s?k=tubeless+tyre+puncture+repair+kit+car&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Stanley STHT80891-0 Tubeless Tyre Repair Kit",
+          "url": "https://www.amazon.in/dp/B085S7NJ2V?tag=sawari-21",
+          "why": "Reamer, inserter and plugs: fix a puncture without removing the wheel."
+        },
+        {
+          "name": "amiciAuto Tubeless Puncture Repair Kit with 2-in-1 tool",
+          "url": "https://www.amazon.in/dp/B078RJ46JR?tag=sawari-21",
+          "why": "Combined reamer and inserter in a tidy bag for the boot."
+        },
+        {
+          "name": "Stanley Repair Kit + Digital Tyre Pressure Gauge combo",
+          "url": "https://www.amazon.in/dp/B088MVHXP1?tag=sawari-21",
+          "why": "Plug the hole, then check the pressure after you reinflate."
+        }
+      ]
+    },
+    "obd-scanner": {
+      "kind": "product",
+      "name": "OBD-II car scanner",
+      "text": "Reads the fault code behind a check-engine light on your phone.",
+      "search": "https://www.amazon.in/s?k=OBD2+scanner+bluetooth+car&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Vgate iCar Pro Bluetooth 4.0",
+          "url": "https://www.amazon.in/dp/B0CCP8BDF9?tag=sawari-21",
+          "why": "Low battery drain; works with Car Scanner and Torque on Android."
+        },
+        {
+          "name": "Veepeak OBDCheck BLE+",
+          "url": "https://www.amazon.in/dp/B076XVQMVS?tag=sawari-21",
+          "why": "Reliable connection with both iPhone and Android apps."
+        },
+        {
+          "name": "OBDLink MX+",
+          "url": "https://www.amazon.in/dp/B07JFRFJG6?tag=sawari-21",
+          "why": "Enthusiast grade, with extra maker-specific diagnostics."
+        }
+      ]
+    },
+    "dash-cam": {
+      "kind": "product",
+      "name": "Dash camera",
+      "text": "A front dash camera records what happened, which helps with insurance claims.",
+      "search": "https://www.amazon.in/s?k=dash+camera+for+car+front&tag=sawari-21",
+      "picks": [
+        {
+          "name": "70mai Dash Cam 3 M200",
+          "url": "https://www.amazon.in/dp/B0CV86K3QQ?tag=sawari-21",
+          "why": "Sony STARVIS 2 sensor: clear 1080p video, good at night for the price."
+        },
+        {
+          "name": "Qubo Car Dashcam Pro 3K",
+          "url": "https://www.amazon.in/dp/B0G64T8HFX?tag=sawari-21",
+          "why": "Front and rear cameras with GPS, a screen and service in India."
+        },
+        {
+          "name": "70mai A510 3K Dual Channel",
+          "url": "https://www.amazon.in/dp/B0CVH2K929?tag=sawari-21",
+          "why": "3K front and rear, GPS logging, and collision and lane alerts."
+        }
+      ]
+    },
+    "sunglasses": {
+      "kind": "product",
+      "name": "Polarised sunglasses",
+      "text": "Cut glare on morning and evening drives.",
+      "search": "https://www.amazon.in/s?k=polarized+sunglasses+for+driving&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Fastrack Sporty Polarised Sunglasses",
+          "url": "https://www.amazon.in/dp/B0DTZ1JDTS?tag=sawari-21",
+          "why": "Polarised with full UV protection; the wrap shape blocks side glare."
+        },
+        {
+          "name": "Polaroid PLD 2065/S Polarised",
+          "url": "https://www.amazon.in/dp/B08H8X2RYX?tag=sawari-21",
+          "why": "Grey polarised lens that keeps traffic-light colours true."
+        },
+        {
+          "name": "Ray-Ban RB3025 Aviator Polarised",
+          "url": "https://www.amazon.in/dp/B01I7F1FEY?tag=sawari-21",
+          "why": "The classic aviator with a glass G-15 polarised lens."
+        }
+      ]
+    },
+    "wiper-blades": {
+      "kind": "product",
+      "name": "Wiper blades",
+      "text": "Fresh wiper blades before the monsoon make a big difference to visibility.",
+      "search": "https://www.amazon.in/s?k=car+wiper+blades&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Bosch Clear Advantage frameless blade",
+          "url": "https://www.amazon.in/dp/B06X6J4BDN?tag=sawari-21",
+          "why": "Frameless beam blade with a quick-clip adapter for most cars."
+        },
+        {
+          "name": "Michelin Stealth Ultra hybrid blade",
+          "url": "https://www.amazon.in/dp/B00DYSDHCI?tag=sawari-21",
+          "why": "Hinged hybrid design that stays pressed to curved windscreens."
+        },
+        {
+          "name": "Bosch AeroTwin Performance flat blade",
+          "url": "https://www.amazon.in/dp/B07BYRZQK2?tag=sawari-21",
+          "why": "Original-equipment grade, with a spoiler that grips at highway speed."
+        }
+      ]
+    },
+    "car-care": {
+      "kind": "product",
+      "name": "Car care kit",
+      "text": "Tyre gauge, microfibre cloths and basics for weekly checks.",
+      "search": "https://www.amazon.in/s?k=car+care+kit+tyre+pressure+gauge+microfiber&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Amazon Basics Microfiber Cleaning Cloths (pack of 4)",
+          "url": "https://www.amazon.in/dp/B0CWS1DXWQ?tag=sawari-21",
+          "why": "Scratch-free cloths for the dash, glass and drying."
+        },
+        {
+          "name": "Michelin 12290 Digital Tyre Pressure Gauge",
+          "url": "https://www.amazon.in/dp/B074MX2168?tag=sawari-21",
+          "why": "Reads PSI, bar or kPa, with a light for checks after dark."
+        },
+        {
+          "name": "3M Large Car Care Kit",
+          "url": "https://www.amazon.in/dp/B00SIM4IBY?tag=sawari-21",
+          "why": "Shampoo, wax, tyre and dashboard dressing in one box."
+        }
+      ]
+    },
+    "rider-helmet": {
+      "kind": "product",
+      "name": "ISI-marked full-face helmet",
+      "text": "Choose an ISI-marked helmet that fits snugly.",
+      "search": "https://www.amazon.in/s?k=ISI+full+face+helmet&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Steelbird SBH-17 Terminator (ISI)",
+          "url": "https://www.amazon.in/dp/B09NYF7HPH?tag=sawari-21",
+          "why": "ISI certified and well ventilated, with thousands of ratings."
+        },
+        {
+          "name": "SMK Stellar (ISI, DOT, ECE 22.06)",
+          "url": "https://www.amazon.in/dp/B0FHBWT6ZN?tag=sawari-21",
+          "why": "Triple certified, with an anti-fog visor option."
+        },
+        {
+          "name": "LS2 FF800 Storm (ISI, ECE 22.06)",
+          "url": "https://www.amazon.in/dp/B0CD4BXGN5?tag=sawari-21",
+          "why": "Touring full-face helmet with ECE 22.06 and BIS certification."
+        }
+      ]
+    },
+    "pillion-helmet": {
+      "kind": "product",
+      "name": "Helmet for your pillion",
+      "text": "An ISI-marked helmet for the person riding behind you.",
+      "search": "https://www.amazon.in/s?k=ISI+helmet+half+face&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Vega Atom open-face (ISI)",
+          "url": "https://www.amazon.in/dp/B07RFQRF46?tag=sawari-21",
+          "why": "Light and ISI certified, an easy everyday helmet for a passenger."
+        },
+        {
+          "name": "Studds Downtown open-face (ISI)",
+          "url": "https://www.amazon.in/dp/B00NQ2XT98?tag=sawari-21",
+          "why": "Two visors and a removable, washable liner."
+        },
+        {
+          "name": "Axor Retro Jet open-face (ISI, DOT)",
+          "url": "https://www.amazon.in/dp/B0CGS67KKV?tag=sawari-21",
+          "why": "Fibreglass composite shell with ISI and DOT certification."
+        }
+      ]
+    },
+    "child-seat": {
+      "kind": "product",
+      "name": "Child car seat",
+      "text": "A car seat suited to your child's age and weight.",
+      "search": "https://www.amazon.in/s?k=child+car+seat&tag=sawari-21",
+      "picks": [
+        {
+          "name": "LuvLap Galaxy Convertible Car Seat",
+          "url": "https://www.amazon.in/dp/B08T658RPP?tag=sawari-21",
+          "why": "Rear- or forward-facing from birth to 7 years, with side-impact guards."
+        },
+        {
+          "name": "R for Rabbit Jack N Jill Grand ISOFIX 360",
+          "url": "https://www.amazon.in/dp/B0C9DJ4LQ9?tag=sawari-21",
+          "why": "ISOFIX fitting and a seat that rotates for easy loading."
+        },
+        {
+          "name": "Joie i-Spin 360 (R129 i-Size)",
+          "url": "https://www.amazon.in/dp/B0CK4V6YPB?tag=sawari-21",
+          "why": "ISOFIX and i-Size (R129) certified, rotating 360 degrees."
+        }
+      ]
+    },
+    "phone-mount": {
+      "kind": "product",
+      "name": "Phone holder for navigation",
+      "text": "Keeps your phone where you can see the map without holding it.",
+      "search": "https://www.amazon.in/s?k=car+mobile+holder+dashboard&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Amazon Basics Universal Dashboard Holder",
+          "url": "https://www.amazon.in/dp/B0CKLCFXSP?tag=sawari-21",
+          "why": "One-touch clamp for the dashboard or windscreen."
+        },
+        {
+          "name": "Portronics Clamp M2",
+          "url": "https://www.amazon.in/dp/B0B6HM36Z8?tag=sawari-21",
+          "why": "Suction mount that rotates 360° on an extending arm."
+        },
+        {
+          "name": "Spigen MFT13 Magnetic Vent & Dashboard Mount",
+          "url": "https://www.amazon.in/dp/B0DK7MNWH8?tag=sawari-21",
+          "why": "Strong magnet, with both vent and dashboard mounts in the box."
+        }
+      ]
+    },
+    "car-charger": {
+      "kind": "product",
+      "name": "Fast car charger",
+      "text": "Keeps the phone charged on long drives while it shows the map.",
+      "search": "https://www.amazon.in/s?k=usb+c+car+charger+fast&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Ambrane C51 (33 W)",
+          "url": "cuelinks:https://ambraneindia.com/products/c51",
+          "why": "USB-C fast charging plus a second USB-A port."
+        },
+        {
+          "name": "Ambrane C85 (65 W)",
+          "url": "cuelinks:https://ambraneindia.com/products/c85",
+          "why": "65 W USB-C, enough for a tablet or small laptop."
+        },
+        {
+          "name": "Belkin BoostCharge 30 W USB-C with cable",
+          "url": "https://www.amazon.in/dp/B0C1MB7MSX?tag=sawari-21",
+          "why": "Certified USB-C PD charger with a cable included."
+        }
+      ]
+    },
+    "car-vacuum": {
+      "kind": "product",
+      "name": "Handheld car vacuum",
+      "text": "For dust, sand and crumbs between washes.",
+      "search": "https://www.amazon.in/s?k=car+vacuum+cleaner+handheld&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Eureka Forbes Car Vac 100W",
+          "url": "https://www.amazon.in/dp/B08L12N5H1?tag=sawari-21",
+          "why": "Runs from the 12 V socket, with a washable HEPA filter."
+        },
+        {
+          "name": "AGARO HVC1081 Cordless",
+          "url": "cuelinks:https://agarolifestyle.com/products/car-vacuum-cleaner-hvc1081",
+          "why": "Battery powered, about 30 minutes per charge."
+        },
+        {
+          "name": "AGARO HVC1991 Cordless Vacuum + Blower",
+          "url": "cuelinks:https://agarolifestyle.com/products/car-vacuum-cleaner-hvc1991-cordless-2-in-1-vacuum-blower-15-000pa-powerful-suction-100w-bldc-motor-3-speed-control-hepa-filter-for-car-home-office-sofa-keyboard",
+          "why": "Strong brushless motor, three speeds, and a blower mode."
+        }
+      ]
+    },
+    "rain-gear": {
+      "kind": "product",
+      "name": "Rain gear for riders",
+      "text": "Stay dry on the bike through the monsoon.",
+      "search": "https://www.amazon.in/s?k=motorcycle+rain+suit&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Quechua Raincoat Set, jacket and trousers (Decathlon)",
+          "url": "cuelinks:https://www.decathlon.in/p/9016648/rain-jacket-pant-set-men-yellow-black",
+          "why": "Light, waterproof two-piece set that packs small."
+        },
+        {
+          "name": "Royal Enfield Rain Suit",
+          "url": "https://www.amazon.in/dp/B0FHBB3VMP?tag=sawari-21",
+          "why": "Jacket and trousers made for riding, with reflective logos."
+        },
+        {
+          "name": "Rynox H2Go Pro 3 rain jacket",
+          "url": "https://www.amazon.in/dp/B0CG3N4LXD?tag=sawari-21",
+          "why": "Riding-specific, with heat-sealed seams; matching trousers sold separately."
+        }
+      ]
+    },
+    "riding-gloves": {
+      "kind": "product",
+      "name": "Riding gloves",
+      "text": "Protect your hands in a fall and keep a firm grip.",
+      "search": "https://www.amazon.in/s?k=motorcycle+riding+gloves&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Royal Enfield Street Ace",
+          "url": "https://www.amazon.in/dp/B0D9BTSHC3?tag=sawari-21",
+          "why": "Vented for summer, with knuckle guards."
+        },
+        {
+          "name": "Royal Enfield Arizona Leather",
+          "url": "https://www.amazon.in/dp/B0G4RRTH2G?tag=sawari-21",
+          "why": "CE certified leather with knuckle and finger guards."
+        },
+        {
+          "name": "Rynox Air GT",
+          "url": "https://www.amazon.in/dp/B0C4GW1F4V?tag=sawari-21",
+          "why": "Vented leather with palm sliders and impact foam."
+        }
+      ]
+    },
+    "first-aid": {
+      "kind": "product",
+      "name": "Car first-aid kit",
+      "text": "Worth keeping in the glovebox or boot.",
+      "search": "https://www.amazon.in/s?k=car+first+aid+kit&tag=sawari-21",
+      "picks": [
+        {
+          "name": "St Johns 33-piece Travel/Car Kit",
+          "url": "https://www.amazon.in/dp/B09VC4GNJ7?tag=sawari-21",
+          "why": "Compact kit sold for car use."
+        },
+        {
+          "name": "Tata 1mg First Aid Kit, Travel Pouch",
+          "url": "https://www.amazon.in/dp/B0DW8NCWXR?tag=sawari-21",
+          "why": "Antiseptic, scissors, gauze and bandages in a pouch."
+        },
+        {
+          "name": "St Johns Travel Kit Medium (62 pieces)",
+          "url": "https://www.amazon.in/dp/B0DGL2L6VZ?tag=sawari-21",
+          "why": "Bigger kit with dressings, wipes and a first-aid guide."
+        }
+      ]
+    },
+    "warning-triangle": {
+      "kind": "product",
+      "name": "Reflective warning triangle",
+      "text": "Warns traffic behind you when you stop on the road.",
+      "search": "https://www.amazon.in/s?k=car+reflective+warning+triangle&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Portible Foldable Warning Triangle",
+          "url": "https://www.amazon.in/dp/B0CXTBB814?tag=sawari-21",
+          "why": "Simple foldable reflective triangle."
+        },
+        {
+          "name": "AISIBO Reflective Triangle Kit (pack of 3)",
+          "url": "https://www.amazon.in/dp/B08XPYW13J?tag=sawari-21",
+          "why": "Three triangles to space out behind the car."
+        },
+        {
+          "name": "Xpose Safety Triangles (pack of 3)",
+          "url": "https://www.amazon.in/dp/B082XJV1NY?tag=sawari-21",
+          "why": "Red and orange reflectors with a storage case."
+        }
+      ]
+    },
+    "sunshade": {
+      "kind": "product",
+      "name": "Windscreen sunshade",
+      "text": "Keeps the cabin and steering wheel cooler when parked in the sun.",
+      "search": "https://www.amazon.in/s?k=car+windshield+sunshade&tag=sawari-21",
+      "picks": [
+        {
+          "name": "AutoStark Foldable Sunshade",
+          "url": "https://www.amazon.in/dp/B01N9K6D57?tag=sawari-21",
+          "why": "Silver reflective shade held up by the sun visors."
+        },
+        {
+          "name": "AISIBO Foldable Windshield Sunshade",
+          "url": "https://www.amazon.in/dp/B07TLCGG2J?tag=sawari-21",
+          "why": "Folds small, blocks UV, comes in sizes."
+        },
+        {
+          "name": "Autoshaders Windshield Heatshield",
+          "url": "https://www.amazon.in/dp/B093R6VD8J?tag=sawari-21",
+          "why": "Thicker heat-shield style."
+        }
+      ]
+    },
+    "game-controller": {
+      "kind": "product",
+      "name": "Game controller for Sawari",
+      "text": "Sawari works with a gamepad on a computer or phone: left stick to steer, triggers for throttle and brake, bumpers for indicators.",
+      "search": "https://www.amazon.in/s?k=bluetooth+game+controller+pc+android&tag=sawari-21",
+      "picks": [
+        {
+          "name": "Cosmic Byte Ares Tri-Mode",
+          "url": "https://www.amazon.in/dp/B0FMF1QPX4?tag=sawari-21",
+          "why": "Connects by 2.4 GHz, Bluetooth or USB."
+        },
+        {
+          "name": "Cosmic Byte Ares Pro",
+          "url": "https://www.amazon.in/dp/B0F8QW9RWY?tag=sawari-21",
+          "why": "Hall-effect sticks and triggers that resist drift."
+        },
+        {
+          "name": "Xbox Wireless Controller",
+          "url": "https://www.amazon.in/dp/B088GJR4B9?tag=sawari-21",
+          "why": "The official controller; Bluetooth works with PCs and Android."
+        }
+      ]
+    },
+    "mmt-hotels": {
+      "kind": "service",
+      "name": "Hotels on MakeMyTrip",
+      "text": "Book a stay at your destination or a halfway stop.",
+      "url": "https://clnk.in/EPlG"
+    },
+    "goibibo-hotels": {
+      "kind": "service",
+      "name": "Hotels on Goibibo",
+      "text": "Compare hotels for the night before or after a long drive.",
+      "url": "https://clnk.in/EPlu"
+    },
+    "cleartrip": {
+      "kind": "service",
+      "name": "Cleartrip",
+      "text": "Flights, trains and hotels in one place.",
+      "url": "https://clnk.in/EPlt"
+    },
+    "itc-hotels": {
+      "kind": "service",
+      "name": "ITC Hotels",
+      "text": "Luxury stays, including ITC Kohenur and ITC Kakatiya in Hyderabad.",
+      "url": "https://clnk.in/EPlF"
+    },
+    "gostops": {
+      "kind": "service",
+      "name": "goStops hostels",
+      "text": "Budget hostels in popular travel spots, good for road trips with friends.",
+      "url": "https://clnk.in/EPlD"
+    }
+  },
+  "categoryDefaults": {
+    "Learning to drive": [
+      "phone-mount"
+    ],
+    "Road skills": [
+      "dash-cam"
+    ],
+    "Hyderabad roads": [
+      "phone-mount"
+    ],
+    "Route guides": [
+      "dash-cam"
+    ],
+    "Behind the build": [
+      "game-controller"
+    ],
+    "Release notes": [
+      "game-controller"
+    ]
+  },
+  "cuelinksId": "340833"
 }

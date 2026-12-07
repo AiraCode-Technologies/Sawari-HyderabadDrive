@@ -91,15 +91,51 @@ def ad_loader(cfg):
 
 TIERS = ('Budget pick', 'Mid-range pick', 'Premium pick')
 
-def check_affiliates(cfg, slugs):
-    """The rule for product links: every product gets three picks, cheapest first
-    (budget, mid-range, premium), plus a general search link for more options.
-    Service links (insurance, rentals and the like) are a single url."""
-    for slug, links in cfg.get('affiliates', {}).items():
-        assert slug in slugs, f'monetization.json: no blog post called {slug}'
-        for x in links:
+def cue(cfg, url):
+    """A Cuelinks deep link (the same format its link kit makes) for a page on an approved store."""
+    from urllib.parse import quote
+    return f'https://linksredirect.com/?cid={cfg["cuelinksId"]}&source=linkkit&url={quote(url, safe="")}'
+
+def real_url(cfg, u):
+    return cue(cfg, u[len('cuelinks:'):]) if u.startswith('cuelinks:') else u
+
+def entries_for(cfg, p):
+    """The affiliate entries a post shows: its own list, or its category's defaults.
+    A list item is either a library id (a string) or an inline entry."""
+    lib = cfg.get('library', {})
+    items = cfg.get('affiliates', {}).get(p['slug']) or cfg.get('categoryDefaults', {}).get(p['category'], [])
+    out = []
+    for it in items:
+        x = dict(lib[it]) if isinstance(it, str) else dict(it)
+        if x.get('picks'):
+            x['picks'] = [{**q, 'url': real_url(cfg, q['url'])} for q in x['picks']]
+            x['search'] = real_url(cfg, x.get('search', ''))
+        elif x.get('url'):
+            x['url'] = real_url(cfg, x['url'])
+        if x.get('picks') or x.get('url', '').strip():
+            out.append(x)
+    return out
+
+def check_affiliates(cfg, posts_by_slug):
+    """The rules for affiliate links, checked on every build:
+    1. Every blog post shows at least one affiliate link.
+    2. Every product gets three picks, cheapest first (budget, mid-range, premium),
+       each with a one-line reason, plus a general search link for more options.
+    3. Service links (hotels, travel and the like) are a single url."""
+    lib = cfg.get('library', {})
+    for slug, items in cfg.get('affiliates', {}).items():
+        assert slug in posts_by_slug, f'monetization.json: no blog post called {slug}'
+        for it in items:
+            assert not isinstance(it, str) or it in lib, f'monetization.json: {slug} uses unknown library id {it}'
+    for cat, items in cfg.get('categoryDefaults', {}).items():
+        for it in items:
+            assert it in lib, f'monetization.json: default for {cat} uses unknown library id {it}'
+    for slug, p in posts_by_slug.items():
+        shown = entries_for(cfg, p)
+        assert shown, f'{slug}: every blog post needs at least one affiliate link (add one in content/monetization.json)'
+        for x in shown:
             where = f'monetization.json: {slug} / {x.get("name")}'
-            if 'picks' in x or 'amazon.' in x.get('url', '') or 'amazon.' in x.get('search', ''):
+            if x.get('picks') or x.get('kind') == 'product':
                 picks = x.get('picks', [])
                 assert len(picks) == 3, f'{where}: a product needs exactly 3 picks (budget, mid-range, premium)'
                 assert all(q.get('name') and q.get('url') and q.get('why') for q in picks), f'{where}: each pick needs name, url and why'
@@ -109,7 +145,7 @@ def aff_link(url, text):
     return f'<a href="{esc(url)}" target="_blank" rel="sponsored noopener">{text}</a>'
 
 def partner_box(cfg, p):
-    entries = cfg.get('affiliates', {}).get(p['slug'], [])
+    entries = entries_for(cfg, p)
     rows = []
     for x in entries:
         if x.get('picks'):
@@ -124,7 +160,7 @@ def partner_box(cfg, p):
                 </ol>
                 {aff_link(x["search"], 'See more options')}
               </li>""")
-        elif x.get('url', '').strip():
+        else:
             rows.append(f'              <li>{aff_link(x["url"], esc(x["name"], quote=False))}<span>{esc(x.get("text", ""), quote=False)}</span></li>')
     if not rows:
         return ''
