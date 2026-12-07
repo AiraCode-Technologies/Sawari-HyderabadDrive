@@ -522,11 +522,14 @@ export class Game {
   toast(text, kind = 'bad', ms) { this.hud.toast(text, kind, ms); }
 
   // ---------- overlays ----------
-  showOverlay(html, bind) {
+  // every overlay has a close (×) button in its top-right corner; `onClose` says what closing
+  // means for it (resume the drive, go back to driving, leave for the route menu)
+  showOverlay(html, bind, onClose = () => this.closeOverlay()) {
     this.closeOverlay();
     const o = document.createElement('div');
     o.className = 'overlay';
-    o.innerHTML = `<div class="dialog">${html}</div>`;
+    o.innerHTML = `<div class="dialog"><button type="button" class="dialog-x" aria-label="Close" title="Close">×</button>${html}</div>`;
+    o.querySelector('.dialog-x').addEventListener('click', onClose);
     this.root.appendChild(o);
     this.overlay = o;
     bind?.(o);
@@ -555,6 +558,7 @@ export class Game {
         if (a === 'restart') this.onExit('restart');
         if (a === 'exit') this.onExit('menu');
       }),
+      () => this.resume(),
     );
   }
 
@@ -597,6 +601,7 @@ export class Game {
        <p class="sub" style="margin-top:16px">Blue band: your lane on the route. White wheel tracks: where your steering is taking you; amber means you will leave the road, red means you will hit something.</p>
        <div class="actions"><button class="primary" data-a="close">Back to driving</button></div>`,
       (o) => o.querySelector('[data-a="close"]').addEventListener('click', () => this.toggleHelp()),
+      () => this.toggleHelp(),
     );
     this.helpOpen = true;
   }
@@ -757,6 +762,7 @@ export class Game {
           }
         });
       },
+      () => this.onExit('menu'), // closing the results leaves for the route menu
     );
   }
 

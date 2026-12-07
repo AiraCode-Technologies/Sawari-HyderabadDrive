@@ -144,7 +144,11 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 
 /* ---------- overlays (pause, debrief, help) ---------- */
 .overlay { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(8, 12, 16, 0.62); padding: 16px; }
-.dialog { background: var(--panel-solid); border: 1px solid var(--line); border-radius: 18px; padding: 24px; width: min(560px, 100%); max-height: 100%; overflow-y: auto; }
+.dialog { position: relative; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 18px; padding: 24px; width: min(560px, 100%); max-height: 100%; overflow-y: auto; }
+/* the close (×) button every popup has in its top-right corner */
+.dialog-x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; z-index: 1; }
+.dialog-x:hover { color: var(--text, #fff); background: rgba(255, 255, 255, 0.1); }
+.dialog > h2:first-of-type { padding-right: 44px; }
 .dialog h2 { margin: 0 0 6px; font-size: 24px; }
 .dialog .sub { color: var(--muted); margin: 0 0 18px; }
 .dialog .actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }

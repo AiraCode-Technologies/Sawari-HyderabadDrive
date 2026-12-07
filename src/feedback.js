@@ -30,6 +30,7 @@ export function openFeedback(context = {}) {
   const o = document.createElement('div');
   o.className = 'overlay feedback-overlay';
   o.innerHTML = `<form class="dialog feedback" novalidate>
+    <button type="button" class="dialog-x" aria-label="Close" title="Close" data-close>×</button>
     <h2>Send feedback</h2>
     <p class="sub">Found a bug, have an idea, or want a route added? It goes straight to the team at AiraCode Technologies.</p>
     <fieldset class="fb-kind"><legend>What is it about?</legend>
