@@ -97,6 +97,12 @@ export class Pedestrians {
       handR: mk(new THREE.SphereGeometry(0.042, 10, 8)),
       skirt: mk(new THREE.CylinderGeometry(0.16, 0.3, 1, 18, 1, true).translate(0, -0.5, 0)),
       extra: mk(new THREE.BoxGeometry(0.3, 0.32, 0.14)), // dupatta, school bag
+      eyeL: mk(new THREE.SphereGeometry(0.014, 8, 6)),
+      eyeR: mk(new THREE.SphereGeometry(0.014, 8, 6)),
+      nose: mk(new THREE.SphereGeometry(0.017, 8, 6).scale(1, 1.2, 1.4)),
+      bun: mk(new THREE.SphereGeometry(0.058, 12, 10)),
+      belt: mk(new THREE.CylinderGeometry(0.158, 0.158, 0.04, 16, 1, true).scale(1, 1, 0.68)),
+      pallu: mk(new THREE.BoxGeometry(0.12, 0.5, 0.02)),
     } : {
       torso: mk(new THREE.BoxGeometry(0.36, 0.55, 0.22)),
       head: mk(new THREE.SphereGeometry(0.11, 8, 6)),
@@ -528,6 +534,17 @@ export class Pedestrians {
       if (L.extra === 'dupatta') put(P.extra, at(0, 1.38, -0.05, 0, 1.2, 0.35, 1.1), L.extraCol);
       else if (L.extra === 'bag') put(P.extra, at(0, 1.22, 0.17), L.extraCol);
       else hide(P.extra);
+      // face: eyes and a nose on the front of the head (the front is -z)
+      put(P.eyeL, at(-0.036, 1.645, -0.094), '#1a1410');
+      put(P.eyeR, at(0.036, 1.645, -0.094), '#1a1410');
+      if (L.outfit === 'burqa') hide(P.nose); else put(P.nose, at(0, 1.612, -0.104), L.skin);
+      if (L.outfit === 'saree' || L.outfit === 'salwar') put(P.bun, at(0, 1.62, 0.105), L.hair); else hide(P.bun);
+      if (L.outfit === 'shirt' || L.outfit === 'school') put(P.belt, at(0, 1.0, 0), '#2a1f18'); else hide(P.belt);
+      if (L.outfit === 'saree') {
+        // the pallu: from the left shoulder across the chest to the right hip
+        T.compose(v.set(0.015, 1.27, -0.1), q.setFromEuler(e.set(0.08, 0, 0.6)), new THREE.Vector3(1, 1, 1));
+        put(P.pallu, T, L.skirtCol === L.top ? '#' + new THREE.Color(L.skirtCol).multiplyScalar(0.82).getHexString() : L.skirtCol);
+      } else hide(P.pallu);
       n++;
     }
     for (const mesh of Object.values(P)) {

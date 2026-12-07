@@ -9113,11 +9113,13 @@ Each is made the same way as the standard engine, from the firing of its cylinde
 
 For ₹99, traffic, parked vehicles and people on the pavement get more detail:
 
-- **Cars** get mirrors, door lines and handles, chrome window trim, grilles, fog lamps, wipers and alloy wheels.
+- **Cars** get mirrors, door lines and handles, chrome window trim, grilles, fog lamps, wipers and alloy wheels with brake discs and calipers behind the spokes, projector headlamps with daytime running lights, LED tail lamps, a third brake light, number plates, a crease along the sides and a sunroof on the bigger cars.
 
-- **Two-wheelers, autos, buses and lorries** get mirrors, forks and shocks, number plates, bumpers, mud flaps and better-shaped riders.
+- **Two-wheelers** get forks and shocks, mirrors, a proper silencer, grab rails, footpegs and better-shaped riders.
 
-- **People** have necks, hands and feet, and their knees and elbows bend as they walk.
+- **Autos** often carry one or two passengers on the back seat, and **buses** get wipers, roof hatches, a route board by the door and an engine grille. Lorries get bumpers, plates and mud flaps.
+
+- **People** have faces, necks, hands and feet; women in sarees and salwars wear their hair in a bun, sarees have a pallu across the shoulder, and knees and elbows bend as people walk.
 
 It uses a little more of your device, so you can switch back to Standard on the start page at any time.
 
