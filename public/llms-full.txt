@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (107 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (108 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -9037,6 +9037,33 @@ OpenStreetMap is mapped by volunteers, and coverage varies from street to street
 
 ---
 
+# Sawari 1.15.0: a privacy policy, and how Sawari will stay free
+
+URL: https://sawari.airacode.online/blog/sawari-1-15-0-release-notes.html
+Category: Release notes · Published 2026-12-07 · Updated 2026-12-07
+
+Version 1.15.0 is about keeping Sawari free. Everything you can drive today stays free, and the game itself will never show ads.
+
+## Free to drive, ad-free while you drive
+
+All five routes, all four vehicles, every time of day, traffic from None to Dense, spoken directions and the debrief after each drive stay free, with no sign-up. Nothing pops up while you are driving, counting down or paused.
+
+## Ads and affiliate links on the blog
+
+To pay for hosting and new routes, articles on the blog can now show a small number of ads, and some articles can link to products and services that match what you are reading, such as a tyre inflator in how to change a flat tyre (https://sawari.airacode.online/blog/how-to-change-a-flat-tyre.html). Every ad is labelled **Advertisement**, and affiliate links sit in a box that says so: if you buy through one, the seller may pay us a small commission, at no extra cost to you.
+
+Ads load only after the article has finished loading, and their space is reserved, so articles stay quick and the text does not jump while you read.
+
+## A privacy policy
+
+The new privacy policy (https://sawari.airacode.online/privacy.html), linked at the bottom of every page, explains what stays on your device (your settings and scores), what we receive (feedback you choose to send, and anonymous usage statistics), and how ads and affiliate links work, including how to turn off personalised ads.
+
+## Try it
+
+Nothing changes behind the wheel: start a drive (https://sawari.airacode.online/play.html) and it is the same free Sawari.
+
+---
+
 # Sawari 1.14.0: drive an SUV, a pickup or a motorbike, and a fuller city
 
 URL: https://sawari.airacode.online/blog/sawari-1-14-0-release-notes.html
@@ -9103,8 +9130,6 @@ Added in 1.14.5: ten new articles on the blog: driving a manual car (https://saw
 Added in 1.14.6: ten more: dashboard warning lights (https://sawari.airacode.online/blog/car-dashboard-warning-lights.html), giving way to ambulances (https://sawari.airacode.online/blog/giving-way-to-ambulances-emergency-vehicles.html), road rage (https://sawari.airacode.online/blog/road-rage-how-to-stay-calm.html), teaching someone to drive (https://sawari.airacode.online/blog/teaching-someone-to-drive.html), tips for senior drivers (https://sawari.airacode.online/blog/driving-tips-for-senior-drivers.html), stray animals on the road (https://sawari.airacode.online/blog/stray-animals-on-the-road.html), FASTag (https://sawari.airacode.online/blog/fastag-guide-hyderabad.html), narrow lanes and blind corners (https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html), driving into the sun (https://sawari.airacode.online/blog/driving-into-sun-glare.html) and being stopped by the traffic police (https://sawari.airacode.online/blog/stopped-by-traffic-police-what-to-do.html).
 
 Fixed in 1.14.7: the AiraCode Technologies link on every page now goes straight to www.airacode.online (https://www.airacode.online).
-
-Added in 1.14.8: a privacy policy (https://sawari.airacode.online/privacy.html), and room on blog articles for clearly labelled ads and affiliate links that help keep Sawari free. The driving game itself stays ad-free.
 
 ## Try it
 
