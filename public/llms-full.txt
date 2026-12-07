@@ -4,7 +4,7 @@
 
 Key facts:
 - Name: Sawari (Urdu for "a ride"); tagline "Drive Hyderabad". Website: https://sawari.airacode.online/
-- Made by: AiraCode Technologies (https://airacode.online)
+- Made by: AiraCode Technologies (https://www.airacode.online)
 - Price: free; no download, no sign-up; plays at https://sawari.airacode.online/play.html
 - Devices: phones and tablets (held sideways, on-screen steering wheel and GO/BRAKE pedals), laptops and desktops (keyboard or gamepad)
 - Routes (5, 18.8 km in all): Tank Bund Road (1.7 km, easy), Necklace Road (5.0 km, easy), Charminar and Pathergatti (2.1 km, hard), Cyber Towers to Jubilee Hills (7.4 km, medium), Banjara Hills Road No. 1 (2.6 km, medium)
@@ -8767,13 +8767,13 @@ Sawari is a free 3D driving simulator that runs in a web browser and puts you on
 | Traffic | Left-hand traffic and a right-hand-drive car, with cars, autos, buses, lorries, scooters and motorbikes, from none to dense |
 | Feedback | A score out of 100, every fault with advice, and a personal best per route |
 | Website languages | English, Hindi, Urdu and Telugu |
-| Made by | AiraCode Technologies (https://airacode.online) |
+| Made by | AiraCode Technologies (https://www.airacode.online) |
 | Map data | OpenStreetMap contributors (ODbL) and open elevation data |
 | Link | sawari.airacode.online/play.html (https://sawari.airacode.online/play.html) |
 
 ## Who makes Sawari?
 
-Sawari is made by AiraCode Technologies (https://airacode.online). New versions come out often, and the release notes (https://sawari.airacode.online/blog/#release-notes) list what changed in each one.
+Sawari is made by AiraCode Technologies (https://www.airacode.online). New versions come out often, and the release notes (https://sawari.airacode.online/blog/#release-notes) list what changed in each one.
 
 ## What does the name mean?
 
@@ -9102,6 +9102,8 @@ Added in 1.14.5: ten new articles on the blog: driving a manual car (https://saw
 
 Added in 1.14.6: ten more: dashboard warning lights (https://sawari.airacode.online/blog/car-dashboard-warning-lights.html), giving way to ambulances (https://sawari.airacode.online/blog/giving-way-to-ambulances-emergency-vehicles.html), road rage (https://sawari.airacode.online/blog/road-rage-how-to-stay-calm.html), teaching someone to drive (https://sawari.airacode.online/blog/teaching-someone-to-drive.html), tips for senior drivers (https://sawari.airacode.online/blog/driving-tips-for-senior-drivers.html), stray animals on the road (https://sawari.airacode.online/blog/stray-animals-on-the-road.html), FASTag (https://sawari.airacode.online/blog/fastag-guide-hyderabad.html), narrow lanes and blind corners (https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html), driving into the sun (https://sawari.airacode.online/blog/driving-into-sun-glare.html) and being stopped by the traffic police (https://sawari.airacode.online/blog/stopped-by-traffic-police-what-to-do.html).
 
+Fixed in 1.14.7: the AiraCode Technologies link on every page now goes straight to www.airacode.online (https://www.airacode.online).
+
 ## Try it
 
 Drive Necklace Road (https://sawari.airacode.online/play.html?route=necklace-road), or read the Necklace Road driving guide (https://sawari.airacode.online/blog/necklace-road-driving-guide.html) first.
@@ -9222,7 +9224,7 @@ Added in 1.10.1:
 
 ## Made by AiraCode Technologies
 
-Sawari is made by AiraCode Technologies (https://airacode.online), and the website now says so at the bottom of every page and in every article's byline.
+Sawari is made by AiraCode Technologies (https://www.airacode.online), and the website now says so at the bottom of every page and in every article's byline.
 
 ## Easier to find
 

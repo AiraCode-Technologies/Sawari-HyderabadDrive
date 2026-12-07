@@ -15,7 +15,7 @@ from datetime import date
 SITE_URL = os.environ.get('SITE_URL', 'https://sawari.airacode.online').rstrip('/')
 # who makes Sawari: AiraCode Technologies (named in structured data, the footer and llms.txt)
 MAKER = {
-    '@type': 'Organization', '@id': 'https://airacode.online/#org', 'name': 'AiraCode Technologies', 'alternateName': 'AIRACODE',
+    '@type': 'Organization', '@id': 'https://www.airacode.online/#organization', 'name': 'AiraCode Technologies', 'alternateName': 'AIRACODE',
     'url': 'https://www.airacode.online/', 'logo': 'https://www.airacode.online/logo-icon.png',
     # its official profiles (from airacode.online): the same organisation elsewhere on the web
     'sameAs': ['https://www.instagram.com/airacode_technologies/', 'https://github.com/AiraCode-Technologies'],

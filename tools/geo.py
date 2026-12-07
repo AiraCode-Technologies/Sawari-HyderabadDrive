@@ -68,7 +68,7 @@ def _intro(routes, total_km, posts):
 
 Key facts:
 - Name: Sawari (Urdu for "a ride"); tagline "Drive Hyderabad". Website: {seo.SITE_URL}/
-- Made by: AiraCode Technologies (https://airacode.online)
+- Made by: AiraCode Technologies (https://www.airacode.online)
 - Price: free; no download, no sign-up; plays at {seo.SITE_URL}/play.html
 - Devices: phones and tablets (held sideways, on-screen steering wheel and GO/BRAKE pedals), laptops and desktops (keyboard or gamepad)
 - Routes ({len(routes)}, {total_km:.1f} km in all): {names}

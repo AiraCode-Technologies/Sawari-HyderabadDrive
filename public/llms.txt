@@ -4,7 +4,7 @@
 
 Key facts:
 - Name: Sawari (Urdu for "a ride"); tagline "Drive Hyderabad". Website: https://sawari.airacode.online/
-- Made by: AiraCode Technologies (https://airacode.online)
+- Made by: AiraCode Technologies (https://www.airacode.online)
 - Price: free; no download, no sign-up; plays at https://sawari.airacode.online/play.html
 - Devices: phones and tablets (held sideways, on-screen steering wheel and GO/BRAKE pedals), laptops and desktops (keyboard or gamepad)
 - Routes (5, 18.8 km in all): Tank Bund Road (1.7 km, easy), Necklace Road (5.0 km, easy), Charminar and Pathergatti (2.1 km, hard), Cyber Towers to Jubilee Hills (7.4 km, medium), Banjara Hills Road No. 1 (2.6 km, medium)

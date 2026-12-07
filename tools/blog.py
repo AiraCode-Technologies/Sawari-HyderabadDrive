@@ -245,7 +245,7 @@ def post_page(p, by_slug, posts, head, header, footer, cta):
             <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="{BLOG}">Blog</a><span aria-hidden="true">/</span><a href="{BLOG}#{cat_slug}">{esc(p['category'])}</a></nav>
             <h1>{esc(p['title'], quote=False)}</h1>
             <p>{esc(p['description'], quote=False)}</p>
-            <div class="post-meta"><span>By the Sawari team at <a href="https://airacode.online" target="_blank" rel="noopener">AiraCode Technologies</a></span><span aria-hidden="true">·</span><time datetime="{p['date']}">{nice_date(p['date'])}</time><span aria-hidden="true">·</span><span>{p['minutes']} min read</span></div>
+            <div class="post-meta"><span>By the Sawari team at <a href="https://www.airacode.online" target="_blank" rel="noopener">AiraCode Technologies</a></span><span aria-hidden="true">·</span><time datetime="{p['date']}">{nice_date(p['date'])}</time><span aria-hidden="true">·</span><span>{p['minutes']} min read</span></div>
           </div>
         </header>
         <div class="wrap post-layout">

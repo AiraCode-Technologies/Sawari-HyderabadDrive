@@ -8,7 +8,7 @@ writes public/i18n/{hi,ur,te}.json.
 
 OSM_A = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">'
 TT_A = '<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">'
-AC_A = '<a href="https://airacode.online" target="_blank" rel="noopener">'
+AC_A = '<a href="https://www.airacode.online" target="_blank" rel="noopener">'
 
 T = {
     'Sawari · Practise driving on real Hyderabad roads': ('Sawari · हैदराबाद की असली सड़कों पर ड्राइविंग का अभ्यास', 'Sawari · حیدرآباد کی اصل سڑکوں پر ڈرائیونگ کی مشق', 'Sawari · హైదరాబాద్ అసలు రోడ్లపై డ్రైవింగ్ సాధన'),
