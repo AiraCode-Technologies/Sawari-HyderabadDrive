@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (108 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (109 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -9073,6 +9073,39 @@ The new privacy policy (https://sawari.airacode.online/privacy.html), linked at 
 ## Try it
 
 Nothing changes behind the wheel: start a drive (https://sawari.airacode.online/play.html) and it is the same free Sawari.
+
+---
+
+# Sawari 1.16.0: your own horn and number plate, and Sawari Plus
+
+URL: https://sawari.airacode.online/blog/sawari-1-16-0-release-notes.html
+Category: Release notes · Published 2026-12-07 · Updated 2026-12-07
+
+Version 1.16.0 adds optional premium packs. Every route, vehicle and setting you could use before is still free, with no sign-up.
+
+## Personalise pack
+
+For ₹49, make your vehicle yours:
+
+- **Five extra horns**: a soft city beep, a deep twin-tone, a high compact horn, a vintage trumpet and an electric-car chime. Tap any horn on the start page to hear it first.
+
+- **Your own number plate**, shown on your vehicle while you drive.
+
+All the horns sound like horns you could fit to a real vehicle. There are no musical or multi-tone horns, because those aren't allowed on Indian roads.
+
+## Sawari Plus
+
+Sawari Plus unlocks every premium pack, including the ones we add later: ₹199 for 90 days, or ₹499 for life. The 90-day pass doesn't renew by itself.
+
+## Sign in only if you want to
+
+To buy a pack, sign in with Google on the start page. Your packs then work on any device where you sign in with the same account. If you never sign in, nothing changes. Payments go through Razorpay, and we never see your card or UPI details.
+
+Read the terms (https://sawari.airacode.online/terms.html), the refund policy (https://sawari.airacode.online/refunds.html) (7-day refunds) and the privacy policy (https://sawari.airacode.online/privacy.html), or contact us (https://sawari.airacode.online/contact.html).
+
+## Try it
+
+Open Sawari (https://sawari.airacode.online/play.html) and scroll to **Premium** on the start page.
 
 ---
 
