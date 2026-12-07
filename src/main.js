@@ -19,7 +19,7 @@ const VEHICLE_CARDS = [
   ['bike', 'Motorbike', 'Light and quick, leans into bends'],
 ];
 const vehiclePic = (v, color) => `/img/vehicles/${v}-${String(color).replace('#', '')}.webp`;
-const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car', horn: 'twin', plate: '', engine: 'petrol4' };
+const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car', horn: 'twin', plate: '', engine: 'petrol4', graphics: 'detailed' };
 
 function loadSettings() {
   try {
@@ -209,6 +209,13 @@ function menu() {
         el.querySelectorAll('[data-engine]').forEach((b) => b.classList.toggle('on', b === engBtn));
       } else premiumNote(el, 'That engine comes with the Engine sounds pack. You just heard it.');
     }
+    const gfxBtn = e.target.closest('[data-graphics]');
+    if (gfxBtn) {
+      if (owns(cachedFeatures(), 'graphics') || gfxBtn.dataset.graphics === 'standard') {
+        settings.graphics = gfxBtn.dataset.graphics;
+        el.querySelectorAll('[data-graphics]').forEach((b) => b.classList.toggle('on', b === gfxBtn));
+      } else premiumNote(el, 'Detailed traffic and people come with the Graphics pack.');
+    }
     const hornBtn = e.target.closest('[data-horn]');
     if (hornBtn) {
       previewHorn(hornBtn.dataset.horn);
@@ -249,6 +256,7 @@ function premiumSection() {
         <div class="options personalise">
           <div class="option"><label>Horn${lock('horns')}</label><div class="seg horns">${Object.entries(HORNS).map(([k, h]) => `<button type="button" data-horn="${k}" class="${settings.horn === k ? 'on' : ''}">${h.label}</button>`).join('')}</div><small>Tap a horn to hear it.</small></div>
           <div class="option"><label>Engine sound${lock('engines', 'Engine sounds pack')}</label><div class="seg engines">${Object.entries(ENGINES).map(([k, e]) => `<button type="button" data-engine="${k}" class="${settings.engine === k ? 'on' : ''}">${e.label}</button>`).join('')}</div><small>Tap one to hear a rev.</small></div>
+          <div class="option"><label>Traffic and people${lock('graphics', 'Graphics pack')}</label><div class="seg graphics"><button type="button" data-graphics="standard" class="${!owns(f, 'graphics') || settings.graphics === 'standard' ? 'on' : ''}">Standard</button><button type="button" data-graphics="detailed" class="${owns(f, 'graphics') && settings.graphics !== 'standard' ? 'on' : ''}">Detailed</button></div><small>Detailed vehicles have mirrors, alloys and door lines; people walk with bending knees and elbows. Uses a little more of your device.</small></div>
           <div class="option"><label for="plate-text">Your number plate${lock('plate')}</label><input id="plate-text" data-plate maxlength="12" placeholder="TS 09 AB 1234" value="${esc(settings.plate || '')}" ${owns(f, 'plate') ? '' : 'disabled'} /><div class="plate-preview" aria-hidden="true"><span class="ind">IND</span><b data-plate-preview>${esc(settings.plate || 'TS 09 AB 1234')}</b></div><small>Capitals, digits and spaces. Shows on your vehicle in the game.</small></div>
         </div>
       </div>`;
@@ -282,6 +290,8 @@ async function wirePremium(el) {
       : `<button type="button" class="google" data-signin>Sign in with Google</button> <span>to buy, or to restore what you bought on another device.</span>`;
     if (plate) plate.disabled = !owns(features, 'plate');
     el.querySelectorAll('.personalise [data-lock]').forEach((l) => (l.hidden = owns(features, l.dataset.lock)));
+    const hdOn = owns(features, 'graphics') && settings.graphics !== 'standard';
+    el.querySelectorAll('[data-graphics]').forEach((b) => b.classList.toggle('on', (b.dataset.graphics === 'detailed') === hdOn));
     try {
       const items = await catalog();
       packs.innerHTML = items.map((it) => {

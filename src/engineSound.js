@@ -29,6 +29,11 @@ class SawariEngine extends AudioWorkletProcessor {
     this.decayK = o.decayK || 1;          // longer, slower pulses for big or diesel engines
     this.noiseAdd = o.noiseAdd || 0;      // diesel clatter
     this.whine = o.whine || 0;            // electric motor: a tone instead of pulses
+    this.echoMs = o.echoMs || 4.2;        // exhaust pipe length: the delay of its reflection
+    this.echoGain = o.echoGain ?? 0.38;   // and how strong it comes back
+    this.knock = o.knock || 0;            // diesel: a hard metallic clack at each injection
+    this.turbo = o.turbo || 0;            // turbo whistle, spooling up with boost
+    this.spool = 0; this.tph = 0; this.bov = 0; this.lastLoad = 0;
     this.wph = 0;
     this.phase = 0;
     this.next = 1;
@@ -37,7 +42,7 @@ class SawariEngine extends AudioWorkletProcessor {
     this.load = 0;
     this.seed = 12345;
     this.P = []; // active pulses: [age in samples, amplitude, decay, noise weight]
-    for (let i = 0; i < 24; i++) this.P.push([1e9, 0, 1, 0]);
+    for (let i = 0; i < 24; i++) this.P.push([1e9, 0, 1, 0, 0]);
     this.k = 0;
   }
   rnd() {
@@ -54,7 +59,7 @@ class SawariEngine extends AudioWorkletProcessor {
     const decay = Math.min(0.0036, Math.max(0.0007, 0.3 / f)) * sr * this.decayK; // samples
     const noise = 0.22 + 0.55 * L + this.noiseAdd;
     const slot = this.P[this.k];
-    slot[0] = 0; slot[1] = a; slot[2] = decay; slot[3] = noise;
+    slot[0] = 0; slot[1] = a; slot[2] = decay; slot[3] = noise; slot[4] = this.knock * (0.6 + 0.4 * L) * (0.8 + 0.4 * this.rnd());
     this.k = (this.k + 1) % this.P.length;
     this.cyl = (this.cyl + 1) % this.imb.length;
   }
@@ -62,7 +67,7 @@ class SawariEngine extends AudioWorkletProcessor {
     const out = outputs[0][0];
     const sr = sampleRate;
     const rpmT = params.rpm[0], loadT = params.load[0];
-    const rise = 0.00025 * sr, echo = Math.round(0.0042 * sr);
+    const rise = 0.00025 * sr, echo = Math.round(this.echoMs * 0.001 * sr), clack = 0.00018 * sr;
     for (let i = 0; i < out.length; i++) {
       this.rpm += (rpmT - this.rpm) * 0.0012;
       this.load += (loadT - this.load) * 0.0025;
@@ -94,8 +99,21 @@ class SawariEngine extends AudioWorkletProcessor {
         }
         // the reflection from the end of the exhaust pipe: later, weaker, inverted
         const te = t - echo;
-        if (te > 0) s -= 0.38 * p[1] * (Math.exp(-te / (p[2] * 1.4)) - Math.exp(-te / rise));
+        if (te > 0) s -= this.echoGain * p[1] * (Math.exp(-te / (p[2] * 1.4)) - Math.exp(-te / rise));
+        // diesel injection clatter: a very short, bright burst right at the start
+        if (p[4] && t < clack * 8) s += p[4] * Math.exp(-t / clack) * (this.rnd() * 2 - 1);
         p[0] = t + 1;
+      }
+      if (this.turbo) {
+        // the turbo spools up slowly with throttle and revs, whistles, and dumps with a
+        // hiss (the blow-off valve) when the throttle snaps shut
+        const r = Math.min(1, Math.max(0, (this.rpm - 1500) / 4500));
+        this.spool += ((this.load * r) - this.spool) * (this.load > this.spool ? 0.00012 : 0.0006);
+        if (this.lastLoad - this.load > 0.002 && this.spool > 0.3) this.bov = Math.max(this.bov, this.spool);
+        this.lastLoad = this.load;
+        this.tph += (1600 + this.spool * 5200) / sr;
+        s += this.turbo * this.spool * this.spool * 0.05 * Math.sin(this.tph * 2 * Math.PI);
+        if (this.bov > 0.001) { s += this.turbo * this.bov * 0.09 * (this.rnd() * 2 - 1); this.bov *= 0.99985; }
       }
       out[i] = s * 0.5;
     }
@@ -110,10 +128,15 @@ registerProcessor('sawari-engine', SawariEngine);
 // cylinder count, firing pattern, pulse length, clatter, and the exhaust's note.
 export const ENGINES = {
   petrol4: { label: 'Standard petrol', opts: {}, pipe: 95, pipeGain: 5, muffler: 420, open: 1, gain: 1 },
-  diesel: { label: 'Diesel', opts: { decayK: 1.5, noiseAdd: 0.45, imb: [1.0, 0.8, 1.12, 0.88] }, pipe: 75, pipeGain: 6, muffler: 330, open: 0.7, gain: 1.05 },
-  v8: { label: 'V8 muscle', opts: { cyls: 8, imb: [1.15, 0.85, 1.05, 0.9, 1.2, 0.8, 1.0, 0.95], gaps: [0.78, 1.22, 1.0, 1.0, 0.86, 1.14, 1.08, 0.92], decayK: 1.3 }, pipe: 65, pipeGain: 8, muffler: 380, open: 1.2, gain: 1.25 },
-  sport: { label: 'Sporty turbo', opts: { decayK: 0.8, noiseAdd: 0.1 }, pipe: 150, pipeGain: 6, muffler: 600, open: 1.5, gain: 1.05 },
-  thumper: { label: 'Single-cylinder thumper', opts: { cyls: 1, imb: [1.4], decayK: 1.8 }, pipe: 85, pipeGain: 7, muffler: 360, open: 1, gain: 1.15 },
+  // slow-revving, long pulses, a hard clack at every injection and a low turbo
+  diesel: { label: 'Diesel', rpmK: 0.72, opts: { decayK: 1.7, noiseAdd: 0.3, knock: 0.55, echoMs: 6.5, echoGain: 0.3, turbo: 0.5, imb: [1.0, 0.8, 1.12, 0.88] }, pipe: 70, pipeGain: 4, body: [190, 7, 1.6], muffler: 300, open: 0.65, gain: 0.85, drive: 2.4 },
+  // eight cylinders on a cross-plane crank: uneven pairs of firings give the lumpy burble;
+  // a big, low-revving engine with a long pipe and a deep chest
+  v8: { label: 'V8 muscle', rpmK: 0.78, opts: { cyls: 8, imb: [1.35, 0.7, 1.2, 0.75, 1.3, 0.7, 1.15, 0.8], gaps: [0.55, 1.45, 0.7, 1.3, 0.6, 1.4, 0.75, 1.25], decayK: 1.6, echoMs: 7.5, echoGain: 0.45 }, pipe: 55, pipeGain: 10, body: [110, 6, 1], muffler: 300, open: 1.1, gain: 0.5, drive: 3 },
+  // high-revving, short pulses, a short free-flowing pipe with rasp, and a turbo whistle
+  // with a blow-off hiss when you lift
+  sport: { label: 'Sporty turbo', rpmK: 1.25, opts: { decayK: 0.6, noiseAdd: 0.15, echoMs: 2.4, echoGain: 0.5, turbo: 1, imb: [1.0, 0.95, 1.04, 0.97] }, pipe: 160, pipeGain: 5, body: [1300, 6, 1.4], muffler: 700, open: 1.8, gain: 1.05, drive: 2 },
+  thumper: { label: 'Single-cylinder thumper', rpmK: 0.9, opts: { cyls: 1, imb: [1.4], decayK: 1.8, echoMs: 5.5 }, pipe: 85, pipeGain: 7, muffler: 360, open: 1, gain: 1.15 },
   electric: { label: 'Electric hum', opts: { whine: 1 }, pipe: 300, pipeGain: 0, muffler: 2400, open: 1, gain: 1.4 },
 };
 
@@ -140,16 +163,20 @@ export async function createPulseEngine(ctx, dest, type = 'petrol4') {
   const pipe = ctx.createBiquadFilter();
   pipe.type = 'peaking'; pipe.frequency.value = V.pipe; pipe.Q.value = 1.2; pipe.gain.value = V.pipeGain;
   // a little grit when worked hard
+  // the engine's body: a boxy diesel block, a V8's chest, a sports exhaust's rasp
+  const body = ctx.createBiquadFilter();
+  body.type = 'peaking';
+  [body.frequency.value, body.gain.value, body.Q.value] = V.body || [400, 0, 1];
   const grit = ctx.createWaveShaper();
-  const n = 1024, c = new Float32Array(n);
-  for (let i = 0; i < n; i++) { const x = (i / (n - 1)) * 2 - 1; c[i] = Math.tanh(1.6 * x) / Math.tanh(1.6); }
+  const n = 1024, c = new Float32Array(n), d = V.drive || 1.6;
+  for (let i = 0; i < n; i++) { const x = (i / (n - 1)) * 2 - 1; c[i] = Math.tanh(d * x) / Math.tanh(d); }
   grit.curve = c; grit.oversample = '2x';
   // the muffler: closed and soft at idle, opening up with throttle and revs
   const muffler = ctx.createBiquadFilter();
   muffler.type = 'lowpass'; muffler.frequency.value = 400; muffler.Q.value = 0.8;
   const level = ctx.createGain();
   level.gain.value = 0;
-  node.connect(hp).connect(pipe).connect(grit).connect(muffler).connect(level).connect(dest);
+  node.connect(hp).connect(pipe).connect(body).connect(grit).connect(muffler).connect(level).connect(dest);
   const P = node.parameters;
   return {
     node,
@@ -158,7 +185,7 @@ export async function createPulseEngine(ctx, dest, type = 'petrol4') {
       level.disconnect();
     },
     set({ rpm, load, r, overrun, shifting, inside, t }) {
-      P.get('rpm').setTargetAtTime(rpm, t, 0.02);
+      P.get('rpm').setTargetAtTime(rpm * (V.rpmK || 1), t, 0.02);
       P.get('load').setTargetAtTime(load, t, 0.03);
       pipe.frequency.setTargetAtTime(V.pipe + r * 110, t, 0.1);
       muffler.frequency.setTargetAtTime((overrun ? V.muffler * 0.8 : V.muffler) + (load * 1400 + r * 1600) * V.open, t, 0.06);

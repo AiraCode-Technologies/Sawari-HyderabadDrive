@@ -106,10 +106,15 @@ export class Game {
 
     this.camera = new THREE.PerspectiveCamera(60, 1, 0.3, 4500);
 
+    // premium packs the player owns (Sawari Plus owns them all)
+    const owns = (f) => (settings.features || []).some((x) => x === f || x === 'plus');
+    // graphics pack: detailed traffic, parked vehicles and people, unless switched off
+    const hd = owns('graphics') && settings.graphics !== 'standard';
+
     // world
     this.terrain = new Terrain(world.terrain);
     this.index = new RoadIndex(world, this.terrain);
-    const built = buildWorld(world, this.quality, this.terrain, this.index);
+    const built = buildWorld(world, this.quality, this.terrain, this.index, { hd });
     scene.add(built.group);
     this.worldGroup = built.group;
     // the world never moves: skip per-frame matrix updates for its static meshes
@@ -129,7 +134,6 @@ export class Game {
     this.spec = specOf(settings.vehicle);
     this.car = createVehicleModel(this.spec.id, settings.color);
     // Personalise pack (or Sawari Plus): the player's own number plate
-    const owns = (f) => (settings.features || []).some((x) => x === f || x === 'plus');
     const plate = owns('plate') ? cleanPlate(settings.plate) : '';
     if (plate) {
       this.car.root.traverse((o) => {
@@ -153,9 +157,9 @@ export class Game {
     const heading = Math.atan2(d0[1][0] - d0[0][0], d0[1][1] - d0[0][1]);
     this.phys.place(st.x, st.y, st.h, heading);
 
-    this.traffic = new Traffic(world, scene, settings.traffic, world.signals, this.index);
+    this.traffic = new Traffic(world, scene, settings.traffic, world.signals, this.index, { hd });
     Object.assign(this.traffic.me, { length: this.spec.length, width: this.spec.width * (this.spec.collideScale ?? 1) }); // the player's size, as traffic sees it
-    this.people = new Pedestrians(world, scene, settings.traffic, this.terrain, this.index);
+    this.people = new Pedestrians(world, scene, settings.traffic, this.terrain, this.index, { hd });
     this.rules = new Rules(this.nav, world.signals);
     this.input = new Input(r.domElement);
     // phones and tablets drive with on-screen controls

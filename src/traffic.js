@@ -4,7 +4,7 @@ import { signalAhead, signalState } from './signals.js';
 import { buildCatalogue, TRAFFIC_MIX } from './vehicles.js';
 import { zebraFor } from './world/footpaths.js';
 
-let CATALOGUE = null; // built once, shared by every drive
+const CATALOGUES = [null, null]; // [standard, detailed (graphics pack)]
 
 const RANK = { motorway: 7, trunk: 6, primary: 5, secondary: 4, tertiary: 3, unclassified: 2, residential: 2, living_street: 1, service: 1 };
 export const TRAFFIC_LEVELS = { off: 0, low: 21, medium: 42, high: 72, dense: 120 };
@@ -89,7 +89,7 @@ function local(v, x, y) {
 }
 
 export class Traffic {
-  constructor(world, scene, density, signals, index) {
+  constructor(world, scene, density, signals, index, opts = {}) {
     this.index = index;
     this.world = world;
     this.scene = scene;
@@ -103,8 +103,10 @@ export class Traffic {
     this.pruneAt = 0;
     this.me = { id: 0, player: true, length: 4.3, width: 1.8, rank: 9, mode: 'drive', path: [], yawOff: 0 };
     this.material = new THREE.MeshLambertMaterial({ vertexColors: true });
-    CATALOGUE ||= buildCatalogue();
-    this.protos = CATALOGUE;
+    // the graphics pack (premium) builds every vehicle in detail
+    const hd = !!opts.hd;
+    CATALOGUES[hd ? 1 : 0] ||= buildCatalogue({ hd });
+    this.protos = CATALOGUES[hd ? 1 : 0];
     this.mix = TRAFFIC_MIX;
 
     // directed graph over road points
