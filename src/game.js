@@ -22,7 +22,7 @@ import { Pedestrians } from './pedestrians.js';
 import { Rules } from './rules.js';
 import { signalState } from './signals.js';
 import { Hud } from './hud.js';
-import { Audio, HORNS } from './audio.js';
+import { Audio, HORNS, ENGINES } from './audio.js';
 import { fmtTime, clamp, angleDiff, cullTiles } from './util.js';
 import { Lighting, TIMES } from './lighting.js';
 
@@ -135,8 +135,13 @@ export class Game {
       this.car.root.traverse((o) => {
         const m = o.material;
         if (m?.map?.userData?.plate) {
+          const bike = m.map.userData.bike;
           m.map.dispose();
-          m.map = plateTexture(plate);
+          m.map = plateTexture(plate, { bike });
+          // the plate lamp: a little light of its own so the plate reads in shade and at night
+          m.emissive?.set('#ffffff');
+          m.emissiveMap = m.map;
+          m.emissiveIntensity = 0.35;
           m.needsUpdate = true;
         }
       });
@@ -167,6 +172,7 @@ export class Game {
     root.addEventListener('pointerdown', this.unlockAudio);
     this.audio.voiceOn = settings.voice !== 'off';
     this.audio.hornType = owns('horns') && HORNS[settings.horn] ? settings.horn : 'twin';
+    this.audio.engineType = owns('engines') && ENGINES[settings.engine] ? settings.engine : 'petrol4';
 
     this.lighting = new Lighting(this, settings.time);
     this.hazard = false;

@@ -1,7 +1,8 @@
 // Synthesised engine, brakes, tyres, indicator ticks and spoken directions. Everything is
 // generated in the browser; there are no audio files. The engine is a train of
 // combustion pulses (engineSound.js); browsers without AudioWorklet get a tone engine.
-import { createPulseEngine } from './engineSound.js';
+import { createPulseEngine, ENGINES } from './engineSound.js';
+export { ENGINES };
 
 // Horn voices. "twin" is the standard horn everyone has; the others come with the
 // Personalise pack. Each is a few oscillators through a filter; road-legal sounding, no
@@ -71,6 +72,7 @@ export class Audio {
     this.voiceOn = true;
     this.ctx = null;
     this.hornType = 'twin';
+    this.engineType = 'petrol4';
   }
 
   start() {
@@ -88,7 +90,7 @@ export class Audio {
     // ---- engine: combustion pulses through the exhaust; the tone engine if the browser
     // cannot run them
     this.pulse = null;
-    createPulseEngine(ctx, this.master)
+    createPulseEngine(ctx, this.master, this.engineType)
       .then((e) => {
         if (this.ctx !== ctx) return; // stopped meanwhile
         if (e) this.pulse = e;
