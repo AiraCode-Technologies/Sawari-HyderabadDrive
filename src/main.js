@@ -3,7 +3,8 @@ import { readChallenge, fmt } from './share.js';
 import { track } from './analytics.js';
 import { openFeedback } from './feedback.js';
 import { watchForUpdates } from './updates.js';
-import { premiumEnabled, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, catalog, buy, owns } from './premium.js';
+import { premiumEnabled, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, shop, buy, owns } from './premium.js';
+import { sendEvent, siteSettings, showAnnouncement } from './live.js';
 import { HORNS, previewHorn, ENGINES } from './audio.js';
 import { previewEngine } from './engineSound.js';
 import { cleanPlate } from './game.js';
@@ -57,6 +58,9 @@ settings.touch = TOUCH;
 if (TOUCH && firstVisit) Object.assign(settings, { quality: 'low', traffic: 'medium' });
 // a link from the website can pick the route: play.html?route=charminar
 const params = new URLSearchParams(location.search);
+const touched = new Set(); // start-page options the player picked on this visit
+let shown = false; // the shop was seen on this visit (counted once)
+sendEvent('page_view');
 const wanted = params.get('route');
 if (wanted) settings.route = wanted;
 // play.html?vehicle=bike starts on that vehicle (car, suv, pickup, bike)
@@ -196,6 +200,7 @@ function menu() {
     if (opt) {
       const name = opt.parentElement.dataset.set;
       settings[name] = opt.dataset.v;
+      touched.add(name);
       opt.parentElement.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === opt));
       // the vehicle pictures follow the chosen colour
       if (name === 'color') el.querySelectorAll('.vehicle-card').forEach((b) => (b.querySelector('img').src = vehiclePic(b.dataset.v, settings.color)));
@@ -235,6 +240,20 @@ function menu() {
   });
   if (premiumEnabled) wirePremium(el);
   app.appendChild(el);
+  showAnnouncement(el.querySelector('.menu-inner'));
+  // a first-time player starts with the defaults set in the admin panel (a phone keeps its
+  // lighter traffic), unless they have already changed that option
+  if (firstVisit) siteSettings().then((s) => {
+    const d = s?.gameDefaults;
+    if (!d || !el.isConnected) return;
+    for (const k of ['traffic', 'time', 'guides']) {
+      if (!d[k] || touched.has(k) || params.has(k) || (TOUCH && k === 'traffic')) continue;
+      const b = el.querySelector(`.seg[data-set="${k}"] button[data-v="${d[k]}"]`);
+      if (!b) continue;
+      settings[k] = d[k];
+      b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    }
+  });
 }
 
 // ---------------------------------------------------------------- premium (start page)
@@ -293,15 +312,17 @@ async function wirePremium(el) {
     const hdOn = owns(features, 'graphics') && settings.graphics !== 'standard';
     el.querySelectorAll('[data-graphics]').forEach((b) => b.classList.toggle('on', (b.dataset.graphics === 'detailed') === hdOn));
     try {
-      const items = await catalog();
-      packs.innerHTML = items.map((it) => {
+      const { items, shop: state } = await shop();
+      if (!shown) { shown = true; sendEvent('shop_view'); }
+      const price = (it) => (it.was ? `<s>${rupees(it.was)}</s> ${rupees(it.amount)}` : rupees(it.amount));
+      packs.innerHTML = (state.open ? '' : `<p class="shop-closed">${esc(state.closedMessage)}</p>`) + items.map((it) => {
         const mine = cachedOwned().filter((o) => o.sku === it.sku);
         const have = mine.length > 0;
         const ends = mine.every((o) => o.expires) && mine.length ? mine.map((o) => o.expires).sort().pop() : null;
-        return `<div class="pack"><b>${esc(it.name)}</b><span>${esc(it.description)}</span><small class="lasts">${lasts(it.days)}</small>
+        return `<div class="pack">${it.sale ? `<i class="sale-tag">${esc(it.sale)}</i>` : ''}<b>${esc(it.name)}</b><span>${esc(it.description)}</span><small class="lasts">${lasts(it.days)}</small>
           ${have ? `<em class="owned">Owned${ends ? ` until ${until(ends)}` : ''}</em>`
             : features.includes('plus') && !it.sku.startsWith('plus') ? '<em class="owned">Included in your Sawari Plus</em>'
-            : `<button type="button" class="primary small" data-buy="${esc(it.sku)}">Buy ${rupees(it.amount)}</button>`}</div>`;
+            : state.open ? `<button type="button" class="primary small" data-buy="${esc(it.sku)}">Buy ${price(it)}</button>` : `<em class="owned">${price(it)}</em>`}</div>`;
       }).join('');
     } catch {
       packs.innerHTML = '<p>The shop is unavailable right now. Everything free still works.</p>';
@@ -316,6 +337,7 @@ async function wirePremium(el) {
     }
     const b = e.target.closest('[data-buy]');
     if (b) {
+      sendEvent('buy_click', { sku: b.dataset.buy });
       b.disabled = true;
       premiumNote(el, 'Opening the payment window…');
       try {

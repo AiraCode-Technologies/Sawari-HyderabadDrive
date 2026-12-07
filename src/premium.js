@@ -94,6 +94,8 @@ export async function refreshFeatures() {
 }
 
 export const catalog = () => api('/api/catalog').then((b) => b.items || []);
+/** The shop with its state: { items, shop: { open, closedMessage } }. */
+export const shop = () => api('/api/catalog').then((b) => ({ items: b.items || [], shop: b.shop || { open: true } }));
 
 function loadCheckout() {
   if (window.Razorpay) return Promise.resolve();

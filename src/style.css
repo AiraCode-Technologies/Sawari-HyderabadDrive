@@ -393,3 +393,15 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 .premium .plate-preview span.ind { display: flex; align-items: flex-end; justify-content: center; align-self: stretch; width: 12%; height: auto; margin: 0; border-radius: 0; opacity: 1; background: #1d4fa0; color: #fff; font: 700 9px/1 sans-serif; padding: 0 0 4px; }
 .premium .plate-preview b { flex: 1; display: flex; align-items: center; justify-content: center; color: #0d0d0d; font: 700 clamp(16px, 2.4vw, 30px)/1 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; }
 .premium .pack .lasts { color: var(--muted); font-size: 12px; }
+
+/* live content from the admin panel (src/live.js): announcement, sale, shop closed */
+.menu .announce { display: flex; align-items: center; gap: 12px; padding: 10px 40px 10px 14px; margin-bottom: 14px; position: relative; border-radius: 12px; font-size: 14px; font-weight: 600; background: rgba(242, 169, 59, 0.14); border: 1px solid rgba(242, 169, 59, 0.35); }
+.menu .announce.good { background: rgba(95, 208, 138, 0.12); border-color: rgba(95, 208, 138, 0.35); }
+.menu .announce.warn { background: rgba(246, 211, 116, 0.14); border-color: rgba(246, 211, 116, 0.4); }
+.menu .announce p { margin: 0; }
+.menu .announce a { color: var(--accent); }
+.menu .announce button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--muted); font-size: 20px; cursor: pointer; padding: 4px 8px; }
+.premium .pack { position: relative; }
+.premium .pack .sale-tag { align-self: flex-start; font-style: normal; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
+.premium .pack s { opacity: 0.65; font-weight: 500; }
+.premium .shop-closed { grid-column: 1 / -1; margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(246, 211, 116, 0.12); border: 1px solid rgba(246, 211, 116, 0.35); font-size: 14px; }

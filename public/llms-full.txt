@@ -9076,7 +9076,7 @@ Nothing changes behind the wheel: start a drive (https://sawari.airacode.online/
 
 ---
 
-# Sawari 1.16.0: your own horn and number plate, and Sawari Plus
+# Sawari 1.16.0: your own horn, plate and engine, detailed traffic, and Sawari Plus
 
 URL: https://sawari.airacode.online/blog/sawari-1-16-0-release-notes.html
 Category: Release notes · Published 2026-12-07 · Updated 2026-12-07
@@ -9095,7 +9095,31 @@ All the horns sound like horns you could fit to a real vehicle. There are no mus
 
 ## Engine sounds pack
 
-For ₹49, choose how your vehicle sounds: a **diesel**, a **V8 muscle car**, a **sporty turbo**, a **single-cylinder thumper** or an **electric hum**. Each is made the same way as the standard engine, from the firing of its cylinders, so it responds to the throttle and revs like the real thing. Tap any engine on the start page to hear a rev first.
+For ₹49, choose how your vehicle sounds:
+
+- **Diesel**: revs lower, with the hard clatter of each injection and a low turbo.
+
+- **V8 muscle**: eight cylinders firing in uneven pairs, for the deep, lumpy burble.
+
+- **Sporty turbo**: revs higher, with a raspy exhaust, a turbo that whistles as it spools up and a hiss when you lift off.
+
+- **Single-cylinder thumper**: the slow thump of a big single.
+
+- **Electric hum**: a motor whine that rises with speed.
+
+Each is made the same way as the standard engine, from the firing of its cylinders, so it responds to the throttle and revs like the real thing. Tap any engine on the start page to hear a rev first.
+
+## Graphics pack
+
+For ₹99, traffic, parked vehicles and people on the pavement get more detail:
+
+- **Cars** get mirrors, door lines and handles, chrome window trim, grilles, fog lamps, wipers and alloy wheels.
+
+- **Two-wheelers, autos, buses and lorries** get mirrors, forks and shocks, number plates, bumpers, mud flaps and better-shaped riders.
+
+- **People** have necks, hands and feet, and their knees and elbows bend as they walk.
+
+It uses a little more of your device, so you can switch back to Standard on the start page at any time.
 
 ## Sawari Plus
 
