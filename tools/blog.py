@@ -89,15 +89,49 @@ def ad_loader(cfg):
       }}
     </script>"""
 
+TIERS = ('Budget pick', 'Mid-range pick', 'Premium pick')
+
+def check_affiliates(cfg, slugs):
+    """The rule for product links: every product gets three picks, cheapest first
+    (budget, mid-range, premium), plus a general search link for more options.
+    Service links (insurance, rentals and the like) are a single url."""
+    for slug, links in cfg.get('affiliates', {}).items():
+        assert slug in slugs, f'monetization.json: no blog post called {slug}'
+        for x in links:
+            where = f'monetization.json: {slug} / {x.get("name")}'
+            if 'picks' in x or 'amazon.' in x.get('url', '') or 'amazon.' in x.get('search', ''):
+                picks = x.get('picks', [])
+                assert len(picks) == 3, f'{where}: a product needs exactly 3 picks (budget, mid-range, premium)'
+                assert all(q.get('name') and q.get('url') and q.get('why') for q in picks), f'{where}: each pick needs name, url and why'
+                assert x.get('search'), f'{where}: add a general search link ("search") for more options'
+
+def aff_link(url, text):
+    return f'<a href="{esc(url)}" target="_blank" rel="sponsored noopener">{text}</a>'
+
 def partner_box(cfg, p):
-    links = [x for x in cfg.get('affiliates', {}).get(p['slug'], []) if x.get('url', '').strip()]
-    if not links:
+    entries = cfg.get('affiliates', {}).get(p['slug'], [])
+    rows = []
+    for x in entries:
+        if x.get('picks'):
+            picks = '\n'.join(
+                f'                  <li><span class="tier">{TIERS[i]}</span>{aff_link(q["url"], esc(q["name"], quote=False))}<span class="why">{esc(q["why"], quote=False)}</span></li>'
+                for i, q in enumerate(x['picks']))
+            rows.append(f"""              <li class="pick-group">
+                <span class="pick-title">{esc(x["name"], quote=False)}</span>
+                <span>{esc(x.get("text", ""), quote=False)} Listed from lowest to highest price.</span>
+                <ol class="picks">
+{picks}
+                </ol>
+                {aff_link(x["search"], 'See more options')}
+              </li>""")
+        elif x.get('url', '').strip():
+            rows.append(f'              <li>{aff_link(x["url"], esc(x["name"], quote=False))}<span>{esc(x.get("text", ""), quote=False)}</span></li>')
+    if not rows:
         return ''
-    items = '\n'.join(
-        f'              <li><a href="{esc(x["url"])}" target="_blank" rel="sponsored noopener">{esc(x["name"], quote=False)}</a><span>{esc(x.get("text", ""), quote=False)}</span></li>'
-        for x in links)
+    urls = ' '.join(x.get('url', '') + x.get('search', '') + ' '.join(q['url'] for q in x.get('picks', [])) for x in entries)
     # Amazon Associates requires this disclosure wherever its links appear
-    amazon = ' As an Amazon Associate we earn from qualifying purchases.' if any('amazon.' in x['url'] for x in links) else ''
+    amazon = ' As an Amazon Associate we earn from qualifying purchases.' if 'amazon.' in urls or 'amzn.' in urls else ''
+    items = '\n'.join(rows)
     return f"""
             <aside class="partner-box" aria-label="Useful products and services">
               <strong>Useful for this</strong>

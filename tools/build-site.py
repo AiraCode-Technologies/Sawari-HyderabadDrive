@@ -19,6 +19,7 @@ total_km = sum(r['length'] for r in routes) / 1000
 import blog  # noqa: E402
 posts, posts_by_slug = blog.load(ROOT, {r['id'] for r in routes})
 MONEY = blog.money(ROOT)  # blog ads and affiliate links: content/monetization.json
+blog.check_affiliates(MONEY, set(posts_by_slug))
 ADS_CLIENT = MONEY.get('adsense', {}).get('client', '').strip()
 # AdSense site verification reads this tag on any page
 ADS_META = f'    <meta name="google-adsense-account" content="{ADS_CLIENT}" />' + chr(10) if ADS_CLIENT else ''
