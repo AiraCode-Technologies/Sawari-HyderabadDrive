@@ -3,11 +3,74 @@
 // combustion pulses (engineSound.js); browsers without AudioWorklet get a tone engine.
 import { createPulseEngine } from './engineSound.js';
 
+// Horn voices. "twin" is the standard horn everyone has; the others come with the
+// Personalise pack. Each is a few oscillators through a filter; road-legal sounding, no
+// multi-tone or musical horns (those are not allowed on Indian roads).
+export const HORNS = {
+  twin: { label: 'Standard twin-tone', freqs: [415, 498], wave: 'square', filter: 900, gain: 0.16 },
+  soft: { label: 'Soft city beep', freqs: [620], wave: 'sine', filter: 1400, gain: 0.2 },
+  deep: { label: 'Deep twin-tone', freqs: [300, 360], wave: 'sawtooth', filter: 700, gain: 0.13 },
+  high: { label: 'High compact', freqs: [740], wave: 'square', filter: 1600, gain: 0.12 },
+  vintage: { label: 'Vintage trumpet', freqs: [330, 335], wave: 'sawtooth', filter: 1100, gain: 0.12, wobble: 6 },
+  electric: { label: 'Electric car chime', freqs: [523, 659], wave: 'triangle', filter: 2200, gain: 0.18 },
+};
+
+// Starts a horn voice into `dest`; returns a stop(at) function.
+export function hornVoice(ctx, dest, type = 'twin') {
+  const h = HORNS[type] || HORNS.twin, t = ctx.currentTime;
+  const g = ctx.createGain();
+  g.gain.value = 0;
+  const f = ctx.createBiquadFilter();
+  f.type = 'bandpass';
+  f.frequency.value = h.filter;
+  f.Q.value = 0.8;
+  const oscs = h.freqs.map((hz) => {
+    const o = ctx.createOscillator();
+    o.type = h.wave;
+    o.frequency.value = hz;
+    o.connect(f);
+    o.start();
+    return o;
+  });
+  let lfo = null;
+  if (h.wobble) {
+    lfo = ctx.createOscillator();
+    const depth = ctx.createGain();
+    lfo.frequency.value = h.wobble;
+    depth.gain.value = 8;
+    lfo.connect(depth);
+    oscs.forEach((o) => depth.connect(o.frequency));
+    lfo.start();
+  }
+  f.connect(g).connect(dest);
+  g.gain.setTargetAtTime(h.gain, t, 0.01);
+  return (at = ctx.currentTime) => {
+    g.gain.setTargetAtTime(0, at, 0.02);
+    for (const o of oscs) o.stop(at + 0.15);
+    lfo?.stop(at + 0.15);
+  };
+}
+
+// Plays a horn for a moment on the start page, so players can hear it before choosing.
+let previewCtx = null;
+export function previewHorn(type) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  previewCtx = previewCtx || new AC();
+  previewCtx.resume?.();
+  const out = previewCtx.createGain();
+  out.gain.value = 0.5;
+  out.connect(previewCtx.destination);
+  const stop = hornVoice(previewCtx, out, type);
+  stop(previewCtx.currentTime + 0.7);
+}
+
 export class Audio {
   constructor() {
     this.muted = false;
     this.voiceOn = true;
     this.ctx = null;
+    this.hornType = 'twin';
   }
 
   start() {
@@ -237,33 +300,13 @@ export class Audio {
     src.start(t, Math.random()); src.stop(t + 0.32);
   }
 
-  // The car's twin-tone horn while the key is held.
+  // The vehicle's horn while the key is held (the chosen voice, see HORNS).
   horn(on) {
     if (!this.ctx) return;
-    const ctx = this.ctx, t = ctx.currentTime;
-    if (on && !this.hornNodes) {
-      const g = ctx.createGain();
-      g.gain.value = 0;
-      const f = ctx.createBiquadFilter();
-      f.type = 'bandpass';
-      f.frequency.value = 900;
-      f.Q.value = 0.8;
-      const oscs = [415, 498].map((hz) => {
-        const o = ctx.createOscillator();
-        o.type = 'square';
-        o.frequency.value = hz;
-        o.connect(f);
-        o.start();
-        return o;
-      });
-      f.connect(g).connect(this.master);
-      g.gain.setTargetAtTime(0.16, t, 0.01);
-      this.hornNodes = { g, oscs };
-    } else if (!on && this.hornNodes) {
-      const { g, oscs } = this.hornNodes;
-      g.gain.setTargetAtTime(0, t, 0.02);
-      for (const o of oscs) o.stop(t + 0.15);
-      this.hornNodes = null;
+    if (on && !this.hornStop) this.hornStop = hornVoice(this.ctx, this.master, this.hornType);
+    else if (!on && this.hornStop) {
+      this.hornStop();
+      this.hornStop = null;
     }
   }
 

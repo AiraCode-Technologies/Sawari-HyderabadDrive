@@ -3,6 +3,9 @@ import { readChallenge, fmt } from './share.js';
 import { track } from './analytics.js';
 import { openFeedback } from './feedback.js';
 import { watchForUpdates } from './updates.js';
+import { premiumEnabled, currentUser, signIn, signOut, cachedFeatures, refreshFeatures, catalog, buy, owns } from './premium.js';
+import { HORNS, previewHorn } from './audio.js';
+import { cleanPlate } from './game.js';
 
 const app = document.getElementById('app');
 const COLORS = ['#c8202a', '#f1f1ee', '#1f4f9a', '#a9aeb4', '#202326', '#d9822b'];
@@ -15,7 +18,7 @@ const VEHICLE_CARDS = [
   ['bike', 'Motorbike', 'Light and quick, leans into bends'],
 ];
 const vehiclePic = (v, color) => `/img/vehicles/${v}-${String(color).replace('#', '')}.webp`;
-const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car' };
+const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car', horn: 'twin', plate: '' };
 
 function loadSettings() {
   try {
@@ -32,7 +35,7 @@ function loadSettings() {
 }
 function saveSettings(s) {
   try {
-    const { challenge, touch, ...keep } = s; // this visit only
+    const { challenge, touch, features, ...keep } = s; // this visit only (features come from the account)
     localStorage.setItem('hyd-drive-settings', JSON.stringify(keep));
   } catch {
     /* storage unavailable: settings last for this visit only */
@@ -178,6 +181,7 @@ function menu() {
         <button class="primary" data-start>Start driving</button>
         <div class="keys"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> drive · <kbd>Q</kbd> <kbd>E</kbd> indicators · <kbd>C</kbd> camera · <kbd>Tab</kbd> all controls</div>
       </div>`}
+      ${premiumEnabled ? premiumSection() : ''}
       <p class="feedback-line">Found a bug, have an idea or want a new route? <button type="button" class="text-link" data-feedback>Send feedback</button></p>
       <p class="credit">Road, building and lake data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the ODbL. For practice only: this simulator does not replace driving lessons, and routes are not official test routes.</p>
     </div>`;
@@ -196,7 +200,16 @@ function menu() {
       if (name === 'color') el.querySelectorAll('.vehicle-card').forEach((b) => (b.querySelector('img').src = vehiclePic(b.dataset.v, settings.color)));
     }
     if (e.target.closest('[data-feedback]')) openFeedback({ route: settings.route, where: 'start page' });
+    const hornBtn = e.target.closest('[data-horn]');
+    if (hornBtn) {
+      previewHorn(hornBtn.dataset.horn);
+      if (owns(cachedFeatures(), 'horns') || hornBtn.dataset.horn === 'twin') {
+        settings.horn = hornBtn.dataset.horn;
+        el.querySelectorAll('[data-horn]').forEach((b) => b.classList.toggle('on', b === hornBtn));
+      } else premiumNote(el, 'That horn comes with the Personalise pack. You just heard it.');
+    }
     if (e.target.closest('[data-start]')) {
+      settings.features = cachedFeatures();
       if (TOUCH) landscapeFullscreen();
       saveSettings(settings);
       el.remove();
@@ -204,7 +217,91 @@ function menu() {
     }
     saveSettings(settings);
   });
+  if (premiumEnabled) wirePremium(el);
   app.appendChild(el);
+}
+
+// ---------------------------------------------------------------- premium (start page)
+const rupees = (paise) => `₹${Math.round(paise / 100)}`;
+
+function premiumSection() {
+  const f = cachedFeatures();
+  const lock = (feature) => (owns(f, feature) ? '' : ' <span class="lock" aria-label="Premium">Personalise pack</span>');
+  return `
+      <div class="section-title">Premium</div>
+      <div class="premium">
+        <p class="premium-intro">Everything above stays free. Premium adds extras, and helps pay for new routes.</p>
+        <div class="account" data-account>Checking your account…</div>
+        <div class="packs" data-packs></div>
+        <p class="premium-note" data-premium-note role="status"></p>
+        <div class="options personalise">
+          <div class="option"><label>Horn${lock('horns')}</label><div class="seg horns">${Object.entries(HORNS).map(([k, h]) => `<button type="button" data-horn="${k}" class="${settings.horn === k ? 'on' : ''}">${h.label}</button>`).join('')}</div><small>Tap a horn to hear it.</small></div>
+          <div class="option"><label for="plate-text">Your number plate${lock('plate')}</label><input id="plate-text" data-plate maxlength="12" placeholder="TS 09 AB 1234" value="${esc(settings.plate || '')}" ${owns(f, 'plate') ? '' : 'disabled'} /><small>Capitals, digits and spaces. Shows on your vehicle in the game.</small></div>
+        </div>
+      </div>`;
+}
+
+function premiumNote(el, text) {
+  const n = el.querySelector('[data-premium-note]');
+  if (n) n.textContent = text;
+}
+
+async function wirePremium(el) {
+  const account = el.querySelector('[data-account]');
+  const packs = el.querySelector('[data-packs]');
+  const plate = el.querySelector('[data-plate]');
+  plate?.addEventListener('input', () => {
+    settings.plate = cleanPlate(plate.value);
+    saveSettings(settings);
+  });
+
+  const render = async () => {
+    const user = await currentUser().catch(() => null);
+    let features = cachedFeatures();
+    try {
+      features = await refreshFeatures();
+    } catch {
+      /* offline: keep what we knew */
+    }
+    account.innerHTML = user
+      ? `Signed in as <b>${esc(user.email)}</b> <button type="button" class="text-link" data-signout>Sign out</button>`
+      : `<button type="button" class="google" data-signin>Sign in with Google</button> <span>to buy, or to restore what you bought on another device.</span>`;
+    if (plate) plate.disabled = !owns(features, 'plate');
+    el.querySelectorAll('.personalise .lock').forEach((l) => (l.hidden = owns(features, 'horns')));
+    try {
+      const items = await catalog();
+      packs.innerHTML = items.map((it) => {
+        const have = (it.sku === 'personalise' && owns(features, 'horns')) || (it.sku.startsWith('plus') && features.includes('plus'));
+        return `<div class="pack"><b>${esc(it.name)}</b><span>${esc(it.description)}</span>
+          ${have ? '<em class="owned">Owned</em>' : `<button type="button" class="primary small" data-buy="${esc(it.sku)}">Buy ${rupees(it.amount)}</button>`}</div>`;
+      }).join('');
+    } catch {
+      packs.innerHTML = '<p>The shop is unavailable right now. Everything free still works.</p>';
+    }
+  };
+
+  el.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-signin]')) signIn();
+    if (e.target.closest('[data-signout]')) {
+      await signOut();
+      render();
+    }
+    const b = e.target.closest('[data-buy]');
+    if (b) {
+      b.disabled = true;
+      premiumNote(el, 'Opening the payment window…');
+      try {
+        const f = await buy(b.dataset.buy);
+        premiumNote(el, f ? 'Thank you! Your pack is unlocked.' : '');
+        render();
+      } catch (err) {
+        premiumNote(el, err.message);
+      } finally {
+        b.disabled = false;
+      }
+    }
+  });
+  render();
 }
 
 // Phones: the whole screen, held sideways (Android allows both from a tap; iPhones

@@ -3,6 +3,10 @@ import { buildWorld, paintSignalHead } from './world/build.js';
 import { RoadIndex } from './world/roadIndex.js';
 import { Terrain } from './world/terrain.js';
 import { createVehicleModel } from './car/vehicleModels.js';
+import { plateTexture } from './car/carModel.js';
+
+// A custom number plate: capitals, digits and spaces, at most 12 characters.
+export const cleanPlate = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9 ]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
 import { specOf } from './car/specs.js';
 import { CarPhysics } from './car/physics.js';
 import { Input } from './input.js';
@@ -18,7 +22,7 @@ import { Pedestrians } from './pedestrians.js';
 import { Rules } from './rules.js';
 import { signalState } from './signals.js';
 import { Hud } from './hud.js';
-import { Audio } from './audio.js';
+import { Audio, HORNS } from './audio.js';
 import { fmtTime, clamp, angleDiff, cullTiles } from './util.js';
 import { Lighting, TIMES } from './lighting.js';
 
@@ -124,6 +128,19 @@ export class Game {
     // the vehicle: car, SUV, pickup or motorbike (specs.js), its model and its physics
     this.spec = specOf(settings.vehicle);
     this.car = createVehicleModel(this.spec.id, settings.color);
+    // Personalise pack (or Sawari Plus): the player's own number plate
+    const owns = (f) => (settings.features || []).some((x) => x === f || x === 'plus');
+    const plate = owns('plate') ? cleanPlate(settings.plate) : '';
+    if (plate) {
+      this.car.root.traverse((o) => {
+        const m = o.material;
+        if (m?.map?.userData?.plate) {
+          m.map.dispose();
+          m.map = plateTexture(plate);
+          m.needsUpdate = true;
+        }
+      });
+    }
     scene.add(this.car.root);
     this.phys = new CarPhysics(this.index, this.spec);
     const st = world.route.start;
@@ -149,6 +166,7 @@ export class Game {
     };
     root.addEventListener('pointerdown', this.unlockAudio);
     this.audio.voiceOn = settings.voice !== 'off';
+    this.audio.hornType = owns('horns') && HORNS[settings.horn] ? settings.horn : 'twin';
 
     this.lighting = new Lighting(this, settings.time);
     this.hazard = false;

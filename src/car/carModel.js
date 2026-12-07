@@ -67,7 +67,7 @@ export function canvasTexture(w, h, draw) {
 
 // Telangana registration plate.
 export function plateTexture(text) {
-  return canvasTexture(256, 64, (g, w, h) => {
+  const t = canvasTexture(256, 64, (g, w, h) => {
     g.fillStyle = '#f7f7f2';
     g.fillRect(0, 0, w, h);
     g.strokeStyle = '#1b1b1b';
@@ -80,9 +80,14 @@ export function plateTexture(text) {
     g.textAlign = 'center';
     g.fillText('IND', 17, h - 12);
     g.fillStyle = '#111';
-    g.font = 'bold 36px "Arial Narrow", Arial, sans-serif';
-    g.fillText(text, 142, 45);
+    // custom plates (Personalise pack) can be longer: shrink the text to fit the plate
+    let size = 36;
+    g.font = `bold ${size}px "Arial Narrow", Arial, sans-serif`;
+    while (size > 18 && g.measureText(text).width > w - 46) g.font = `bold ${(size -= 2)}px "Arial Narrow", Arial, sans-serif`;
+    g.fillText(text, 142, 32 + size * 0.36);
   });
+  t.userData.plate = true; // game.js swaps in the player's own plate text
+  return t;
 }
 
 export function grilleTexture() {

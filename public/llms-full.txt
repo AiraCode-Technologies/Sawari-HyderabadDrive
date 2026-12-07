@@ -9062,7 +9062,7 @@ Changed in 1.15.3: we removed the link to night-driving glasses. Eye-care resear
 
 Changed in 1.15.4: each product box now gives three picks, from lowest to highest price (a budget, a mid-range and a premium pick, each with a one-line reason), plus a link to see more options. We never show prices, because they change.
 
-Added in 1.15.5: the site is connected to Cuelinks, an Indian affiliate network, so articles about car insurance, used cars, self-drive rentals and FASTag can link to those services. Those links will be labelled the same way.
+Added in 1.15.5: the site is connected to Cuelinks, an Indian affiliate network, for links to stores such as Decathlon, AGARO and Ambrane, and to travel sites for hotels on road trips. Those links are labelled the same way.
 
 Added in 1.15.6: every article now ends with something useful for it: a phone holder on navigation guides, a dash camera on road-skills guides, hotels on road-trip guides, a game controller on Sawari's own articles, and riding gear, a first-aid kit, a warning triangle and more where they fit. All are labelled affiliate links.
 

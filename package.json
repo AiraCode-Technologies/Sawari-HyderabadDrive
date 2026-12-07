@@ -11,6 +11,7 @@
     "build-data": "node tools/build-data.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.45.4",
     "@vercel/og": "0.6.8",
     "three": "^0.170.0"
   },

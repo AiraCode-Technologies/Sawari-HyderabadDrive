@@ -370,3 +370,22 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 .feedback .fb-note { font-size: 12px; color: var(--muted); margin: 0; }
 .feedback .fb-msg { min-height: 18px; margin: 8px 0 0; font-size: 14px; color: var(--accent); }
 :root[data-theme='light'] .menu .feedback-line { color: var(--muted); }
+
+/* ---- premium on the start page (src/premium.js); hidden unless the backend is configured */
+.premium { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: rgba(242, 169, 59, 0.05); }
+.premium-intro { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+.premium .account { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 14px; }
+.premium .account span { color: var(--muted); }
+.premium .google { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: 14px; }
+.premium .packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.premium .pack { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); }
+.premium .pack span { color: var(--muted); font-size: 13px; line-height: 1.4; flex: 1; }
+.premium .pack .owned { font-style: normal; color: #5fd08a; font-weight: 600; font-size: 14px; }
+.premium .pack .primary.small { align-self: flex-start; padding: 8px 14px; font-size: 14px; }
+.premium-note { min-height: 1.2em; margin: 4px 0 10px; font-size: 14px; color: var(--accent); }
+.premium .personalise { margin-top: 4px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.premium .lock { margin-left: 6px; font-size: 11px; padding: 2px 6px; border-radius: 6px; background: rgba(242, 169, 59, 0.15); color: var(--accent); }
+.premium input[data-plate] { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--ink); font: 600 16px/1.2 'Arial Narrow', Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+.premium input[data-plate]:disabled { opacity: 0.55; }
+.premium .option small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+:root[data-theme='light'] .premium .google { border-color: #c7c7c7; }
