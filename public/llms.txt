@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (97 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (107 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -32,6 +32,8 @@ Key facts:
 - [Tank Bund Road driving guide: Hyderabad's lakeside drive along Hussain Sagar](https://sawari.airacode.online/blog/tank-bund-road-driving-guide.html): What driving on Tank Bund Road in Hyderabad is really like: lanes, statues, speed breakers, two-wheelers, busy evenings and how to practise it safely first.
 
 ## Learning to drive
+- [Car dashboard warning lights: what each one means and what to do](https://sawari.airacode.online/blog/car-dashboard-warning-lights.html): Car dashboard warning lights explained: what red, amber and green lights mean, which ones mean stop now, and what to do about engine, oil, battery and brake lights.
+- [Teaching someone to drive: a guide for parents, partners and friends](https://sawari.airacode.online/blog/teaching-someone-to-drive.html): How to teach a family member or friend to drive in India: the learner's licence, where to start, how to give instructions calmly and when to hand over to a school.
 - [Buying a used car in Hyderabad: checks, test drive and RC transfer](https://sawari.airacode.online/blog/buying-a-used-car-hyderabad.html): Buying a used car in Hyderabad: checking the papers and pending challans, inspecting the car, a proper test drive, and transferring the RC and insurance to your name.
 - [How to drive a manual car: clutch control, changing gears and not stalling](https://sawari.airacode.online/blog/how-to-drive-a-manual-car-clutch-control.html): How to drive a manual car in India: finding the biting point, moving off without stalling, changing gears smoothly and using the clutch in slow city traffic.
 - [Hill starts and slopes: driving uphill and downhill with confidence](https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html): How to do a hill start without rolling back, and how to drive uphill and downhill safely, with tips for Banjara Hills and Jubilee Hills slopes and flyover ramps.
@@ -54,6 +56,12 @@ Key facts:
 - [Telangana RTA driving test tips: how to prepare and pass in Hyderabad](https://sawari.airacode.online/blog/telangana-rta-driving-test-tips.html): Telangana RTA driving test tips: what examiners in Hyderabad look for, the common reasons people fail, and a four-week practice plan to get ready for test day.
 
 ## Road skills
+- [Driving in narrow lanes and round blind corners: a Hyderabad guide](https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html): How to drive a car through narrow lanes, gullies and blind corners in Hyderabad: judging width, meeting oncoming traffic, using the horn, mirrors and reversing out.
+- [Driving into the sun: how to handle glare on morning and evening drives](https://sawari.airacode.online/blog/driving-into-sun-glare.html): How to drive safely into low morning and evening sun: clean windscreen, sun visor, sunglasses, slowing down, and why pedestrians and signals vanish in the glare.
+- [Driving tips for senior drivers: staying safe behind the wheel as you get older](https://sawari.airacode.online/blog/driving-tips-for-senior-drivers.html): Driving tips for senior drivers in Hyderabad: eyesight, reaction time, medicines, choosing easier times and routes, the right car, and knowing when to cut back.
+- [Giving way to ambulances and emergency vehicles: what to do when you hear a siren](https://sawari.airacode.online/blog/giving-way-to-ambulances-emergency-vehicles.html): How to give way to an ambulance, fire engine or police vehicle in Hyderabad traffic: where to move, what not to do at signals and junctions, and why it matters.
+- [Road rage: how to stay calm and handle angry drivers in Hyderabad](https://sawari.airacode.online/blog/road-rage-how-to-stay-calm.html): How to handle road rage in Hyderabad: why drivers get angry, how to keep your own temper, what to do when someone confronts you and when to involve the police.
+- [Stray dogs, cattle and animals on the road: how to react safely](https://sawari.airacode.online/blog/stray-animals-on-the-road.html): How to drive safely around stray dogs, cows and buffaloes on Indian roads: reading animal behaviour, braking instead of swerving, night risks and what to do after a hit.
 - [Drink driving in Hyderabad: the legal limit, breath tests and why it is never worth it](https://sawari.airacode.online/blog/drink-driving-hyderabad.html): Drink driving in Hyderabad: the legal limit, how Traffic Police breath-test checks work, what alcohol does to your driving and how to get home safely instead.
 - [Driver fatigue: how to spot drowsy driving and stay alert on long drives](https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html): Driver fatigue and drowsy driving: the warning signs, why microsleeps are so dangerous, planning breaks on long drives from Hyderabad and what really keeps you alert.
 - [Driving in fog and mist: winter mornings in Hyderabad and on the highway](https://sawari.airacode.online/blog/driving-in-fog-winter-mornings-hyderabad.html): How to drive in fog and mist on winter mornings around Hyderabad: lights, speed, following distance, the ORR and highways, and when to wait for it to lift.
@@ -89,6 +97,8 @@ Key facts:
 - [U-turns in Hyderabad: how to use median openings safely](https://sawari.airacode.online/blog/u-turns-in-hyderabad.html): U-turns in Hyderabad have replaced many right turns. How to choose the opening, position the car, signal, judge the gap and watch for two-wheelers as you turn.
 
 ## Hyderabad roads
+- [FASTag guide: buying, recharging, KYC and driving through toll plazas from Hyderabad](https://sawari.airacode.online/blog/fastag-guide-hyderabad.html): A practical FASTag guide for Hyderabad drivers: where to buy one, KYC, recharging, how tolls on the ORR and highways work, and fixing a tag that will not read.
+- [Stopped by the traffic police in Hyderabad: what to do, and what to show](https://sawari.airacode.online/blog/stopped-by-traffic-police-what-to-do.html): What to do when Hyderabad Traffic Police stop you: pulling over safely, the documents to show, digital copies on DigiLocker or mParivahan, and paying a challan properly.
 - [Road works and traffic diversions in Hyderabad: driving through construction zones](https://sawari.airacode.online/blog/road-works-and-diversions-hyderabad.html): How to drive through road works and traffic diversions in Hyderabad: barricades, narrowed lanes, metro and flyover works, dust, night hazards and finding detours.
 - [Festival traffic in Hyderabad: Ganesh, Bonalu, Ramzan and Diwali](https://sawari.airacode.online/blog/festival-traffic-hyderabad.html): Driving during festivals in Hyderabad: Ganesh immersion near Tank Bund, Bonalu, Ramzan nights in the Old City and Diwali, with diversions, parking and timing tips.
 - [Places around Hussain Sagar to visit by car, and where to park](https://sawari.airacode.online/blog/hussain-sagar-places-to-visit-by-car.html): Places around Hussain Sagar you can visit by car: the Buddha statue, Lumbini Park, NTR Gardens, Sanjeevaiah Park and Necklace Road, with driving and parking tips.

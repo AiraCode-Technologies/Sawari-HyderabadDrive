@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (97 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (107 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -580,6 +580,182 @@ Stopping in a running lane is unsafe and can get you fined. If you want to enjoy
 
 **Can I practise Tank Bund Road before driving it?**
 Yes. Sawari has a free Tank Bund Road route in your browser on a phone, tablet, laptop or desktop. It is practice only and does not replace lessons with a licensed instructor.
+
+---
+
+# Car dashboard warning lights: what each one means and what to do
+
+URL: https://sawari.airacode.online/blog/car-dashboard-warning-lights.html
+Category: Learning to drive · Published 2026-12-07 · Updated 2026-12-07
+
+Dashboard warning lights are your car's way of telling you something is wrong. The colour tells you how urgent it is: red means stop safely as soon as you can, amber means get it checked soon, and green or blue just tells you a system is on. Knowing the handful of important symbols saves you from both panic and expensive damage.
+
+## Red, amber and green: the colour code
+
+Most cars sold in India follow the same broad colour scheme:
+
+- **Red**: a serious problem or a safety issue. Find a safe place to stop, switch off and investigate.
+
+- **Amber or yellow**: something needs attention. You can usually drive on carefully, but book the car in soon.
+
+- **Green or blue**: information only, such as headlights, high beam, indicators or cruise control.
+
+When you start the car, most lights flash on for a second as a self-test. That is normal. What matters is a light that stays on, or one that comes on while you are driving.
+
+## The red lights that mean stop
+
+### Oil pressure (an oil can)
+
+This is the most urgent light on the dashboard. It means the engine is not getting enough oil pressure, and running it like this can destroy it quickly. Pull over safely, switch off, and check the oil level once the engine has cooled. If the level is fine and the light stays on, do not drive on; call for help.
+
+### Engine temperature (a thermometer in liquid)
+
+The engine is overheating. This is common in Hyderabad summers and in long jams with the AC on. Stop, switch off and let it cool. Never open a hot radiator cap: the coolant is under pressure and can scald you. Get the coolant level and radiator checked before driving on.
+
+### Brake warning (a circle with an exclamation mark)
+
+First check the handbrake is fully released. If it is and the light stays on, the brake fluid may be low or there may be a fault in the brake system. Drive gently to a safe stop and get it checked before you go further. Our guide to emergency braking and brake failure (https://sawari.airacode.online/blog/emergency-braking-skids-brake-failure.html) covers what to do if the brakes feel wrong.
+
+### Battery or charging (a battery shape)
+
+The battery is not being charged, often because of the alternator or its belt. The car will run on the battery for a while and then stop. Switch off non-essential electrics such as the AC, music and seat heaters, and head straight for a workshop or a safe place to stop.
+
+## The amber lights that mean "get it checked"
+
+- **Check engine (an engine outline)**: the engine management system has found a fault. Steady usually means drive carefully to a workshop. Flashing means stop, because it can signal a misfire that damages the catalytic converter.
+
+- **ABS**: the anti-lock system has a fault. Normal braking still works, but the wheels may lock in a hard stop, so leave bigger gaps until it is fixed.
+
+- **Airbag (a seated figure with a circle)**: the airbags may not deploy in a crash. Get it checked soon.
+
+- **Tyre pressure (a horseshoe with an exclamation mark)**: one or more tyres are low. Check them at the next fuel station and look for a puncture.
+
+- **Low fuel (a fuel pump)**: refuel soon. Running a tank dry can damage the fuel pump on some cars.
+
+- **Traction or stability control (a car with wavy lines)**: flashing means it is working on a slippery road; steady means it is switched off or faulty.
+
+## Information lights you will see every day
+
+Green and blue lights are not warnings. Green arrows are your indicators; a blue headlamp symbol means high beam is on, which you should switch off for oncoming traffic. A seat belt symbol with a chime reminds you, or a passenger, to buckle up. Diesel cars also show a coil symbol for glow plugs before starting; wait for it to go out.
+
+## What to do when a light comes on
+
+- Note the colour and whether it is steady or flashing.
+
+- If it is red, find a safe place to stop: off the carriageway, not on a flyover or a bend. Our breakdown guide (https://sawari.airacode.online/blog/car-breakdown-what-to-do.html) explains how.
+
+- Check the owner's manual for the exact symbol.
+
+- For amber lights, book a service soon and do not ignore it for weeks.
+
+- Keep up the routine checks in our car maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html); most warnings are cheaper to prevent than to fix.
+
+## Learn the dashboard before you need it
+
+New drivers often feel overloaded by the instrument panel. Practising the basics until steering, speed and indicators are automatic leaves you more attention for the gauges. Sawari (https://sawari.airacode.online/play.html) gives you a full dashboard on real Hyderabad roads, free in your browser, so the habit of glancing down and back up becomes second nature.
+
+## Frequently asked questions
+
+**Can I keep driving with the check engine light on?**
+If it is steady and the car feels normal, you can usually drive carefully to a workshop soon. If it is flashing, or the car is shaking, losing power or smells of fuel, stop safely and call for help, because driving on can damage the engine.
+
+**What should I do if the oil pressure light comes on?**
+Stop as soon as it is safe and switch the engine off. Low oil pressure can wreck an engine within minutes. Check the oil level when the engine has cooled, and do not drive on if the light stays on after topping up.
+
+**Why do all the warning lights come on when I start the car?**
+That is a bulb check. Most lights glow briefly when you turn the key or press start, then go out once the systems are checked. A light that stays on after the engine starts is the one to pay attention to.
+
+**Are warning light symbols the same in every car?**
+The common ones, such as oil, battery, brakes, temperature and the engine outline, look much the same across brands. Some cars have extra symbols, so keep the owner's manual in the glovebox and check anything you do not recognise.
+
+---
+
+# Teaching someone to drive: a guide for parents, partners and friends
+
+URL: https://sawari.airacode.online/blog/teaching-someone-to-drive.html
+Category: Learning to drive · Published 2026-12-07 · Updated 2026-12-07
+
+Many people in Hyderabad learn to drive with a parent, a spouse or a friend in the passenger seat, usually alongside lessons at a driving school. It works well when the teacher is calm, the learner has a learner's licence, and you build up slowly from empty roads to real traffic. It goes badly when you start on a busy road and raise your voice.
+
+## Before the first drive
+
+- **Learner's licence first**. The learner needs a valid learner's licence and L plates on the front and back of the car. Our guide to getting a driving licence in Hyderabad (https://sawari.airacode.online/blog/how-to-get-driving-licence-hyderabad.html) covers the steps.
+
+- **A licensed supervisor**. You must hold a valid licence for the vehicle and sit beside the learner. Check the exact conditions with the Telangana Transport Department.
+
+- **Insurance**. Make sure the car's policy is valid and check how it treats a learner driver.
+
+- **Consider a school too**. A few lessons in a dual-control car teach the basics safely; family practice then adds hours.
+
+## Choose the right place and time
+
+Your first sessions should be somewhere with almost nothing to hit: a large empty ground, a quiet layout road on a Sunday morning, or a wide residential street early in the day. Avoid main roads, flyovers and peak hours until the learner can start, stop, steer and turn without thinking about it.
+
+An automatic car makes early lessons much easier, because there is no clutch to stall. If you only have a manual, spend the first session just on moving off and stopping smoothly.
+
+## How to give instructions
+
+The biggest difference between a calm lesson and a tense one is how instructions are given.
+
+- **Early**: say "at the next junction we will turn left" well before it, not "turn left now".
+
+- **Simple**: one instruction at a time, in the same words each time.
+
+- **Calm**: never shout, even after a mistake. Shouting makes the learner freeze.
+
+- **Left and right clearly**: point as well as speak if your learner mixes them up under pressure.
+
+- **Explain after, not during**: discuss a mistake once the car is safely parked.
+
+In a car without dual controls, your only emergency tools are your voice and the handbrake. Stay alert, keep your phone away, and keep speeds low until you trust the learner's braking.
+
+## A step-by-step plan
+
+- **Controls and seating**: seat, mirrors, belts, then starting and stopping.
+
+- **Steering and speed**: driving straight, gentle bends and smooth braking on an empty road.
+
+- **Turns and junctions**: indicating, checking mirrors, giving way at quiet junctions.
+
+- **Light traffic**: residential roads, then main roads at quiet times.
+
+- **Parking and reversing**: in an empty car park before real spaces.
+
+- **Busier traffic**: signals, lanes, autos and two-wheelers, with you calling out hazards early.
+
+Do not rush to the next stage. A learner who is still thinking about the pedals has no attention left for traffic.
+
+## Common mistakes teachers make
+
+- Teaching your own bad habits, such as one-handed steering or skipping indicators.
+
+- Grabbing the steering wheel except in a genuine emergency.
+
+- Talking constantly, so the learner cannot concentrate.
+
+- Driving too far for a first session; 30 to 60 minutes is plenty.
+
+## Getting ready for the test
+
+As the test approaches, focus on what examiners look for: mirror checks, indicators, smooth control and the track manoeuvres. Our Telangana RTA driving test tips (https://sawari.airacode.online/blog/telangana-rta-driving-test-tips.html) explain what to practise.
+
+## Practice between real drives
+
+Between sessions, a simulator lets a learner rehearse routes and habits with no risk to anyone. Tank Bund Road in Sawari (https://sawari.airacode.online/routes.html#tank-bund) is a short, straight lakeside drive in the browser, with traffic you can turn off completely, and a debrief that points out missed indicators and speeding. It gives you both something specific to talk about before the next real drive.
+
+## Frequently asked questions
+
+**Can I teach a family member to drive on a learner's licence?**
+Yes, a learner can practise with a learner's licence, displaying L plates, accompanied by someone who holds a valid licence for that type of vehicle. Check the current conditions with the Telangana Transport Department before you start.
+
+**Should a learner go to a driving school as well?**
+It is a good idea. A school car has dual controls, and an instructor teaches the test routine. Practice with family between lessons then adds the hours a learner needs.
+
+**How do I stay calm while teaching someone to drive?**
+Plan each session, start on empty roads, give instructions early in simple words, and never shout. If either of you is getting stressed, stop somewhere safe and take a break.
+
+**How long should each practice session be?**
+Short sessions of 30 to 60 minutes work best for beginners. Concentration drops quickly at first, and several short drives a week build skill faster than one long one.
 
 ---
 
@@ -2854,6 +3030,488 @@ Rules and office practice on this can change, so check with the Telangana Transp
 
 **Does practising on a driving simulator help with the RTA test?**
 It can help with habits such as indicating, keeping left and stopping at the line, but it cannot teach clutch control or the feel of a real car. Use it alongside lessons with a licensed instructor, not instead of them.
+
+---
+
+# Driving in narrow lanes and round blind corners: a Hyderabad guide
+
+URL: https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html
+Category: Road skills · Published 2026-12-07 · Updated 2026-12-07
+
+Narrow lanes are where many Hyderabad drivers get scrapes: Old City streets, older colony roads, market areas and the gullies off main roads. The rules are simple: go slowly, know exactly how wide your car is, look far ahead for a place to pull in, and treat every blind corner as if someone is coming round it.
+
+## Know your car's width
+
+Most scrapes happen because drivers are unsure where the sides of their car are. Fix that before you try a tight lane:
+
+- In an empty ground, set two markers a little wider than your car and drive slowly between them. Get out and look at the gap.
+
+- Note where the left kerb appears in your view when the left wheels are close to it.
+
+- Remember that the mirrors are the widest point of most cars.
+
+- If you drive a larger car or SUV, be honest about which lanes it should not enter at all.
+
+## Before you enter
+
+Look down the lane before you commit. Is it one-way? Is there a parked lorry, a handcart or a wedding tent halfway along? Is there room to pass an oncoming vehicle anywhere? If a lane looks doubtful, take the longer route round. Reversing a car fifty metres out of a crowded gully is far harder than driving an extra kilometre.
+
+## Speed and position
+
+- **Walking pace** is the right speed in a crowded lane. People step out of shops and doorways without looking.
+
+- **Keep to the left** but leave room for a door opening or a child stepping out.
+
+- **Cover the brake** with your foot so you can stop instantly.
+
+- **Watch the wheels and feet** under parked vehicles; they show you someone about to move.
+
+## Blind corners
+
+Old buildings, compound walls and parked vehicles turn many corners into blind ones. Before a blind corner:
+
+- Slow right down, almost to a stop if the view is completely blocked.
+
+- Give a short tap of the horn to warn riders and walkers you cannot see.
+
+- Keep well to your side of the lane, not cutting the corner.
+
+- Creep forward until you can see, ready to stop.
+
+Expect a two-wheeler coming fast and wide round the bend. Many riders cut corners in lanes, assuming nothing is there.
+
+## Meeting oncoming traffic
+
+In a lane only one vehicle wide, someone has to give way. Look ahead for gaps, gateways or wider spots, and decide early. The usual courtesy is that whoever is closer to a passing place, or has the easier reverse, gives way. On a slope, the driver going downhill usually gives way to the one climbing. A raised hand or a flash of the headlights saying "go ahead" keeps things friendly.
+
+Squeezing past with a few centimetres to spare is fine at walking pace if you can see both sides. Fold the mirror if you must, then open it again straight away.
+
+## Reversing out
+
+If you have to reverse out of a lane, go slowly, turn and look over your shoulder, and use both mirrors. Ask a passenger to get out and guide you if the lane is busy. Our guide to mirrors and blind spots (https://sawari.airacode.online/blog/mirrors-and-blind-spots.html) and our parking guide (https://sawari.airacode.online/blog/how-to-park-a-car.html) cover reversing technique.
+
+## Parking in lanes
+
+Do not park where you block a gateway, a shop entrance or the only passing place. Fold your mirrors and leave enough room for an ambulance or fire engine to get through. If you are unsure, park on the main road and walk.
+
+## Practise the Old City before you drive it
+
+The Charminar and Pathergatti route (https://sawari.airacode.online/routes.html#charminar) in Sawari is the hardest of its five routes: Old City streets with nine turns, crowded with autos, scooters and pedestrians, in your browser for free. It is a safe place to practise slow, careful driving and indicating at every turn before you meet the real lanes. Read our Charminar driving guide (https://sawari.airacode.online/blog/charminar-old-city-driving-guide.html) for the street-by-street details.
+
+## Frequently asked questions
+
+**How do I judge the width of my car in a narrow lane?**
+Practise with markers in an empty space: drive slowly between two cones or bricks and get out to check the gap. Learn where the edges of the bonnet and the left mirror sit relative to things you can see from the seat.
+
+**Who should give way in a narrow lane?**
+Usually whichever vehicle has an easy place to pull in or reverse to. On a slope, the vehicle going downhill normally gives way to the one coming up. Being polite and patient matters more than being right.
+
+**Should I fold my mirrors in narrow lanes?**
+Folding your mirrors can help you squeeze past a parked vehicle at walking pace, but it also removes your view behind. Fold them only for the tightest spot, then open them again.
+
+**Should I use the horn at a blind corner?**
+A short, single tap before a blind bend or a lane exit warns pedestrians and riders you cannot see. Then go slowly. Do not lean on the horn as if it gives you right of way.
+
+---
+
+# Driving into the sun: how to handle glare on morning and evening drives
+
+URL: https://sawari.airacode.online/blog/driving-into-sun-glare.html
+Category: Road skills · Published 2026-12-07 · Updated 2026-12-07
+
+Low sun just after sunrise or before sunset can blind you for a few seconds at a time, hiding a signal, a pedestrian or the brake lights ahead. The fix is mostly preparation: a clean windscreen, sunglasses, the sun visor, and slowing down whenever the glare takes away your view.
+
+## Why low sun is so dangerous
+
+When the sun is low, it shines almost straight into your eyes. Everything in front of you turns into silhouettes. Traffic lights can look as if they are all lit, or none. Pedestrians stepping off the kerb are invisible against the light. Drivers coming towards you with the sun behind them may not see you either. And because it happens on familiar daily routes, people often drive at their normal speed when they can see much less.
+
+## When and where it hits
+
+In Hyderabad, glare is worst in the first hour or so after sunrise and the hour before sunset, on roads that run roughly east to west. The morning commute heading east and the evening drive heading west are the classic times. In winter the sun sits lower in the sky, so the glare lasts longer. Our guide to the best time to drive in Hyderabad (https://sawari.airacode.online/blog/best-time-to-drive-in-hyderabad.html) can help you plan around it.
+
+Lakeside roads and open stretches add reflected glare from the water, and wet roads after rain bounce sunlight back up at you.
+
+## Prepare the car
+
+- **Clean the inside of the windscreen**. A haze of dust and film is barely visible normally but turns white in low sun. Use a clean microfibre cloth.
+
+- **Fill the washer bottle** and replace worn wiper blades, which leave smears.
+
+- **Clear the dashboard**. Papers and shiny objects reflect onto the glass.
+
+- **Repair chips and cracks**; they catch the light and scatter it.
+
+## While you drive
+
+- **Use the sun visor**, and swing it to the side window when the sun is to your right or left.
+
+- **Wear sunglasses** with a suitable tint for driving. Take them off as soon as you enter a tunnel, underpass or shade.
+
+- **Slow down** as soon as the glare reduces what you can see. Speed should match your view, not the speed limit.
+
+- **Increase your following gap**. Brake lights are hard to see in strong sun, so give yourself more time.
+
+- **Use the vehicle ahead** as a shade by following at a sensible distance, but do not let it lull you into tailgating.
+
+- **Keep your eyes off the sun**: look slightly down and to the left, along the kerb line.
+
+If you are completely dazzled, do not drive on blind. Slow down steadily, keep your lane and, if necessary, pull over safely until the view clears.
+
+## Signals and pedestrians
+
+At signals, shade your eyes with the visor and look for the light that is actually lit, and watch what other traffic is doing. Near crossings, assume someone is there until you can see the crossing clearly. Our guide to zebra crossings and pedestrians (https://sawari.airacode.online/blog/zebra-crossings-and-pedestrians.html) explains how to approach them safely.
+
+## When the sun is behind you
+
+With the sun behind you, your view is fine but the drivers coming towards you may be dazzled. They may not see you turning right in front of them, or pulling out of a side road. Switching on dipped headlights at dusk helps them spot you. Our guide to headlights and hazard lights (https://sawari.airacode.online/blog/headlights-high-beam-hazard-lights.html) covers when to use each light.
+
+## From glare to darkness
+
+The hour after sunset brings its own problems: eyes adjusting, vehicles without lights, and the first oncoming headlights. Switch your lights on early and take your sunglasses off once the sun has gone.
+
+## Practise at different times of day
+
+Sawari (https://sawari.airacode.online/play.html) lets you choose Morning, Midday, Evening or Night for each drive on real Hyderabad routes, in your browser. Driving the same road in low morning light and again in the evening is a good way to notice how much the light changes what you see, and to practise slowing down when it does.
+
+## Frequently asked questions
+
+**Are polarised sunglasses good for driving?**
+They cut glare from wet roads and car bonnets well, which many drivers like. They can make some phone screens and digital displays harder to read, so try them in your own car before relying on them.
+
+**Why is glare worse with a dirty windscreen?**
+Dust, smears and film on the glass scatter low sunlight across the whole windscreen, so the view turns white. Cleaning the inside of the glass makes a big difference.
+
+**Should I switch on headlights when driving into the sun?**
+Dipped headlights do not help you see, but they can help others see you when you are coming out of the glare towards them. In low sun at dusk, switching them on early is a good habit.
+
+**When is sun glare worst in Hyderabad?**
+Shortly after sunrise and before sunset, when the sun is low, on roads that run roughly east to west. In winter the sun stays lower for longer, so glare lasts more of the commute.
+
+---
+
+# Driving tips for senior drivers: staying safe behind the wheel as you get older
+
+URL: https://sawari.airacode.online/blog/driving-tips-for-senior-drivers.html
+Category: Road skills · Published 2026-12-07 · Updated 2026-12-07
+
+Many people keep driving safely well into their seventies and beyond. Experience counts for a lot. But eyesight, hearing, reaction time and flexibility change with age, so the safest older drivers adapt: regular health checks, easier times and routes, a car that suits them, and an honest look at when to cut back.
+
+## Keep your eyes checked
+
+Vision changes gradually, so you may not notice it. Have an eye test every year, keep your glasses prescription up to date and keep a spare pair in the car. Cataracts, glaucoma and diabetes-related eye problems are common with age and often affect night vision and glare first. If oncoming headlights dazzle you more than they used to, mention it to your eye doctor.
+
+## Hearing, reactions and flexibility
+
+- **Hearing**: you may miss horns, sirens and bikes approaching. Keep the radio low and check mirrors more often.
+
+- **Reaction time**: leave a bigger gap to the vehicle in front, at least three seconds, so you have time to react.
+
+- **Neck and shoulders**: if turning your head is stiff, adjust the mirrors carefully and consider wide-angle blind-spot mirrors. Gentle stretching helps too.
+
+- **Legs and feet**: check you can press the brake firmly and quickly. An automatic removes clutch work entirely.
+
+## Medicines and health conditions
+
+Many common medicines, including some for sleep, allergies, pain, anxiety and blood pressure, can cause drowsiness or slow reactions. Ask your doctor or pharmacist whether your medicines affect driving, especially when a dose changes. Conditions such as diabetes, heart disease, Parkinson's and memory problems can also affect driving; your doctor can tell you whether it is safe and what to watch for.
+
+Never drive if you feel dizzy, faint or unusually tired. If you have diabetes, keep something sweet in the car and check your sugar before a long drive.
+
+## Choose easier times and routes
+
+You do not need to drive in the worst conditions. Many senior drivers in Hyderabad simply:
+
+- Drive mid-morning or early afternoon, avoiding the office rush.
+
+- Avoid night driving, especially on unlit roads. Our night driving guide (https://sawari.airacode.online/blog/night-driving-hyderabad-tips.html) explains why darkness is harder.
+
+- Avoid heavy rain and waterlogged roads during the monsoon.
+
+- Choose familiar routes with signals over complicated free-for-all junctions.
+
+- Plan journeys so there are no right turns across heavy traffic where possible.
+
+## The right car makes a difference
+
+A car that is easy to get in and out of, with good visibility, power steering, an automatic gearbox and parking sensors or a reversing camera, reduces strain a lot. Read our guide on driving an automatic in India (https://sawari.airacode.online/blog/how-to-drive-automatic-car-india.html) if you are thinking of switching. Set the seat so you can see clearly over the steering wheel and reach the pedals without stretching.
+
+## Licence renewal
+
+Licences for older drivers are valid for shorter periods, and renewing usually needs a medical certificate. Our guide to driving licence renewal in Telangana (https://sawari.airacode.online/blog/driving-licence-renewal-telangana.html) covers the validity periods and documents.
+
+## Knowing when to cut back
+
+It is far better to make the decision yourself than to have it made for you after a crash. Signs it may be time to drive less include:
+
+- New dents and scrapes on the car that you cannot explain.
+
+- Getting lost or confused on familiar roads.
+
+- Near misses, missed signals or drifting between lanes.
+
+- Family members or friends feeling nervous as passengers.
+
+Cutting back does not have to mean stopping. Many people give up night and highway driving first, and use cabs or a family driver for longer trips.
+
+## For families: start the conversation gently
+
+If you are worried about a parent's driving, ride with them first and notice specific things. Talk privately and respectfully, focus on safety rather than age, and suggest alternatives that keep their independence.
+
+## Refresh skills without pressure
+
+If you are getting back to driving after a break, or want to try a new car type, Sawari (https://sawari.airacode.online/play.html) lets you drive real Hyderabad roads in your browser with an automatic gearbox, in daylight or at night, with traffic as light or as heavy as you like. It is a gentle way to rehearse routes and habits before you take the real car out.
+
+## Frequently asked questions
+
+**Is there an age limit for driving in India?**
+There is no fixed upper age limit for a private car licence. Older drivers renew more often and usually need a medical certificate (Form 1A) when renewing, so check the current rules with the Telangana Transport Department.
+
+**How do I know if an elderly parent should stop driving?**
+Warning signs include new dents and scrapes, getting lost on familiar roads, missing signals, drifting between lanes and other drivers honking often. Talk about it calmly and consider cutting back step by step rather than stopping overnight.
+
+**Is an automatic car better for older drivers?**
+Often, yes. An automatic removes clutch work in traffic, which reduces strain on the left knee and leaves more attention for the road.
+
+**Should senior drivers avoid driving at night?**
+Many people find glare and low light harder as they get older. If night driving has become tiring or uncomfortable, it is sensible to drive mainly in daylight and use a cab after dark.
+
+---
+
+# Giving way to ambulances and emergency vehicles: what to do when you hear a siren
+
+URL: https://sawari.airacode.online/blog/giving-way-to-ambulances-emergency-vehicles.html
+Category: Road skills · Published 2026-12-07 · Updated 2026-12-07
+
+When you hear a siren or see flashing lights in Hyderabad traffic, the aim is simple: help the emergency vehicle get through without creating a new danger. Stay calm, find out where it is coming from, signal, and move left where you safely can. Never brake hard in front of it or jump into a junction.
+
+## Why every second matters
+
+An ambulance carrying a heart attack, stroke or accident patient is racing against time. In dense traffic, it depends entirely on drivers ahead clearing a path. A few seconds from each car adds up to minutes for the patient. Fire engines and police vehicles on call are in the same position.
+
+Giving way is also the law. The Motor Vehicles Act requires drivers to give way to emergency vehicles, and not doing so is an offence. Penalties are revised from time to time, so check the current rules with the Hyderabad Traffic Police rather than relying on old figures. Our Hyderabad traffic rules guide (https://sawari.airacode.online/blog/hyderabad-traffic-rules-guide.html) covers the other rules that are most enforced.
+
+## Step 1: find it
+
+Sirens echo off buildings and flyovers, so it is often hard to tell where one is coming from. Turn the music down and check all your mirrors. Look for flashing lights behind you, ahead of you and on the cross roads at a junction. Our guide to mirrors and blind spots (https://sawari.airacode.online/blog/mirrors-and-blind-spots.html) covers how to scan quickly.
+
+## Step 2: signal and move left
+
+- **Indicate left early** so the ambulance driver and the vehicles around you know your plan.
+
+- **Move towards the left edge** and slow down, leaving the right lane clear. On a three-lane road, the right lane drivers move into the middle, and the middle drivers move left.
+
+- **Do not stop suddenly**. The ambulance and the cars behind you need to predict where you will be.
+
+- **Stay put once you have moved**. Do not swing back out until it has passed and you have checked for a second emergency vehicle following.
+
+If you genuinely cannot move left, for example because of a median barrier and a full left lane, move wherever leaves the widest gap. The goal is a clear path, not a particular side.
+
+## At signals and junctions
+
+Red lights are where drivers panic. If an ambulance is behind you at a red light, do not shoot out into the junction. Cross traffic does not know you are coming, and a collision there blocks everyone, including the ambulance.
+
+Instead, look for a small, safe move: edge a little to the left, or creep forward a car length if the space ahead is clear and you will not enter the junction. Often the ambulance driver will thread through a gap of just a metre or two. Let the traffic police at the junction direct things where they are present.
+
+## On flyovers, one-ways and narrow roads
+
+- **Flyovers**: there is no hard shoulder, so slow down and hug the left side. Do not stop on the ramp.
+
+- **Narrow Old City lanes**: pull into a gap, a shop front or a side lane if you can. If not, keep moving steadily ahead of it until a space opens.
+
+- **Divided roads**: an ambulance on the other carriageway does not need you to stop, but watch for it turning across through a median opening.
+
+## What not to do
+
+- Do not follow the ambulance to cut through the jam. It is dangerous and unfair to everyone else.
+
+- Do not stop on a bend, a bridge or a flyover crest where the ambulance cannot see you.
+
+- Do not slam on the brakes when you hear a siren.
+
+- Do not stop inside the junction while you wait.
+
+## Green corridors
+
+Hyderabad Traffic Police sometimes set up green corridors for organ transport or critical patients, holding signals and clearing a route ahead of an ambulance. If you see police stopping traffic for one, wait patiently; it usually takes only a few minutes.
+
+## Build the reflex in practice
+
+Pulling over smoothly depends on good mirror habits and confident lane changes, which come from practice. Sawari (https://sawari.airacode.online/play.html) lets you drive busy Hyderabad roads in your browser with traffic from None to Dense, use your indicators, and get a debrief on every fault, so checking mirrors and signalling before you move become automatic. These habits are also at the heart of defensive driving (https://sawari.airacode.online/blog/defensive-driving-tips-india.html).
+
+## Frequently asked questions
+
+**Is it compulsory to give way to an ambulance in India?**
+Yes. Drivers must give way to ambulances, fire engines and other emergency vehicles, and the Motor Vehicles Act treats failing to do so as an offence. Check the current penalty with the Hyderabad Traffic Police.
+
+**Should I jump a red light to let an ambulance pass?**
+Only move if you can do so slowly and safely without entering a junction into cross traffic. Creeping a little forward or sideways is usually enough. A crash in the junction blocks the ambulance completely.
+
+**Which side should I move to for an ambulance?**
+Usually to the left, towards the kerb, so the ambulance can use the right-hand lane. On a road where that is impossible, move whichever way opens the clearest path, and signal so others understand.
+
+**Is it safe to follow an ambulance to get through traffic?**
+No. Tailgating an emergency vehicle is dangerous, because it may brake or turn suddenly, and other drivers will not expect you. Let it pass and then rejoin the traffic normally.
+
+---
+
+# Road rage: how to stay calm and handle angry drivers in Hyderabad
+
+URL: https://sawari.airacode.online/blog/road-rage-how-to-stay-calm.html
+Category: Road skills · Published 2026-12-07 · Updated 2026-12-07
+
+Road rage starts with small things: a cut-in, a long horn, a near miss at a signal. In heavy Hyderabad traffic those moments happen every day. The safest driver is the one who lets them go. Do not react, do not make eye contact with an angry driver, and get away from the situation rather than winning it.
+
+## Why drivers lose their temper
+
+Most road rage comes from stress that started before the drive: running late, a bad day at work, heat and noise. Being inside a car also makes people feel anonymous and protected, so they behave in ways they never would face to face. Add stop-and-go traffic and other drivers' mistakes, and tempers rise quickly.
+
+Understanding this helps. The driver who cut you off is probably not targeting you. They are rushed, distracted or simply bad at judging gaps.
+
+## Keeping your own temper
+
+- **Leave earlier**. Time pressure is the biggest trigger. Ten spare minutes make a jam much easier to bear.
+
+- **Expect delays** on the known hotspots at peak hours, rather than being surprised by them every day.
+
+- **Keep a gap ahead**. A space cushion means fewer sudden brakes and fewer cut-ins that feel personal.
+
+- **Let people in**. A merge you allow costs you a second; one you fight can cost a bumper or worse.
+
+- **Breathe at red lights**. A few slow breaths lower your heart rate more than you would expect.
+
+- **Do not drive angry**. If you are upset before you set off, wait a few minutes or take a cab.
+
+Our guide to driving in traffic jams (https://sawari.airacode.online/blog/driving-in-traffic-jams-tips.html) has more on staying smooth in stop-and-go traffic.
+
+## When another driver is angry with you
+
+Sometimes the anger is aimed at you, whether or not you made a mistake. The goal is to defuse it quickly:
+
+- **Do not respond** to gestures, shouting or horns. No hand signals, no shouting back.
+
+- **Avoid eye contact**. Looking back can feel like a challenge.
+
+- **Raise a hand in apology** if you did make a mistake. It costs nothing and calms most people.
+
+- **Create distance**. Slow down, let them pass, or change lanes away from them when it is safe.
+
+- **Never brake-check** or block a driver to teach them a lesson. That is how minor anger turns into a crash.
+
+## If someone confronts you
+
+If a driver gets out and approaches your car, stay inside with the doors locked and the windows up. If the road ahead is clear, drive away calmly. If you are boxed in, wait, and call 112 if you feel threatened.
+
+If someone follows you, do not drive home and do not stop on a quiet street. Head for a police station, a busy petrol station or a crowded, well-lit place. Note the number plate, the vehicle and the time.
+
+Never get out to argue, even if your car has been damaged. Take photos from inside, and let the police and insurers handle it. Our guide on what to do after a car accident (https://sawari.airacode.online/blog/what-to-do-after-car-accident-hyderabad.html) explains the steps.
+
+## Dashcams and evidence
+
+A dashcam records what happened and often discourages aggressive behaviour in the first place. If an incident is serious, the footage helps the police and your insurer. Do not post a confrontation on social media in the heat of the moment; report it to the Hyderabad Traffic Police or the local police instead.
+
+## The horn: inform, do not punish
+
+In Indian traffic the horn is part of communication. A short tap to say "I am here" at a blind corner or when overtaking is fine. Long or repeated blasts to show displeasure almost always make things worse, and unnecessary honking is something traffic police discourage.
+
+## Practise calm driving
+
+Staying calm is easier when the basics feel automatic and dense traffic is familiar. Sawari (https://sawari.airacode.online/play.html) lets you drive real Hyderabad roads such as the HITEC City corridor in your browser, with traffic up to Dense, and its debrief lists every fault, including collisions, so you can practise patience without real-world consequences. Combine it with the habits in our defensive driving guide (https://sawari.airacode.online/blog/defensive-driving-tips-india.html).
+
+## Frequently asked questions
+
+**What should I do if an angry driver follows me?**
+Do not drive home or stop in a quiet place. Keep your doors locked, stay on busy roads and drive to a police station, a busy petrol station or a well-lit public place. Call 112 if you feel unsafe.
+
+**Should I argue if someone hits my car and starts shouting?**
+No. Stay in the car with the doors locked if the person is aggressive, take photos of the vehicle and number plate, and call the police. Arguing on the road rarely helps and can turn dangerous.
+
+**Is using the horn a sign of road rage?**
+A short tap to warn someone is normal and useful. Long, repeated blasts to show anger are not, and they often provoke the other driver. Use the horn to inform, not to punish.
+
+**How can I stop getting angry in traffic?**
+Leave earlier so you are not rushed, expect delays, keep a big gap ahead, and remind yourself that other drivers' mistakes are rarely personal. Music, a podcast or slow breathing at red lights also helps.
+
+---
+
+# Stray dogs, cattle and animals on the road: how to react safely
+
+URL: https://sawari.airacode.online/blog/stray-animals-on-the-road.html
+Category: Road skills · Published 2026-12-07 · Updated 2026-12-07
+
+Dogs, cows, buffaloes and goats are part of driving in India, in Hyderabad's colonies and Old City lanes as much as on the highways. The safe response is the same almost every time: slow down early, expect the animal to move unpredictably, and brake in a straight line rather than swerving into traffic.
+
+## Why animals catch drivers out
+
+Animals do not follow traffic rules or look before crossing. A dog may dart out from between parked cars, a cow may step off a median without warning, and a herd may fill the whole road around a bend. At night, dark animals are almost invisible until your headlights are on them. The danger is not only the animal itself but the panic reaction it causes: hard swerves, sudden braking and riders falling.
+
+## Read the animal
+
+- **Dogs**: watch for groups on the footpath or near food stalls. A dog looking at the road, or one already chasing a vehicle, is likely to run out.
+
+- **Cattle**: usually slow and calm, but they can turn suddenly. If one moves, others in the group often follow.
+
+- **Buffaloes**: dark and hard to see at dusk and at night, and they may not move for your horn.
+
+- **Goats and sheep**: move in flocks; where you see one, expect many, often with a herder.
+
+- **Young animals**: calves and puppies are especially unpredictable.
+
+## Brake, do not swerve
+
+When an animal appears suddenly, your instinct is to yank the wheel. That instinct is dangerous. A hard swerve at speed can put you into oncoming traffic, a divider, a two-wheeler beside you or off the road. In most cases the safer choice is to **brake firmly in a straight line**, steering only gently if there is clearly empty space. Cars with ABS let you steer while braking hard, but a small, controlled move is still better than a big one.
+
+This is why speed and following distance matter so much. Our guide to stopping distance (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html) shows how quickly the distance you need grows with speed.
+
+## Passing animals safely
+
+- Slow right down well before you reach them.
+
+- Give them as much room as the road allows, but do not cross into oncoming traffic to do it.
+
+- Use a short tap of the horn from a distance if needed, not a long blast right beside them, which can make them bolt in any direction.
+
+- Pass at walking pace when animals are on both sides of the road.
+
+- Watch the vehicles around you, who may brake or swerve for the same animal.
+
+## Night and highway risks
+
+Many serious animal-related crashes happen at night on highways and the edges of the city. Cattle often rest on the road surface, which stays warm after sunset. On unlit roads, reduce your speed so you can stop within the distance your headlights show, and use high beam when there is no oncoming traffic. Our defensive driving guide (https://sawari.airacode.online/blog/defensive-driving-tips-india.html) covers adjusting speed to what you can see.
+
+## On a two-wheeler
+
+Riders are more exposed. A dog running into the front wheel can bring a bike down, and dogs sometimes chase bikes at night. Stay calm, keep a steady line, and avoid kicking out, which can unbalance you. Our motorbike riding tips (https://sawari.airacode.online/blog/motorbike-riding-tips-hyderabad.html) cover braking and road position in more detail.
+
+## If you hit an animal
+
+- Stop safely and switch on your hazard lights.
+
+- Check yourself, your passengers and anyone else involved first.
+
+- Do not try to handle an injured, frightened animal yourself; it may bite or kick.
+
+- Contact the municipal body or a local animal welfare group for help with an injured animal.
+
+- If there is damage or a dispute, take photos and inform your insurer.
+
+Stay calm with onlookers or owners. If a situation turns tense, stay in the car and call the police.
+
+## Build the habit of scanning ahead
+
+Spotting hazards early is a skill you can practise. Sawari does not have animals on its roads, but its Charminar and Old City route (https://sawari.airacode.online/routes.html#charminar) is full of pedestrians, scooters and autos appearing from the side, at any time of day, including at night. Practising slow, controlled driving and braking there builds the same reflexes you need when a dog steps out.
+
+## Frequently asked questions
+
+**Should I swerve to avoid a dog on the road?**
+Brake firmly in a straight line rather than swerving hard. A sudden swerve can send you into oncoming traffic, a divider or a rider beside you, which is usually far more dangerous than the animal.
+
+**What should I do if dogs chase my motorbike?**
+Do not kick out or speed up sharply in panic. Keep a steady line, ease off gradually, and stay calm; dogs often lose interest once you are past their area. Avoid that stretch at night if it happens regularly.
+
+**What should I do if I hit an animal?**
+Stop safely, switch on your hazard lights and check for injured people first. For an injured animal, contact the local municipal body or an animal welfare group, and do not handle a frightened, injured animal yourself.
+
+**Are cattle more dangerous at night?**
+Yes. Dark cattle and buffaloes are very hard to see on unlit roads, and they often lie on the warm road surface. Slow down on rural and highway stretches after dark and use high beam when no one is coming.
 
 ---
 
@@ -5589,6 +6247,172 @@ Take the turn as wide as the opening safely allows. If it still will not fit, st
 
 ---
 
+# FASTag guide: buying, recharging, KYC and driving through toll plazas from Hyderabad
+
+URL: https://sawari.airacode.online/blog/fastag-guide-hyderabad.html
+Category: Hyderabad roads · Published 2026-12-07 · Updated 2026-12-07
+
+FASTag is the RFID sticker on your windscreen that pays tolls automatically as you drive through a toll plaza. If you drive on the Outer Ring Road or any national highway out of Hyderabad, you need one. Buy it from a bank or an authorised app, complete the KYC, keep it topped up, and stick it properly behind the rear-view mirror.
+
+## How FASTag works
+
+Each tag has a unique ID linked to your vehicle's registration and to a prepaid wallet or bank account. As you approach a toll lane, a reader scans the tag and deducts the toll. You get an SMS with the amount and the plaza. You do not need to stop, open the window or carry cash, which is why FASTag lanes move much faster than the old cash queues.
+
+## Where to buy one
+
+- **Banks**: most large banks issue FASTags online and through their apps.
+
+- **Payment and UPI apps**: several popular apps sell and recharge FASTags.
+
+- **Point-of-sale counters**: some toll plazas and fuel stations have issuer counters.
+
+- **New cars**: dealers usually fit a FASTag at delivery.
+
+You will need the vehicle's RC, your ID and address proof, and a photo of the car showing its number plate. Choose an issuer whose app you find easy, since that is where you will check balance and history.
+
+## KYC and "one vehicle, one FASTag"
+
+Tags need complete KYC, linking the owner and the vehicle. Under the current rules each vehicle can have only one active FASTag, and tags with incomplete KYC, or extra tags on the same vehicle, can be deactivated. If you have bought a used car, make sure the previous owner's tag is closed and get one in your own name. Our self-drive rental guide (https://sawari.airacode.online/blog/self-drive-car-rental-hyderabad.html) also covers how rental cars handle tolls.
+
+## Recharging
+
+Bank-linked tags can be recharged through the bank's app, net banking or UPI. Many apps let you set up auto-recharge when the balance falls below a level you choose. Check your balance before a long drive; a low balance is the most common reason for a tag being declined at a plaza.
+
+Set balance alerts and check your FASTag SMS after each toll. If an amount looks wrong, or you are charged twice, raise it with your issuer through their app or helpline.
+
+## Sticking it on properly
+
+Fix the tag on the inside of the windscreen, in the centre behind the rear-view mirror, on clean, dry glass. Do not keep it loose on the dashboard or in a holder, and do not stick it over a tinted or metallic film area: readers may not detect it. A tag that has been peeled off and stuck back may stop working.
+
+## Tolls around Hyderabad
+
+The **Outer Ring Road** charges tolls by distance, recorded at your entry and exit. Our ORR guide (https://sawari.airacode.online/blog/hyderabad-outer-ring-road-guide.html) covers lanes, exits and speed limits. The national highways out of the city towards Bengaluru, Vijayawada, Mumbai, Nagpur and Warangal all have toll plazas with FASTag lanes. For trips out of town, see our weekend road trips guide (https://sawari.airacode.online/blog/weekend-road-trips-from-hyderabad.html).
+
+NHAI has introduced an annual pass option for private cars on national highways, bought through its official channels. It does not apply everywhere, so check whether the roads you use are covered before you buy it.
+
+## At the toll plaza
+
+- Slow down well before the plaza and pick a FASTag lane early; do not cut across lanes at the last moment.
+
+- Keep a safe gap from the car ahead, since the barrier may pause for each vehicle.
+
+- If your tag is not read, stay calm and follow the toll staff's instructions.
+
+- Vehicles without a valid FASTag pay a higher toll, so fixing a problem tag saves you money.
+
+## Rules change: check the source
+
+FASTag rules, toll rates and payment options are revised from time to time. For current details, check NHAI, your FASTag issuer, or the HMDA and ORR operator for the Outer Ring Road.
+
+## Practise the city roads first
+
+Toll plazas are easy once you have the city traffic before them sorted. Sawari (https://sawari.airacode.online/play.html) lets you drive five real Hyderabad routes in your browser, including the flyovers and the cable bridge on the HITEC City drive, with spoken directions and a debrief on every fault, free and with no sign-up.
+
+## Frequently asked questions
+
+**Is FASTag compulsory?**
+FASTag is required for paying tolls electronically on national highways, and vehicles without a valid tag are charged a higher amount at toll plazas. In practice every car that uses the ORR or highways should have one.
+
+**Can I use one FASTag on two cars?**
+No. A FASTag is linked to one vehicle's registration, and the current rules allow only one active tag per vehicle. If you change cars, get a new tag for the new car and close the old one.
+
+**Why did my FASTag not work at the toll plaza?**
+Common causes are low balance, incomplete KYC, a tag that has been blacklisted or closed, or a damaged or badly placed sticker. Check its status in your issuer's app and contact the issuer if the problem continues.
+
+**Does FASTag work on the Hyderabad ORR?**
+Yes. Tolls on the Outer Ring Road are collected through FASTag, based on the distance between your entry and exit points.
+
+---
+
+# Stopped by the traffic police in Hyderabad: what to do, and what to show
+
+URL: https://sawari.airacode.online/blog/stopped-by-traffic-police-what-to-do.html
+Category: Hyderabad roads · Published 2026-12-07 · Updated 2026-12-07
+
+If a Hyderabad traffic police officer signals you to stop, pull over safely, stay calm and polite, and show your documents when asked. Carry your licence, RC, insurance and PUC, either on paper or in DigiLocker or mParivahan. Any fine should come as an official challan, never as cash without a receipt.
+
+## Pulling over safely
+
+- **Indicate left** and pull in where the officer points, or the nearest safe spot just beyond them.
+
+- **Do not stop** in the middle of a junction, on a flyover or where you block traffic.
+
+- **Switch off the engine** if asked, and keep your hands visible.
+
+- **Lower the window** and wait for the officer, rather than jumping out.
+
+At night, switching on the interior light helps the officer see you clearly. On a motorbike, stop fully and put the bike on its stand before you look for your documents.
+
+## The documents to carry
+
+For a private car or two-wheeler, the officer may ask for:
+
+- Your **driving licence**, valid for the class of vehicle.
+
+- The vehicle's **registration certificate (RC)**.
+
+- A valid **insurance policy**, at least third-party.
+
+- A valid **pollution under control (PUC) certificate**.
+
+If you are driving someone else's car, these still apply; carry the owner's RC and insurance copies or have them in the apps. A learner must also have their learner's licence and be accompanied as the rules require.
+
+## Digital documents: DigiLocker and mParivahan
+
+You do not need to carry paper. Documents in **DigiLocker** or **mParivahan**, the official government apps, are treated as valid. Link your licence and RC before you need them, and check they show correctly. A photo of your licence in your phone's gallery is not the same as the verified copy in these apps, so do not rely on it.
+
+Check that your insurance and PUC have not expired. Expired documents are one of the most common reasons drivers get a challan at a routine check.
+
+## Common reasons for a stop
+
+- Routine document checks and special drives.
+
+- Drink-driving checks, especially at night. Our drink-driving guide (https://sawari.airacode.online/blog/drink-driving-hyderabad.html) explains the breath test.
+
+- No helmet or seat belt, phone use, or a passenger without a helmet.
+
+- Tinted glass, number plate issues or a modified silencer.
+
+- Wrong-side driving, signal jumping or a stop-line violation.
+
+See our Hyderabad traffic rules guide (https://sawari.airacode.online/blog/hyderabad-traffic-rules-guide.html) for the rules enforced most often.
+
+## How to behave
+
+Be polite and patient, even if you think you did nothing wrong. Answer questions simply, do not argue at the roadside and do not record the officer aggressively. If the officer is not in uniform or you are unsure the check is genuine, stay in the car with the doors locked and call 112 to confirm.
+
+It is reasonable to ask politely what the alleged offence is, so you know what the challan will be for.
+
+## Paying a fine properly
+
+Hyderabad Traffic Police record many violations through cameras and handheld devices, and these turn into e-challans that you can pay online. If you are asked to pay at the roadside, insist on an official challan or receipt. Never pay cash without one.
+
+Our e-challan guide (https://sawari.airacode.online/blog/hyderabad-e-challan-guide.html) explains how to check pending challans on your vehicle number and how to pay or dispute them. Fine amounts change from time to time, so check current amounts with the Hyderabad Traffic Police rather than relying on old figures.
+
+## If you disagree
+
+Note the challan number, the time and place, and the officer's name if visible. Keep any photos or dashcam footage. Then raise it through the official Hyderabad Traffic Police channels. A calm complaint with evidence works far better than an argument on the road.
+
+## Fewer stops, fewer challans
+
+The best way to avoid trouble is to drive in a way that never gives a reason for a stop. Sawari (https://sawari.airacode.online/play.html) lets you practise real Hyderabad roads in your browser, and its debrief flags speeding, red lights, wrong-side driving and turns without an indicator, the kinds of mistakes that turn into challans on the real road.
+
+## Frequently asked questions
+
+**Which documents should I carry while driving?**
+Your driving licence, the vehicle's registration certificate (RC), a valid insurance policy and a valid PUC certificate. Transport vehicles need further documents such as permits and fitness certificates.
+
+**Are DigiLocker and mParivahan documents valid?**
+Yes. Documents held in DigiLocker or mParivahan, the government's official apps, are accepted as valid in place of the physical originals. Photos or scans saved in your phone's gallery are not the same thing.
+
+**Do I have to pay a traffic fine on the spot?**
+Many traffic violations in Hyderabad are now handled as e-challans that you can pay online. If you pay on the spot, make sure you get an official challan or receipt. Never hand over cash without one.
+
+**What if I think a challan is wrong?**
+Note the challan number, keep any photos or evidence, and raise it through the official Hyderabad Traffic Police e-challan channels rather than arguing at the roadside.
+
+---
+
 # Road works and traffic diversions in Hyderabad: driving through construction zones
 
 URL: https://sawari.airacode.online/blog/road-works-and-diversions-hyderabad.html
@@ -8272,9 +9096,11 @@ Where a divided road opens its median for a junction or a U-turn, the opening us
 
 Where a short link joined the road, it was sometimes drawn on top of it in its own shade of asphalt, so a dark rectangle sat across your lane. The longer road now always stays on top, and short links have no footpaths or verges of their own.
 
-## Ten new driving guides
+## Twenty new driving guides
 
 Added in 1.14.5: ten new articles on the blog: driving a manual car (https://sawari.airacode.online/blog/how-to-drive-a-manual-car-clutch-control.html), fog on winter mornings (https://sawari.airacode.online/blog/driving-in-fog-winter-mornings-hyderabad.html), drink driving (https://sawari.airacode.online/blog/drink-driving-hyderabad.html), riding with a pillion (https://sawari.airacode.online/blog/riding-with-a-pillion-passenger.html), changing a flat tyre (https://sawari.airacode.online/blog/how-to-change-a-flat-tyre.html), seat belts and airbags (https://sawari.airacode.online/blog/seat-belts-and-airbags-india.html), driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html), emergency braking, skids and brake failure (https://sawari.airacode.online/blog/emergency-braking-skids-brake-failure.html), road works and diversions (https://sawari.airacode.online/blog/road-works-and-diversions-hyderabad.html) and buying a used car (https://sawari.airacode.online/blog/buying-a-used-car-hyderabad.html).
+
+Added in 1.14.6: ten more: dashboard warning lights (https://sawari.airacode.online/blog/car-dashboard-warning-lights.html), giving way to ambulances (https://sawari.airacode.online/blog/giving-way-to-ambulances-emergency-vehicles.html), road rage (https://sawari.airacode.online/blog/road-rage-how-to-stay-calm.html), teaching someone to drive (https://sawari.airacode.online/blog/teaching-someone-to-drive.html), tips for senior drivers (https://sawari.airacode.online/blog/driving-tips-for-senior-drivers.html), stray animals on the road (https://sawari.airacode.online/blog/stray-animals-on-the-road.html), FASTag (https://sawari.airacode.online/blog/fastag-guide-hyderabad.html), narrow lanes and blind corners (https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html), driving into the sun (https://sawari.airacode.online/blog/driving-into-sun-glare.html) and being stopped by the traffic police (https://sawari.airacode.online/blog/stopped-by-traffic-police-what-to-do.html).
 
 ## Try it
 
