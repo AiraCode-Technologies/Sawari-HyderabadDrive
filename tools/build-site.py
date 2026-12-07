@@ -159,6 +159,9 @@ def footer(base=''):
               <li><a href="{link('about.html', base)}">About &amp; FAQ</a></li>
               <li><a href="/play.html?feedback=1">Send feedback</a></li>
               <li><a href="/privacy.html">Privacy</a></li>
+              <li><a href="/terms.html">Terms</a></li>
+              <li><a href="/refunds.html">Refunds</a></li>
+              <li><a href="/contact.html">Contact</a></li>
             </ul>
           </div>
           <div>
@@ -342,6 +345,12 @@ home = head('index') + header('./') + f"""      <section class="hero">
       </section>
 
 <!--BLOG-HOME-->
+      <section class="section" data-testimonials hidden aria-labelledby="t-title">
+        <div class="wrap">
+          <div class="section-head center"><h2 id="t-title" data-testimonials-title>What drivers say</h2></div>
+          <div class="quotes" data-quotes></div>
+        </div>
+      </section>
 {cta('Ready for your first lap of Tank Bund?', 'No download and no sign-up. Pick a route and start driving in your browser.')}""" + footer()
 write('index.html', home)
 
@@ -648,6 +657,69 @@ index = blog.index_page(posts, head, header, footer, cta, page_hero)
 (ROOT / 'public/blog/feed.xml').write_text(blog.rss(posts), encoding='utf-8')
 print(f'wrote blog: index + {len(posts)} posts ({sum(p["words"] for p in posts):,} words) + feed.xml')
 
+# ======================= TERMS, REFUNDS, CONTACT (English only) =======================
+# Who sells Sawari premium, from content/monetization.json ("seller"). Razorpay checks that
+# these pages exist and name the seller.
+SELLER = MONEY.get('seller', {})
+SELLER_NAME = SELLER.get('name', 'AiraCode Technologies')
+SELLER_EMAIL = SELLER.get('email', 'contact@airacode.online')
+SELLER_PLACE = SELLER.get('place', 'Telangana, India')
+UPDATED = '7 December 2026'
+
+def simple_page(slug, crumb, title, intro, desc, body):
+    html = head(slug) + header('') + page_hero(crumb, title, intro) + f"""      <section class="section">
+        <div class="wrap prose" style="max-width: 780px">
+          <p><strong>Last updated: {UPDATED}.</strong> Sawari is run by {SELLER_NAME}, {SELLER_PLACE}. Questions: <a href="mailto:{SELLER_EMAIL}">{SELLER_EMAIL}</a>.</p>
+{body}
+        </div>
+      </section>
+""" + footer()
+    html = html.replace('<!--SEO-->', f'    <title>{title} | Sawari</title>' + chr(10) + f'    <meta name="description" content="{desc}" />' + chr(10) + f'    <link rel="canonical" href="{seo.SITE_URL}/{slug}.html" />' + chr(10) + '    <link rel="icon" href="/logo.svg" type="image/svg+xml" />')
+    (ROOT / f'{slug}.html').write_text(seo.share_fill(blog_out(html), 'en', 'index'), encoding='utf-8')
+
+simple_page('terms', 'Terms', 'Terms of use and sale', 'The rules for using Sawari and for buying premium packs.',
+            'Terms for using the Sawari driving simulator and for buying its premium packs: what you get, payment, delivery and your rights.', f"""
+          <h2>Using Sawari</h2>
+          <p>Sawari is a free driving practice simulator. It does not replace lessons with a licensed instructor or the official driving test, and its routes are not official test routes. Always follow the signs, signals and traffic police on the real road.</p>
+          <h2>Premium packs</h2>
+          <ul>
+            <li><strong>What you buy:</strong> extras inside Sawari, such as horns, a custom number plate, and Sawari Plus. They are digital and only work in Sawari.</li>
+            <li><strong>Your account:</strong> purchases belong to the Google account you sign in with. Sign in with the same account on another device to use them there. Please don't share your account.</li>
+            <li><strong>Price:</strong> shown in Indian rupees before you pay. We don't currently charge GST.</li>
+            <li><strong>How long a pack lasts</strong> is shown on it before you buy. Time-limited packs run from the moment you pay and <strong>do not renew automatically</strong>. Packs marked "Yours for good" last for as long as Sawari is offered.</li>
+            <li><strong>Payment:</strong> handled by Razorpay. We never see or store your card, UPI or bank details.</li>
+            <li><strong>Delivery:</strong> your pack unlocks straight after payment, on the start page. If it hasn't unlocked within an hour, email us with your payment ID.</li>
+          </ul>
+          <h2>Changes</h2>
+          <p>We may add, change or retire features. If we stop offering a pack you paid for within 12 months of buying it, we will refund you. Free features may change at any time.</p>
+          <h2>Liability</h2>
+          <p>Sawari is provided as it is. We are not responsible for anything that happens on a real road. Our total liability for a purchase is limited to the amount you paid for it.</p>
+          <h2>Law</h2>
+          <p>These terms are governed by the laws of India, and the courts in Hyderabad, Telangana have jurisdiction. See also our <a href="/refunds.html">refund policy</a> and <a href="/privacy.html">privacy policy</a>.</p>""")
+
+simple_page('refunds', 'Refunds', 'Refunds, cancellations and delivery', 'When you can get your money back, and how quickly.',
+            'Sawari refund and cancellation policy for premium packs: 7-day refunds, failed payments, cancellations and delivery of digital packs.', f"""
+          <h2>Refunds</h2>
+          <ul>
+            <li>If a pack doesn't work for you, or you bought it by mistake, email <a href="mailto:{SELLER_EMAIL}">{SELLER_EMAIL}</a> <strong>within 7 days</strong> of buying it, with your payment ID. We'll refund the full amount.</li>
+            <li>Approved refunds go back to the way you paid within <strong>5 to 7 working days</strong>.</li>
+            <li>If money left your account but the payment failed, Razorpay or your bank returns it automatically, usually within 5 to 7 working days. If it hasn't arrived, email us with the details.</li>
+          </ul>
+          <h2>Cancellations</h2>
+          <p>Nothing renews automatically, so there is nothing to cancel. A time-limited pack simply ends after the time shown on it.</p>
+          <h2>Delivery</h2>
+          <p>Packs are digital. They unlock in Sawari straight after payment, for the Google account you signed in with. Nothing is shipped.</p>""")
+
+simple_page('contact', 'Contact', 'Contact us', 'How to reach the people who make Sawari.',
+            'Contact Sawari: email, feedback from inside the game, and help with purchases and refunds.', f"""
+          <ul>
+            <li><strong>Email:</strong> <a href="mailto:{SELLER_EMAIL}">{SELLER_EMAIL}</a>. We reply within 2 working days.</li>
+            <li><strong>From the game:</strong> use <a href="/play.html?feedback=1">Send feedback</a> on the start page.</li>
+            <li><strong>Help with a purchase:</strong> include your payment ID (it starts with <code>pay_</code>) and the email of the Google account you used.</li>
+            <li><strong>Made by:</strong> {SELLER_NAME}, {SELLER_PLACE}. Website: <a href="https://www.airacode.online" target="_blank" rel="noopener">www.airacode.online</a></li>
+          </ul>""")
+print('wrote terms.html, refunds.html and contact.html')
+
 # ======================= PRIVACY (English only) =======================
 privacy = head('privacy') + header('') + page_hero('Privacy', 'Privacy policy', 'What Sawari stores, what it sends, and the services it uses.') + """      <section class="section">
         <div class="wrap prose" style="max-width: 780px">
@@ -657,8 +729,10 @@ privacy = head('privacy') + header('') + page_hero('Privacy', 'Privacy policy', 
           <h2>What we receive</h2>
           <ul>
             <li><strong>Feedback</strong> you choose to send from the game: your message, and your email only if you type it. It is emailed to us through Resend.</li>
-            <li><strong>Usage statistics</strong>: pages visited and game events such as starting a route, without your name. We use Vercel Web Analytics (cookie-free), Google Tag Manager (which loads Google's measurement tags), and Microsoft Clarity (heatmaps and session recordings, with text in forms hidden).</li>
+            <li><strong>Usage statistics</strong>: pages visited and game events such as starting a route, without your name. We use Vercel Web Analytics (cookie-free), Google Tag Manager (which loads Google's measurement tags), and Microsoft Clarity (heatmaps and session recordings, with text in forms hidden). We also count page views and game events on our own server (Supabase) with a random ID kept in your browser, never linked to your name, email or account. If your browser sends Do Not Track or Global Privacy Control, we don't count you.</li>
           </ul>
+          <h2>If you sign in or buy a pack</h2>
+          <p>Signing in is optional and only needed for premium packs. If you sign in with Google, we receive your Google account's email address and name, through Supabase, our sign-in and database service. We store what you bought and when, so your packs work on any device. Payments go through Razorpay: we receive the payment ID, amount and status, never your card, UPI or bank details. To delete your account and purchase history, email us.</p>
           <h2>Advertising and affiliate links</h2>
           <p>Some blog articles may show ads from Google AdSense. The driving game itself never shows ads. Google and its partners use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, and read how Google uses data in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>.</p>
           <p>Some articles contain affiliate links, marked as such. If you buy through one, the seller may pay us a small commission, at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. The seller's own privacy policy applies on their site.</p>

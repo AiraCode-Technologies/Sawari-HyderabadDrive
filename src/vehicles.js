@@ -6,6 +6,13 @@ import { mergeColored, m4 } from './util.js';
 // The shapes are generic (no brand styling): proportions follow common classes.
 
 const GLASS = '#25313b';
+const CHROME = '#c9ced3';
+const RUBBER = '#111214';
+
+// The graphics pack (premium) builds every vehicle in more detail: smoother bodies, window
+// frames, door lines, handles, mirrors, grilles, wipers, alloy or spoked wheels, and riders
+// with proper arms and legs. buildCatalogue({ hd }) sets this while it builds.
+let HD = false;
 const TRIM = '#1d1e21';
 const LIGHT = '#f4f2e6';
 const TAIL = '#a51515';
@@ -29,20 +36,58 @@ function withLamps(geo, lamps) {
 function profile(draw, width, color, bevel = 0.04) {
   const s = new THREE.Shape();
   draw(s);
-  const g = new THREE.ExtrudeGeometry(s, { depth: width - bevel * 2, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 1, curveSegments: 6 });
+  const g = new THREE.ExtrudeGeometry(s, { depth: width - bevel * 2, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: HD ? 3 : 1, curveSegments: HD ? 12 : 6 });
   g.translate(0, 0, -(width - bevel * 2) / 2);
   g.rotateY(Math.PI / 2);
   return { geo: g, color };
 }
+const shade = (color, f) => '#' + new THREE.Color(color).multiplyScalar(f).getHexString();
+// a disc facing forward or back (lenses, reflectors, badges): axis along z
+const disc = (r, d, color, x, y, z, seg = 14) => ({ geo: new THREE.CylinderGeometry(r, r, d, seg), color, matrix: m4(x, y, z, Math.PI / 2) });
 const box = (w, h, l, color, x, y, z, rx = 0, ry = 0, rz = 0) => ({ geo: new THREE.BoxGeometry(w, h, l), color, matrix: m4(x, y, z, rx, ry, rz) });
 const cyl = (r, l, color, x, y, z, seg = 12) => ({ geo: new THREE.CylinderGeometry(r, r, l, seg), color, matrix: m4(x, y, z, 0, 0, Math.PI / 2) });
 
 function wheelSet(parts, track, wb, r, w = 0.2, hub = '#b9bec3') {
   for (const x of [-track / 2, track / 2])
     for (const z of [-wb / 2, wb / 2]) {
-      parts.push(cyl(r, w, '#141414', x, r, z, 14));
-      parts.push(cyl(r * 0.58, w + 0.02, hub, x + Math.sign(x) * 0.01, r, z, 10));
+      if (HD) alloy(parts, x, z, r, w, hub);
+      else {
+        parts.push(cyl(r, w, '#141414', x, r, z, 14));
+        parts.push(cyl(r * 0.58, w + 0.02, hub, x + Math.sign(x) * 0.01, r, z, 10));
+      }
     }
+}
+// A detailed wheel: tyre with a sidewall, a dished rim, five spokes and a centre cap.
+function alloy(parts, x, z, r, w, rim, spokes = 5) {
+  const out = Math.sign(x) || 1;
+  parts.push(cyl(r, w, RUBBER, x, r, z, 22));
+  parts.push(cyl(r * 0.86, w + 0.004, '#1f2023', x, r, z, 22)); // sidewall
+  parts.push(cyl(r * 0.64, w * 0.6, '#2b2d31', x + out * w * 0.25, r, z, 18)); // dish
+  parts.push(cyl(r * 0.62, 0.012, rim, x + out * (w / 2 + 0.004), r, z, 18)); // rim lip
+  for (let i = 0; i < spokes; i++) {
+    const a = (i / spokes) * Math.PI * 2;
+    parts.push(box(0.018, r * 0.5, 0.055, rim, x + out * (w / 2 + 0.008), r + Math.cos(a) * r * 0.27, z + Math.sin(a) * r * 0.27, a));
+  }
+  parts.push(cyl(r * 0.13, 0.03, rim, x + out * (w / 2 + 0.012), r, z, 12)); // centre cap
+  parts.push(cyl(r * 0.5, 0.02, '#7b8086', x + out * w * 0.12, r, z, 20)); // brake disc behind the spokes
+  parts.push(box(0.05, r * 0.3, r * 0.22, '#b3262c', x + out * w * 0.16, r + r * 0.3, z + r * 0.18, 0.5)); // caliper
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2 + 0.4;
+    parts.push(cyl(r * 0.03, 0.02, '#6d7278', x + out * (w / 2 + 0.024), r + Math.cos(a) * r * 0.2, z + Math.sin(a) * r * 0.2, 5)); // wheel nuts
+  }
+}
+// A spoked motorbike wheel (or a cast one on scooters), axis across the bike.
+function bikeWheel(parts, z, r, cast) {
+  parts.push(cyl(r, 0.1, RUBBER, 0, r, z, 22));
+  parts.push(cyl(r * 0.8, 0.06, '#9aa0a6', 0, r, z, 22)); // rim
+  parts.push(cyl(r * 0.74, 0.065, '#1a1b1e', 0, r, z, 22));
+  const n = cast ? 5 : 12;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    parts.push(box(cast ? 0.04 : 0.008, r * 0.72, cast ? 0.04 : 0.008, '#b9bec3', 0, r + Math.cos(a) * r * 0.37, z + Math.sin(a) * r * 0.37, a));
+  }
+  parts.push(cyl(r * 0.16, 0.12, '#b9bec3', 0, r, z, 12)); // hub
+  parts.push(cyl(r * 0.5, 0.012, '#8f949a', 0.06, r, z, 18)); // brake disc
 }
 
 // ---------- cars ----------
@@ -102,7 +147,67 @@ function carModel(p, color) {
   if (p.rails) for (const s of [-1, 1]) parts.push(box(0.05, 0.05, rf - rb - 0.2, '#2b2d30', s * (W / 2 - 0.2), H + 0.07, -(rf + rb) / 2));
   if (p.spare) parts.push({ geo: new THREE.CylinderGeometry(r, r, 0.22, 12), color: '#141414', matrix: m4(0, belt - 0.1, half + 0.12, Math.PI / 2) });
   wheelSet(parts, W - 0.25, wb, r);
+  if (HD) carDetail(parts, p, color);
   return withLamps(mergeColored(parts), lamps);
+}
+
+// The graphics pack's extra detail on a car (z = -x of the side profile; the front is at -z).
+function carDetail(parts, p, color) {
+  const { L, W, belt, H, cf, rf, rb, cb, nose, r, wb } = p;
+  const half = L / 2, side = W / 2 + 0.004;
+  for (const s of [-1, 1]) {
+    // chrome belt line and a dark window frame along the glass
+    parts.push(box(0.012, 0.025, cf - cb, CHROME, s * side, belt + 0.01, -(cf + cb) / 2));
+    parts.push(box(0.01, 0.03, rf - rb, TRIM, s * (W / 2 - 0.06), H - 0.04, -(rf + rb) / 2));
+    // door lines: front of the front door, the B-pillar, back of the rear door, and the sill
+    const doorFront = cf - 0.12, bPillar = (rf + rb) / 2 + 0.06, doorBack = cb + 0.28;
+    for (const x of [doorFront, bPillar, doorBack]) parts.push(box(0.008, belt - 0.32, 0.012, '#151618', s * side, (belt + 0.3) / 2, -x));
+    parts.push(box(0.01, 0.06, doorFront - doorBack, '#202124', s * side, 0.3, -(doorFront + doorBack) / 2)); // sill
+    // door handles just behind each door's front edge
+    for (const x of [bPillar - 0.12, doorBack + 0.62 > bPillar ? null : doorBack + 0.12].filter((v) => v !== null))
+      parts.push(box(0.02, 0.03, 0.14, CHROME, s * (side + 0.008), belt - 0.1, -x));
+    // wing mirror on a short stalk at the base of the windscreen
+    parts.push(box(0.1, 0.03, 0.06, TRIM, s * (W / 2 + 0.04), belt + 0.08, -(cf - 0.08)));
+    parts.push(box(0.07, 0.1, 0.13, color, s * (W / 2 + 0.1), belt + 0.12, -(cf - 0.1)));
+    parts.push(box(0.005, 0.07, 0.1, '#7d8a96', s * (W / 2 + 0.135), belt + 0.12, -(cf - 0.09)));
+    // fog lamp in the lower bumper
+    parts.push(box(0.1, 0.05, 0.02, '#e9e6d8', s * (W / 2 - 0.3), 0.36, -half - 0.075));
+  }
+  // grille with a chrome surround, and a lower intake
+  parts.push(box(W * 0.46, 0.13, 0.02, '#141518', 0, nose - 0.2, -half - 0.012));
+  parts.push(box(W * 0.48, 0.018, 0.022, CHROME, 0, nose - 0.13, -half - 0.014));
+  parts.push(box(W * 0.6, 0.07, 0.02, '#141518', 0, 0.29, -half - 0.07));
+  // wipers at the bottom of the windscreen
+  for (const x of [-0.25, 0.22]) parts.push(box(0.5, 0.012, 0.025, '#0e0f11', x, belt + 0.06, -(cf - 0.06), 0, 0.35));
+  // shark-fin aerial, exhaust tip, rear wiper on hatchbacks
+  parts.push(box(0.04, 0.05, 0.12, TRIM, 0, H + 0.04, -(rb + 0.12)));
+  parts.push({ geo: new THREE.CylinderGeometry(0.03, 0.03, 0.12, 10), color: CHROME, matrix: m4(W / 2 - 0.35, 0.27, half + 0.02, Math.PI / 2) });
+  if (cb < -half + 0.35) parts.push(box(0.35, 0.012, 0.02, '#0e0f11', 0, belt + 0.12, half + 0.02));
+  const ty = Math.min(p.tail, belt) - 0.08, crease = shade(color, 0.78);
+  for (const s of [-1, 1]) {
+    // headlamp: two projector lenses in a chrome bezel, and a daytime running light under them
+    for (const dx of [-0.07, 0.07]) {
+      parts.push(disc(0.042, 0.012, CHROME, s * (W / 2 - 0.33) + dx, nose - 0.07, -half - 0.04));
+      parts.push(disc(0.03, 0.014, '#fbfaf2', s * (W / 2 - 0.33) + dx, nose - 0.07, -half - 0.042));
+    }
+    parts.push(box(0.3, 0.014, 0.01, '#ffffff', s * (W / 2 - 0.33), nose - 0.125, -half - 0.04));
+    // tail lamp: an LED bar inside, and a reflector low on the bumper
+    parts.push(box(0.22, 0.022, 0.01, '#ff4a3a', s * (W / 2 - 0.26), ty + 0.02, half + 0.04));
+    parts.push(box(0.12, 0.035, 0.01, '#8c1010', s * (W / 2 - 0.15), 0.34, half + 0.065));
+    // indicator repeater on the front wing, and a crease along the side below the windows
+    parts.push(box(0.008, 0.025, 0.07, AMBER, s * (side + 0.004), belt - 0.06, -(half - 0.62)));
+    parts.push(box(0.006, 0.014, L - 1.0, crease, s * (side + 0.001), belt - 0.13, 0));
+  }
+  // third brake light at the top of the rear glass
+  parts.push(box(0.32, 0.03, 0.03, TAIL, 0, H - 0.03, -rb + 0.03));
+  // characters on both number plates
+  for (const [z, y] of [[-half - 0.071, 0.52], [half + 0.011, 0.56]]) {
+    for (let i = 0; i < 7; i++) if (i !== 2) parts.push(box(0.036, 0.055, 0.004, '#1b1b1b', -0.19 + i * 0.063, y, z));
+  }
+  // a tinted sun strip along the top of the windscreen
+  parts.push(box(W - 0.3, 0.07, 0.012, '#10161b', 0, H - 0.05, -(rf - 0.06), -0.5));
+  // a dark glass sunroof on the longer cars
+  if (L > 4.15) parts.push(box(W * 0.42, 0.012, Math.min(0.7, (rf - rb) * 0.45), '#10161b', 0, H + 0.034, -(rf + rb) / 2 - 0.1));
 }
 
 const CARS = {
@@ -123,6 +228,7 @@ const CARS = {
 
 // ---------- two-wheelers with riders ----------
 function rider(parts, jacket, helmet, seatY, z = 0.15) {
+  if (HD) return riderHD(parts, jacket, helmet, seatY, z);
   parts.push(box(0.42, 0.6, 0.3, jacket, 0, seatY + 0.34, z, -0.2));
   parts.push({ geo: new THREE.SphereGeometry(0.15, 10, 8), color: helmet, matrix: m4(0, seatY + 0.78, z - 0.08) });
   for (const s of [-1, 1]) {
@@ -130,6 +236,26 @@ function rider(parts, jacket, helmet, seatY, z = 0.15) {
     parts.push(box(0.08, 0.08, 0.42, jacket, s * 0.2, seatY + 0.42, z - 0.32, 0.35));
   }
 }
+// A rider with thighs, shins, upper arms and forearms reaching the handlebar, gloves, shoes
+// and a helmet with a visor (graphics pack).
+function riderHD(parts, jacket, helmet, seatY, z) {
+  const trousers = '#2c3440', skin = '#8d5b3c';
+  parts.push({ geo: new THREE.CapsuleGeometry(0.17, 0.32, 4, 10), color: jacket, matrix: m4(0, seatY + 0.38, z - 0.02, -0.28) }); // torso
+  parts.push(cyl(0.05, 0.08, skin, 0, seatY + 0.66, z - 0.12, 8)); // neck
+  parts.push({ geo: new THREE.SphereGeometry(0.155, 16, 12), color: helmet, matrix: m4(0, seatY + 0.8, z - 0.14) });
+  parts.push({ geo: new THREE.SphereGeometry(0.158, 16, 8, -0.9, 1.8, 1.1, 0.75), color: '#1a2228', matrix: m4(0, seatY + 0.8, z - 0.14, 0, Math.PI) }); // visor
+  for (const s of [-1, 1]) {
+    // thigh forward and down to the knee, shin down to the footpeg, shoe on the peg
+    parts.push({ geo: new THREE.CapsuleGeometry(0.065, 0.3, 4, 8), color: trousers, matrix: m4(s * 0.16, seatY - 0.02, z - 0.2, 1.25) });
+    parts.push({ geo: new THREE.CapsuleGeometry(0.055, 0.34, 4, 8), color: trousers, matrix: m4(s * 0.19, seatY - 0.3, z - 0.42, 0.2) });
+    parts.push(box(0.1, 0.07, 0.22, '#1b1b1b', s * 0.19, seatY - 0.52, z - 0.47));
+    // upper arm down from the shoulder, forearm out to the grip, a glove on the grip
+    parts.push({ geo: new THREE.CapsuleGeometry(0.05, 0.22, 4, 8), color: jacket, matrix: m4(s * 0.24, seatY + 0.46, z - 0.25, 0.75, 0, s * -0.12) });
+    parts.push({ geo: new THREE.CapsuleGeometry(0.045, 0.22, 4, 8), color: jacket, matrix: m4(s * 0.29, seatY + 0.33, z - 0.47, 1.3, 0, s * -0.1) });
+    parts.push({ geo: new THREE.SphereGeometry(0.05, 8, 6), color: '#1b1b1b', matrix: m4(s * 0.31, seatY + 0.22, z - 0.62) });
+  }
+}
+
 function twoWheeler(type, color, jacket, helmet, withRider = true) {
   const parts = [];
   const lamps = newLamps();
@@ -137,8 +263,41 @@ function twoWheeler(type, color, jacket, helmet, withRider = true) {
   const r = scoot ? 0.24 : type === 'cruiser' ? 0.34 : 0.31;
   const wb = scoot ? 1.26 : type === 'cruiser' ? 1.4 : 1.28;
   for (const z of [-wb / 2, wb / 2]) {
-    parts.push(cyl(r, 0.1, '#141414', 0, r, z, 14));
-    parts.push(cyl(r * 0.55, 0.11, scoot ? '#9aa0a6' : '#c8ccd0', 0, r, z, 8));
+    if (HD) bikeWheel(parts, z, r, scoot);
+    else {
+      parts.push(cyl(r, 0.1, '#141414', 0, r, z, 14));
+      parts.push(cyl(r * 0.55, 0.11, scoot ? '#9aa0a6' : '#c8ccd0', 0, r, z, 8));
+    }
+  }
+  if (HD) {
+    // front fork tubes, mirrors on stalks, rear shock, number plates, a chain guard on bikes
+    for (const s of [-1, 1]) {
+      parts.push(box(0.03, scoot ? 0.6 : 0.75, 0.03, '#b9bec3', s * 0.07, r + (scoot ? 0.3 : 0.37), -wb / 2 + 0.06, -0.38));
+      parts.push(box(0.012, 0.18, 0.012, '#1d1e21', s * 0.26, scoot ? 1.12 : 1.18, scoot ? -0.42 : -0.52, 0.2));
+      parts.push(box(0.09, 0.06, 0.02, '#1d1e21', s * 0.28, scoot ? 1.22 : 1.28, scoot ? -0.44 : -0.54));
+      if (!scoot) parts.push(box(0.025, 0.36, 0.025, '#d0a020', s * 0.11, r + 0.25, wb / 2 - 0.12, 0.5));
+    }
+    parts.push(box(0.16, 0.1, 0.01, '#f2f2ec', 0, 0.62, (scoot ? 0.85 : 0.72) + 0.02, 0.2)); // rear plate
+    for (let i = 0; i < 3; i++) parts.push(box(0.035, 0.035, 0.004, '#1b1b1b', -0.045 + i * 0.045, 0.62, (scoot ? 0.85 : 0.72) + 0.027, 0.2));
+    if (!scoot) parts.push(box(0.03, 0.05, 0.55, '#1d1e21', -0.09, r + 0.05, wb / 4)); // chain guard
+    // grab rail behind the seat, footpegs for rider and pillion, the side stand, the front mudguard
+    for (const s of [-1, 1]) {
+      parts.push(box(0.025, 0.025, 0.32, '#2b2d30', s * 0.16, 0.95, scoot ? 0.58 : 0.5));
+      parts.push(box(0.12, 0.02, 0.03, '#2b2d30', s * 0.2, 0.36, scoot ? -0.05 : -0.08));
+      parts.push(box(0.1, 0.02, 0.03, '#2b2d30', s * 0.19, 0.46, scoot ? 0.35 : 0.3));
+    }
+    parts.push(box(0.36, 0.025, 0.03, '#2b2d30', 0, 0.95, scoot ? 0.74 : 0.66));
+    // side stand: down on a parked bike, folded up along the frame when someone is riding
+    if (withRider) parts.push(box(0.02, 0.02, 0.3, '#1d1e21', -0.15, 0.3, 0.05));
+    else parts.push(box(0.02, 0.32, 0.02, '#1d1e21', -0.17, 0.2, 0.05, 0.35, 0, -0.5));
+    parts.push({ geo: new THREE.CylinderGeometry(r + 0.04, r + 0.04, 0.11, 16, 1, true, -0.4, 1.9), color: scoot ? color : '#1d1e21', matrix: m4(0, r, -wb / 2, 0, 0, Math.PI / 2) }); // mudguard
+    if (!scoot) {
+      // silencer: a long can with a chrome heat shield and a dark end cap
+      parts.push({ geo: new THREE.CylinderGeometry(0.06, 0.05, 0.42, 14), color: '#b9bec3', matrix: m4(0.17, 0.45, 0.42, Math.PI / 2 - 0.12) });
+      parts.push(box(0.012, 0.07, 0.26, CHROME, 0.235, 0.47, 0.38));
+      parts.push(disc(0.04, 0.02, '#1b1b1b', 0.17, 0.48, 0.64));
+      for (const s of [-1, 1]) parts.push(box(0.01, 0.12, 0.2, '#1b1b1b', s * 0.165, 0.92, -0.15)); // tank pads
+    }
   }
   if (scoot) {
     parts.push(profile((s) => {
@@ -194,8 +353,17 @@ function twoWheeler(type, color, jacket, helmet, withRider = true) {
 }
 
 // ---------- auto-rickshaw ----------
-function autoModel() {
+function autoModel(passengers = 0) {
   const parts = [];
+  // people on the back seat: shirts and saree colours, seated under the canopy
+  const SEATED = [['#3b5f8f', '#2c3440', '#5a3a26'], ['#b3262c', '#b3262c', '#3b2b20'], ['#e8e2d0', '#5d6b3a', '#6b4528']];
+  for (let i = 0; i < passengers; i++) {
+    const [top, legs, skin] = SEATED[i % SEATED.length], x = passengers === 1 ? 0 : (i ? 0.3 : -0.3);
+    parts.push({ geo: new THREE.CapsuleGeometry(0.15, 0.24, 4, 10), color: top, matrix: m4(x, 1.38, 0.72) });
+    parts.push({ geo: new THREE.SphereGeometry(0.1, 12, 10), color: skin, matrix: m4(x, 1.7, 0.7) });
+    parts.push({ geo: new THREE.SphereGeometry(0.104, 12, 6, 0, Math.PI * 2, 0, Math.PI * 0.55), color: '#1b1612', matrix: m4(x, 1.72, 0.71) });
+    for (const s of [-1, 1]) parts.push({ geo: new THREE.CapsuleGeometry(0.06, 0.3, 4, 8), color: legs, matrix: m4(x + s * 0.08, 1.18, 0.5, Math.PI / 2) });
+  }
   parts.push(profile((s) => {
     s.moveTo(-1.3, 0.3);
     s.lineTo(1.25, 0.3);
@@ -227,8 +395,24 @@ function autoModel() {
     lamp(parts, lamps, TAIL, s * 0.32, 0.6, 0.3, 0.08, 1.3, 'rear');
     lamp(parts, lamps, AMBER, s * 0.55, 0.6, 0.08, 0.06, 1.3);
   }
-  parts.push(cyl(0.24, 0.14, '#141414', 0, 0.24, -1.05, 12));
-  for (const x of [-0.58, 0.58]) parts.push(cyl(0.24, 0.14, '#141414', x, 0.24, 0.85, 12));
+  if (HD) {
+    alloy(parts, 0.07, -1.05, 0.24, 0.14, '#9aa0a6', 4);
+    for (const x of [-0.58, 0.58]) alloy(parts, x, 0.85, 0.24, 0.14, '#9aa0a6', 4);
+    for (const s of [-1, 1]) {
+      parts.push(box(0.03, 0.03, 1.9, '#2b2d30', s * 0.67, 1.22, 0.2)); // grab rail along the roof edge
+      parts.push(box(0.03, 0.5, 0.03, '#2b2d30', s * 0.66, 0.98, -0.2)); // side guard post
+      parts.push(box(0.025, 0.025, 0.9, '#2b2d30', s * 0.67, 0.85, 0.35)); // side guard bar
+    }
+    parts.push(box(0.12, 0.02, 0.02, '#1d1e21', -0.5, 1.32, -0.95)); // mirror stalk
+    parts.push(box(0.1, 0.08, 0.02, '#1d1e21', -0.58, 1.36, -0.95));
+    parts.push(box(0.14, 0.12, 0.1, '#1d1e21', 0.38, 1.35, -0.75)); // fare meter
+    parts.push(box(0.36, 0.1, 0.01, '#f1c40f', 0, 0.55, -1.36)); // yellow plates
+    parts.push(box(0.36, 0.1, 0.01, '#f1c40f', 0, 0.85, 1.31));
+    for (const x of [-0.34, 0.34]) parts.push(box(0.025, 0.015, 1.5, '#c9a21a', x, 1.955, 0.45)); // canvas seams on the roof
+  } else {
+    parts.push(cyl(0.24, 0.14, '#141414', 0, 0.24, -1.05, 12));
+    for (const x of [-0.58, 0.58]) parts.push(cyl(0.24, 0.14, '#141414', x, 0.24, 0.85, 12));
+  }
   return withLamps(mergeColored(parts), lamps);
 }
 
@@ -261,6 +445,27 @@ function busModel(lower, upper, band, opts = {}) {
   if (opts.ac) parts.push(box(1.6, 0.3, 3.2, '#d9dde0', 0, H + 0.15, 0.5));
   if (opts.stripes) for (const y of [1.25, 1.75]) parts.push(box(W + 0.04, 0.08, L - 0.2, '#1b1b1b', 0, y, 0));
   wheelSet(parts, W - 0.3, L - 5.2, 0.5, 0.32, '#8f949a');
+  if (HD) {
+    // window pillars down both sides, a roof rain gutter, mirrors on arms, bumpers and plates
+    for (const s of [-1, 1]) {
+      for (let z = -L / 2 + 1.0; z < L / 2 - 0.6; z += 1.05) parts.push(box(0.02, 0.95, 0.09, '#1d1e21', s * (W / 2 + 0.02), 2.05, z));
+      parts.push(box(0.03, 0.04, L - 0.4, '#2b2d30', s * (W / 2 + 0.02), H - 0.1, 0));
+      parts.push(box(0.04, 0.04, 0.5, '#1d1e21', s * (W / 2 + 0.15), 2.6, -L / 2 + 0.1, 0, s * 0.5));
+      parts.push(box(0.06, 0.35, 0.16, '#1d1e21', s * (W / 2 + 0.3), 2.3, -L / 2 - 0.12));
+    }
+    parts.push(box(W + 0.04, 0.22, 0.1, '#2b2d30', 0, 0.5, -L / 2 - 0.04));
+    parts.push(box(W + 0.04, 0.22, 0.1, '#2b2d30', 0, 0.5, L / 2 + 0.04));
+    parts.push(box(0.5, 0.12, 0.01, '#f2f2ec', 0, 0.75, -L / 2 - 0.06));
+    parts.push(box(0.5, 0.12, 0.01, '#f2f2ec', 0, 0.75, L / 2 + 0.05));
+    parts.push(box(0.012, 2.05, 1.02, '#1d1e21', -W / 2 - 0.025, 1.5, -L / 2 + 1.5)); // door frame
+    parts.push(box(0.01, 0.06, 1.0, CHROME, -W / 2 - 0.03, 1.5, -L / 2 + 1.5)); // door handrail line
+    parts.push(box(0.05, 1.25, 0.05, '#1d1e21', 0, 2.0, -L / 2 - 0.06, -0.06)); // windscreen divider
+    for (const x of [-0.6, 0.55]) parts.push(box(0.75, 0.02, 0.03, '#0e0f11', x, 1.42, -L / 2 - 0.08, 0, 0, x < 0 ? 0.35 : -0.35)); // wipers
+    parts.push(box(0.02, 0.22, 1.2, '#ffd23f', -W / 2 - 0.03, 2.62, -L / 2 + 2.9)); // route board by the door
+    parts.push(box(0.012, 0.16, 1.1, '#1b1b1b', -W / 2 - 0.042, 2.62, -L / 2 + 2.9));
+    for (const z of [-L / 4, L / 4]) parts.push(box(0.7, 0.05, 0.7, '#9aa0a6', 0, H + 0.03, z)); // roof hatches
+    for (let i = 0; i < 6; i++) parts.push(box(1.6, 0.03, 0.02, '#1b1b1b', 0, 1.2 + i * 0.09, L / 2 + 0.05)); // engine grille
+  }
   return withLamps(mergeColored(parts), lamps);
 }
 
@@ -315,8 +520,23 @@ function pickup(color) {
     lamp(parts, lamps, AMBER, s * 0.74, 0.82, 0.16, 0.07, 2.45);
   }
   wheelSet(parts, 1.5, 3.0, 0.36);
+  if (HD) goodsDetail(parts, -2.45, 0.875, 2.45);
   return withLamps(mergeColored(parts), lamps);
 }
+// Graphics pack detail on goods vehicles: grille, bumper, mirrors, mud flaps and plates.
+function goodsDetail(parts, front, hw, back) {
+  parts.push(box(hw * 1.1, 0.35, 0.02, '#141518', 0, 1.25, front - 0.012));
+  for (let y = 1.12; y < 1.4; y += 0.08) parts.push(box(hw * 1.1, 0.012, 0.024, CHROME, 0, y, front - 0.014));
+  parts.push(box(hw * 2 + 0.06, 0.2, 0.12, '#2b2d30', 0, 0.55, front - 0.05));
+  parts.push(box(0.5, 0.12, 0.01, '#f1c40f', 0, 0.75, front - 0.11));
+  parts.push(box(0.5, 0.12, 0.01, '#f1c40f', 0, 0.62, back + 0.01));
+  for (const s of [-1, 1]) {
+    parts.push(box(0.05, 0.05, 0.45, '#1d1e21', s * (hw + 0.12), 1.85, front + 0.25, 0, s * 0.4));
+    parts.push(box(0.06, 0.4, 0.18, '#1d1e21', s * (hw + 0.28), 1.75, front + 0.05));
+    parts.push(box(0.36, 0.42, 0.012, '#141518', s * (hw - 0.25), 0.4, back - 0.3)); // mud flap
+  }
+}
+
 function lorry(cab, cover) {
   const parts = [];
   parts.push(box(2.3, 2.0, 1.9, cab, 0, 1.6, -2.75));
@@ -332,6 +552,7 @@ function lorry(cab, cover) {
     lamp(parts, lamps, AMBER, s * 0.66, 0.86, 0.14, 0.12, 3.7);
   }
   wheelSet(parts, 2.0, 4.6, 0.48, 0.32);
+  if (HD) goodsDetail(parts, -3.7, 1.15, 3.7);
   return withLamps(mergeColored(parts), lamps);
 }
 function tanker() {
@@ -351,6 +572,7 @@ function tanker() {
     lamp(parts, lamps, AMBER, s * 0.62, 0.86, 0.14, 0.12, 3.5);
   }
   wheelSet(parts, 2.0, 4.4, 0.48, 0.32);
+  if (HD) goodsDetail(parts, -3.6, 1.15, 3.5);
   return withLamps(mergeColored(parts), lamps);
 }
 
@@ -359,7 +581,15 @@ const JACKETS = ['#3b5f8f', '#7a2e2e', '#2f2f2f', '#e8e2d0', '#5d6b3a', '#6a4c93
 const HELMETS = ['#d8d8d8', '#1b1b1b', '#b3262c', '#2c5aa0', '#e6c229'];
 
 // Catalogue: category -> list of {geo, length, width, maxSpeed, radius, bike}
-export function buildCatalogue() {
+export function buildCatalogue({ hd = false } = {}) {
+  HD = hd;
+  try {
+    return catalogue();
+  } finally {
+    HD = false;
+  }
+}
+function catalogue() {
   const pick = (arr, i) => arr[i % arr.length];
   const cars = (keys, n, extra = {}) =>
     keys.flatMap((k, ki) => Array.from({ length: n }, (_, i) => {
@@ -376,7 +606,7 @@ export function buildCatalogue() {
       ...Array.from({ length: 2 }, (_, i) => ({ type: 'cruiser', geo: twoWheeler('cruiser', pick(['#141414', '#4a5a3a'], i), pick(JACKETS, i + 4), '#1b1b1b') })),
       ...Array.from({ length: 2 }, (_, i) => ({ type: 'delivery', geo: twoWheeler('delivery', pick(['#f26b1d', '#d62828'], i), pick(['#f26b1d', '#d62828'], i), '#1b1b1b') })),
     ].map((b) => ({ ...b, length: 1.9, width: 0.72, maxSpeed: 13.5, radius: 0.42, bike: true })),
-    auto: [{ type: 'auto', geo: autoModel(), length: 2.7, width: 1.36, maxSpeed: 11, radius: 0.68 }],
+    auto: (HD ? [0, 1, 2, 2] : [0]).map((n) => ({ type: 'auto', geo: autoModel(n), length: 2.7, width: 1.36, maxSpeed: 11, radius: 0.68 })),
     bus: [
       { type: 'cityBus', geo: busModel('#b8352a', '#efe9da', '#f2b134') },
       { type: 'electricBus', geo: busModel('#2f8f55', '#f4f4f0', '#1f6fb8', { ac: true }) },
@@ -396,7 +626,15 @@ export function buildCatalogue() {
 export const TRAFFIC_MIX = [['bike', 0.31], ['auto', 0.15], ['hatch', 0.19], ['sedan', 0.12], ['suv', 0.11], ['goods', 0.07], ['bus', 0.05]];
 
 // Parked vehicles: riderless two-wheelers plus everyday cars and an auto.
-export function buildParkedCatalogue() {
+export function buildParkedCatalogue({ hd = false } = {}) {
+  HD = hd;
+  try {
+    return parked();
+  } finally {
+    HD = false;
+  }
+}
+function parked() {
   const bikes = [
     twoWheeler('scooter', '#f2f2ef', '', '', false), twoWheeler('scooter', '#b3262c', '', '', false), twoWheeler('scooter', '#2c5aa0', '', '', false),
     twoWheeler('commuter', '#1b1b1b', '', '', false), twoWheeler('commuter', '#b3262c', '', '', false), twoWheeler('cruiser', '#141414', '', '', false),

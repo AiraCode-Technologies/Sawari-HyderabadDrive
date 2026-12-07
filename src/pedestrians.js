@@ -36,7 +36,8 @@ const RANK = { motorway: 7, trunk: 6, primary: 5, secondary: 4, tertiary: 3, unc
 export const PEDESTRIAN_LEVELS = { off: 0, low: 25, medium: 45, high: 65, dense: 85 };
 
 export class Pedestrians {
-  constructor(world, scene, density, terrain, index) {
+  constructor(world, scene, density, terrain, index, opts = {}) {
+    this.hd = !!opts.hd; // graphics pack: detailed people
     this.index = index;
     this.world = world;
     this.target = PEDESTRIAN_LEVELS[density] ?? 45;
@@ -66,7 +67,7 @@ export class Pedestrians {
 
     // instanced body parts (unit-sized, scaled per person)
     const N = Math.max(1, this.target);
-    const mat = new THREE.MeshLambertMaterial({ flatShading: true });
+    const mat = new THREE.MeshLambertMaterial({ flatShading: !this.hd });
     const mk = (geo) => {
       const m = new THREE.InstancedMesh(geo, mat, N);
       m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -76,7 +77,33 @@ export class Pedestrians {
       scene.add(m);
       return m;
     };
-    this.parts = {
+    this.parts = this.hd ? {
+      torso: mk(new THREE.CapsuleGeometry(0.15, 0.26, 6, 12).scale(1.12, 1, 0.72)),
+      hips: mk(new THREE.CapsuleGeometry(0.13, 0.08, 4, 12).scale(1.15, 1, 0.75)),
+      neck: mk(new THREE.CylinderGeometry(0.045, 0.05, 0.1, 10)),
+      head: mk(new THREE.SphereGeometry(0.105, 18, 14).scale(0.92, 1.08, 0.98)),
+      hair: mk(new THREE.SphereGeometry(0.112, 18, 8, 0, Math.PI * 2, 0, Math.PI * 0.55)),
+      thighL: mk(new THREE.CapsuleGeometry(0.068, 0.3, 4, 10)),
+      thighR: mk(new THREE.CapsuleGeometry(0.068, 0.3, 4, 10)),
+      shinL: mk(new THREE.CapsuleGeometry(0.055, 0.32, 4, 10)),
+      shinR: mk(new THREE.CapsuleGeometry(0.055, 0.32, 4, 10)),
+      footL: mk(new THREE.BoxGeometry(0.09, 0.06, 0.22)),
+      footR: mk(new THREE.BoxGeometry(0.09, 0.06, 0.22)),
+      upperL: mk(new THREE.CapsuleGeometry(0.045, 0.2, 4, 8)),
+      upperR: mk(new THREE.CapsuleGeometry(0.045, 0.2, 4, 8)),
+      foreL: mk(new THREE.CapsuleGeometry(0.038, 0.2, 4, 8)),
+      foreR: mk(new THREE.CapsuleGeometry(0.038, 0.2, 4, 8)),
+      handL: mk(new THREE.SphereGeometry(0.042, 10, 8)),
+      handR: mk(new THREE.SphereGeometry(0.042, 10, 8)),
+      skirt: mk(new THREE.CylinderGeometry(0.16, 0.3, 1, 18, 1, true).translate(0, -0.5, 0)),
+      extra: mk(new THREE.BoxGeometry(0.3, 0.32, 0.14)), // dupatta, school bag
+      eyeL: mk(new THREE.SphereGeometry(0.014, 8, 6)),
+      eyeR: mk(new THREE.SphereGeometry(0.014, 8, 6)),
+      nose: mk(new THREE.SphereGeometry(0.017, 8, 6).scale(1, 1.2, 1.4)),
+      bun: mk(new THREE.SphereGeometry(0.058, 12, 10)),
+      belt: mk(new THREE.CylinderGeometry(0.158, 0.158, 0.04, 16, 1, true).scale(1, 1, 0.68)),
+      pallu: mk(new THREE.BoxGeometry(0.12, 0.5, 0.02)),
+    } : {
       torso: mk(new THREE.BoxGeometry(0.36, 0.55, 0.22)),
       head: mk(new THREE.SphereGeometry(0.11, 8, 6)),
       hair: mk(new THREE.SphereGeometry(0.115, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2)),
@@ -455,7 +482,80 @@ export class Pedestrians {
     return { speedF };
   }
 
+  // Detailed people (graphics pack): limbs in two parts each, so knees and elbows bend.
+  drawHD() {
+    const P = this.parts, m = this.m, base = this.base, q = this.q, e = this.e, v = this.v;
+    const col = new THREE.Color();
+    const J = new THREE.Matrix4(), K = new THREE.Matrix4(), R = new THREE.Matrix4(), T = new THREE.Matrix4(), S = new THREE.Matrix4();
+    let n = 0;
+    const put = (mesh, local, color) => {
+      mesh.setMatrixAt(n, m.multiplyMatrices(base, local));
+      mesh.setColorAt(n, col.set(color));
+    };
+    const hide = (mesh) => mesh.setMatrixAt(n, m.makeScale(0, 0, 0));
+    const at = (x, y, z, rx = 0, sx = 1, sy = 1, sz = 1) => T.compose(v.set(x, y, z), q.setFromEuler(e.set(rx, 0, 0)), new THREE.Vector3(sx, sy, sz));
+    // a two-part limb hanging from joint (x, y, z): the upper part at angle a1, the lower bent
+    // a further a2 at the middle joint; returns the end (hand or ankle) matrix
+    const limb = (upper, lower, x, y, z, a1, l1, a2, l2, c1, c2) => {
+      J.makeTranslation(x, y, z).multiply(R.makeRotationX(a1));
+      put(upper, S.copy(J).multiply(T.makeTranslation(0, -l1 / 2, 0)), c1);
+      K.copy(J).multiply(T.makeTranslation(0, -l1, 0)).multiply(R.makeRotationX(a2));
+      put(lower, S.copy(K).multiply(T.makeTranslation(0, -l2 / 2, 0)), c2);
+      return K.multiply(T.makeTranslation(0, -l2, 0));
+    };
+    for (const p of this.people) {
+      const L = p.look, sc = L.scale;
+      base.compose(v.set(p.x, p.h, -p.y), q.setFromEuler(e.set(0, -p.heading, 0)), new THREE.Vector3(sc, sc, sc));
+      const still = p.wait > 0 || p.hold > 0 || p.still;
+      const ph = p.phase, sw = still ? 0 : Math.sin(ph) * 0.45;
+      const arms = L.outfit === 'burqa' ? '#151515' : L.outfit === 'shirt' || L.outfit === 'school' ? L.top : L.skin;
+      const covered = L.skirt === 'long';
+      put(P.torso, at(0, 1.24, 0), L.top);
+      put(P.hips, at(0, 0.95, 0), L.skirt ? L.skirtCol : L.legs);
+      put(P.neck, at(0, 1.5, 0), L.outfit === 'burqa' ? '#151515' : L.skin);
+      put(P.head, at(0, 1.62, 0), L.skin);
+      put(P.hair, at(0, 1.645, 0.012, 0, 1, L.outfit === 'burqa' ? 1.7 : 1, 1), L.cap || L.hair);
+      // legs: a swing from the hip, the knee bending most as the leg comes forward
+      for (const [th, sh, ft, sx, sgn] of [[P.thighL, P.shinL, P.footL, -0.09, 1], [P.thighR, P.shinR, P.footR, 0.09, -1]]) {
+        const a = sw * sgn;
+        const knee = still ? 0.05 : 0.15 + Math.max(0, Math.sin(ph * sgn + Math.PI / 2)) * 0.6;
+        const end = limb(th, sh, sx, 0.92, 0, a, 0.44, -knee, 0.44, covered ? L.skirtCol : L.legs, covered ? L.skirtCol : L.legs);
+        put(ft, S.copy(end).multiply(T.makeTranslation(0, -0.03, -0.05)).multiply(R.makeRotationX(-a + knee)), L.outfit === 'school' ? '#1b1b1b' : '#3a2a20');
+      }
+      // arms: swing opposite the legs, elbows a little bent
+      for (const [up, fo, hd, sx, sgn] of [[P.upperL, P.foreL, P.handL, -0.215, -1], [P.upperR, P.foreR, P.handR, 0.215, 1]]) {
+        const end = limb(up, fo, sx, 1.42, 0, sw * sgn * 0.75, 0.29, 0.25 + (still ? 0 : Math.max(0, sw * sgn) * 0.4), 0.27, arms, arms);
+        put(hd, S.copy(end), L.outfit === 'burqa' ? '#151515' : L.skin);
+      }
+      if (L.skirt) {
+        const len = L.skirt === 'long' ? 0.95 : L.skirt === 'lungi' ? 0.7 : 0.55;
+        put(P.skirt, at(0, 0.98, 0, 0, 1, len, 1), L.skirtCol);
+      } else hide(P.skirt);
+      if (L.extra === 'dupatta') put(P.extra, at(0, 1.38, -0.05, 0, 1.2, 0.35, 1.1), L.extraCol);
+      else if (L.extra === 'bag') put(P.extra, at(0, 1.22, 0.17), L.extraCol);
+      else hide(P.extra);
+      // face: eyes and a nose on the front of the head (the front is -z)
+      put(P.eyeL, at(-0.036, 1.645, -0.094), '#1a1410');
+      put(P.eyeR, at(0.036, 1.645, -0.094), '#1a1410');
+      if (L.outfit === 'burqa') hide(P.nose); else put(P.nose, at(0, 1.612, -0.104), L.skin);
+      if (L.outfit === 'saree' || L.outfit === 'salwar') put(P.bun, at(0, 1.62, 0.105), L.hair); else hide(P.bun);
+      if (L.outfit === 'shirt' || L.outfit === 'school') put(P.belt, at(0, 1.0, 0), '#2a1f18'); else hide(P.belt);
+      if (L.outfit === 'saree') {
+        // the pallu: from the left shoulder across the chest to the right hip
+        T.compose(v.set(0.015, 1.27, -0.1), q.setFromEuler(e.set(0.08, 0, 0.6)), new THREE.Vector3(1, 1, 1));
+        put(P.pallu, T, L.skirtCol === L.top ? '#' + new THREE.Color(L.skirtCol).multiplyScalar(0.82).getHexString() : L.skirtCol);
+      } else hide(P.pallu);
+      n++;
+    }
+    for (const mesh of Object.values(P)) {
+      mesh.count = n;
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    }
+  }
+
   draw() {
+    if (this.hd) return this.drawHD();
     const P = this.parts, m = this.m, base = this.base, local = this.local, q = this.q, e = this.e, v = this.v;
     const col = new THREE.Color();
     let n = 0;

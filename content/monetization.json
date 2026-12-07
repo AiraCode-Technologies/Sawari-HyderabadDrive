@@ -607,5 +607,10 @@
       "game-controller"
     ]
   },
-  "cuelinksId": "340833"
+  "cuelinksId": "340833",
+  "seller": {
+    "name": "AiraCode Technologies",
+    "email": "contact@airacode.online",
+    "place": "Telangana, India"
+  }
 }

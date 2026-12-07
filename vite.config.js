@@ -27,7 +27,7 @@ const version = {
 // Multi-page site: the website pages in English (root) and in Hindi, Urdu and
 // Telugu (/hi/, /ur/, /te/), the blog (/blog/), a 404 page, plus the game itself (play.html).
 const pages = ['index', 'routes', 'features', 'about'];
-const input = { play: resolve(__dirname, 'play.html'), notFound: resolve(__dirname, '404.html'), privacy: resolve(__dirname, 'privacy.html') };
+const input = { play: resolve(__dirname, 'play.html'), notFound: resolve(__dirname, '404.html'), privacy: resolve(__dirname, 'privacy.html'), terms: resolve(__dirname, 'terms.html'), refunds: resolve(__dirname, 'refunds.html'), contact: resolve(__dirname, 'contact.html') };
 for (const lang of ['', 'hi', 'ur', 'te'])
   for (const p of pages) input[`${lang || 'en'}-${p}`] = resolve(__dirname, lang, `${p}.html`);
 // The blog (English only), written to blog/ by tools/build-site.py from content/blog/.

@@ -26,6 +26,10 @@ const CSS = `
 .sawari-update button { font: inherit; font-weight: 600; border-radius: 10px; padding: 9px 16px; cursor: pointer; border: 1px solid transparent; }
 .sawari-update .go { background: #f2a93b; color: #1b1b1b; }
 .sawari-update .later { background: transparent; color: #cfd8e0; border-color: rgba(255, 255, 255, 0.2); }
+.sawari-update .x { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: transparent; color: #cfd8e0; font-size: 20px; line-height: 1; display: grid; place-items: center; }
+.sawari-update .x:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.sawari-update[dir=rtl] .x { right: auto; left: 8px; }
+.sawari-update b { padding-right: 30px; }
 @keyframes sawari-up { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
 `;
 
@@ -62,11 +66,12 @@ export function watchForUpdates({ canShow = () => true } = {}) {
     box.setAttribute('role', 'alertdialog');
     box.setAttribute('aria-live', 'polite');
     box.dir = lang === 'ur' ? 'rtl' : 'ltr';
-    box.innerHTML = `<b>${t.title}</b><p>${t.body}</p><div class="row"><button type="button" class="later">${t.later}</button><button type="button" class="go">${t.update}</button></div>`;
+    box.innerHTML = `<button type="button" class="x" aria-label="${t.later}" title="${t.later}">×</button><b>${t.title}</b><p>${t.body}</p><div class="row"><button type="button" class="later">${t.later}</button><button type="button" class="go">${t.update}</button></div>`;
     box.querySelector('.go').addEventListener('click', () => {
       box.querySelector('.go').disabled = true;
       location.reload();
     });
+    box.querySelector('.x').addEventListener('click', () => box.querySelector('.later').click());
     box.querySelector('.later').addEventListener('click', () => {
       snoozeUntil = Date.now() + LATER;
       box.remove();

@@ -3,6 +3,10 @@ import { buildWorld, paintSignalHead } from './world/build.js';
 import { RoadIndex } from './world/roadIndex.js';
 import { Terrain } from './world/terrain.js';
 import { createVehicleModel } from './car/vehicleModels.js';
+import { plateTexture } from './car/carModel.js';
+
+// A custom number plate: capitals, digits and spaces, at most 12 characters.
+export const cleanPlate = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9 ]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
 import { specOf } from './car/specs.js';
 import { CarPhysics } from './car/physics.js';
 import { Input } from './input.js';
@@ -18,7 +22,7 @@ import { Pedestrians } from './pedestrians.js';
 import { Rules } from './rules.js';
 import { signalState } from './signals.js';
 import { Hud } from './hud.js';
-import { Audio } from './audio.js';
+import { Audio, HORNS, ENGINES } from './audio.js';
 import { fmtTime, clamp, angleDiff, cullTiles } from './util.js';
 import { Lighting, TIMES } from './lighting.js';
 
@@ -102,10 +106,15 @@ export class Game {
 
     this.camera = new THREE.PerspectiveCamera(60, 1, 0.3, 4500);
 
+    // premium packs the player owns (Sawari Plus owns them all)
+    const owns = (f) => (settings.features || []).some((x) => x === f || x === 'plus');
+    // graphics pack: detailed traffic, parked vehicles and people, unless switched off
+    const hd = owns('graphics') && settings.graphics !== 'standard';
+
     // world
     this.terrain = new Terrain(world.terrain);
     this.index = new RoadIndex(world, this.terrain);
-    const built = buildWorld(world, this.quality, this.terrain, this.index);
+    const built = buildWorld(world, this.quality, this.terrain, this.index, { hd });
     scene.add(built.group);
     this.worldGroup = built.group;
     // the world never moves: skip per-frame matrix updates for its static meshes
@@ -124,6 +133,23 @@ export class Game {
     // the vehicle: car, SUV, pickup or motorbike (specs.js), its model and its physics
     this.spec = specOf(settings.vehicle);
     this.car = createVehicleModel(this.spec.id, settings.color);
+    // Personalise pack (or Sawari Plus): the player's own number plate
+    const plate = owns('plate') ? cleanPlate(settings.plate) : '';
+    if (plate) {
+      this.car.root.traverse((o) => {
+        const m = o.material;
+        if (m?.map?.userData?.plate) {
+          const bike = m.map.userData.bike;
+          m.map.dispose();
+          m.map = plateTexture(plate, { bike });
+          // the plate lamp: a little light of its own so the plate reads in shade and at night
+          m.emissive?.set('#ffffff');
+          m.emissiveMap = m.map;
+          m.emissiveIntensity = 0.35;
+          m.needsUpdate = true;
+        }
+      });
+    }
     scene.add(this.car.root);
     this.phys = new CarPhysics(this.index, this.spec);
     const st = world.route.start;
@@ -131,9 +157,9 @@ export class Game {
     const heading = Math.atan2(d0[1][0] - d0[0][0], d0[1][1] - d0[0][1]);
     this.phys.place(st.x, st.y, st.h, heading);
 
-    this.traffic = new Traffic(world, scene, settings.traffic, world.signals, this.index);
+    this.traffic = new Traffic(world, scene, settings.traffic, world.signals, this.index, { hd });
     Object.assign(this.traffic.me, { length: this.spec.length, width: this.spec.width * (this.spec.collideScale ?? 1) }); // the player's size, as traffic sees it
-    this.people = new Pedestrians(world, scene, settings.traffic, this.terrain, this.index);
+    this.people = new Pedestrians(world, scene, settings.traffic, this.terrain, this.index, { hd });
     this.rules = new Rules(this.nav, world.signals);
     this.input = new Input(r.domElement);
     // phones and tablets drive with on-screen controls
@@ -149,6 +175,8 @@ export class Game {
     };
     root.addEventListener('pointerdown', this.unlockAudio);
     this.audio.voiceOn = settings.voice !== 'off';
+    this.audio.hornType = owns('horns') && HORNS[settings.horn] ? settings.horn : 'twin';
+    this.audio.engineType = owns('engines') && ENGINES[settings.engine] ? settings.engine : 'petrol4';
 
     this.lighting = new Lighting(this, settings.time);
     this.hazard = false;
@@ -494,11 +522,14 @@ export class Game {
   toast(text, kind = 'bad', ms) { this.hud.toast(text, kind, ms); }
 
   // ---------- overlays ----------
-  showOverlay(html, bind) {
+  // every overlay has a close (×) button in its top-right corner; `onClose` says what closing
+  // means for it (resume the drive, go back to driving, leave for the route menu)
+  showOverlay(html, bind, onClose = () => this.closeOverlay()) {
     this.closeOverlay();
     const o = document.createElement('div');
     o.className = 'overlay';
-    o.innerHTML = `<div class="dialog">${html}</div>`;
+    o.innerHTML = `<div class="dialog"><button type="button" class="dialog-x" aria-label="Close" title="Close">×</button>${html}</div>`;
+    o.querySelector('.dialog-x').addEventListener('click', onClose);
     this.root.appendChild(o);
     this.overlay = o;
     bind?.(o);
@@ -527,6 +558,7 @@ export class Game {
         if (a === 'restart') this.onExit('restart');
         if (a === 'exit') this.onExit('menu');
       }),
+      () => this.resume(),
     );
   }
 
@@ -569,6 +601,7 @@ export class Game {
        <p class="sub" style="margin-top:16px">Blue band: your lane on the route. White wheel tracks: where your steering is taking you; amber means you will leave the road, red means you will hit something.</p>
        <div class="actions"><button class="primary" data-a="close">Back to driving</button></div>`,
       (o) => o.querySelector('[data-a="close"]').addEventListener('click', () => this.toggleHelp()),
+      () => this.toggleHelp(),
     );
     this.helpOpen = true;
   }
@@ -729,6 +762,7 @@ export class Game {
           }
         });
       },
+      () => this.onExit('menu'), // closing the results leaves for the route menu
     );
   }
 

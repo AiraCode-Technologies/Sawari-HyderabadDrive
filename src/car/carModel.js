@@ -66,23 +66,57 @@ export function canvasTexture(w, h, draw) {
 }
 
 // Telangana registration plate.
-export function plateTexture(text) {
-  return canvasTexture(256, 64, (g, w, h) => {
+export function plateTexture(text, { bike = false } = {}) {
+  if (bike) return bikePlateTexture(text);
+  const t = canvasTexture(512, 128, (g, w, h) => {
     g.fillStyle = '#f7f7f2';
     g.fillRect(0, 0, w, h);
     g.strokeStyle = '#1b1b1b';
-    g.lineWidth = 4;
-    g.strokeRect(3, 3, w - 6, h - 6);
+    g.lineWidth = 8;
+    g.strokeRect(6, 6, w - 12, h - 12);
     g.fillStyle = '#1d4fa0';
-    g.fillRect(6, 6, 22, h - 12);
+    g.fillRect(12, 12, 44, h - 24);
     g.fillStyle = '#fff';
-    g.font = 'bold 11px sans-serif';
+    g.font = 'bold 22px sans-serif';
     g.textAlign = 'center';
-    g.fillText('IND', 17, h - 12);
-    g.fillStyle = '#111';
-    g.font = 'bold 36px "Arial Narrow", Arial, sans-serif';
-    g.fillText(text, 142, 45);
+    g.fillText('IND', 34, h - 24);
+    g.fillStyle = '#0d0d0d';
+    // the registration fills the plate; custom plates (Personalise pack) shrink to fit
+    const room = w - 92;
+    let size = 84;
+    g.font = `bold ${size}px "Arial Narrow", "Roboto Condensed", Arial, sans-serif`;
+    while (size > 36 && g.measureText(text).width > room) g.font = `bold ${(size -= 2)}px "Arial Narrow", "Roboto Condensed", Arial, sans-serif`;
+    g.fillText(text, 56 + room / 2 + 4, h / 2 + size * 0.36);
   });
+  t.anisotropy = 8;
+  t.userData.plate = true; // game.js swaps in the player's own plate text
+  return t;
+}
+
+// A motorbike's plate is nearly square: the registration in two lines.
+function bikePlateTexture(text) {
+  const words = String(text).trim().split(/\s+/);
+  const half = Math.ceil(words.length / 2);
+  const lines = words.length > 1 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [text];
+  const t = canvasTexture(320, 192, (g, w, h) => {
+    g.fillStyle = '#f7f7f2';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#1b1b1b';
+    g.lineWidth = 8;
+    g.strokeRect(6, 6, w - 12, h - 12);
+    g.fillStyle = '#0d0d0d';
+    g.textAlign = 'center';
+    const lh = h / (lines.length + 0.4);
+    let size = Math.min(78, lh * 0.95);
+    const font = () => `bold ${size}px "Arial Narrow", "Roboto Condensed", Arial, sans-serif`;
+    g.font = font();
+    while (size > 28 && lines.some((l) => g.measureText(l).width > w - 36)) { size -= 2; g.font = font(); }
+    lines.forEach((l, i) => g.fillText(l, w / 2, lh * (i + 0.7) + size * 0.32 + 8));
+  });
+  t.anisotropy = 8;
+  t.userData.plate = true;
+  t.userData.bike = true;
+  return t;
 }
 
 export function grilleTexture() {

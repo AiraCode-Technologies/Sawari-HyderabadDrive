@@ -3,6 +3,11 @@ import { readChallenge, fmt } from './share.js';
 import { track } from './analytics.js';
 import { openFeedback } from './feedback.js';
 import { watchForUpdates } from './updates.js';
+import { premiumEnabled, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, shop, buy, owns } from './premium.js';
+import { sendEvent, siteSettings, showAnnouncement } from './live.js';
+import { HORNS, previewHorn, ENGINES } from './audio.js';
+import { previewEngine } from './engineSound.js';
+import { cleanPlate } from './game.js';
 
 const app = document.getElementById('app');
 const COLORS = ['#c8202a', '#f1f1ee', '#1f4f9a', '#a9aeb4', '#202326', '#d9822b'];
@@ -15,7 +20,7 @@ const VEHICLE_CARDS = [
   ['bike', 'Motorbike', 'Light and quick, leans into bends'],
 ];
 const vehiclePic = (v, color) => `/img/vehicles/${v}-${String(color).replace('#', '')}.webp`;
-const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car' };
+const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car', horn: 'twin', plate: '', engine: 'petrol4', graphics: 'detailed' };
 
 function loadSettings() {
   try {
@@ -32,7 +37,7 @@ function loadSettings() {
 }
 function saveSettings(s) {
   try {
-    const { challenge, touch, ...keep } = s; // this visit only
+    const { challenge, touch, features, ...keep } = s; // this visit only (features come from the account)
     localStorage.setItem('hyd-drive-settings', JSON.stringify(keep));
   } catch {
     /* storage unavailable: settings last for this visit only */
@@ -53,6 +58,9 @@ settings.touch = TOUCH;
 if (TOUCH && firstVisit) Object.assign(settings, { quality: 'low', traffic: 'medium' });
 // a link from the website can pick the route: play.html?route=charminar
 const params = new URLSearchParams(location.search);
+const touched = new Set(); // start-page options the player picked on this visit
+let shown = false; // the shop was seen on this visit (counted once)
+sendEvent('page_view');
 const wanted = params.get('route');
 if (wanted) settings.route = wanted;
 // play.html?vehicle=bike starts on that vehicle (car, suv, pickup, bike)
@@ -178,6 +186,7 @@ function menu() {
         <button class="primary" data-start>Start driving</button>
         <div class="keys"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> drive · <kbd>Q</kbd> <kbd>E</kbd> indicators · <kbd>C</kbd> camera · <kbd>Tab</kbd> all controls</div>
       </div>`}
+      ${premiumEnabled ? premiumSection() : ''}
       <p class="feedback-line">Found a bug, have an idea or want a new route? <button type="button" class="text-link" data-feedback>Send feedback</button></p>
       <p class="credit">Road, building and lake data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the ODbL. For practice only: this simulator does not replace driving lessons, and routes are not official test routes.</p>
     </div>`;
@@ -191,12 +200,37 @@ function menu() {
     if (opt) {
       const name = opt.parentElement.dataset.set;
       settings[name] = opt.dataset.v;
+      touched.add(name);
       opt.parentElement.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === opt));
       // the vehicle pictures follow the chosen colour
       if (name === 'color') el.querySelectorAll('.vehicle-card').forEach((b) => (b.querySelector('img').src = vehiclePic(b.dataset.v, settings.color)));
     }
     if (e.target.closest('[data-feedback]')) openFeedback({ route: settings.route, where: 'start page' });
+    const engBtn = e.target.closest('[data-engine]');
+    if (engBtn) {
+      previewEngine(engBtn.dataset.engine);
+      if (owns(cachedFeatures(), 'engines') || engBtn.dataset.engine === 'petrol4') {
+        settings.engine = engBtn.dataset.engine;
+        el.querySelectorAll('[data-engine]').forEach((b) => b.classList.toggle('on', b === engBtn));
+      } else premiumNote(el, 'That engine comes with the Engine sounds pack. You just heard it.');
+    }
+    const gfxBtn = e.target.closest('[data-graphics]');
+    if (gfxBtn) {
+      if (owns(cachedFeatures(), 'graphics') || gfxBtn.dataset.graphics === 'standard') {
+        settings.graphics = gfxBtn.dataset.graphics;
+        el.querySelectorAll('[data-graphics]').forEach((b) => b.classList.toggle('on', b === gfxBtn));
+      } else premiumNote(el, 'Detailed traffic and people come with the Graphics pack.');
+    }
+    const hornBtn = e.target.closest('[data-horn]');
+    if (hornBtn) {
+      previewHorn(hornBtn.dataset.horn);
+      if (owns(cachedFeatures(), 'horns') || hornBtn.dataset.horn === 'twin') {
+        settings.horn = hornBtn.dataset.horn;
+        el.querySelectorAll('[data-horn]').forEach((b) => b.classList.toggle('on', b === hornBtn));
+      } else premiumNote(el, 'That horn comes with the Personalise pack. You just heard it.');
+    }
     if (e.target.closest('[data-start]')) {
+      settings.features = cachedFeatures();
       if (TOUCH) landscapeFullscreen();
       saveSettings(settings);
       el.remove();
@@ -204,7 +238,120 @@ function menu() {
     }
     saveSettings(settings);
   });
+  if (premiumEnabled) wirePremium(el);
   app.appendChild(el);
+  showAnnouncement(el.querySelector('.menu-inner'));
+  // a first-time player starts with the defaults set in the admin panel (a phone keeps its
+  // lighter traffic), unless they have already changed that option
+  if (firstVisit) siteSettings().then((s) => {
+    const d = s?.gameDefaults;
+    if (!d || !el.isConnected) return;
+    for (const k of ['traffic', 'time', 'guides']) {
+      if (!d[k] || touched.has(k) || params.has(k) || (TOUCH && k === 'traffic')) continue;
+      const b = el.querySelector(`.seg[data-set="${k}"] button[data-v="${d[k]}"]`);
+      if (!b) continue;
+      settings[k] = d[k];
+      b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    }
+  });
+}
+
+// ---------------------------------------------------------------- premium (start page)
+const rupees = (paise) => `₹${Math.round(paise / 100)}`;
+// how long a pack lasts and when an owned one ends, both from the database (admin panel)
+const lasts = (days) => (!days ? 'Yours for good' : days % 365 === 0 ? `Lasts ${days / 365} year${days > 365 ? 's' : ''}` : `Lasts ${days} days`);
+const until = (iso) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+function premiumSection() {
+  const f = cachedFeatures();
+  const lock = (feature, pack = 'Personalise pack') => (owns(f, feature) ? '' : ` <span class="lock" data-lock="${feature}" aria-label="Premium">${pack}</span>`);
+  return `
+      <div class="section-title">Premium</div>
+      <div class="premium">
+        <p class="premium-intro">Everything above stays free. Premium adds extras, and helps pay for new routes.</p>
+        <div class="account" data-account>Checking your account…</div>
+        <div class="packs" data-packs></div>
+        <p class="premium-note" data-premium-note role="status"></p>
+        <div class="options personalise">
+          <div class="option"><label>Horn${lock('horns')}</label><div class="seg horns">${Object.entries(HORNS).map(([k, h]) => `<button type="button" data-horn="${k}" class="${settings.horn === k ? 'on' : ''}">${h.label}</button>`).join('')}</div><small>Tap a horn to hear it.</small></div>
+          <div class="option"><label>Engine sound${lock('engines', 'Engine sounds pack')}</label><div class="seg engines">${Object.entries(ENGINES).map(([k, e]) => `<button type="button" data-engine="${k}" class="${settings.engine === k ? 'on' : ''}">${e.label}</button>`).join('')}</div><small>Tap one to hear a rev.</small></div>
+          <div class="option"><label>Traffic and people${lock('graphics', 'Graphics pack')}</label><div class="seg graphics"><button type="button" data-graphics="standard" class="${!owns(f, 'graphics') || settings.graphics === 'standard' ? 'on' : ''}">Standard</button><button type="button" data-graphics="detailed" class="${owns(f, 'graphics') && settings.graphics !== 'standard' ? 'on' : ''}">Detailed</button></div><small>Detailed vehicles have mirrors, alloys and door lines; people walk with bending knees and elbows. Uses a little more of your device.</small></div>
+          <div class="option"><label for="plate-text">Your number plate${lock('plate')}</label><input id="plate-text" data-plate maxlength="12" placeholder="TS 09 AB 1234" value="${esc(settings.plate || '')}" ${owns(f, 'plate') ? '' : 'disabled'} /><div class="plate-preview" aria-hidden="true"><span class="ind">IND</span><b data-plate-preview>${esc(settings.plate || 'TS 09 AB 1234')}</b></div><small>Capitals, digits and spaces. Shows on your vehicle in the game.</small></div>
+        </div>
+      </div>`;
+}
+
+function premiumNote(el, text) {
+  const n = el.querySelector('[data-premium-note]');
+  if (n) n.textContent = text;
+}
+
+async function wirePremium(el) {
+  const account = el.querySelector('[data-account]');
+  const packs = el.querySelector('[data-packs]');
+  const plate = el.querySelector('[data-plate]');
+  plate?.addEventListener('input', () => {
+    settings.plate = cleanPlate(plate.value);
+    el.querySelector('[data-plate-preview]').textContent = settings.plate || 'TS 09 AB 1234';
+    saveSettings(settings);
+  });
+
+  const render = async () => {
+    const user = await currentUser().catch(() => null);
+    let features = cachedFeatures();
+    try {
+      features = await refreshFeatures();
+    } catch {
+      /* offline: keep what we knew */
+    }
+    account.innerHTML = user
+      ? `Signed in as <b>${esc(user.email)}</b> <button type="button" class="text-link" data-signout>Sign out</button>`
+      : `<button type="button" class="google" data-signin>Sign in with Google</button> <span>to buy, or to restore what you bought on another device.</span>`;
+    if (plate) plate.disabled = !owns(features, 'plate');
+    el.querySelectorAll('.personalise [data-lock]').forEach((l) => (l.hidden = owns(features, l.dataset.lock)));
+    const hdOn = owns(features, 'graphics') && settings.graphics !== 'standard';
+    el.querySelectorAll('[data-graphics]').forEach((b) => b.classList.toggle('on', (b.dataset.graphics === 'detailed') === hdOn));
+    try {
+      const { items, shop: state } = await shop();
+      if (!shown) { shown = true; sendEvent('shop_view'); }
+      const price = (it) => (it.was ? `<s>${rupees(it.was)}</s> ${rupees(it.amount)}` : rupees(it.amount));
+      packs.innerHTML = (state.open ? '' : `<p class="shop-closed">${esc(state.closedMessage)}</p>`) + items.map((it) => {
+        const mine = cachedOwned().filter((o) => o.sku === it.sku);
+        const have = mine.length > 0;
+        const ends = mine.every((o) => o.expires) && mine.length ? mine.map((o) => o.expires).sort().pop() : null;
+        return `<div class="pack">${it.sale ? `<i class="sale-tag">${esc(it.sale)}</i>` : ''}<b>${esc(it.name)}</b><span>${esc(it.description)}</span><small class="lasts">${lasts(it.days)}</small>
+          ${have ? `<em class="owned">Owned${ends ? ` until ${until(ends)}` : ''}</em>`
+            : features.includes('plus') && !it.sku.startsWith('plus') ? '<em class="owned">Included in your Sawari Plus</em>'
+            : state.open ? `<button type="button" class="primary small" data-buy="${esc(it.sku)}">Buy ${price(it)}</button>` : `<em class="owned">${price(it)}</em>`}</div>`;
+      }).join('');
+    } catch {
+      packs.innerHTML = '<p>The shop is unavailable right now. Everything free still works.</p>';
+    }
+  };
+
+  el.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-signin]')) signIn();
+    if (e.target.closest('[data-signout]')) {
+      await signOut();
+      render();
+    }
+    const b = e.target.closest('[data-buy]');
+    if (b) {
+      sendEvent('buy_click', { sku: b.dataset.buy });
+      b.disabled = true;
+      premiumNote(el, 'Opening the payment window…');
+      try {
+        const f = await buy(b.dataset.buy);
+        premiumNote(el, f ? 'Thank you! Your pack is unlocked.' : '');
+        render();
+      } catch (err) {
+        premiumNote(el, err.message);
+      } finally {
+        b.disabled = false;
+      }
+    }
+  });
+  render();
 }
 
 // Phones: the whole screen, held sideways (Android allows both from a tap; iPhones

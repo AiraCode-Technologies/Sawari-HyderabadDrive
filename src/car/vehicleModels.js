@@ -385,7 +385,7 @@ function createBike(color) {
   const tq = seat(cowl, 0.92, -1, 0.03, 0.004);
   add(new THREE.BoxGeometry(0.12, 0.05, 0.03), L.tailMat, 0, 0.92, tq.z, tq.tilt);
   add(new THREE.BoxGeometry(0.14, 0.02, 0.34), m.plastic, 0, 0.8, 0.98, -0.35); // rear hugger
-  const plate = new THREE.MeshStandardMaterial({ map: plateTexture('TS 09 EK 2207'), roughness: 0.5 });
+  const plate = new THREE.MeshStandardMaterial({ map: plateTexture('TS 09 EK 2207', { bike: true }), roughness: 0.5 });
   add(new THREE.PlaneGeometry(0.2, 0.12), plate, 0, 0.72, 1.11, 0.15);
   add(new THREE.BoxGeometry(0.22, 0.14, 0.012), m.plastic, 0, 0.72, 1.104, 0.15);
   // rear indicators: amber lenses at the ends of short stalks beside the plate

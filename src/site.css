@@ -418,3 +418,17 @@ kbd { display: inline-block; min-width: 26px; text-align: center; padding: 2px 8
   .prose .lead { font-size: 19px; }
   .post-hero { padding: 48px 0 36px; }
 }
+
+/* ---------- live content from the admin panel (src/live.js) ---------- */
+.announce { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 9px 44px 9px 16px; position: relative; font-size: 14.5px; font-weight: 600; text-align: center; background: var(--accent-soft); color: var(--ink); border-bottom: 1px solid var(--line); }
+.announce.good { background: color-mix(in srgb, var(--good-ink) 16%, var(--bg)); }
+.announce.warn { background: color-mix(in srgb, var(--warn-ink) 18%, var(--bg)); }
+.announce a { color: var(--accent); font-weight: 700; }
+.announce button { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+.announce button:hover { color: var(--ink); background: var(--surface-2); }
+.quotes { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 380px)); justify-content: center; }
+.quote-card { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.quote-card .stars { color: var(--accent); letter-spacing: 3px; font-size: 15px; }
+.quote-card blockquote { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--soft); }
+.quote-card figcaption { margin-top: auto; display: grid; gap: 2px; font-size: 14px; }
+.quote-card figcaption span { color: var(--muted); }

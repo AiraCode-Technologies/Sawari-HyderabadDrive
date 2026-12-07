@@ -73,7 +73,7 @@ function stallGeo(type) {
   return mergeColored(parts);
 }
 
-export function buildStreetLife(world, group, quality, T, index) {
+export function buildStreetLife(world, group, quality, T, index, opts = {}) {
   const items = [];
   // stalls and parked two-wheelers never stand on a carriageway (flyovers overhead excepted)
   // (checked against every road near the ground, so a ramp overhead never hides one)
@@ -85,7 +85,7 @@ export function buildStreetLife(world, group, quality, T, index) {
   const ownRoad = (x, y) => { const s = index.surface(x, y, T.at(x, y), 4, 2.5); return s ? s.seg.ri : -1; };
   const parked = world.parked || [];
   if (parked.length) {
-    const cat = buildParkedCatalogue();
+    const cat = buildParkedCatalogue({ hd: !!opts.hd });
     for (const p of parked) {
       const bike = p.t < 55;
       const ground = index.standAt(p.x, p.y);

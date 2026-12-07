@@ -19,7 +19,10 @@
 //   drive_finish also carries fault_types ("speeding:2,indicator:1") and top_fault
 // Every event also goes to Microsoft Clarity (live site only) as a custom event, so its
 // session recordings can be filtered by it (for example, drives that were quit part-way).
+import { sendEvent } from './live.js';
+
 export function track(event, params = {}) {
+  sendEvent(event, params); // anonymous counts for the Sawari admin dashboard (src/live.js)
   try {
     (window.dataLayer = window.dataLayer || []).push({ event, ...params });
     window.clarity?.('event', event);

@@ -19,7 +19,7 @@ const GROUND = {
 };
 const GROUND_KEYS = Object.keys(GROUND);
 
-export function buildWorld(world, quality, terrain, index) {
+export function buildWorld(world, quality, terrain, index, opts = {}) {
   const group = new THREE.Group();
   const T = terrain;
   const gAt = (x, y) => T.at(x, y);
@@ -238,7 +238,7 @@ export function buildWorld(world, quality, terrain, index) {
   buildBuildings(world, group, quality, T, index);
   buildProps(world, group, quality, T, index);
   buildTransit(world, group, quality, T, index);
-  buildStreetLife(world, group, quality, T, index);
+  buildStreetLife(world, group, quality, T, index, opts);
   const signalHeads = buildSignals(world.signals, group);
   buildLandmarks(world.landmarks, group, quality, T, world.water);
   buildFamous(world.landmarks, group, quality, T, index); // malls, monuments, temples: real names and architecture

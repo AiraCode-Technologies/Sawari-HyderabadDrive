@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (108 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (109 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -9073,6 +9073,77 @@ The new privacy policy (https://sawari.airacode.online/privacy.html), linked at 
 ## Try it
 
 Nothing changes behind the wheel: start a drive (https://sawari.airacode.online/play.html) and it is the same free Sawari.
+
+---
+
+# Sawari 1.16.0: your own horn, plate and engine, detailed traffic, and Sawari Plus
+
+URL: https://sawari.airacode.online/blog/sawari-1-16-0-release-notes.html
+Category: Release notes · Published 2026-12-07 · Updated 2026-12-07
+
+Version 1.16.0 adds optional premium packs. Every route, vehicle and setting you could use before is still free, with no sign-up.
+
+## Personalise pack
+
+For ₹49, make your vehicle yours:
+
+- **Five extra horns**: a soft city beep, a deep twin-tone, a high compact horn, a vintage trumpet and an electric-car chime. Tap any horn on the start page to hear it first.
+
+- **Your own number plate**, shown on your vehicle while you drive.
+
+All the horns sound like horns you could fit to a real vehicle. There are no musical or multi-tone horns, because those aren't allowed on Indian roads.
+
+## Engine sounds pack
+
+For ₹49, choose how your vehicle sounds:
+
+- **Diesel**: revs lower, with the hard clatter of each injection and a low turbo.
+
+- **V8 muscle**: eight cylinders firing in uneven pairs, for the deep, lumpy burble.
+
+- **Sporty turbo**: revs higher, with a raspy exhaust, a turbo that whistles as it spools up and a hiss when you lift off.
+
+- **Single-cylinder thumper**: the slow thump of a big single.
+
+- **Electric hum**: a motor whine that rises with speed.
+
+Each is made the same way as the standard engine, from the firing of its cylinders, so it responds to the throttle and revs like the real thing. Tap any engine on the start page to hear a rev first.
+
+## Graphics pack
+
+For ₹99, traffic, parked vehicles and people on the pavement get more detail:
+
+- **Cars** get mirrors, door lines and handles, chrome window trim, grilles, fog lamps, wipers and alloy wheels with brake discs and calipers behind the spokes, projector headlamps with daytime running lights, LED tail lamps, a third brake light, number plates, a crease along the sides and a sunroof on the bigger cars.
+
+- **Two-wheelers** get forks and shocks, mirrors, a proper silencer, grab rails, footpegs and better-shaped riders.
+
+- **Autos** often carry one or two passengers on the back seat, and **buses** get wipers, roof hatches, a route board by the door and an engine grille. Lorries get bumpers, plates and mud flaps.
+
+- **People** have faces, necks, hands and feet; women in sarees and salwars wear their hair in a bun, sarees have a pallu across the shoulder, and knees and elbows bend as people walk.
+
+It uses a little more of your device, so you can switch back to Standard on the start page at any time.
+
+## Sawari Plus
+
+Sawari Plus unlocks every premium pack, including the ones we add later: ₹199 for 90 days, or ₹499 for life. The 90-day pass doesn't renew by itself.
+
+## Also in this version
+
+- **Every popup has a close button** (×) in its top-right corner: the pause screen (closing it carries on driving), the controls, your results (back to the route list), feedback and the new-version message.
+
+- **News and offers** can now appear in a strip at the top of the website and the start page. You can close it.
+
+- **What drivers say**: the home page shows what players have told us, with their permission.
+
+## Sign in only if you want to
+
+To buy a pack, sign in with Google on the start page. Your packs then work on any device where you sign in with the same account. If you never sign in, nothing changes. Payments go through Razorpay, and we never see your card or UPI details.
+
+Read the terms (https://sawari.airacode.online/terms.html), the refund policy (https://sawari.airacode.online/refunds.html) (7-day refunds) and the privacy policy (https://sawari.airacode.online/privacy.html), or contact us (https://sawari.airacode.online/contact.html).
+
+## Try it
+
+Open Sawari (https://sawari.airacode.online/play.html) and scroll to **Premium** on the start page.
 
 ---
 

@@ -4,6 +4,12 @@
 // Every language is its own static page (/, /hi/, /ur/, /te/), so search engines
 // can index each one; the language menu simply links between them.
 import { watchForUpdates } from './updates.js';
+import { sendEvent, showAnnouncement, showTestimonials } from './live.js';
+
+// the admin panel's announcement and testimonials, and an anonymous page view
+sendEvent('page_view');
+showAnnouncement();
+showTestimonials();
 
 // a newer version of the site: offer to load it (nothing to interrupt on these pages)
 watchForUpdates();

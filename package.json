@@ -1,7 +1,7 @@
 {
   "name": "hyderabad-drive",
   "private": true,
-  "version": "1.15.7",
+  "version": "1.16.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,6 +11,7 @@
     "build-data": "node tools/build-data.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.45.4",
     "@vercel/og": "0.6.8",
     "three": "^0.170.0"
   },
