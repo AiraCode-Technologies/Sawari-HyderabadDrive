@@ -96,13 +96,15 @@ def partner_box(cfg, p):
     items = '\n'.join(
         f'              <li><a href="{esc(x["url"])}" target="_blank" rel="sponsored noopener">{esc(x["name"], quote=False)}</a><span>{esc(x.get("text", ""), quote=False)}</span></li>'
         for x in links)
+    # Amazon Associates requires this disclosure wherever its links appear
+    amazon = ' As an Amazon Associate we earn from qualifying purchases.' if any('amazon.' in x['url'] for x in links) else ''
     return f"""
             <aside class="partner-box" aria-label="Useful products and services">
               <strong>Useful for this</strong>
               <ul>
 {items}
               </ul>
-              <p class="partner-note">Affiliate links: we may earn a small commission if you buy, at no extra cost to you. It helps keep Sawari free.</p>
+              <p class="partner-note">Affiliate links: we may earn a small commission if you buy, at no extra cost to you. It helps keep Sawari free.{amazon}</p>
             </aside>"""
 
 def with_mid_ad(body, ad):

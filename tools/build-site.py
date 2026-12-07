@@ -656,7 +656,7 @@ privacy = head('privacy') + header('') + page_hero('Privacy', 'Privacy policy', 
           </ul>
           <h2>Advertising and affiliate links</h2>
           <p>Some blog articles may show ads from Google AdSense. The driving game itself never shows ads. Google and its partners use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, and read how Google uses data in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>.</p>
-          <p>Some articles contain affiliate links, marked as such. If you buy through one, the seller may pay us a small commission, at no extra cost to you. The seller's own privacy policy applies on their site.</p>
+          <p>Some articles contain affiliate links, marked as such. If you buy through one, the seller may pay us a small commission, at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. The seller's own privacy policy applies on their site.</p>
           <h2>Children</h2>
           <p>Sawari is a general-audience practice tool. We don't knowingly collect personal information from children.</p>
           <h2>Changes</h2>

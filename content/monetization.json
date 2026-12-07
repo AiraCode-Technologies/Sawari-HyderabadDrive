@@ -19,19 +19,19 @@
       {
         "name": "Portable tyre inflator",
         "text": "A 12 V tyre inflator that plugs into the car, for slow punctures and pressure checks.",
-        "url": ""
+        "url": "https://www.amazon.in/s?k=portable+tyre+inflator+for+car&tag=sawari-21"
       },
       {
         "name": "Tubeless puncture repair kit",
         "text": "Plugs and tools to fix a tubeless puncture at the roadside.",
-        "url": ""
+        "url": "https://www.amazon.in/s?k=tubeless+tyre+puncture+repair+kit+car&tag=sawari-21"
       }
     ],
     "car-dashboard-warning-lights": [
       {
         "name": "OBD-II car scanner",
         "text": "Reads the fault code behind a check-engine light on your phone.",
-        "url": ""
+        "url": "https://www.amazon.in/s?k=OBD2+scanner+bluetooth+car&tag=sawari-21"
       }
     ],
     "car-insurance-basics-india": [
@@ -45,7 +45,7 @@
       {
         "name": "Dash camera",
         "text": "A front dash camera records what happened, which helps with insurance claims.",
-        "url": ""
+        "url": "https://www.amazon.in/s?k=dash+camera+for+car+front&tag=sawari-21"
       }
     ],
     "buying-a-used-car-hyderabad": [
@@ -78,50 +78,51 @@
       {
         "name": "Anti-glare night driving glasses",
         "text": "Reduce glare from oncoming headlights on unlit roads.",
-        "url": ""
+        "url": "https://www.amazon.in/s?k=night+driving+glasses+anti+glare&tag=sawari-21"
       }
     ],
     "driving-into-sun-glare": [
       {
         "name": "Polarised sunglasses",
         "text": "Cut glare on morning and evening drives.",
-        "url": ""
+        "url": "https://www.amazon.in/s?k=polarized+sunglasses+for+driving&tag=sawari-21"
       }
     ],
     "monsoon-driving-hyderabad": [
       {
         "name": "Wiper blades",
         "text": "Fresh wiper blades before the monsoon make a big difference to visibility.",
-        "url": ""
+        "url": "https://www.amazon.in/s?k=car+wiper+blades&tag=sawari-21"
       }
     ],
     "car-maintenance-checklist-puc": [
       {
         "name": "Car care kit",
         "text": "Tyre gauge, microfibre cloths and basics for weekly checks.",
-        "url": ""
+        "url": "https://www.amazon.in/s?k=car+care+kit+tyre+pressure+gauge+microfiber&tag=sawari-21"
       }
     ],
     "motorbike-riding-tips-hyderabad": [
       {
         "name": "ISI-marked full-face helmet",
         "text": "Choose an ISI-marked helmet that fits snugly.",
-        "url": ""
+        "url": "https://www.amazon.in/s?k=ISI+full+face+helmet&tag=sawari-21"
       }
     ],
     "riding-with-a-pillion-passenger": [
       {
         "name": "Helmet for your pillion",
         "text": "An ISI-marked helmet for the person riding behind you.",
-        "url": ""
+        "url": "https://www.amazon.in/s?k=ISI+helmet+half+face&tag=sawari-21"
       }
     ],
     "driving-with-children-safely": [
       {
         "name": "Child car seat",
         "text": "A car seat suited to your child's age and weight.",
-        "url": ""
+        "url": "https://www.amazon.in/s?k=child+car+seat&tag=sawari-21"
       }
     ]
-  }
+  },
+  "amazonTag": "sawari-21"
 }
