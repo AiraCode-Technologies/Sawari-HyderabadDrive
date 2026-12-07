@@ -3,7 +3,7 @@ import { readChallenge, fmt } from './share.js';
 import { track } from './analytics.js';
 import { openFeedback } from './feedback.js';
 import { watchForUpdates } from './updates.js';
-import { premiumEnabled, currentUser, signIn, signOut, cachedFeatures, refreshFeatures, catalog, buy, owns } from './premium.js';
+import { premiumEnabled, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, catalog, buy, owns } from './premium.js';
 import { HORNS, previewHorn, ENGINES } from './audio.js';
 import { previewEngine } from './engineSound.js';
 import { cleanPlate } from './game.js';
@@ -232,6 +232,9 @@ function menu() {
 
 // ---------------------------------------------------------------- premium (start page)
 const rupees = (paise) => `₹${Math.round(paise / 100)}`;
+// how long a pack lasts and when an owned one ends, both from the database (admin panel)
+const lasts = (days) => (!days ? 'Yours for good' : days % 365 === 0 ? `Lasts ${days / 365} year${days > 365 ? 's' : ''}` : `Lasts ${days} days`);
+const until = (iso) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
 function premiumSection() {
   const f = cachedFeatures();
@@ -282,9 +285,13 @@ async function wirePremium(el) {
     try {
       const items = await catalog();
       packs.innerHTML = items.map((it) => {
-        const have = (it.sku === 'personalise' && owns(features, 'horns')) || (it.sku === 'engines' && owns(features, 'engines')) || (it.sku.startsWith('plus') && features.includes('plus'));
-        return `<div class="pack"><b>${esc(it.name)}</b><span>${esc(it.description)}</span>
-          ${have ? '<em class="owned">Owned</em>' : `<button type="button" class="primary small" data-buy="${esc(it.sku)}">Buy ${rupees(it.amount)}</button>`}</div>`;
+        const mine = cachedOwned().filter((o) => o.sku === it.sku);
+        const have = mine.length > 0;
+        const ends = mine.every((o) => o.expires) && mine.length ? mine.map((o) => o.expires).sort().pop() : null;
+        return `<div class="pack"><b>${esc(it.name)}</b><span>${esc(it.description)}</span><small class="lasts">${lasts(it.days)}</small>
+          ${have ? `<em class="owned">Owned${ends ? ` until ${until(ends)}` : ''}</em>`
+            : features.includes('plus') && !it.sku.startsWith('plus') ? '<em class="owned">Included in your Sawari Plus</em>'
+            : `<button type="button" class="primary small" data-buy="${esc(it.sku)}">Buy ${rupees(it.amount)}</button>`}</div>`;
       }).join('');
     } catch {
       packs.innerHTML = '<p>The shop is unavailable right now. Everything free still works.</p>';

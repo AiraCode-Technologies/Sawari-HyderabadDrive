@@ -9,6 +9,7 @@ const SB_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 export const premiumEnabled = Boolean(API && SB_URL && SB_KEY);
 
 const FEATURES_KEY = 'sawari-features';
+const OWNED_KEY = 'sawari-owned'; // [{ sku, expires }] from the last check, for the shop cards
 
 let sb = null;
 async function client() {
@@ -33,6 +34,24 @@ export async function signIn() {
 export async function signOut() {
   await (await client()).auth.signOut();
   saveFeatures([]);
+  saveOwned([]);
+}
+
+/** What the player owns and until when, from the last check: [{ sku, expires }]. */
+export function cachedOwned() {
+  try {
+    const o = JSON.parse(localStorage.getItem(OWNED_KEY) || '[]');
+    return Array.isArray(o) ? o : [];
+  } catch {
+    return [];
+  }
+}
+function saveOwned(o) {
+  try {
+    localStorage.setItem(OWNED_KEY, JSON.stringify(o));
+  } catch {
+    /* no storage */
+  }
 }
 
 /** Features remembered from the last check, so the game starts instantly (even offline). */
@@ -68,8 +87,9 @@ async function api(path, init = {}) {
 /** Asks the backend what the player owns now; remembers it. */
 export async function refreshFeatures() {
   if (!premiumEnabled || !(await currentUser())) return cachedFeatures();
-  const { features = [] } = await api('/api/entitlements');
+  const { features = [], owned = [] } = await api('/api/entitlements');
   saveFeatures(features);
+  saveOwned(owned);
   return features;
 }
 
@@ -112,6 +132,7 @@ export async function buy(sku) {
             body: JSON.stringify({ orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature }),
           });
           saveFeatures(e.features || []);
+          saveOwned(e.owned || []);
           resolve(e.features || []);
         } catch (err) {
           reject(err);

@@ -392,3 +392,4 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 .premium .plate-preview { display: flex; align-items: stretch; margin-top: 10px; width: 100%; max-width: 300px; aspect-ratio: 4 / 1; background: #f7f7f2; border: 3px solid #1b1b1b; border-radius: 6px; overflow: hidden; }
 .premium .plate-preview span.ind { display: flex; align-items: flex-end; justify-content: center; align-self: stretch; width: 12%; height: auto; margin: 0; border-radius: 0; opacity: 1; background: #1d4fa0; color: #fff; font: 700 9px/1 sans-serif; padding: 0 0 4px; }
 .premium .plate-preview b { flex: 1; display: flex; align-items: center; justify-content: center; color: #0d0d0d; font: 700 clamp(16px, 2.4vw, 30px)/1 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; }
+.premium .pack .lasts { color: var(--muted); font-size: 12px; }

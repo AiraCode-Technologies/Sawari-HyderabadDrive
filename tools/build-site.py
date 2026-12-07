@@ -680,7 +680,7 @@ simple_page('terms', 'Terms', 'Terms of use and sale', 'The rules for using Sawa
             <li><strong>What you buy:</strong> extras inside Sawari, such as horns, a custom number plate, and Sawari Plus. They are digital and only work in Sawari.</li>
             <li><strong>Your account:</strong> purchases belong to the Google account you sign in with. Sign in with the same account on another device to use them there. Please don't share your account.</li>
             <li><strong>Price:</strong> shown in Indian rupees before you pay. We don't currently charge GST.</li>
-            <li><strong>Sawari Plus, 90 days</strong> lasts 90 days from payment and <strong>does not renew automatically</strong>. <strong>Lifetime</strong> lasts for as long as Sawari is offered.</li>
+            <li><strong>How long a pack lasts</strong> is shown on it before you buy. Time-limited packs run from the moment you pay and <strong>do not renew automatically</strong>. Packs marked "Yours for good" last for as long as Sawari is offered.</li>
             <li><strong>Payment:</strong> handled by Razorpay. We never see or store your card, UPI or bank details.</li>
             <li><strong>Delivery:</strong> your pack unlocks straight after payment, on the start page. If it hasn't unlocked within an hour, email us with your payment ID.</li>
           </ul>
@@ -700,7 +700,7 @@ simple_page('refunds', 'Refunds', 'Refunds, cancellations and delivery', 'When y
             <li>If money left your account but the payment failed, Razorpay or your bank returns it automatically, usually within 5 to 7 working days. If it hasn't arrived, email us with the details.</li>
           </ul>
           <h2>Cancellations</h2>
-          <p>Nothing renews automatically, so there is nothing to cancel. Sawari Plus for 90 days simply ends after 90 days.</p>
+          <p>Nothing renews automatically, so there is nothing to cancel. A time-limited pack simply ends after the time shown on it.</p>
           <h2>Delivery</h2>
           <p>Packs are digital. They unlock in Sawari straight after payment, for the Google account you signed in with. Nothing is shipped.</p>""")
 
