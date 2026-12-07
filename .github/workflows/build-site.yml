@@ -1,0 +1,59 @@
+# Builds the website's pages when their sources change on main (for example a blog post
+# published from the admin panel, which commits only content/blog/<slug>.html), commits the
+# built pages, and tells Bing (IndexNow) about new or changed posts. Vercel then deploys the
+# commit. The build uses only Python's standard library.
+name: Build site pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'tools/**', 'public/data/routes.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # the commit this job makes doesn't start it again
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build the pages
+        run: python tools/build-site.py
+
+      - name: Commit the built pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The pages were already up to date."
+            exit 0
+          fi
+          git commit -m "Build site pages for ${GITHUB_SHA::7}"
+          git pull --rebase
+          git push
+
+      - name: Tell Bing about new or changed posts (IndexNow)
+        if: github.event_name == 'push'
+        run: |
+          posts=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'content/blog/*.html' 2>/dev/null | sed -n 's#^content/blog/\(.*\)\.html$#https://sawari.airacode.online/blog/\1.html#p')
+          if [ -z "$posts" ]; then echo "No posts changed."; exit 0; fi
+          urls=$(printf '%s\n' $posts https://sawari.airacode.online/blog/ | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          sleep 120  # give Vercel time to deploy the built pages
+          curl -sS -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'content-type: application/json; charset=utf-8' \
+            -d "{\"host\":\"sawari.airacode.online\",\"key\":\"72e874f148160461d6898a27d6d01d78\",\"keyLocation\":\"https://sawari.airacode.online/72e874f148160461d6898a27d6d01d78.txt\",\"urlList\":$urls}"
