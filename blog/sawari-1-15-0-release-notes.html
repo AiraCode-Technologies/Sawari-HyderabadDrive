@@ -16,6 +16,7 @@
         (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', 'zi340db2jg');
       }
     </script>
+    <meta name="google-adsense-account" content="ca-pub-7391347597198934" />
     <title>Sawari 1.15.0 Release Notes | Sawari</title>
     <meta name="description" content="Sawari 1.15.0 adds a privacy policy and prepares the blog for clearly labelled ads and affiliate links. The driving game stays free and ad-free." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -133,7 +134,7 @@
    },
    "articleSection": "Release notes",
    "keywords": "Sawari release notes, Sawari 1.15.0, privacy policy, free driving simulator, ad-free",
-   "wordCount": 249,
+   "wordCount": 273,
    "timeRequired": "PT2M",
    "inLanguage": "en-IN",
    "isPartOf": {
@@ -270,6 +271,8 @@
 <p>To pay for hosting and new routes, articles on the blog can now show a small number of ads, and some articles can link to products and services that match what you are reading, such as a tyre inflator in <a href="/blog/how-to-change-a-flat-tyre.html">how to change a flat tyre</a>. Every ad is labelled <b>Advertisement</b>, and affiliate links sit in a box that says so: if you buy through one, the seller may pay us a small commission, at no extra cost to you.</p>
 <p>Ads load only after the article has finished loading, and their space is reserved, so articles stay quick and the text does not jump while you read.</p>
 
+<p>Added in 1.15.1: the site is now connected to Google AdSense. Ads appear on blog articles once Google has reviewed and approved the site.</p>
+
 <h2 id="a-privacy-policy">A privacy policy</h2>
 <p>The new <a href="/privacy.html">privacy policy</a>, linked at the bottom of every page, explains what stays on your device (your settings and scores), what we receive (feedback you choose to send, and anonymous usage statistics), and how ads and affiliate links work, including how to turn off personalised ads.</p>
 
@@ -389,5 +392,16 @@
     </footer>
     <script type="module" src="/src/site.js"></script>
 
+    <script>
+      if (document.querySelector('ins.adsbygoogle') && !/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)) {
+        addEventListener('load', () => setTimeout(() => {
+          const s = document.createElement('script');
+          s.async = true; s.crossOrigin = 'anonymous';
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7391347597198934';
+          document.head.appendChild(s);
+          document.querySelectorAll('ins.adsbygoogle').forEach(() => (window.adsbygoogle = window.adsbygoogle || []).push({}));
+        }, 1200));
+      }
+    </script>
   </body>
 </html>
