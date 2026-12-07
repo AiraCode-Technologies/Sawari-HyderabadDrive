@@ -6,3 +6,8 @@ tools/raw/
 # Python bytecode from the build scripts
 __pycache__/
 *.pyc
+
+# local secrets and settings (see .env.example)
+.env
+.env.*
+!.env.example
