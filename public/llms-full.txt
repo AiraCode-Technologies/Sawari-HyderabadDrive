@@ -9104,6 +9104,8 @@ Added in 1.14.6: ten more: dashboard warning lights (https://sawari.airacode.onl
 
 Fixed in 1.14.7: the AiraCode Technologies link on every page now goes straight to www.airacode.online (https://www.airacode.online).
 
+Added in 1.14.8: a privacy policy (https://sawari.airacode.online/privacy.html), and room on blog articles for clearly labelled ads and affiliate links that help keep Sawari free. The driving game itself stays ad-free.
+
 ## Try it
 
 Drive Necklace Road (https://sawari.airacode.online/play.html?route=necklace-road), or read the Necklace Road driving guide (https://sawari.airacode.online/blog/necklace-road-driving-guide.html) first.

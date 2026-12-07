@@ -18,6 +18,10 @@ routes = json.loads((ROOT / 'public/data/routes.json').read_text(encoding='utf-8
 total_km = sum(r['length'] for r in routes) / 1000
 import blog  # noqa: E402
 posts, posts_by_slug = blog.load(ROOT, {r['id'] for r in routes})
+MONEY = blog.money(ROOT)  # blog ads and affiliate links: content/monetization.json
+ADS_CLIENT = MONEY.get('adsense', {}).get('client', '').strip()
+# AdSense site verification reads this tag on any page
+ADS_META = f'    <meta name="google-adsense-account" content="{ADS_CLIENT}" />' + chr(10) if ADS_CLIENT else ''
 guides = blog.route_guides(posts)
 
 ICON = {
@@ -83,7 +87,7 @@ def head(slug):
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-{GTM_HEAD}<!--SEO-->
+{GTM_HEAD}{ADS_META}<!--SEO-->
     <meta name="theme-color" content="#0b1117" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)" />
     <script>
@@ -149,6 +153,7 @@ def footer(base=''):
               <li><a href="/blog/">Blog</a></li>
               <li><a href="{link('about.html', base)}">About &amp; FAQ</a></li>
               <li><a href="/play.html?feedback=1">Send feedback</a></li>
+              <li><a href="/privacy.html">Privacy</a></li>
             </ul>
           </div>
           <div>
@@ -630,13 +635,44 @@ blog_dir = ROOT / 'blog'
 shutil.rmtree(blog_dir, ignore_errors=True)  # posts removed from content/blog disappear too
 blog_dir.mkdir()
 for p in posts:
-    page = blog.post_page(p, posts_by_slug, posts, head, header, footer, cta)
+    page = blog.post_page(p, posts_by_slug, posts, head, header, footer, cta, MONEY)
     (blog_dir / f'{p["slug"]}.html').write_text(seo.share_fill(blog_out(page), 'en', 'index', blog.post_url(p['slug'])), encoding='utf-8')
 index = blog.index_page(posts, head, header, footer, cta, page_hero)
 (blog_dir / 'index.html').write_text(seo.share_fill(blog_out(index), 'en', 'index', seo.SITE_URL + '/blog/'), encoding='utf-8')
 (ROOT / 'public/blog').mkdir(exist_ok=True)
 (ROOT / 'public/blog/feed.xml').write_text(blog.rss(posts), encoding='utf-8')
 print(f'wrote blog: index + {len(posts)} posts ({sum(p["words"] for p in posts):,} words) + feed.xml')
+
+# ======================= PRIVACY (English only) =======================
+privacy = head('privacy') + header('') + page_hero('Privacy', 'Privacy policy', 'What Sawari stores, what it sends, and the services it uses.') + """      <section class="section">
+        <div class="wrap prose" style="max-width: 780px">
+          <p><strong>Last updated: 7 December 2026.</strong> Sawari is made by AiraCode Technologies. Questions: <a href="mailto:contact@airacode.online">contact@airacode.online</a>.</p>
+          <h2>What stays on your device</h2>
+          <p>Your settings (vehicle, language, theme, controls) and best scores are saved in your browser's local storage. They never leave your device, and clearing your browser data removes them.</p>
+          <h2>What we receive</h2>
+          <ul>
+            <li><strong>Feedback</strong> you choose to send from the game: your message, and your email only if you type it. It is emailed to us through Resend.</li>
+            <li><strong>Usage statistics</strong>: pages visited and game events such as starting a route, without your name. We use Vercel Web Analytics (cookie-free), Google Tag Manager (which loads Google's measurement tags), and Microsoft Clarity (heatmaps and session recordings, with text in forms hidden).</li>
+          </ul>
+          <h2>Advertising and affiliate links</h2>
+          <p>Some blog articles may show ads from Google AdSense. The driving game itself never shows ads. Google and its partners use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, and read how Google uses data in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>.</p>
+          <p>Some articles contain affiliate links, marked as such. If you buy through one, the seller may pay us a small commission, at no extra cost to you. The seller's own privacy policy applies on their site.</p>
+          <h2>Children</h2>
+          <p>Sawari is a general-audience practice tool. We don't knowingly collect personal information from children.</p>
+          <h2>Changes</h2>
+          <p>If this policy changes, the date at the top changes too.</p>
+        </div>
+      </section>
+""" + footer()
+privacy = privacy.replace('<!--SEO-->', '    <title>Privacy policy | Sawari</title>' + chr(10) + '    <meta name="description" content="What the Sawari driving simulator stores, what it sends, and the analytics, ad and affiliate services it uses." />' + chr(10) + '    <link rel="canonical" href="' + seo.SITE_URL + '/privacy.html" />' + chr(10) + '    <link rel="icon" href="/logo.svg" type="image/svg+xml" />')
+(ROOT / 'privacy.html').write_text(seo.share_fill(blog_out(privacy), 'en', 'index'), encoding='utf-8')
+# ads.txt tells ad buyers who may sell ads on this site (only when AdSense is set up)
+ads_txt = ROOT / 'public/ads.txt'
+if ADS_CLIENT:
+    ads_txt.write_text(f'google.com, {ADS_CLIENT.removeprefix("ca-")}, DIRECT, f08c47fec0942fa0' + chr(10), encoding='utf-8')
+elif ads_txt.exists():
+    ads_txt.unlink()
+print('wrote privacy.html' + (' and ads.txt' if ADS_CLIENT else ''))
 
 (ROOT / 'public/sitemap.xml').write_text(seo.sitemap(blog.sitemap_rows(posts)), encoding='utf-8')
 import geo  # noqa: E402  (AI assistants: llms.txt, llms-full.txt, crawler rules)

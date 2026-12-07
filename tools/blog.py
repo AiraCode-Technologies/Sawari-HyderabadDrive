@@ -52,6 +52,69 @@ def post_url(slug):
     return f'{seo.SITE_URL}{BLOG}{slug}.html'
 
 
+# ---------------------------------------------------------------- ads and affiliate links
+# Configured in content/monetization.json. Blog posts only, never the game. Nothing
+# renders until a publisher ID / slot / affiliate URL is filled in.
+def money(root):
+    f = root / 'content/monetization.json'
+    return json.loads(f.read_text(encoding='utf-8')) if f.exists() else {'adsense': {}, 'affiliates': {}}
+
+def ad_unit(cfg, slot_name, p):
+    a = cfg.get('adsense', {})
+    client, slot = a.get('client', '').strip(), a.get('slots', {}).get(slot_name, '').strip()
+    if not client or not slot or p['slug'] in a.get('skipPosts', []):
+        return ''
+    # min-height reserves the space so the page doesn't jump when the ad arrives
+    return f"""
+            <aside class="ad-slot" aria-label="Advertisement">
+              <span class="ad-label">Advertisement</span>
+              <ins class="adsbygoogle" style="display:block;min-height:280px" data-ad-client="{esc(client)}" data-ad-slot="{esc(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            </aside>"""
+
+def ad_loader(cfg):
+    client = cfg.get('adsense', {}).get('client', '').strip()
+    if not client:
+        return ''
+    # loaded after the page has finished loading, so ads never slow the article down
+    return f"""
+    <script>
+      if (document.querySelector('ins.adsbygoogle') && !/^(localhost|127\\.|0\\.0\\.0\\.0|\\[::1\\])/.test(location.hostname)) {{
+        addEventListener('load', () => setTimeout(() => {{
+          const s = document.createElement('script');
+          s.async = true; s.crossOrigin = 'anonymous';
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={esc(client)}';
+          document.head.appendChild(s);
+          document.querySelectorAll('ins.adsbygoogle').forEach(() => (window.adsbygoogle = window.adsbygoogle || []).push({{}}));
+        }}, 1200));
+      }}
+    </script>"""
+
+def partner_box(cfg, p):
+    links = [x for x in cfg.get('affiliates', {}).get(p['slug'], []) if x.get('url', '').strip()]
+    if not links:
+        return ''
+    items = '\n'.join(
+        f'              <li><a href="{esc(x["url"])}" target="_blank" rel="sponsored noopener">{esc(x["name"], quote=False)}</a><span>{esc(x.get("text", ""), quote=False)}</span></li>'
+        for x in links)
+    return f"""
+            <aside class="partner-box" aria-label="Useful products and services">
+              <strong>Useful for this</strong>
+              <ul>
+{items}
+              </ul>
+              <p class="partner-note">Affiliate links: we may earn a small commission if you buy, at no extra cost to you. It helps keep Sawari free.</p>
+            </aside>"""
+
+def with_mid_ad(body, ad):
+    """Puts the in-article ad just before the third section heading (or the end)."""
+    if not ad:
+        return body
+    parts = body.split('<h2')
+    if len(parts) < 4:
+        return body + ad
+    return '<h2'.join(parts[:3]) + ad.strip('\n') + '\n<h2' + '<h2'.join(parts[3:])
+
+
 def load(root, route_ids):
     """Reads and checks every post; stops the build on anything a search engine would mind."""
     posts = []
@@ -199,7 +262,8 @@ def route_guides(posts):
 
 
 # ---------------------------------------------------------------- pages
-def post_page(p, by_slug, posts, head, header, footer, cta):
+def post_page(p, by_slug, posts, head, header, footer, cta, cfg=None):
+    cfg = cfg or {}
     url = post_url(p['slug'])
     toc = '\n'.join(f'              <li><a href="#{hid}">{esc(t, quote=False)}</a></li>' for hid, t in p['toc'])
     faq = ''
@@ -259,9 +323,9 @@ def post_page(p, by_slug, posts, head, header, footer, cta):
           </aside>
           <div class="prose">
             <figure class="post-cover">{img_tag(p['image'], esc(p['imageAlt']), '(max-width: 820px) 100vw, 760px', eager=True)}<figcaption>{esc(p['imageAlt'], quote=False)}</figcaption></figure>
-{p['body']}
-{faq}{drive}
-            <p class="post-note">Sawari is a practice simulator. It does not replace lessons with a licensed instructor or the official RTA test. Always follow the signs, signals and traffic police on the real road.</p>
+{with_mid_ad(p['body'], ad_unit(cfg, 'inArticle', p))}
+{partner_box(cfg, p)}{faq}{drive}
+            <p class="post-note">Sawari is a practice simulator. It does not replace lessons with a licensed instructor or the official RTA test. Always follow the signs, signals and traffic police on the real road.</p>{ad_unit(cfg, 'endOfArticle', p)}
           </div>
         </div>
       </article>
@@ -278,7 +342,7 @@ def post_page(p, by_slug, posts, head, header, footer, cta):
         </div>
       </section>
 
-{cta('Try it on real Hyderabad roads', 'Five routes, real traffic and a debrief after every drive. Free in your browser.', '/')}""" + footer('/')
+{cta('Try it on real Hyderabad roads', 'Five routes, real traffic and a debrief after every drive. Free in your browser.', '/')}""" + footer('/').replace('  </body>', ad_loader(cfg) + '\n  </body>', 1)
     head_html = head_block(p['seoTitle'], p['description'], url, p['image'], p['imageAlt'], ld, article=p)
     return body.replace('<!--SEO-->', head_html)
 
