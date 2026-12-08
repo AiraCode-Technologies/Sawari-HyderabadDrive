@@ -368,13 +368,25 @@ export class Traffic {
         this.standoff(v, t, me, events);
       }
       target = v.target ?? 0;
+      // last-moment check, every frame: would the stretch of road I am about to cover touch a
+      // vehicle ahead of me (a car turning across, the tail of one still swinging round a
+      // corner)? Then brake now, whatever the plan said. Planning looks further ahead; this
+      // catches what planning misses, the way a driver's foot does.
+      if (v.v > 0.3) {
+        const o = this.aboutToTouch(v, cars);
+        if (o) {
+          target = 0;
+          v.emergency = true; // full braking this frame
+          if (!v.blocker) v.blocker = o;
+        } else v.emergency = false;
+      }
     }
 
     // speed: reversing creeps back, everything else eases towards the target
     if (v.mode === 'reverse') v.v = Math.max(-1.6, v.v - 2 * dt);
     else {
       // brake firmly as soon as the planned stop needs it; pull away gently
-      const acc = clamp((target - v.v) * (target < v.v ? 4 : 1.6), -7.5, v.bike ? 3 : 2.4);
+      const acc = clamp((target - v.v) * (target < v.v ? 4 : 1.6), v.emergency ? -9 : -7.5, v.bike ? 3 : 2.4);
       v.v = Math.max(0, v.v + acc * dt);
     }
     v.stillT = Math.abs(v.v) < 0.2 ? v.stillT + dt : 0;
@@ -464,7 +476,7 @@ export class Traffic {
       const c = this.crossing(v, o);
       if (!c) continue;
       if (this.rightOfWay(v, o, c, t) !== v && !distracted) {
-        target = Math.min(target, stopSpeed(c.dv - v.length / 2 - o.width / 2 - 1.2));
+        target = Math.min(target, stopSpeed(c.dv - v.length / 2 - o.width / 2 - 2));
         v.yieldingTo = o;
       }
     }
@@ -506,6 +518,36 @@ export class Traffic {
       if (ba) target = Math.min(target, 3.5 + Math.max(0, ba.along - 2) * 0.5);
     }
     return target;
+  }
+
+  // The vehicle (or player) that v's footprint would touch within its stopping distance along
+  // its path, if any: one ahead, or one crossing from the side (the one behind does the braking).
+  aboutToTouch(v, cars) {
+    const P = v.path;
+    if (!P || P.length < 2) return null;
+    const look = Math.min(11, (v.v * v.v) / 10 + 1.8);
+    const ghosts = [];
+    for (const f of [0.35, 0.7, 1]) {
+      const d = look * f;
+      let i = 1;
+      while (i < P.length - 1 && P[i].d < d) i++;
+      const a = P[i - 1], b = P[i], L = b.d - a.d || 1;
+      const k = clamp((d - a.d) / L, 0, 1);
+      ghosts.push({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, visHeading: Math.atan2(b.x - a.x, b.y - a.y), yawOff: 0, length: v.length, width: v.width + 0.2 });
+    }
+    for (const o of cars) {
+      if (o === v || o.gone) continue;
+      const dx = o.x - v.x, dy = o.y - v.y;
+      if (dx > 16 || dx < -16 || dy > 16 || dy < -16 || Math.abs(o.h - v.h) > 2) continue;
+      // behind me, or beside me going my way: not mine to avoid. Something crossing from the
+      // side is: pulling out in front of it is how junction crashes happen.
+      const along = local(v, o.x, o.y).along;
+      const sameWay = Math.abs(angleDiff(o.visHeading + (o.yawOff || 0), v.visHeading)) < 0.6;
+      if (along <= -v.length / 2 || (sameWay && along <= 0.3)) continue;
+      if (overlaps(v, o)) continue; // already touching: the crash logic sorts that out
+      for (const g of ghosts) if (overlaps(g, o)) return o;
+    }
+    return null;
   }
 
   // The first part of o (a vehicle or the player) that lies in v's lane ahead, if any.
@@ -759,7 +801,7 @@ export class Traffic {
         if (Math.abs(m.x - a.x) > 8 || Math.abs(m.y - a.y) > 8 || Math.abs(m.h - a.h) > 1.5) continue;
         const q = local(a, m.x, m.y);
         if (Math.abs(q.along) < a.length / 2 + 0.15 && Math.abs(q.lat) < a.width / 2 + 0.15) {
-          if (!(m.knocked > 0) && Math.abs(a.v) > 0.5) {
+          if (!(m.knocked > 0) && Math.abs(a.v) > 0.5 && t > 2) {
             m.knocked = 2.5;
             m.wait = Math.max(m.wait || 0, 2.5);
             events.push({ type: 'npc-crash', speed: Math.abs(a.v) * 0.5, d: Math.hypot(a.x - px, a.y - py) });

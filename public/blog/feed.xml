@@ -6,7 +6,15 @@
     <atom:link href="https://sawari.airacode.online/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Route guides, licence help and road skills for driving in Hyderabad.</description>
     <language>en-in</language>
-    <lastBuildDate>Mon, 07 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <item>
+      <title>Sawari 1.17.0: sign in to drive every route, your drives and best scores, smarter traffic</title>
+      <link>https://sawari.airacode.online/blog/sawari-1-17-0-release-notes.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/sawari-1-17-0-release-notes.html</guid>
+      <pubDate>Tue, 08 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Release notes</category>
+      <description>Sawari 1.17.0: a free Google sign-in opens every route and vehicle and saves your drives and best scores. Plus calmer junctions, seated auto passengers and more.</description>
+    </item>
     <item>
       <title>Car dashboard warning lights: what each one means and what to do</title>
       <link>https://sawari.airacode.online/blog/car-dashboard-warning-lights.html</link>

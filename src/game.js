@@ -13,6 +13,7 @@ import { Input } from './input.js';
 import { TouchControls } from './touch.js';
 import { scoreCard, shareCard, shareLink, challengeLink, verdict, socialRow, copyText } from './share.js';
 import { track } from './analytics.js';
+import { recordPlay } from './premium.js';
 import { openFeedback } from './feedback.js';
 import { CameraRig } from './cameraRig.js';
 import { Navigator, TURN_TEXT } from './nav.js';
@@ -614,6 +615,12 @@ export class Game {
       route: this.world.id, how, seconds: Math.round(this.time || 0),
       progress_pct: Math.round((100 * (this.nav?.progress || 0)) / (this.nav?.length || 1)), faults: this.rules?.faults.length || 0,
     });
+    // a drive left part-way still goes on the player's profile (not one barely started)
+    if ((this.time || 0) >= 10) recordPlay({
+      route: this.world.id, vehicle: this.settings.vehicle, finished: false, seconds: Math.round(this.time),
+      faults: this.rules?.faults.length || 0, distance: Math.round(this.rules?.distance || 0),
+      progress: Math.round((100 * (this.nav?.progress || 0)) / (this.nav?.length || 1)),
+    });
   }
 
   finish() {
@@ -671,6 +678,11 @@ export class Game {
       fault_types: Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k}:${n}`).join(',') || 'none',
       top_fault: Object.entries(kinds).sort((a, b) => b[1] - a[1])[0]?.[0] || 'none',
       challenge_result: result ? (result.won ? 'won' : 'lost') : undefined,
+    });
+    recordPlay({
+      route: this.world.id, vehicle: this.settings.vehicle, finished: true, score, seconds: Math.round(this.time),
+      faults: faults.length, distance: Math.round(this.rules.distance || 0),
+      topFault: Object.entries(kinds).sort((a, b) => b[1] - a[1])[0]?.[0],
     });
     let myName = '';
     try {

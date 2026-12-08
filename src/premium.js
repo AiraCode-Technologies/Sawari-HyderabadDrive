@@ -1,12 +1,35 @@
-// Sawari premium in the browser: Google sign-in (Supabase Auth), what the player owns, and
-// buying a pack with Razorpay Checkout. The backend is a separate project (sawari-api) at
-// VITE_API_URL. Without the three VITE_ settings, premium stays hidden and the game is
-// exactly as before. Everything free works without signing in.
+// Sawari accounts and premium in the browser: Google sign-in (Supabase Auth), the player's
+// saved drives, what the player owns, and buying a pack with Razorpay Checkout. The backend is
+// a separate project (sawari-api) at VITE_API_URL. Without the three VITE_ settings there are
+// no accounts: sign-in, premium and the route locks all stay off and every route is open.
+// With them, Tank Bund Road in the car is free without signing in; a free Google sign-in
+// opens every route and vehicle.
 
 const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const SB_URL = import.meta.env.VITE_SUPABASE_URL || '';
 const SB_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 export const premiumEnabled = Boolean(API && SB_URL && SB_KEY);
+export const accountsEnabled = premiumEnabled;
+
+// Who is signed in, remembered by this browser so pages can show the avatar at once (the
+// website's pages read it without loading the sign-in library). Cleared on sign-out.
+const ACCOUNT_KEY = 'sawari-account';
+export function accountHint() {
+  try {
+    const a = JSON.parse(localStorage.getItem(ACCOUNT_KEY) || 'null');
+    return a && a.email ? a : null;
+  } catch {
+    return null;
+  }
+}
+function saveAccount(a) {
+  try {
+    if (a) localStorage.setItem(ACCOUNT_KEY, JSON.stringify(a));
+    else localStorage.removeItem(ACCOUNT_KEY);
+  } catch {
+    /* no storage */
+  }
+}
 
 const FEATURES_KEY = 'sawari-features';
 const OWNED_KEY = 'sawari-owned'; // [{ sku, expires }] from the last check, for the shop cards
@@ -20,22 +43,54 @@ async function client() {
   return sb;
 }
 
-/** The signed-in player ({ email }) or null. Also finishes a Google sign-in on return. */
+/** The signed-in player ({ email, name, avatar, token }) or null. Also finishes a Google
+ *  sign-in on return. */
 export async function currentUser() {
   if (!premiumEnabled) return null;
   const { data } = await (await client()).auth.getSession();
-  return data.session ? { email: data.session.user.email || '', token: data.session.access_token } : null;
+  const u = data.session?.user;
+  if (!u) {
+    saveAccount(null);
+    return null;
+  }
+  const m = u.user_metadata || {};
+  const user = { email: u.email || '', name: m.full_name || m.name || '', avatar: m.avatar_url || m.picture || '', token: data.session.access_token };
+  saveAccount({ email: user.email, name: user.name, avatar: user.avatar });
+  return user;
 }
 
-export async function signIn() {
-  await (await client()).auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+/** Google sign-in; comes back to this page (or `returnTo`, a path on this site). */
+export async function signIn(returnTo) {
+  const path = returnTo && /^\/[\w./-]*$/.test(returnTo) ? returnTo : location.pathname;
+  await (await client()).auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + path } });
 }
 
 export async function signOut() {
   await (await client()).auth.signOut();
+  saveAccount(null);
   saveFeatures([]);
   saveOwned([]);
 }
+
+/** Saves a drive to the player's account (nothing happens when signed out). */
+export async function recordPlay(play) {
+  if (!premiumEnabled) return;
+  try {
+    const user = await currentUser();
+    if (!user) return;
+    await fetch(API + '/api/plays', {
+      method: 'POST',
+      keepalive: true, // still arrives if the page is closing
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${user.token}` },
+      body: JSON.stringify(play),
+    });
+  } catch {
+    /* saving a drive must never get in the way of the game */
+  }
+}
+
+/** The player's saved drives: { totals, best: [...], plays: [...] }. */
+export const myPlays = () => api('/api/plays');
 
 /** What the player owns and until when, from the last check: [{ sku, expires }]. */
 export function cachedOwned() {
