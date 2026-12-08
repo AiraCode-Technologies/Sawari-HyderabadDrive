@@ -4,6 +4,8 @@ import {
   createCarModel, createInterior, profileMesh, plateTexture, grilleTexture, canvasTexture, wheel, wheelMaterials, lampMaterials, shadowBlob, seat,
 } from './carModel.js';
 import { specOf } from './specs.js';
+import { randomSkin } from '../skinTones.js';
+
 
 // The drivable vehicles other than the car: a mid-size SUV, a double-cab pickup and a
 // commuter motorbike, built the same way as the car (curved body profiles, PBR paint and glass,
@@ -499,7 +501,7 @@ function createBike(color) {
   const helmet = new THREE.MeshPhysicalMaterial({ color: '#eef0f2', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08 });
   const visor = new THREE.MeshPhysicalMaterial({ color: '#0d1116', roughness: 0.04, metalness: 0.5, clearcoat: 1 });
   const trimBlack = new THREE.MeshStandardMaterial({ color: '#16181b', roughness: 0.6 });
-  const skin = new THREE.MeshStandardMaterial({ color: '#8d5b3c', roughness: 0.8 });
+  const skin = new THREE.MeshStandardMaterial({ color: randomSkin(), roughness: 0.8 });
   put(rider, new THREE.BoxGeometry(0.38, 0.52, 0.24), jacket, 0, 1.3, 0.22, -0.32);
   put(rider, new THREE.CylinderGeometry(0.05, 0.05, 0.08, 10), skin, 0, 1.58, 0.12);
   // a full-face helmet: a shell longer front to back, a smoked visor across the front, the chin

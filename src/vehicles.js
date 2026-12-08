@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { mergeColored, m4 } from './util.js';
+import { randomSkin } from './skinTones.js';
+
 
 // Low-poly versions of the vehicle types seen on Hyderabad roads. Each model is
 // one merged, vertex-coloured geometry. Local frame: forward = -Z, up = +Y.
@@ -239,7 +241,7 @@ function rider(parts, jacket, helmet, seatY, z = 0.15) {
 // A rider with thighs, shins, upper arms and forearms reaching the handlebar, gloves, shoes
 // and a helmet with a visor (graphics pack).
 function riderHD(parts, jacket, helmet, seatY, z) {
-  const trousers = '#2c3440', skin = '#8d5b3c';
+  const trousers = '#2c3440', skin = randomSkin();
   parts.push({ geo: new THREE.CapsuleGeometry(0.17, 0.32, 4, 10), color: jacket, matrix: m4(0, seatY + 0.38, z - 0.02, -0.28) }); // torso
   parts.push(cyl(0.05, 0.08, skin, 0, seatY + 0.66, z - 0.12, 8)); // neck
   parts.push({ geo: new THREE.SphereGeometry(0.155, 16, 12), color: helmet, matrix: m4(0, seatY + 0.8, z - 0.14) });
@@ -356,9 +358,9 @@ function twoWheeler(type, color, jacket, helmet, withRider = true) {
 function autoModel(passengers = 0) {
   const parts = [];
   // people on the back seat: shirts and saree colours, seated under the canopy
-  const SEATED = [['#3b5f8f', '#2c3440', '#5a3a26'], ['#b3262c', '#b3262c', '#3b2b20'], ['#e8e2d0', '#5d6b3a', '#6b4528']];
+  const SEATED = [['#3b5f8f', '#2c3440'], ['#b3262c', '#b3262c'], ['#e8e2d0', '#5d6b3a']];
   for (let i = 0; i < passengers; i++) {
-    const [top, legs, skin] = SEATED[i % SEATED.length], x = passengers === 1 ? 0 : (i ? 0.3 : -0.3);
+    const [top, legs] = SEATED[i % SEATED.length], skin = randomSkin(), x = passengers === 1 ? 0 : (i ? 0.3 : -0.3);
     parts.push({ geo: new THREE.CapsuleGeometry(0.13, 0.22, 4, 10).scale(1.1, 1, 0.8), color: top, matrix: m4(x, 1.29, 0.9) }); // torso against the backrest
     parts.push({ geo: new THREE.SphereGeometry(0.095, 12, 10), color: skin, matrix: m4(x, 1.64, 0.88) });
     parts.push({ geo: new THREE.SphereGeometry(0.1, 12, 6, 0, Math.PI * 2, 0, Math.PI * 0.55), color: '#1b1612', matrix: m4(x, 1.66, 0.9) });
@@ -400,7 +402,7 @@ function autoModel(passengers = 0) {
   parts.push(box(0.6, 0.035, 0.035, '#1d1e21', 0, 1.26, -0.64));
   if (HD) {
     // the driver: torso, head and hair, arms out to the handlebar, legs down to the floor
-    const shirt = '#2c3440', trousers = '#3a3d42', skin = '#6b4528';
+    const shirt = '#2c3440', trousers = '#3a3d42', skin = randomSkin();
     parts.push({ geo: new THREE.CapsuleGeometry(0.14, 0.24, 4, 10).scale(1.1, 1, 0.8), color: shirt, matrix: m4(0, 1.33, -0.17, -0.1) });
     parts.push({ geo: new THREE.SphereGeometry(0.1, 12, 10), color: skin, matrix: m4(0, 1.7, -0.2) });
     parts.push({ geo: new THREE.SphereGeometry(0.105, 12, 6, 0, Math.PI * 2, 0, Math.PI * 0.55), color: '#1b1612', matrix: m4(0, 1.72, -0.18) });

@@ -9104,6 +9104,8 @@ Once you sign in, your picture appears at the top of the website and the start p
 
 - Parked two-wheelers now lean onto their side stands.
 
+Added in 1.17.1: people in Sawari now come in every skin tone, from very fair to very deep, chosen at random for each pedestrian, rider, auto driver and passenger, so the streets look like the mixed city they are.
+
 ## Try it
 
 Open Sawari (https://sawari.airacode.online/play.html) and press **Sign in** at the top of the start page.
