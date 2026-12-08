@@ -414,6 +414,13 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 .premium .pack { position: relative; }
 .premium .pack .sale-tag { align-self: flex-start; font-style: normal; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
 .premium .pack s { opacity: 0.65; font-weight: 500; }
+.premium .coupon-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--line); font-size: 14px; }
+.premium .coupon-row label { font-weight: 600; }
+.premium .coupon-row input { width: 11em; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.25); color: inherit; font: 600 14px/1.2 inherit; letter-spacing: 0.06em; text-transform: uppercase; }
+.premium .coupon-row .secondary.small { padding: 7px 14px; font-size: 14px; border-radius: 9px; }
+.premium .coupon-row .coupon-msg { flex-basis: 100%; color: #ff9b8a; font-size: 13px; }
+.premium .coupon-row.applied { border-style: solid; border-color: rgba(95, 208, 138, 0.5); background: rgba(95, 208, 138, 0.08); justify-content: space-between; }
+.premium .pack .needs-code { font-style: normal; color: var(--muted); font-size: 13.5px; font-weight: 600; }
 .premium .shop-closed { grid-column: 1 / -1; margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(246, 211, 116, 0.12); border: 1px solid rgba(246, 211, 116, 0.35); font-size: 14px; }
 
 /* sign-in to play everything (main.js): the account corner, locked cards, the sign-in popup */

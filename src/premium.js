@@ -181,8 +181,11 @@ export async function refreshFeatures() {
 }
 
 export const catalog = () => api('/api/catalog').then((b) => b.items || []);
-/** The shop with its state: { items, shop: { open, closedMessage } }. */
+/** The shop with its state: { items, shop: { open, closedMessage, payments, pausedMessage } }. */
 export const shop = () => api('/api/catalog').then((b) => ({ items: b.items || [], shop: b.shop || { open: true } }));
+
+/** Checks a coupon code for this player: { code, percent, prices: { sku: paise } }, or throws why not. */
+export const checkCoupon = (code) => api('/api/order', { method: 'POST', body: JSON.stringify({ coupon: code, check: true }) });
 
 function loadCheckout() {
   if (window.Razorpay) return Promise.resolve();
@@ -231,16 +234,26 @@ function hidePayLoader() {
   loaderEl = null;
 }
 
-/** Buys a pack. Resolves with the player's features after payment, or null if they close the window. */
-export async function buy(sku) {
+/** Buys a pack, with a coupon code if given. Resolves with the player's features after payment
+ * (at once for a 100% code), or null if they close the payment window. */
+export async function buy(sku, coupon) {
   if (!(await currentUser())) {
     await signIn();
     return null;
   }
-  showPayLoader('Opening the payment window…');
+  if (coupon) showPayLoader('Checking your coupon…', 'One moment');
+  else showPayLoader('Opening the payment window…');
   let order;
   try {
-    order = await api('/api/order', { method: 'POST', body: JSON.stringify({ sku }) });
+    order = await api('/api/order', { method: 'POST', body: JSON.stringify({ sku, ...(coupon ? { coupon } : {}) }) });
+    if (order.free) {
+      // a 100% coupon: the pack is already yours, no payment window
+      hidePayLoader();
+      saveFeatures(order.features || []);
+      saveOwned(order.owned || []);
+      return order.features || [];
+    }
+    if (coupon) showPayLoader('Opening the payment window…');
     await loadCheckout();
   } catch (err) {
     hidePayLoader();
