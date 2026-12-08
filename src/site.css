@@ -434,14 +434,7 @@ kbd { display: inline-block; min-width: 26px; text-align: center; padding: 2px 8
 .quote-card figcaption span { color: var(--muted); }
 
 /* ---------- account: header corner and /account.html ---------- */
-.acct-slot { display: flex; align-items: center; }
 .acct-slot:empty { display: none; }
-.acct-face-link { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--accent); overflow: hidden; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 800; text-decoration: none; }
-.acct-face-link img { width: 100%; height: 100%; object-fit: cover; }
-.acct-signin-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap; }
-.acct-signin-link:hover { border-color: var(--muted); }
-.acct-signin-link svg { width: 18px; height: 18px; }
-@media (max-width: 560px) { .acct-signin-link span { display: none; } .acct-signin-link { padding: 7px; } }
 .acct-wrap { display: grid; gap: 18px; }
 .acct-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 .acct-card h2 { font-size: 24px; }

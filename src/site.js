@@ -4,26 +4,13 @@
 // Every language is its own static page (/, /hi/, /ur/, /te/), so search engines
 // can index each one; the language menu simply links between them.
 import { watchForUpdates } from './updates.js';
+import { accountCorner } from './accountMenu.js';
 import { sendEvent, showAnnouncement, showTestimonials } from './live.js';
 
-// the account corner of the header: the player's picture once signed in (from what the game
-// or the account page remembered), otherwise a Sign in link. Both go to the account page.
+// the account corner of the header: the same one as on the game's start page (accountMenu.js)
 const ACCOUNTS = Boolean(import.meta.env.VITE_API_URL && import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
 const slot = document.querySelector('[data-acct-slot]');
-if (slot && ACCOUNTS) {
-  let a = null;
-  try {
-    a = JSON.parse(localStorage.getItem('sawari-account') || 'null');
-  } catch {
-    /* no storage */
-  }
-  const SIGN_IN = { hi: 'साइन इन', ur: 'سائن ان', te: 'సైన్ ఇన్' }[document.documentElement.lang] || 'Sign in';
-  const MINE = { hi: 'आपकी ड्राइव', ur: 'آپ کی ڈرائیوز', te: 'మీ డ్రైవ్‌లు' }[document.documentElement.lang] || 'Your drives and best scores';
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  slot.innerHTML = a && a.email
-    ? `<a class="acct-face-link" href="/account.html" aria-label="${esc(MINE)}" title="${esc(MINE)}">${a.avatar ? `<img src="${esc(a.avatar)}" alt="" referrerpolicy="no-referrer" />` : `<span>${esc((a.name || a.email)[0].toUpperCase())}</span>`}</a>`
-    : `<a class="acct-signin-link" href="/account.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>${esc(SIGN_IN)}</span></a>`;
-}
+if (slot && ACCOUNTS) accountCorner(slot);
 
 // the admin panel's announcement and testimonials, and an anonymous page view
 sendEvent('page_view');

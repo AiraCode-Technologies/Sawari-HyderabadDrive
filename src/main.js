@@ -5,6 +5,7 @@ import { openFeedback } from './feedback.js';
 import { watchForUpdates } from './updates.js';
 import { premiumEnabled, accountsEnabled, accountHint, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, shop, buy, owns } from './premium.js';
 import { sendEvent, siteSettings, showAnnouncement } from './live.js';
+import { accountCorner } from './accountMenu.js';
 import { HORNS, previewHorn, ENGINES } from './audio.js';
 import { previewEngine } from './engineSound.js';
 import { cleanPlate } from './game.js';
@@ -208,7 +209,7 @@ function menu() {
       <p class="credit">Road, building and lake data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the ODbL. For practice only: this simulator does not replace driving lessons, and routes are not official test routes.</p>
     </div>`;
   el.addEventListener('click', (e) => {
-    if (e.target.closest('[data-acct-signin]')) return askSignIn(null);
+    if (e.target.closest('[data-signin-banner] [data-acct-signin]')) return askSignIn(asked);
     const card = e.target.closest('[data-route]');
     if (card && !allowed('route', card.dataset.route)) return askSignIn({ route: card.dataset.route });
     const lockedVehicle = e.target.closest('.vehicle-pick [data-v]');
@@ -330,39 +331,18 @@ function askSignIn(want) {
   o.querySelector('[data-go]').focus();
 }
 
-// the avatar (signed in) or a Sign in button (signed out), top right of the start page
-function acctHTML(user) {
-  if (!user) return `<button type="button" class="acct-signin" data-acct-signin aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Sign in</span></button>`;
-  const face = user.avatar ? `<img src="${esc(user.avatar)}" alt="" referrerpolicy="no-referrer" />` : `<span>${esc((user.name || user.email || '?')[0].toUpperCase())}</span>`;
-  return `<button type="button" class="acct-btn" data-acct-btn aria-haspopup="menu" aria-expanded="false" aria-label="Your account">${face}</button>
-    <div class="acct-menu" role="menu" hidden>
-      <button type="button" class="dialog-x" aria-label="Close menu" title="Close" data-acct-close>×</button>
-      <div class="acct-who"><b>${esc(user.name || 'Signed in')}</b><span>${esc(user.email)}</span></div>
-      <a href="account.html" role="menuitem">Your drives and best scores</a>
-      <button type="button" role="menuitem" data-acct-signout>Sign out</button>
-    </div>`;
-}
-
 async function wireAccount(el) {
-  const slot = el.querySelector('[data-acct]');
+  // the same account corner as the website's header (accountMenu.js); signing in from here
+  // explains what it opens first
+  const corner = accountCorner(el.querySelector('[data-acct]'), { onSignIn: () => askSignIn(null) });
   const paint = (user) => {
-    slot.innerHTML = acctHTML(user);
+    corner.paint(user);
     // locks follow the sign-in
     el.querySelectorAll('[data-route]').forEach((c) => { const ok = allowed('route', c.dataset.route); c.classList.toggle('locked', !ok); c.querySelector('.lock-badge').hidden = ok; });
     el.querySelectorAll('.vehicle-pick [data-v]').forEach((c) => { const ok = allowed('vehicle', c.dataset.v); c.classList.toggle('locked', !ok); c.querySelector('.lock-badge').hidden = ok; });
     if (signedIn) el.querySelector('[data-signin-banner]')?.remove();
   };
   paint(signedIn ? accountHint() : null);
-  slot.addEventListener('click', async (e) => {
-    const menuEl = slot.querySelector('.acct-menu'), btn = slot.querySelector('[data-acct-btn]');
-    if (e.target.closest('[data-acct-btn]')) { menuEl.hidden = !menuEl.hidden; btn.setAttribute('aria-expanded', String(!menuEl.hidden)); }
-    if (e.target.closest('[data-acct-close]')) { menuEl.hidden = true; btn?.setAttribute('aria-expanded', 'false'); }
-    if (e.target.closest('[data-acct-signout]')) {
-      await signOut();
-      location.reload();
-    }
-  });
-  document.addEventListener('click', (e) => { const m = slot.querySelector('.acct-menu'); if (m && !m.hidden && !slot.contains(e.target)) m.hidden = true; });
   // the real check (also finishes a Google sign-in that just came back here)
   const user = await currentUser().catch(() => null);
   signedIn = !!user;
