@@ -19,6 +19,7 @@ export function countryName(code) {
 const countries = () => CODES.map((c) => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1]));
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const CITIES = ['Hyderabad', 'Secunderabad', 'Warangal', 'Karimnagar', 'Nizamabad', 'Khammam', 'Vijayawada', 'Visakhapatnam', 'Guntur', 'Tirupati', 'Bengaluru', 'Chennai', 'Mumbai', 'Pune', 'Delhi', 'New Delhi', 'Gurugram', 'Noida', 'Kolkata', 'Ahmedabad', 'Jaipur', 'Lucknow', 'Kochi', 'Coimbatore', 'Mysuru', 'Nagpur', 'Indore', 'Bhopal', 'Chandigarh', 'Dubai', 'Abu Dhabi', 'Riyadh', 'Jeddah', 'Doha', 'Muscat', 'Kuwait City', 'London', 'New York', 'Dallas', 'San Francisco', 'Toronto', 'Sydney', 'Melbourne', 'Singapore'];
 const DRIVER = [['', 'Prefer not to say'], ['learner', 'Learning to drive'], ['licensed', 'I have a licence'], ['instructor', 'Driving instructor']];
 
 /**
@@ -58,7 +59,7 @@ export function openProfileForm(data, { welcome = false } = {}) {
       <div class="pf-grid">
         <label class="pf-f">Your name <small>not shown on leaderboards</small><input name="display_name" maxlength="40" autocomplete="name" value="${esc(p.display_name ?? google.name ?? '')}" /></label>
         <label class="pf-f">Country <small>for your country's leaderboard</small><select name="country">${countries().map(([c, n]) => `<option value="${c}" ${(p.country || data.suggestedCountry || 'IN') === c ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
-        <label class="pf-f">City <small>optional</small><input name="city" maxlength="60" value="${esc(p.city || '')}" placeholder="Hyderabad" /></label>
+        <label class="pf-f">City <small>for your city's leaderboard</small><input name="city" maxlength="60" list="pf-cities" autocomplete="address-level2" value="${esc(p.city || '')}" placeholder="Hyderabad" /><datalist id="pf-cities">${CITIES.map((c) => `<option value="${c}">`).join('')}</datalist></label>
         <label class="pf-f">Date of birth <small>optional, private</small><input name="birth_date" type="date" max="${new Date().toISOString().slice(0, 10)}" value="${esc(p.birth_date || '')}" /></label>
         <label class="pf-f">Driving <small>optional</small><select name="driver">${DRIVER.map(([v, l]) => `<option value="${v}" ${(p.driver || '') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       </div>

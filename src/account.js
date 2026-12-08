@@ -3,6 +3,7 @@
 import { accountsEnabled, currentUser, signIn, signOut, myPlays, refreshFeatures, cachedOwned, getProfile } from './premium.js';
 import { avatarHTML } from './avatars.js';
 import { openProfileForm, countryName } from './profileForm.js';
+import { openBadgeShare } from './badgeShare.js';
 
 const box = document.querySelector('[data-account-page]');
 const ROUTES = JSON.parse(document.getElementById('routes-data')?.textContent || '[]');
@@ -54,7 +55,14 @@ function view(user, data, owned, prof) {
       <div><b>${T.finished}</b><span>finished</span></div>
       <div><b>${T.km}</b><span>km driven</span></div>
       <div><b>${T.minutes}</b><span>minutes at the wheel</span></div>
+      <div class="acct-streak"><b>🔥 ${data.streak?.current || 0}</b><span>day streak${data.streak?.best ? ` · best ${data.streak.best}` : ''}</span></div>
     </div>
+    <h2 class="acct-h">Badges <span class="muted acct-count">${(data.badges || []).filter((b) => b.earned).length} of ${(data.badges || []).length}</span></h2>
+    <div class="acct-badges">${(data.badges || []).map((b) => `<div class="acct-badge ${b.earned ? 'got' : ''}" title="${esc(b.desc)}">
+      <div class="bd-icon" aria-hidden="true">${b.icon}</div>
+      <div><b>${esc(b.name)}</b><span>${esc(b.desc)}</span>
+      ${b.earned ? `<small>Earned ${day(b.at)}</small><button type="button" class="bd-share" data-share-badge="${esc(b.id)}">Share</button>` : `<div class="bd-bar" role="img" aria-label="${b.progress} of ${b.goal}"><i style="width:${Math.round((100 * b.progress) / b.goal)}%"></i></div><small>${b.progress} / ${b.goal}</small>`}</div>
+    </div>`).join('')}</div>
     <h2 class="acct-h">Best score on each route</h2>
     <div class="acct-routes">${ROUTES.map((r) => {
       const b = best[r.id];
@@ -81,6 +89,9 @@ function view(user, data, owned, prof) {
     await signOut();
     location.reload();
   };
+  box.querySelectorAll('[data-share-badge]').forEach((btn) => {
+    btn.onclick = () => openBadgeShare((data.badges || []).find((b) => b.id === btn.dataset.shareBadge), { username: p?.username });
+  });
   box.querySelector('[data-edit]').onclick = async () => {
     const saved = await openProfileForm(prof, { welcome: !p });
     if (saved) start();

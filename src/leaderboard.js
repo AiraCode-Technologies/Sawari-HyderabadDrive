@@ -17,14 +17,17 @@ const state = {
   route: ROUTES.some((r) => r.id === q.get('route')) ? q.get('route') : ROUTES[0]?.id || 'tank-bund',
   country: q.has('country') ? q.get('country') : me?.country || 'IN',
   period: q.get('period') === 'all' ? 'all' : 'week',
+  city: q.has('city') ? q.get('city') : me?.city && (!q.has('country') || q.get('country') === me?.country) ? me.city : '',
 };
+let cities = []; // the cities on the current country's board
 
 function controls() {
   const countries = [...new Set([state.country, me?.country, ...CODES].filter(Boolean))].map((c) => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1]));
   return `<div class="lb-controls">
     <div class="lb-routes" role="tablist" aria-label="Route">${ROUTES.map((r) => `<button type="button" role="tab" aria-selected="${r.id === state.route}" class="${r.id === state.route ? 'on' : ''}" data-route="${esc(r.id)}">${esc(r.name)}</button>`).join('')}</div>
     <div class="lb-filters">
-      <label>Where <select data-country><option value="" ${state.country ? '' : 'selected'}>Whole world</option>${countries.map(([c, n]) => `<option value="${c}" ${state.country === c ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      <div class="lb-where"><label>Where <select data-country><option value="" ${state.country ? '' : 'selected'}>Whole world</option>${countries.map(([c, n]) => `<option value="${c}" ${state.country === c ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      ${state.country ? `<label>City <select data-city><option value="">All cities</option>${[...new Set([state.city, ...cities.map((c) => c.name)].filter(Boolean))].map((c) => `<option ${state.city === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>` : ''}</div>
       <div class="lb-seg" role="group" aria-label="Period"><button type="button" data-period="week" class="${state.period === 'week' ? 'on' : ''}">This week</button><button type="button" data-period="all" class="${state.period === 'all' ? 'on' : ''}">All time</button></div>
     </div>
   </div>`;
@@ -43,12 +46,15 @@ async function draw() {
   url.searchParams.set('route', state.route);
   url.searchParams.set('country', state.country);
   url.searchParams.set('period', state.period);
+  if (state.city && state.country) url.searchParams.set('city', state.city);
+  else url.searchParams.delete('city');
   history.replaceState(null, '', url);
   const route = ROUTES.find((r) => r.id === state.route);
-  const where = state.country ? countryName(state.country) : 'the world';
+  const where = state.country ? (state.city ? `${state.city}, ` : '') + countryName(state.country) : 'the world';
   box.innerHTML = controls() + '<p class="muted lb-loading">Loading…</p>';
   try {
-    const b = await leaderboard({ route: state.route, country: state.country, period: state.period, limit: 50 });
+    const b = await leaderboard({ route: state.route, country: state.country, city: state.country ? state.city : '', period: state.period, limit: 50 });
+    cities = b.cities || [];
     const mineInList = b.me && b.rows.some((r) => r.rank === b.me.rank && r.username === b.me.username);
     box.innerHTML = controls() + `
       <div class="lb-head"><h2>${esc(route?.name || '')}: ${state.period === 'week' ? 'this week' : 'all time'} in ${esc(where)}</h2>
@@ -72,7 +78,8 @@ box.addEventListener('click', (e) => {
   if (p) { state.period = p.dataset.period; draw(); }
 });
 box.addEventListener('change', (e) => {
-  if (e.target.matches('[data-country]')) { state.country = e.target.value; draw(); }
+  if (e.target.matches('[data-country]')) { state.country = e.target.value; state.city = ''; draw(); }
+  if (e.target.matches('[data-city]')) { state.city = e.target.value; draw(); }
 });
 if (accountsEnabled) {
   draw();

@@ -9058,13 +9058,25 @@ Locked routes and vehicles show a **Sign in to drive** badge on the start page. 
 
 ## Your profile
 
-The first time you sign in, Sawari asks you to choose a **username**. Every username is different, so yours is yours alone. You can also pick an **avatar** (your Google photo, or one of twelve Sawari icons in six colours) and add your name, country, city, date of birth and whether you are learning or already drive. Change any of it later from **Your profile**.
+The first time you sign in, Sawari asks you to choose a **username**. Every username is different, so yours is yours alone. You can also pick an **avatar** (your Google photo, or one of twelve illustrated Sawari avatars, from an auto and a Charminar to a traffic signal, each in six colours) and add your name, country, city, date of birth and whether you are learning or already drive. Change any of it later from **Your profile**.
 
 Only your username, avatar and country appear to other players. Your email, name and date of birth stay private.
 
 ## Leaderboards
 
 The new Leaderboard (https://sawari.airacode.online/leaderboard.html) shows the best drivers on every route: in your country or the whole world, this week or of all time. Each driver appears once, with their best score (and the faster time when two scores tie). A fresh weekly board starts every Monday, so a new driver can top it straight away. When you finish a route, the results screen tells you where you stand this week.
+
+## Badges and streaks
+
+Twelve badges to earn, from **First finish** and **Clean drive** (no faults) to **Explorer** (all five routes), **All-rounder** (every vehicle), **Perfect** (a score of 100) and **On the podium** (top 3 in your country this week). Badges you haven't earned yet show how close you are.
+
+Drive on days in a row to build a **streak**: it keeps until the end of the day after your last drive. Streaks of 3, 7 and 30 days earn badges of their own.
+
+When you earn a badge, the results screen says so. Press **Share** to make a badge card to post on Instagram or send on WhatsApp, or share a link on Facebook, X, LinkedIn or Telegram. You can share any badge you've earned later from Your drives.
+
+## City leaderboards
+
+Add your city to your profile and the leaderboard shows the best drivers in your city as well as your country, so you can see who is top in Hyderabad, Secunderabad or Bengaluru this week.
 
 ## Your drives and best scores
 

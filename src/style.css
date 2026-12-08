@@ -434,3 +434,9 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 .rank-line { margin: 6px 0 4px; padding: 10px 14px; border-radius: 12px; background: rgba(242, 169, 59, 0.12); border: 1px solid rgba(242, 169, 59, 0.35); font-size: 15px; }
 .rank-line a { color: var(--accent); font-weight: 700; }
 .section-title .board-link { float: right; text-transform: none; letter-spacing: 0; font-size: 13.5px; font-weight: 700; color: var(--accent); text-decoration: none; }
+.badge-line { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.badge-line .nb { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: rgba(242, 169, 59, 0.16); border: 1px solid rgba(242, 169, 59, 0.45); font-size: 14px; animation: nb-pop 0.45s ease-out both; }
+.badge-line .nb:nth-child(2) { animation-delay: 0.12s; } .badge-line .nb:nth-child(3) { animation-delay: 0.24s; }
+@keyframes nb-pop { from { transform: scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .badge-line .nb { animation: none; } }
+.badge-line .nb-share { font: inherit; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; margin-left: 2px; }

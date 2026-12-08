@@ -14,6 +14,7 @@ import { TouchControls } from './touch.js';
 import { scoreCard, shareCard, shareLink, challengeLink, verdict, socialRow, copyText } from './share.js';
 import { track } from './analytics.js';
 import { recordPlay, accountsEnabled, accountHint, leaderboard } from './premium.js';
+import { openBadgeShare } from './badgeShare.js';
 import { openFeedback } from './feedback.js';
 import { CameraRig } from './cameraRig.js';
 import { Navigator, TURN_TEXT } from './nav.js';
@@ -696,6 +697,7 @@ export class Game {
        <div class="score"><span class="num">${score}</span><span class="stars">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</span></div>
        ${result ? `<p class="versus ${result.won ? 'won' : ''}">${esc(result.text)}</p>` : ''}
        ${accountsEnabled ? '<p class="rank-line" data-rank hidden></p>' : ''}
+       ${accountsEnabled ? '<div class="badge-line" data-badges hidden></div>' : ''}
        ${bestLine}
        <div class="stat-grid">
          <div class="stat"><div class="k">Time</div><div class="v">${fmtTime(this.time)}</div></div>
@@ -785,7 +787,16 @@ export class Game {
             rankEl.innerHTML = '<a href="account.html#profile">Choose a username</a> to appear on the leaderboard.';
             rankEl.hidden = false;
           } else {
-            saving.then((ok) => (ok ? leaderboard({ route: this.world.id, country: who.country || '', period: 'week', limit: 3 }) : null)).then((b) => {
+            saving.then((r) => {
+              // a streak and any badges this drive just earned
+              const box = o.querySelector('[data-badges]');
+              if (!r || !box) return r;
+              const parts = (r.newBadges || []).map((b, i) => `<span class="nb"><span aria-hidden="true">${b.icon}</span> New badge: <b>${esc(b.name)}</b> <button type="button" class="nb-share" data-nb="${i}">Share</button></span>`);
+              if (r.streak?.current >= 2) parts.push(`<span class="nb">🔥 <b>${r.streak.current}-day</b> streak</span>`);
+              if (parts.length) { box.innerHTML = parts.join(''); box.hidden = false; }
+              box.onclick = (ev) => { const b = ev.target.closest('[data-nb]'); if (b) openBadgeShare(r.newBadges[+b.dataset.nb], { username: who.username }); };
+              return r;
+            }).then((ok) => (ok ? leaderboard({ route: this.world.id, country: who.country || '', period: 'week', limit: 3 }) : null)).then((b) => {
               if (!b?.me || !rankEl.isConnected) return;
               const where = who.country ? new Intl.DisplayNames(['en'], { type: 'region' }).of(who.country) : 'the world';
               rankEl.innerHTML = `${b.me.rank === 1 ? '🏆 ' : ''}You're <b>#${b.me.rank}</b> of ${b.me.of} in ${esc(where)} on this route this week. <a href="leaderboard.html?route=${this.world.id}">See the leaderboard</a>`;

@@ -88,7 +88,8 @@ export async function recordPlay(play) {
       headers: { 'content-type': 'application/json', authorization: `Bearer ${user.token}` },
       body: JSON.stringify(play),
     });
-    return res.ok;
+    // { saved, newBadges, streak } when saved
+    return res.ok ? await res.json().catch(() => ({ saved: true })) : false;
   } catch {
     /* saving a drive must never get in the way of the game */
     return false;
@@ -114,14 +115,14 @@ export async function saveProfile(p) {
 function rememberProfile(profile) {
   const a = accountHint();
   if (!a) return;
-  if (profile) saveAccount({ ...a, username: profile.username, avatar: profile.avatar, name: profile.display_name || a.name, country: profile.country });
+  if (profile) saveAccount({ ...a, username: profile.username, avatar: profile.avatar, name: profile.display_name || a.name, country: profile.country, city: profile.city });
   else saveAccount({ ...a, username: null, avatar: 'google' });
 }
 /** Is a username free? { ok, reason } */
 export const checkUsername = (name) => api(`/api/players/username?name=${encodeURIComponent(name)}`);
 /** A route's leaderboard: { rows: [...], me, total } (public; signed in adds your own place). */
-export const leaderboard = ({ route, country = '', period = 'week', limit = 50 }) =>
-  api(`/api/players/leaderboard?route=${encodeURIComponent(route)}&country=${encodeURIComponent(country)}&period=${period}&limit=${limit}`);
+export const leaderboard = ({ route, country = '', city = '', period = 'week', limit = 50 }) =>
+  api(`/api/players/leaderboard?route=${encodeURIComponent(route)}&country=${encodeURIComponent(country)}&city=${encodeURIComponent(city)}&period=${period}&limit=${limit}`);
 
 /** What the player owns and until when, from the last check: [{ sku, expires }]. */
 export function cachedOwned() {

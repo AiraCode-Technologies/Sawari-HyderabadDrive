@@ -499,3 +499,19 @@ kbd { display: inline-block; min-width: 26px; text-align: center; padding: 2px 8
 .lb-cta a:not(.btn) { color: var(--accent); font-weight: 700; }
 .lb-empty h3 { font-size: 18px; margin-bottom: 6px; }
 @media (max-width: 560px) { .lb-hide { display: none; } .lb-table th, .lb-table td { padding: 9px 10px; } }
+.acct-streak b { color: var(--accent); }
+.acct-count { font-size: 15px; font-weight: 600; margin-left: 6px; }
+.acct-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.acct-badge { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); opacity: 0.72; }
+.acct-badge.got { opacity: 1; border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: linear-gradient(140deg, var(--accent-soft), var(--card) 60%); }
+.acct-badge .bd-icon { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; flex: none; background: var(--surface-2); filter: grayscale(1); }
+.acct-badge.got .bd-icon { background: var(--accent-soft); filter: none; box-shadow: 0 0 0 2px var(--accent); }
+.acct-badge b { display: block; font-size: 15px; }
+.acct-badge span { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.acct-badge small { display: block; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.acct-badge.got small { color: var(--accent); font-weight: 700; }
+.bd-bar { height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-top: 8px; }
+.bd-bar i { display: block; height: 100%; background: var(--accent-bg); border-radius: 4px; }
+.lb-where { display: flex; gap: 12px; flex-wrap: wrap; }
+.bd-share { margin-top: 8px; font: inherit; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.bd-share:hover { background: var(--accent-soft); }
