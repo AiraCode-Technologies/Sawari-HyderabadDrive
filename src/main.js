@@ -3,7 +3,7 @@ import { readChallenge, fmt } from './share.js';
 import { track } from './analytics.js';
 import { openFeedback } from './feedback.js';
 import { watchForUpdates } from './updates.js';
-import { premiumEnabled, accountsEnabled, accountHint, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, shop, buy, owns } from './premium.js';
+import { premiumEnabled, accountsEnabled, accountHint, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, shop, buy, checkCoupon, owns } from './premium.js';
 import { sendEvent, siteSettings, showAnnouncement } from './live.js';
 import { accountCorner } from './accountMenu.js';
 import { welcomeIfNeeded } from './profileForm.js';
@@ -411,6 +411,8 @@ async function wirePremium(el) {
     saveSettings(settings);
   });
 
+  let coupon = null; // { code, percent, prices } once a code is applied
+  let couponMsg = '';
   const render = async () => {
     const user = await currentUser().catch(() => null);
     let features = cachedFeatures();
@@ -430,21 +432,62 @@ async function wirePremium(el) {
       const { items, shop: state } = await shop();
       if (!shown) { shown = true; sendEvent('shop_view'); }
       const price = (it) => (it.was ? `<s>${rupees(it.was)}</s> ${rupees(it.amount)}` : rupees(it.amount));
-      packs.innerHTML = (state.open ? '' : `<p class="shop-closed">${esc(state.closedMessage)}</p>`) + items.map((it) => {
+      const paying = state.payments !== false;
+      const withCode = (it) => coupon && coupon.prices[it.sku] !== undefined;
+      const buyBtn = (it) => {
+        if (withCode(it)) {
+          const to = coupon.prices[it.sku];
+          return `<button type="button" class="primary small" data-buy="${esc(it.sku)}">${to === 0 ? 'Get it free' : `Buy <s>${rupees(it.was || it.amount)}</s> ${rupees(to)}`}</button>`;
+        }
+        return paying ? `<button type="button" class="primary small" data-buy="${esc(it.sku)}">Buy ${price(it)}</button>` : `<em class="needs-code">${price(it)} · needs a coupon code</em>`;
+      };
+      const couponRow = !state.open ? '' : coupon
+        ? `<div class="coupon-row applied"><span><b>${esc(coupon.code)}</b> applied: ${coupon.percent}% off${Object.keys(coupon.prices).length < items.length ? ' the packs marked below' : ''}.</span><button type="button" class="text-link" data-coupon-remove>Remove</button></div>`
+        : `<form class="coupon-row" data-coupon-form><label for="coupon-code">Have a coupon code?</label><input id="coupon-code" name="code" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" /><button type="submit" class="secondary small">Apply</button>${couponMsg ? `<small class="coupon-msg" role="alert">${esc(couponMsg)}</small>` : ''}</form>`;
+      packs.innerHTML = (state.open ? '' : `<p class="shop-closed">${esc(state.closedMessage)}</p>`)
+        + (state.open && !paying ? `<p class="shop-closed">${esc(state.pausedMessage || 'Buying is by coupon code only for now.')}</p>` : '')
+        + couponRow + items.map((it) => {
         const mine = cachedOwned().filter((o) => o.sku === it.sku);
         const have = mine.length > 0;
         const ends = mine.every((o) => o.expires) && mine.length ? mine.map((o) => o.expires).sort().pop() : null;
         return `<div class="pack">${it.sale ? `<i class="sale-tag">${esc(it.sale)}</i>` : ''}<b>${esc(it.name)}</b><span>${esc(it.description)}</span><small class="lasts">${lasts(it.days)}</small>
           ${have ? `<em class="owned">Owned${ends ? ` until ${until(ends)}` : ''}</em>`
             : features.includes('plus') && !it.sku.startsWith('plus') ? '<em class="owned">Included in your Sawari Plus</em>'
-            : state.open ? `<button type="button" class="primary small" data-buy="${esc(it.sku)}">Buy ${price(it)}</button>` : `<em class="owned">${price(it)}</em>`}</div>`;
+            : state.open ? buyBtn(it) : `<em class="owned">${price(it)}</em>`}</div>`;
       }).join('');
     } catch {
       packs.innerHTML = '<p>The shop is unavailable right now. Everything free still works.</p>';
     }
   };
 
+  el.addEventListener('submit', async (e) => {
+    const f = e.target.closest('[data-coupon-form]');
+    if (!f) return;
+    e.preventDefault();
+    const code = f.code.value.trim();
+    if (!code) return f.code.focus();
+    if (!(await currentUser().catch(() => null))) {
+      couponMsg = 'Sign in first, then apply your code.';
+      signIn();
+      return render();
+    }
+    f.querySelector('button').disabled = true;
+    try {
+      coupon = await checkCoupon(code);
+      couponMsg = '';
+      sendEvent('coupon_apply', { percent: coupon.percent });
+    } catch (err) {
+      coupon = null;
+      couponMsg = err.message;
+    }
+    render();
+  });
+
   el.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-coupon-remove]')) {
+      coupon = null;
+      render();
+    }
     if (e.target.closest('[data-signin]')) signIn();
     if (e.target.closest('[data-signout]')) {
       await signOut();
@@ -456,8 +499,10 @@ async function wirePremium(el) {
       b.disabled = true;
       premiumNote(el, 'Opening the payment window…');
       try {
-        const f = await buy(b.dataset.buy);
+        const code = coupon && coupon.prices[b.dataset.buy] !== undefined ? coupon.code : undefined;
+        const f = await buy(b.dataset.buy, code);
         premiumNote(el, f ? 'Thank you! Your pack is unlocked.' : '');
+        if (f && code) coupon = null; // used: apply it again for another pack if it allows
         render();
       } catch (err) {
         premiumNote(el, err.message);

@@ -9106,6 +9106,10 @@ Once you sign in, your picture appears at the top of the website and the start p
 
 Added in 1.17.1: people in Sawari now come in every skin tone, from very fair to very deep, chosen at random for each pedestrian, rider, auto driver and passenger, so the streets look like the mixed city they are.
 
+## Coupon codes
+
+Added in 1.17.2: got a coupon code? Type it under **Have a coupon code?** in the Premium section of the start page and press Apply. Each pack shows its price with the code, and a code for 100% off gives you the pack straight away with no payment. Codes can be for every pack or just some, and some can only be used once.
+
 ## Try it
 
 Open Sawari (https://sawari.airacode.online/play.html) and press **Sign in** at the top of the start page.
