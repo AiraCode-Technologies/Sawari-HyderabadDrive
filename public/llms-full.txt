@@ -5,13 +5,13 @@
 Key facts:
 - Name: Sawari (Urdu for "a ride"); tagline "Drive Hyderabad". Website: https://sawari.airacode.online/
 - Made by: AiraCode Technologies (https://www.airacode.online)
-- Price: free; no download, no sign-up; plays at https://sawari.airacode.online/play.html
+- Price: free; no download. Tank Bund Road in the car plays without signing in; a free Google sign-in opens every route and vehicle and saves your drives; plays at https://sawari.airacode.online/play.html
 - Devices: phones and tablets (held sideways, on-screen steering wheel and GO/BRAKE pedals), laptops and desktops (keyboard or gamepad)
 - Routes (5, 18.8 km in all): Tank Bund Road (1.7 km, easy), Necklace Road (5.0 km, easy), Charminar and Pathergatti (2.1 km, hard), Cyber Towers to Jubilee Hills (7.4 km, medium), Banjara Hills Road No. 1 (2.6 km, medium)
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (109 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (110 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -2220,7 +2220,7 @@ Five: Tank Bund Road, Necklace Road, Charminar and Pathergatti, Cyber Towers to 
 
 ### Does it work on a phone?
 
-Yes. Hold the phone sideways and steer with an on-screen steering wheel; it also runs on tablets, laptops and PCs, with nothing to install and no sign-up.
+Yes. Hold the phone sideways and steer with an on-screen steering wheel; it also runs on tablets, laptops and PCs, with nothing to install. Tank Bund Road needs no sign-up; a free Google sign-in opens every route.
 
 ### Can I challenge a friend?
 
@@ -2592,7 +2592,7 @@ The features page (https://sawari.airacode.online/features.html) covers the rest
 
 - The routes are **not RTA test routes**, and Sawari is not affiliated with the RTA or any government body.
 
-It needs no install and no sign-up. Your settings and best scores are saved in your own browser only. If your computer is older, the Fast graphics setting and a lower traffic level help it run smoothly.
+It needs no install. Tank Bund Road needs no sign-up, and a free Google sign-in opens every route and saves your drives. Your settings and best scores are saved in your own browser only. If your computer is older, the Fast graphics setting and a lower traffic level help it run smoothly.
 
 ## Getting the most out of simulator practice
 
@@ -6306,7 +6306,7 @@ FASTag rules, toll rates and payment options are revised from time to time. For 
 
 ## Practise the city roads first
 
-Toll plazas are easy once you have the city traffic before them sorted. Sawari (https://sawari.airacode.online/play.html) lets you drive five real Hyderabad routes in your browser, including the flyovers and the cable bridge on the HITEC City drive, with spoken directions and a debrief on every fault, free and with no sign-up.
+Toll plazas are easy once you have the city traffic before them sorted. Sawari (https://sawari.airacode.online/play.html) lets you drive five real Hyderabad routes in your browser, including the flyovers and the cable bridge on the HITEC City drive, with spoken directions and a debrief on every fault, free, with a free Google sign-in.
 
 ## Frequently asked questions
 
@@ -8760,7 +8760,7 @@ Sawari is a free 3D driving simulator that runs in a web browser and puts you on
 | Question | Answer |
 |---|---|
 | What is it? | A 3D driving simulator of real Hyderabad roads, in the browser |
-| Cost | Free; no download, no app, no sign-up |
+| Cost | Free; no download, no app. Tank Bund Road without signing in; every route with a free Google sign-in |
 | Devices | Phones and tablets (held sideways), laptops and desktop PCs |
 | Controls | On-screen steering wheel and pedals on touch screens; keyboard or gamepad on computers |
 | Routes | Five: Tank Bund Road, Necklace Road, Charminar and Pathergatti, Cyber Towers to Jubilee Hills, Banjara Hills Road No. 1 (about 18.8 km in all) |
@@ -8836,7 +8836,7 @@ Start driving in your browser (https://sawari.airacode.online/play.html).
 ## Frequently asked questions
 
 **Is Sawari free?**
-Yes. Sawari is free to play in a web browser, with no download, no app to install and no sign-up.
+Yes. Sawari is free to play in a web browser, with no download and no app to install. Tank Bund Road in the car needs no sign-up; a free Google sign-in opens every route and vehicle.
 
 **Does Sawari work on mobile?**
 Yes. Since version 1.6 Sawari runs on phones and tablets held sideways, with an on-screen steering wheel and GO and BRAKE pedals. On laptops and desktops you drive with a keyboard or a gamepad.
@@ -8913,7 +8913,7 @@ Ready? Open Sawari on your phone (https://sawari.airacode.online/play.html) and 
 Yes. Open the Sawari website in your phone's browser, tap Start driving and hold the phone sideways. You steer by turning an on-screen steering wheel with your thumb and drive with GO and BRAKE pedals.
 
 **Do I need to download an app?**
-No. Sawari runs in the browser on phones, tablets, laptops and PCs. There is nothing to install and no sign-up.
+No. Sawari runs in the browser on phones, tablets, laptops and PCs. There is nothing to install, and Tank Bund Road needs no sign-up; a free Google sign-in opens every route.
 
 **Which phones does it work on?**
 It needs a reasonably recent phone with a modern browser such as Chrome or Safari. On an older or slower phone, choose Fast graphics and lighter traffic on the start page.
@@ -9034,6 +9034,81 @@ Yes. OpenStreetMap data is available under the Open Database Licence, which lets
 
 **Why does the map have gaps in some areas?**
 OpenStreetMap is mapped by volunteers, and coverage varies from street to street. Where buildings or other details are missing, Sawari fills in plausible ones, and the about page lists what is estimated.
+
+---
+
+# Sawari 1.17.0: accounts, profiles, weekly leaderboards and smarter traffic
+
+URL: https://sawari.airacode.online/blog/sawari-1-17-0-release-notes.html
+Category: Release notes · Published 2026-12-08 · Updated 2026-12-08
+
+Version 1.17.0 adds Sawari accounts: sign in free with Google to drive every route and vehicle, and to keep all your drives and your best score on each route. Traffic at junctions is also calmer and more careful.
+
+## Sign in to drive every route
+
+Tank Bund Road in the car is still open to everyone, with no sign-up. Signing in with your Google account is free and opens:
+
+- All five routes: Necklace Road, Charminar and Pathergatti, Cyber Towers to Jubilee Hills and Banjara Hills Road No. 1, as well as Tank Bund.
+
+- Every vehicle: the SUV, the pickup and the motorbike, as well as the car.
+
+- Your drives and best scores, saved to your account and the same on every device.
+
+Locked routes and vehicles show a **Sign in to drive** badge on the start page. Pick one and Sawari asks you to sign in, then brings you straight back to it.
+
+## Your profile
+
+The first time you sign in, Sawari asks you to choose a **username**. Every username is different, so yours is yours alone. You can also pick an **avatar** (your Google photo, or one of twelve illustrated Sawari avatars, from an auto and a Charminar to a traffic signal, each in six colours) and add your name, country, city, date of birth and whether you are learning or already drive. Change any of it later from **Your profile**.
+
+Only your username, avatar and country appear to other players. Your email, name and date of birth stay private.
+
+## Leaderboards
+
+The new Leaderboard (https://sawari.airacode.online/leaderboard.html) shows the best drivers on every route: in your country or the whole world, this week or of all time. Each driver appears once, with their best score (and the faster time when two scores tie). A fresh weekly board starts every Monday, so a new driver can top it straight away. When you finish a route, the results screen tells you where you stand this week.
+
+## Badges and streaks
+
+Twelve badges to earn, from **First finish** and **Clean drive** (no faults) to **Explorer** (all five routes), **All-rounder** (every vehicle), **Perfect** (a score of 100) and **On the podium** (top 3 in your country this week). Badges you haven't earned yet show how close you are.
+
+Drive on days in a row to build a **streak**: it keeps until the end of the day after your last drive. Streaks of 3, 7 and 30 days earn badges of their own.
+
+When you earn a badge, the results screen says so. Press **Share** to make a badge card to post on Instagram or send on WhatsApp, or share a link on Facebook, X, LinkedIn or Telegram. You can share any badge you've earned later from Your drives.
+
+## City leaderboards
+
+Add your city to your profile and the leaderboard shows the best drivers in your city as well as your country, so you can see who is top in Hyderabad, Secunderabad or Bengaluru this week.
+
+## Your drives and best scores
+
+Once you sign in, your picture appears at the top of the website and the start page. Tap it to open Your drives (https://sawari.airacode.online/account.html), which shows:
+
+- Your best score on each route, with its time, faults and vehicle.
+
+- Every drive you finish, and every drive you leave part-way with how far you got.
+
+- How many drives you have done, how far you have driven and how long you have spent at the wheel.
+
+## Smarter traffic
+
+- Drivers now check the next few metres of road every moment and brake hard if a car is turning across them or a tail is still swinging round a corner. In our tests, accidents at junctions on Tank Bund dropped from about 16 to 3 in two minutes of dense traffic, and they are less common in the Old City too.
+
+- A driver giving way at a junction now stops a little further back, so they no longer nose into the path of the car going first.
+
+- Nobody is knocked over in the moment a drive starts while the city is being filled with traffic and people.
+
+## Better models
+
+- **Autos** have a proper bench seat and a driver's seat. The driver holds the handlebar, and passengers sit with their feet on the floor.
+
+- The **pickup's** mirrors and grille now sit where a real pickup has them, and the **mini truck** gets mirrors, a grille, a bumper and number plates in the Graphics pack.
+
+- Parked two-wheelers now lean onto their side stands.
+
+Added in 1.17.1: people in Sawari now come in every skin tone, from very fair to very deep, chosen at random for each pedestrian, rider, auto driver and passenger, so the streets look like the mixed city they are.
+
+## Try it
+
+Open Sawari (https://sawari.airacode.online/play.html) and press **Sign in** at the top of the start page.
 
 ---
 

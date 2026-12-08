@@ -4,6 +4,8 @@ import { footpathRoads, walkable, edge } from './world/footpaths.js';
 import { redLeft } from './signals.js';
 import { roadTop } from './world/roads.js';
 import { KERB } from './world/roadIndex.js';
+import { SKIN_TONES } from './skinTones.js';
+
 
 // People walking along the footpaths, and across the road only on the zebra crossings at
 // signals, while the traffic there has a red. They walk exactly on the paving the road
@@ -31,7 +33,6 @@ const MIX = {
 const SAREE = ['#c0392b', '#e67e22', '#8e44ad', '#16a085', '#d81b60', '#f1c40f', '#2e86c1', '#6d214f', '#1e8449'];
 const SHIRT = ['#f4f4f0', '#9fc3e6', '#2c3e50', '#c0392b', '#7f8c8d', '#e8d8b0', '#5d6d7e', '#a9cce3'];
 const TROUSER = ['#2c3e50', '#3b3b3b', '#5d4e3a', '#1f3a5f', '#7f6a4d'];
-const SKIN = ['#8d5b3c', '#a0694a', '#7a4b31', '#b07a55', '#6b4129'];
 const RANK = { motorway: 7, trunk: 6, primary: 5, secondary: 4, tertiary: 3, unclassified: 2, residential: 2, living_street: 1, service: 1 };
 export const PEDESTRIAN_LEVELS = { off: 0, low: 25, medium: 45, high: 65, dense: 85 };
 
@@ -132,7 +133,7 @@ export class Pedestrians {
 
   look(outfit) {
     const R = this.rand, pick = (a) => a[Math.floor(R() * a.length)];
-    const skin = pick(SKIN);
+    const skin = pick(SKIN_TONES);
     const L = { outfit, skin, hair: '#1b1612', scale: 0.95 + R() * 0.12 };
     switch (outfit) {
       case 'shirt': Object.assign(L, { top: pick(SHIRT), legs: pick(TROUSER) }); break;

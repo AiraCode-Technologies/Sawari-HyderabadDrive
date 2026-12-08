@@ -351,7 +351,7 @@ def post_page(p, by_slug, posts, head, header, footer, cta, cfg=None):
     if p.get('route'):
         drive = f"""
             <div class="drive-box">
-              <div><strong>Practise this route in Sawari</strong><p>Free in your browser on a phone, tablet, laptop or desktop. No download, no sign-up.</p></div>
+              <div><strong>Practise this route in Sawari</strong><p>Free in your browser on a phone, tablet, laptop or desktop. No download; Tank Bund Road needs no sign-up.</p></div>
               <div class="btn-row"><a class="btn primary small" href="/play.html?route={p['route']}">Drive it now</a><a class="btn ghost small" href="/routes.html#{p['route']}">Route details</a></div>
             </div>"""
     related = [by_slug[s] for s in p['related']]
@@ -452,7 +452,7 @@ def index_page(posts, head, header, footer, cta, page_hero):
     hero = page_hero('Blog', 'Hyderabad driving guides and tips', f'{len(posts)} articles on driving in Hyderabad: route guides, getting your licence in Telangana, the RTA test and the road skills that keep you safe.')
     hero = hero.replace('<a href="./">Home</a>', '<a href="/">Home</a>')
     hero = hero.replace('        </div>\n      </section>', f'          <div class="chips cat-nav">{chips}</div>\n        </div>\n      </section>', 1)
-    body = head('blog') + header('/blog/', '/') + hero + '\n'.join(sections) + '\n' + cta('Read it, then drive it', 'Every route guide has a matching drive in Sawari. Free in your browser, no sign-up.', '/') + footer('/')
+    body = head('blog') + header('/blog/', '/') + hero + '\n'.join(sections) + '\n' + cta('Read it, then drive it', 'Every route guide has a matching drive in Sawari. Free in your browser; sign in free with Google to drive them all.', '/') + footer('/')
     return body.replace('<!--SEO-->', head_block(title, desc, url, 'hero', 'A car on an Old City street in Hyderabad at dusk, in the Sawari driving simulator', ld))
 
 

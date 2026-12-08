@@ -94,7 +94,8 @@ export function buildStreetLife(world, group, quality, T, index, opts = {}) {
         // two-wheelers stand at an angle to the kerb
         const geo = cat.bikes[p.t % cat.bikes.length];
         const ang = p.dir + (p.side > 0 ? 1 : -1) * 1.1;
-        items.push({ geo, matrix: m4(p.x, ground + 0.06, -p.y, 0, -ang, 0) });
+        // leaning a few degrees onto the side stand (on the bike's left), as a parked one does
+        items.push({ geo, matrix: m4(p.x, ground + 0.06, -p.y, 0, -ang, 0.12) });
         index.ring(p.x, p.y, 0.45, ground + 1.2, 'post');
       } else {
         const v = cat.cars[p.t % cat.cars.length];

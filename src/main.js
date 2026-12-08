@@ -3,8 +3,10 @@ import { readChallenge, fmt } from './share.js';
 import { track } from './analytics.js';
 import { openFeedback } from './feedback.js';
 import { watchForUpdates } from './updates.js';
-import { premiumEnabled, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, shop, buy, owns } from './premium.js';
+import { premiumEnabled, accountsEnabled, accountHint, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, shop, buy, owns } from './premium.js';
 import { sendEvent, siteSettings, showAnnouncement } from './live.js';
+import { accountCorner } from './accountMenu.js';
+import { welcomeIfNeeded } from './profileForm.js';
 import { HORNS, previewHorn, ENGINES } from './audio.js';
 import { previewEngine } from './engineSound.js';
 import { cleanPlate } from './game.js';
@@ -78,6 +80,20 @@ if (challenge) {
   settings.challenge = challenge;
   track('challenge_opened', { route: challenge.route, challenger_score: challenge.score });
 }
+// ---------------------------------------------------------------- sign-in to play everything
+// Without signing in: Tank Bund Road in the car. A free Google sign-in opens every route and
+// vehicle. (With no accounts set up, VITE_ settings missing, everything stays open.)
+const FREE_ROUTE = 'tank-bund', FREE_VEHICLE = 'car';
+const PENDING_KEY = 'sawari-after-signin'; // what they picked before going off to sign in
+let signedIn = !!accountHint();
+const allowed = (kind, v) => !accountsEnabled || signedIn || (kind === 'route' ? v === FREE_ROUTE : v === FREE_VEHICLE);
+let asked = null; // a locked route or vehicle this page was opened for (a link from the website)
+function applyFreeLimits() {
+  if (!allowed('route', settings.route)) { asked = { ...asked, route: settings.route }; settings.route = FREE_ROUTE; }
+  if (!allowed('vehicle', settings.vehicle)) { asked = { ...asked, vehicle: settings.vehicle }; settings.vehicle = FREE_VEHICLE; }
+}
+applyFreeLimits();
+
 let index = null;
 let game = null;
 // a new version of the site: offered on the start page and the results screen, never mid-drive
@@ -149,13 +165,16 @@ function menu() {
         <div><h1 class="brand-name">Sawari</h1><div class="brand-tag">Drive Hyderabad</div></div>
         <a class="home-link" href="index.html" aria-label="Back to the website">← <span class="hl-full">Back to the website</span><span class="hl-short">Website</span></a>
         ${themeButton()}
+        ${accountsEnabled ? '<div class="acct" data-acct></div>' : ''}
       </div>
       <p class="tagline">Practise famous Hyderabad roads in your browser: real streets, left-hand traffic, signals and turn-by-turn guidance.</p>
       ${challengeBanner()}
-      <div class="section-title">Choose a route</div>
+      ${signinBanner()}
+      <div class="section-title">Choose a route <a class="board-link" href="leaderboard.html">See this week's leaderboard →</a></div>
       <div class="routes">
         ${index.routes.map((r) => `
-          <button class="route-card ${settings.route === r.id ? 'selected' : ''}" data-route="${r.id}">
+          <button class="route-card ${settings.route === r.id ? 'selected' : ''} ${allowed('route', r.id) ? '' : 'locked'}" data-route="${r.id}">
+            <span class="lock-badge" ${allowed('route', r.id) ? 'hidden' : ''}>Sign in to drive</span>
             <div class="area">${esc(r.area)}</div>
             <h3>${esc(r.name)}</h3>
             <p>${esc(r.blurb)}</p>
@@ -169,7 +188,7 @@ function menu() {
       </div>
       <div class="section-title">Options</div>
       <div class="options">
-        <div class="option vehicle-option"><label>Vehicle</label><div class="seg vehicle-pick" data-set="vehicle">${VEHICLE_CARDS.map(([v, name, about]) => `<button type="button" class="vehicle-card ${settings.vehicle === v ? 'on' : ''}" data-v="${v}" aria-label="${name}: ${about}"><img src="${vehiclePic(v, settings.color)}" alt="" width="440" height="260" /><b>${name}</b><span>${about}</span></button>`).join('')}</div></div>
+        <div class="option vehicle-option"><label>Vehicle</label><div class="seg vehicle-pick" data-set="vehicle">${VEHICLE_CARDS.map(([v, name, about]) => `<button type="button" class="vehicle-card ${settings.vehicle === v ? 'on' : ''} ${allowed('vehicle', v) ? '' : 'locked'}" data-v="${v}" aria-label="${name}: ${about}"><span class="lock-badge" ${allowed('vehicle', v) ? 'hidden' : ''}>Sign in</span><img src="${vehiclePic(v, settings.color)}" alt="" width="440" height="260" /><b>${name}</b><span>${about}</span></button>`).join('')}</div></div>
         <div class="option"><label>Colour</label><div class="seg" data-set="color">${COLORS.map((c) => `<button class="swatch ${settings.color === c ? 'on' : ''}" data-v="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
         <div class="option"><label>Time of day</label>${seg('time', [['morning', 'Morning'], ['noon', 'Midday'], ['evening', 'Evening'], ['night', 'Night']])}</div>
         <div class="option"><label>Traffic</label>${seg('traffic', [['off', 'None'], ['low', 'Light'], ['medium', 'Normal'], ['high', 'Busy'], ['dense', 'Dense']])}</div>
@@ -191,7 +210,11 @@ function menu() {
       <p class="credit">Road, building and lake data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the ODbL. For practice only: this simulator does not replace driving lessons, and routes are not official test routes.</p>
     </div>`;
   el.addEventListener('click', (e) => {
+    if (e.target.closest('[data-signin-banner] [data-acct-signin]')) return askSignIn(asked);
     const card = e.target.closest('[data-route]');
+    if (card && !allowed('route', card.dataset.route)) return askSignIn({ route: card.dataset.route });
+    const lockedVehicle = e.target.closest('.vehicle-pick [data-v]');
+    if (lockedVehicle && !allowed('vehicle', lockedVehicle.dataset.v)) return askSignIn({ vehicle: lockedVehicle.dataset.v });
     if (card) {
       settings.route = card.dataset.route;
       el.querySelectorAll('.route-card').forEach((c) => c.classList.toggle('selected', c === card));
@@ -229,6 +252,7 @@ function menu() {
         el.querySelectorAll('[data-horn]').forEach((b) => b.classList.toggle('on', b === hornBtn));
       } else premiumNote(el, 'That horn comes with the Personalise pack. You just heard it.');
     }
+    if (e.target.closest('[data-start]') && (!allowed('route', settings.route) || !allowed('vehicle', settings.vehicle))) return askSignIn({ route: settings.route, vehicle: settings.vehicle });
     if (e.target.closest('[data-start]')) {
       settings.features = cachedFeatures();
       if (TOUCH) landscapeFullscreen();
@@ -240,6 +264,7 @@ function menu() {
   });
   if (premiumEnabled) wirePremium(el);
   app.appendChild(el);
+  if (accountsEnabled) wireAccount(el);
   showAnnouncement(el.querySelector('.menu-inner'));
   // a first-time player starts with the defaults set in the admin panel (a phone keeps its
   // lighter traffic), unless they have already changed that option
@@ -254,6 +279,96 @@ function menu() {
       b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
     }
   });
+}
+
+// ---------------------------------------------------------------- account (start page)
+const routeName = (id) => index?.routes.find((r) => r.id === id)?.name || 'that route';
+const VEHICLE_NAMES = { car: 'the car', suv: 'the SUV', pickup: 'the pickup', bike: 'the motorbike' };
+// "Charminar and Pathergatti on the motorbike", "Necklace Road", "the SUV"
+function wantText(w) {
+  if (!w) return '';
+  const route = w.route && w.route !== FREE_ROUTE ? routeName(w.route) : '';
+  const veh = w.vehicle && w.vehicle !== FREE_VEHICLE ? VEHICLE_NAMES[w.vehicle] : '';
+  if (route && veh) return `${route} ${w.vehicle === 'bike' ? 'on' : 'in'} ${veh}`;
+  return route || veh;
+}
+
+// a note at the top when the page was opened for something that needs signing in
+function signinBanner() {
+  if (!accountsEnabled || signedIn || !asked) return '';
+  return `<div class="signin-banner" role="note" data-signin-banner><div><b>Sign in to ${asked.vehicle === 'bike' && !asked.route ? 'ride' : 'drive'} ${esc(wantText(asked))}.</b> It's free with your Google account, and your drives and best scores are saved. Tank Bund Road in the car is open without signing in.</div><button type="button" class="primary small" data-acct-signin>Sign in with Google</button></div>`;
+}
+
+// the popup for a locked route or vehicle
+function askSignIn(want) {
+  if (want) {
+    try {
+      sessionStorage.setItem(PENDING_KEY, JSON.stringify(want));
+    } catch {
+      /* no storage: they pick it again after signing in */
+    }
+  }
+  const what = wantText(want);
+  document.querySelector('.signin-overlay')?.remove();
+  const o = document.createElement('div');
+  o.className = 'overlay signin-overlay';
+  o.innerHTML = `<div class="dialog signin-dialog" role="dialog" aria-modal="true" aria-labelledby="si-title">
+    <button type="button" class="dialog-x" aria-label="Close" title="Close" data-close>×</button>
+    <h2 id="si-title">${what ? `Sign in to ${want?.vehicle === 'bike' && !(want.route && want.route !== FREE_ROUTE) ? 'ride' : 'drive'} ${esc(what)}` : 'Sign in to Sawari'}</h2>
+    <p class="sub">Signing in is free with your Google account. It opens every route and vehicle, and saves all your drives and your best score on each route.</p>
+    <ul class="si-list"><li>All five routes, from Necklace Road to HITEC City</li><li>Car, SUV, pickup and motorbike</li><li>Your drives and best scores, on any device</li></ul>
+    <p class="sub">Tank Bund Road in the car is open without signing in.</p>
+    <div class="actions"><button type="button" class="primary" data-go>Sign in with Google</button><button type="button" class="secondary" data-close>Not now</button></div>
+  </div>`;
+  o.addEventListener('click', (e) => {
+    if (e.target === o || e.target.closest('[data-close]')) o.remove();
+    if (e.target.closest('[data-go]')) {
+      e.target.closest('[data-go]').disabled = true;
+      signIn('/play.html');
+    }
+  });
+  o.addEventListener('keydown', (e) => { if (e.key === 'Escape') o.remove(); e.stopPropagation(); });
+  document.body.appendChild(o);
+  o.querySelector('[data-go]').focus();
+}
+
+async function wireAccount(el) {
+  // the same account corner as the website's header (accountMenu.js); signing in from here
+  // explains what it opens first
+  const corner = accountCorner(el.querySelector('[data-acct]'), { onSignIn: () => askSignIn(null) });
+  const paint = (user) => {
+    corner.paint(user);
+    // locks follow the sign-in
+    el.querySelectorAll('[data-route]').forEach((c) => { const ok = allowed('route', c.dataset.route); c.classList.toggle('locked', !ok); c.querySelector('.lock-badge').hidden = ok; });
+    el.querySelectorAll('.vehicle-pick [data-v]').forEach((c) => { const ok = allowed('vehicle', c.dataset.v); c.classList.toggle('locked', !ok); c.querySelector('.lock-badge').hidden = ok; });
+    if (signedIn) el.querySelector('[data-signin-banner]')?.remove();
+  };
+  paint(signedIn ? accountHint() : null);
+  // the real check (also finishes a Google sign-in that just came back here)
+  const user = await currentUser().catch(() => null);
+  signedIn = !!user;
+  if (!el.isConnected) return;
+  paint(user ? accountHint() : null);
+  if (signedIn) {
+    // first time here after signing up: choose a username (then the corner shows it)
+    welcomeIfNeeded().then(() => { if (el.isConnected) corner.paint(accountHint()); });
+    // pick up what they chose before signing in, or what the link asked for
+    let want = asked;
+    try {
+      want = JSON.parse(sessionStorage.getItem(PENDING_KEY) || 'null') || asked;
+      sessionStorage.removeItem(PENDING_KEY);
+    } catch {
+      /* no storage */
+    }
+    if (want?.route) el.querySelector(`[data-route="${want.route}"]`)?.click();
+    if (want?.vehicle) el.querySelector(`.vehicle-pick [data-v="${want.vehicle}"]`)?.click();
+  } else {
+    // a saved choice from an earlier signed-in visit: back to what is open
+    const before = { route: settings.route, vehicle: settings.vehicle };
+    applyFreeLimits();
+    if (before.route !== settings.route) el.querySelector(`[data-route="${settings.route}"]`)?.classList.add('selected');
+    if (before.vehicle !== settings.vehicle) el.querySelectorAll('.vehicle-pick [data-v]').forEach((b) => b.classList.toggle('on', b.dataset.v === settings.vehicle));
+  }
 }
 
 // ---------------------------------------------------------------- premium (start page)

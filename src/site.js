@@ -4,7 +4,13 @@
 // Every language is its own static page (/, /hi/, /ur/, /te/), so search engines
 // can index each one; the language menu simply links between them.
 import { watchForUpdates } from './updates.js';
+import { accountCorner } from './accountMenu.js';
 import { sendEvent, showAnnouncement, showTestimonials } from './live.js';
+
+// the account corner of the header: the same one as on the game's start page (accountMenu.js)
+const ACCOUNTS = Boolean(import.meta.env.VITE_API_URL && import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
+const slot = document.querySelector('[data-acct-slot]');
+if (slot && ACCOUNTS) accountCorner(slot);
 
 // the admin panel's announcement and testimonials, and an anonymous page view
 sendEvent('page_view');

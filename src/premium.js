@@ -1,12 +1,37 @@
-// Sawari premium in the browser: Google sign-in (Supabase Auth), what the player owns, and
-// buying a pack with Razorpay Checkout. The backend is a separate project (sawari-api) at
-// VITE_API_URL. Without the three VITE_ settings, premium stays hidden and the game is
-// exactly as before. Everything free works without signing in.
+// Sawari accounts and premium in the browser: Google sign-in (Supabase Auth), the player's
+// saved drives, what the player owns, and buying a pack with Razorpay Checkout. The backend is
+// a separate project (sawari-api) at VITE_API_URL. Without the three VITE_ settings there are
+// no accounts: sign-in, premium and the route locks all stay off and every route is open.
+// With them, Tank Bund Road in the car is free without signing in; a free Google sign-in
+// opens every route and vehicle.
 
 const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const SB_URL = import.meta.env.VITE_SUPABASE_URL || '';
 const SB_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 export const premiumEnabled = Boolean(API && SB_URL && SB_KEY);
+export const accountsEnabled = premiumEnabled;
+
+// Who is signed in, remembered by this browser so pages can show the avatar at once (the
+// website's pages read it without loading the sign-in library). Cleared on sign-out.
+const ACCOUNT_KEY = 'sawari-account';
+export function accountHint() {
+  try {
+    const a = JSON.parse(localStorage.getItem(ACCOUNT_KEY) || 'null');
+    return a && a.email ? a : null;
+  } catch {
+    return null;
+  }
+}
+function saveAccount(a) {
+  try {
+    if (a) localStorage.setItem(ACCOUNT_KEY, JSON.stringify(a));
+    else localStorage.removeItem(ACCOUNT_KEY);
+  } catch {
+    /* no storage */
+  }
+  // every account corner on the page repaints (accountMenu.js)
+  window.dispatchEvent(new CustomEvent('sawari-account'));
+}
 
 const FEATURES_KEY = 'sawari-features';
 const OWNED_KEY = 'sawari-owned'; // [{ sku, expires }] from the last check, for the shop cards
@@ -20,22 +45,84 @@ async function client() {
   return sb;
 }
 
-/** The signed-in player ({ email }) or null. Also finishes a Google sign-in on return. */
+/** The signed-in player ({ email, name, avatar, token }) or null. Also finishes a Google
+ *  sign-in on return. */
 export async function currentUser() {
   if (!premiumEnabled) return null;
   const { data } = await (await client()).auth.getSession();
-  return data.session ? { email: data.session.user.email || '', token: data.session.access_token } : null;
+  const u = data.session?.user;
+  if (!u) {
+    saveAccount(null);
+    return null;
+  }
+  const m = u.user_metadata || {};
+  const user = { email: u.email || '', name: m.full_name || m.name || '', avatar: m.avatar_url || m.picture || '', token: data.session.access_token };
+  // keep the profile bits (username, chosen avatar) already remembered for this account
+  const known = accountHint();
+  saveAccount({ ...(known?.email === user.email ? known : {}), email: user.email, photo: user.avatar, name: known?.email === user.email && known.name ? known.name : user.name });
+  return user;
 }
 
-export async function signIn() {
-  await (await client()).auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+/** Google sign-in; comes back to this page (or `returnTo`, a path on this site). */
+export async function signIn(returnTo) {
+  const path = returnTo && /^\/[\w./-]*$/.test(returnTo) ? returnTo : location.pathname;
+  await (await client()).auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + path } });
 }
 
 export async function signOut() {
   await (await client()).auth.signOut();
+  saveAccount(null);
   saveFeatures([]);
   saveOwned([]);
 }
+
+/** Saves a drive to the player's account (nothing happens when signed out). */
+export async function recordPlay(play) {
+  if (!premiumEnabled) return false;
+  try {
+    const user = await currentUser();
+    if (!user) return false;
+    const res = await fetch(API + '/api/plays', {
+      method: 'POST',
+      keepalive: true, // still arrives if the page is closing
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${user.token}` },
+      body: JSON.stringify(play),
+    });
+    // { saved, newBadges, streak } when saved
+    return res.ok ? await res.json().catch(() => ({ saved: true })) : false;
+  } catch {
+    /* saving a drive must never get in the way of the game */
+    return false;
+  }
+}
+
+/** The player's saved drives: { totals, best: [...], plays: [...] }. */
+export const myPlays = () => api('/api/plays');
+
+/** The player's profile answer: { profile (null until they choose a username), google, suggestedCountry }.
+ *  Also remembers the username and avatar for the account corner. */
+export async function getProfile() {
+  const d = await api('/api/players/profile');
+  rememberProfile(d.profile);
+  return d;
+}
+/** Creates or edits the profile; resolves with the saved profile. */
+export async function saveProfile(p) {
+  const { profile } = await api('/api/players/profile', { method: 'PUT', body: JSON.stringify(p) });
+  rememberProfile(profile);
+  return profile;
+}
+function rememberProfile(profile) {
+  const a = accountHint();
+  if (!a) return;
+  if (profile) saveAccount({ ...a, username: profile.username, avatar: profile.avatar, name: profile.display_name || a.name, country: profile.country, city: profile.city });
+  else saveAccount({ ...a, username: null, avatar: 'google' });
+}
+/** Is a username free? { ok, reason } */
+export const checkUsername = (name) => api(`/api/players/username?name=${encodeURIComponent(name)}`);
+/** A route's leaderboard: { rows: [...], me, total } (public; signed in adds your own place). */
+export const leaderboard = ({ route, country = '', city = '', period = 'week', limit = 50 }) =>
+  api(`/api/players/leaderboard?route=${encodeURIComponent(route)}&country=${encodeURIComponent(country)}&city=${encodeURIComponent(city)}&period=${period}&limit=${limit}`);
 
 /** What the player owns and until when, from the last check: [{ sku, expires }]. */
 export function cachedOwned() {

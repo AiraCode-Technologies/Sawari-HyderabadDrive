@@ -5,13 +5,13 @@
 Key facts:
 - Name: Sawari (Urdu for "a ride"); tagline "Drive Hyderabad". Website: https://sawari.airacode.online/
 - Made by: AiraCode Technologies (https://www.airacode.online)
-- Price: free; no download, no sign-up; plays at https://sawari.airacode.online/play.html
+- Price: free; no download. Tank Bund Road in the car plays without signing in; a free Google sign-in opens every route and vehicle and saves your drives; plays at https://sawari.airacode.online/play.html
 - Devices: phones and tablets (held sideways, on-screen steering wheel and GO/BRAKE pedals), laptops and desktops (keyboard or gamepad)
 - Routes (5, 18.8 km in all): Tank Bund Road (1.7 km, easy), Necklace Road (5.0 km, easy), Charminar and Pathergatti (2.1 km, hard), Cyber Towers to Jubilee Hills (7.4 km, medium), Banjara Hills Road No. 1 (2.6 km, medium)
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (109 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (110 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -127,6 +127,7 @@ Key facts:
 - [How we built Hyderabad in 3D from OpenStreetMap](https://sawari.airacode.online/blog/how-we-built-hyderabad-in-3d.html): How Sawari builds 3D Hyderabad: OpenStreetMap data via Overpass, flyovers, terrain from open elevation tiles, low-poly Three.js rendering and traffic AI.
 
 ## Release notes
+- [Sawari 1.17.0: accounts, profiles, weekly leaderboards and smarter traffic](https://sawari.airacode.online/blog/sawari-1-17-0-release-notes.html): Sawari 1.17.0: sign in free to drive every route, pick a username and avatar, earn badges, keep a streak and climb weekly city and country leaderboards.
 - [Sawari 1.15.0: a privacy policy, and how Sawari will stay free](https://sawari.airacode.online/blog/sawari-1-15-0-release-notes.html): Sawari 1.15.0 adds a privacy policy and prepares the blog for clearly labelled ads and affiliate links. The driving game stays free and ad-free.
 - [Sawari 1.16.0: your own horn, plate and engine, detailed traffic, and Sawari Plus](https://sawari.airacode.online/blog/sawari-1-16-0-release-notes.html): Sawari 1.16.0 adds optional packs: extra horns, your own number plate, five engine sounds, detailed traffic and people, and Sawari Plus. Everything free stays free.
 - [Sawari 1.14.0: drive an SUV, a pickup or a motorbike, and a fuller city](https://sawari.airacode.online/blog/sawari-1-14-0-release-notes.html): Sawari 1.14.0 lets you drive an SUV, a pickup truck or a motorbike, fills empty plots with buildings and lawns, and seats every lamp properly in the bodywork.

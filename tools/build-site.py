@@ -51,7 +51,7 @@ def icon(name):
     return f'<div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[name]}</svg></div>'
 
 LOGO = '<img src="/logo.svg" alt="" width="36" height="36" />'
-PAGES = [('./', 'Home'), ('routes.html', 'Routes'), ('features.html', 'Features'), ('/blog/', 'Blog'), ('about.html', 'About &amp; FAQ')]
+PAGES = [('./', 'Home'), ('routes.html', 'Routes'), ('features.html', 'Features'), ('/leaderboard.html', 'Leaderboard'), ('/blog/', 'Blog'), ('about.html', 'About &amp; FAQ')]
 def link(href, base):
     """Header and footer links are relative on the language pages (so /hi/ stays in Hindi);
     the English-only blog pages pass base='/' to point back at the English site root."""
@@ -126,6 +126,7 @@ def header(current, base=''):
         <button class="menu-btn" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <!--LANG-MENU-->
         <button class="theme-btn" aria-label="Switch to dark mode" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg></button>
+        <div class="acct-slot" data-acct-slot></div>
         <a class="btn primary small header-cta" href="/play.html">Play now</a>
       </div>
     </header>
@@ -351,7 +352,7 @@ home = head('index') + header('./') + f"""      <section class="hero">
           <div class="quotes" data-quotes></div>
         </div>
       </section>
-{cta('Ready for your first lap of Tank Bund?', 'No download and no sign-up. Pick a route and start driving in your browser.')}""" + footer()
+{cta('Ready for your first lap of Tank Bund?', 'No download, and no sign-up for Tank Bund Road. Sign in free with Google to drive every route.')}""" + footer()
 write('index.html', home)
 
 # ======================= ROUTES =======================
@@ -720,6 +721,36 @@ simple_page('contact', 'Contact', 'Contact us', 'How to reach the people who mak
           </ul>""")
 print('wrote terms.html, refunds.html and contact.html')
 
+# ======================= ACCOUNT (your drives and best scores) =======================
+# A shell filled in by src/account.js once the visitor's sign-in is known. Not indexed.
+routes_json = json.dumps([{'id': r['id'], 'name': r['name'], 'difficulty': r.get('difficulty', '')} for r in routes])
+account = head('account') + header('') + page_hero('Account', 'Your drives', 'Every drive you finish or leave part-way, your best score on each route, and your packs.') + f"""      <section class="section">
+        <div class="wrap acct-wrap" data-account-page>
+          <p class="muted">Loading…</p>
+          <noscript><p>Your account needs JavaScript.</p></noscript>
+        </div>
+      </section>
+      <script type="application/json" id="routes-data">{routes_json}</script>
+      <script type="module" src="/src/account.js"></script>
+""" + footer()
+account = account.replace('<!--SEO-->', '    <title>Your drives | Sawari</title>' + chr(10) + '    <meta name="description" content="Your Sawari drives, best scores and packs." />' + chr(10) + '    <meta name="robots" content="noindex" />' + chr(10) + '    <link rel="icon" href="/logo.svg" type="image/svg+xml" />')
+(ROOT / 'account.html').write_text(seo.share_fill(blog_out(account), 'en', 'index'), encoding='utf-8')
+print('wrote account.html')
+
+# ======================= LEADERBOARD =======================
+board = head('leaderboard') + header('/leaderboard.html') + page_hero('Leaderboard', 'Leaderboard', 'The best drivers on every route, in your country and worldwide. A fresh board every week: finish a route to get on it.') + f"""      <section class="section">
+        <div class="wrap lb-wrap" data-leaderboard>
+          <p class="muted">Loading…</p>
+          <noscript><p>The leaderboard needs JavaScript.</p></noscript>
+        </div>
+      </section>
+      <script type="application/json" id="routes-data">{routes_json}</script>
+      <script type="module" src="/src/leaderboard.js"></script>
+""" + footer()
+board = board.replace('<!--SEO-->', '    <title>Leaderboard: the best Sawari drivers on every route | Sawari</title>' + chr(10) + '    <meta name="description" content="The top Sawari drivers on every Hyderabad route, by country and worldwide, this week and of all time." />' + chr(10) + f'    <link rel="canonical" href="{seo.SITE_URL}/leaderboard.html" />' + chr(10) + '    <link rel="icon" href="/logo.svg" type="image/svg+xml" />')
+(ROOT / 'leaderboard.html').write_text(seo.share_fill(blog_out(board), 'en', 'index'), encoding='utf-8')
+print('wrote leaderboard.html')
+
 # ======================= PRIVACY (English only) =======================
 privacy = head('privacy') + header('') + page_hero('Privacy', 'Privacy policy', 'What Sawari stores, what it sends, and the services it uses.') + """      <section class="section">
         <div class="wrap prose" style="max-width: 780px">
@@ -732,7 +763,7 @@ privacy = head('privacy') + header('') + page_hero('Privacy', 'Privacy policy', 
             <li><strong>Usage statistics</strong>: pages visited and game events such as starting a route, without your name. We use Vercel Web Analytics (cookie-free), Google Tag Manager (which loads Google's measurement tags), and Microsoft Clarity (heatmaps and session recordings, with text in forms hidden). We also count page views and game events on our own server (Supabase) with a random ID kept in your browser, never linked to your name, email or account. If your browser sends Do Not Track or Global Privacy Control, we don't count you.</li>
           </ul>
           <h2>If you sign in or buy a pack</h2>
-          <p>Signing in is optional and only needed for premium packs. If you sign in with Google, we receive your Google account's email address and name, through Supabase, our sign-in and database service. We store what you bought and when, so your packs work on any device. Payments go through Razorpay: we receive the payment ID, amount and status, never your card, UPI or bank details. To delete your account and purchase history, email us.</p>
+          <p>Signing in is free and optional: Tank Bund Road in the car works without it, and signing in opens every route and vehicle and is needed for premium packs. If you sign in with Google, we receive your Google account's email address and name, through Supabase, our sign-in and database service. We store what you bought and when, so your packs work on any device, and each drive you finish or leave part-way (route, vehicle, score, time, faults and distance), so you can see your drives and best scores on any device. Your profile holds the username you choose, a name, an avatar and, if you add them, your country, city, date of birth and driving status. Only your username, avatar, country and best scores are shown to others, on the leaderboards; your email, name and date of birth are never shown. Payments go through Razorpay: we receive the payment ID, amount and status, never your card, UPI or bank details. To delete your account and purchase history, email us.</p>
           <h2>Advertising and affiliate links</h2>
           <p>Some blog articles may show ads from Google AdSense. The driving game itself never shows ads. Google and its partners use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, and read how Google uses data in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>.</p>
           <p>Some articles contain affiliate links, marked as such. If you buy through one, the seller may pay us a small commission, at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. The seller's own privacy policy applies on their site.</p>
