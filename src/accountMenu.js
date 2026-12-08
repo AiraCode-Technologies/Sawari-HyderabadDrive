@@ -5,12 +5,13 @@
 // It paints straight away from what this browser remembers about the sign-in (no sign-in
 // library needed for that), and loads the library only to sign in or out.
 import './account-menu.css';
+import { avatarHTML } from './avatars.js';
 
 const TEXT = {
-  en: { signIn: 'Sign in', account: 'Your account', drives: 'Your drives and best scores', signOut: 'Sign out', close: 'Close menu', signedIn: 'Signed in' },
-  hi: { signIn: 'साइन इन', account: 'आपका खाता', drives: 'आपकी ड्राइव और बेस्ट स्कोर', signOut: 'साइन आउट', close: 'मेन्यू बंद करें', signedIn: 'साइन इन है' },
-  ur: { signIn: 'سائن ان', account: 'آپ کا اکاؤنٹ', drives: 'آپ کی ڈرائیوز اور بہترین اسکور', signOut: 'سائن آؤٹ', close: 'مینو بند کریں', signedIn: 'سائن ان ہے' },
-  te: { signIn: 'సైన్ ఇన్', account: 'మీ ఖాతా', drives: 'మీ డ్రైవ్‌లు, బెస్ట్ స్కోర్లు', signOut: 'సైన్ అవుట్', close: 'మెనూ మూసివేయండి', signedIn: 'సైన్ ఇన్ అయ్యారు' },
+  en: { signIn: 'Sign in', account: 'Your account', profile: 'Your profile', drives: 'Your drives and best scores', board: 'Leaderboard', pick: 'Choose your username', signOut: 'Sign out', close: 'Close menu', signedIn: 'Signed in' },
+  hi: { signIn: 'साइन इन', account: 'आपका खाता', profile: 'आपकी प्रोफ़ाइल', drives: 'आपकी ड्राइव और बेस्ट स्कोर', board: 'लीडरबोर्ड', pick: 'अपना यूज़रनेम चुनें', signOut: 'साइन आउट', close: 'मेन्यू बंद करें', signedIn: 'साइन इन है' },
+  ur: { signIn: 'سائن ان', account: 'آپ کا اکاؤنٹ', profile: 'آپ کی پروفائل', drives: 'آپ کی ڈرائیوز اور بہترین اسکور', board: 'لیڈر بورڈ', pick: 'اپنا یوزر نیم چنیں', signOut: 'سائن آؤٹ', close: 'مینو بند کریں', signedIn: 'سائن ان ہے' },
+  te: { signIn: 'సైన్ ఇన్', account: 'మీ ఖాతా', profile: 'మీ ప్రొఫైల్', drives: 'మీ డ్రైవ్‌లు, బెస్ట్ స్కోర్లు', board: 'లీడర్‌బోర్డ్', pick: 'మీ యూజర్‌నేమ్ ఎంచుకోండి', signOut: 'సైన్ అవుట్', close: 'మెనూ మూసివేయండి', signedIn: 'సైన్ ఇన్ అయ్యారు' },
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const PERSON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
@@ -34,12 +35,14 @@ export function accountCorner(slot, { onSignIn } = {}) {
   const t = TEXT[(document.documentElement.lang || 'en').slice(0, 2)] || TEXT.en;
   const html = (user) => {
     if (!user) return `<button type="button" class="acct-signin" data-acct-signin aria-label="${esc(t.signIn)}">${PERSON}<span>${esc(t.signIn)}</span></button>`;
-    const face = user.avatar ? `<img src="${esc(user.avatar)}" alt="" referrerpolicy="no-referrer" />` : `<span>${esc((user.name || user.email || '?')[0].toUpperCase())}</span>`;
+    const face = avatarHTML(user.avatar, { photo: user.photo || (/^https:/.test(user.avatar || '') ? user.avatar : ''), name: user.name || user.email });
     return `<button type="button" class="acct-btn" data-acct-btn aria-haspopup="menu" aria-expanded="false" aria-label="${esc(t.account)}" title="${esc(t.account)}">${face}</button>
       <div class="acct-menu" role="menu" hidden>
         <button type="button" class="acct-x" aria-label="${esc(t.close)}" title="${esc(t.close)}" data-acct-close>×</button>
-        <div class="acct-who"><b>${esc(user.name || t.signedIn)}</b><span>${esc(user.email)}</span></div>
+        <div class="acct-who"><b>${esc(user.name || t.signedIn)}</b>${user.username ? `<span class="acct-user">@${esc(user.username)}</span>` : ''}<span>${esc(user.email)}</span></div>
+        ${user.username ? `<a href="/account.html#profile" role="menuitem">${esc(t.profile)}</a>` : `<a href="/account.html#profile" role="menuitem" class="acct-todo">${esc(t.pick)}</a>`}
         <a href="/account.html" role="menuitem">${esc(t.drives)}</a>
+        <a href="/leaderboard.html" role="menuitem">${esc(t.board)}</a>
         <button type="button" role="menuitem" data-acct-signout>${esc(t.signOut)}</button>
       </div>`;
   };
@@ -74,5 +77,8 @@ export function accountCorner(slot, { onSignIn } = {}) {
   document.addEventListener('click', (e) => { if (!slot.contains(e.target)) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   paint(rememberedAccount());
+  // signed in or out, or the profile changed, anywhere on this page (or in another tab)
+  window.addEventListener('sawari-account', () => paint(rememberedAccount()));
+  window.addEventListener('storage', (e) => { if (e.key === 'sawari-account') paint(rememberedAccount()); });
   return { paint };
 }

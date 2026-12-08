@@ -13,7 +13,7 @@ import { Input } from './input.js';
 import { TouchControls } from './touch.js';
 import { scoreCard, shareCard, shareLink, challengeLink, verdict, socialRow, copyText } from './share.js';
 import { track } from './analytics.js';
-import { recordPlay } from './premium.js';
+import { recordPlay, accountsEnabled, accountHint, leaderboard } from './premium.js';
 import { openFeedback } from './feedback.js';
 import { CameraRig } from './cameraRig.js';
 import { Navigator, TURN_TEXT } from './nav.js';
@@ -679,7 +679,7 @@ export class Game {
       top_fault: Object.entries(kinds).sort((a, b) => b[1] - a[1])[0]?.[0] || 'none',
       challenge_result: result ? (result.won ? 'won' : 'lost') : undefined,
     });
-    recordPlay({
+    const saving = recordPlay({
       route: this.world.id, vehicle: this.settings.vehicle, finished: true, score, seconds: Math.round(this.time),
       faults: faults.length, distance: Math.round(this.rules.distance || 0),
       topFault: Object.entries(kinds).sort((a, b) => b[1] - a[1])[0]?.[0],
@@ -695,6 +695,7 @@ export class Game {
       `<h2>You made it</h2><p class="sub">${this.world.name} · ${this.world.area}</p>
        <div class="score"><span class="num">${score}</span><span class="stars">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</span></div>
        ${result ? `<p class="versus ${result.won ? 'won' : ''}">${esc(result.text)}</p>` : ''}
+       ${accountsEnabled ? '<p class="rank-line" data-rank hidden></p>' : ''}
        ${bestLine}
        <div class="stat-grid">
          <div class="stat"><div class="k">Time</div><div class="v">${fmtTime(this.time)}</div></div>
@@ -773,6 +774,25 @@ export class Game {
             }
           }
         });
+        // your place on this week's leaderboard for your country, once the drive is saved
+        const rankEl = o.querySelector('[data-rank]');
+        if (rankEl) {
+          const who = accountHint();
+          if (!who) {
+            rankEl.innerHTML = '<a href="account.html">Sign in</a> to put scores like this on the leaderboard.';
+            rankEl.hidden = false;
+          } else if (!who.username) {
+            rankEl.innerHTML = '<a href="account.html#profile">Choose a username</a> to appear on the leaderboard.';
+            rankEl.hidden = false;
+          } else {
+            saving.then((ok) => (ok ? leaderboard({ route: this.world.id, country: who.country || '', period: 'week', limit: 3 }) : null)).then((b) => {
+              if (!b?.me || !rankEl.isConnected) return;
+              const where = who.country ? new Intl.DisplayNames(['en'], { type: 'region' }).of(who.country) : 'the world';
+              rankEl.innerHTML = `${b.me.rank === 1 ? '🏆 ' : ''}You're <b>#${b.me.rank}</b> of ${b.me.of} in ${esc(where)} on this route this week. <a href="leaderboard.html?route=${this.world.id}">See the leaderboard</a>`;
+              rankEl.hidden = false;
+            }).catch(() => {});
+          }
+        }
       },
       () => this.onExit('menu'), // closing the results leaves for the route menu
     );

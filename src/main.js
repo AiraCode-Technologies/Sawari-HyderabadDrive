@@ -6,6 +6,7 @@ import { watchForUpdates } from './updates.js';
 import { premiumEnabled, accountsEnabled, accountHint, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, shop, buy, owns } from './premium.js';
 import { sendEvent, siteSettings, showAnnouncement } from './live.js';
 import { accountCorner } from './accountMenu.js';
+import { welcomeIfNeeded } from './profileForm.js';
 import { HORNS, previewHorn, ENGINES } from './audio.js';
 import { previewEngine } from './engineSound.js';
 import { cleanPlate } from './game.js';
@@ -169,7 +170,7 @@ function menu() {
       <p class="tagline">Practise famous Hyderabad roads in your browser: real streets, left-hand traffic, signals and turn-by-turn guidance.</p>
       ${challengeBanner()}
       ${signinBanner()}
-      <div class="section-title">Choose a route</div>
+      <div class="section-title">Choose a route <a class="board-link" href="leaderboard.html">See this week's leaderboard →</a></div>
       <div class="routes">
         ${index.routes.map((r) => `
           <button class="route-card ${settings.route === r.id ? 'selected' : ''} ${allowed('route', r.id) ? '' : 'locked'}" data-route="${r.id}">
@@ -347,8 +348,10 @@ async function wireAccount(el) {
   const user = await currentUser().catch(() => null);
   signedIn = !!user;
   if (!el.isConnected) return;
-  paint(user);
+  paint(user ? accountHint() : null);
   if (signedIn) {
+    // first time here after signing up: choose a username (then the corner shows it)
+    welcomeIfNeeded().then(() => { if (el.isConnected) corner.paint(accountHint()); });
     // pick up what they chose before signing in, or what the link asked for
     let want = asked;
     try {

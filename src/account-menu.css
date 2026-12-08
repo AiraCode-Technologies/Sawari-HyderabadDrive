@@ -22,3 +22,6 @@
   .acct-signin { padding: 8px; }
   .acct-btn { width: 36px; height: 36px; }
 }
+.acct-who .acct-user { color: var(--accent); font-weight: 700; font-size: 13.5px; }
+.acct-menu .acct-todo { color: var(--accent); }
+.acct-btn > span { display: grid; place-items: center; width: 100%; height: 100%; }

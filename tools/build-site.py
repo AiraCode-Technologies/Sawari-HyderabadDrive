@@ -51,7 +51,7 @@ def icon(name):
     return f'<div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[name]}</svg></div>'
 
 LOGO = '<img src="/logo.svg" alt="" width="36" height="36" />'
-PAGES = [('./', 'Home'), ('routes.html', 'Routes'), ('features.html', 'Features'), ('/blog/', 'Blog'), ('about.html', 'About &amp; FAQ')]
+PAGES = [('./', 'Home'), ('routes.html', 'Routes'), ('features.html', 'Features'), ('/leaderboard.html', 'Leaderboard'), ('/blog/', 'Blog'), ('about.html', 'About &amp; FAQ')]
 def link(href, base):
     """Header and footer links are relative on the language pages (so /hi/ stays in Hindi);
     the English-only blog pages pass base='/' to point back at the English site root."""
@@ -737,6 +737,20 @@ account = account.replace('<!--SEO-->', '    <title>Your drives | Sawari</title>
 (ROOT / 'account.html').write_text(seo.share_fill(blog_out(account), 'en', 'index'), encoding='utf-8')
 print('wrote account.html')
 
+# ======================= LEADERBOARD =======================
+board = head('leaderboard') + header('/leaderboard.html') + page_hero('Leaderboard', 'Leaderboard', 'The best drivers on every route, in your country and worldwide. A fresh board every week: finish a route to get on it.') + f"""      <section class="section">
+        <div class="wrap lb-wrap" data-leaderboard>
+          <p class="muted">Loading…</p>
+          <noscript><p>The leaderboard needs JavaScript.</p></noscript>
+        </div>
+      </section>
+      <script type="application/json" id="routes-data">{routes_json}</script>
+      <script type="module" src="/src/leaderboard.js"></script>
+""" + footer()
+board = board.replace('<!--SEO-->', '    <title>Leaderboard: the best Sawari drivers on every route | Sawari</title>' + chr(10) + '    <meta name="description" content="The top Sawari drivers on every Hyderabad route, by country and worldwide, this week and of all time." />' + chr(10) + f'    <link rel="canonical" href="{seo.SITE_URL}/leaderboard.html" />' + chr(10) + '    <link rel="icon" href="/logo.svg" type="image/svg+xml" />')
+(ROOT / 'leaderboard.html').write_text(seo.share_fill(blog_out(board), 'en', 'index'), encoding='utf-8')
+print('wrote leaderboard.html')
+
 # ======================= PRIVACY (English only) =======================
 privacy = head('privacy') + header('') + page_hero('Privacy', 'Privacy policy', 'What Sawari stores, what it sends, and the services it uses.') + """      <section class="section">
         <div class="wrap prose" style="max-width: 780px">
@@ -749,7 +763,7 @@ privacy = head('privacy') + header('') + page_hero('Privacy', 'Privacy policy', 
             <li><strong>Usage statistics</strong>: pages visited and game events such as starting a route, without your name. We use Vercel Web Analytics (cookie-free), Google Tag Manager (which loads Google's measurement tags), and Microsoft Clarity (heatmaps and session recordings, with text in forms hidden). We also count page views and game events on our own server (Supabase) with a random ID kept in your browser, never linked to your name, email or account. If your browser sends Do Not Track or Global Privacy Control, we don't count you.</li>
           </ul>
           <h2>If you sign in or buy a pack</h2>
-          <p>Signing in is free and optional: Tank Bund Road in the car works without it, and signing in opens every route and vehicle and is needed for premium packs. If you sign in with Google, we receive your Google account's email address and name, through Supabase, our sign-in and database service. We store what you bought and when, so your packs work on any device, and each drive you finish or leave part-way (route, vehicle, score, time, faults and distance), so you can see your drives and best scores on any device. Payments go through Razorpay: we receive the payment ID, amount and status, never your card, UPI or bank details. To delete your account and purchase history, email us.</p>
+          <p>Signing in is free and optional: Tank Bund Road in the car works without it, and signing in opens every route and vehicle and is needed for premium packs. If you sign in with Google, we receive your Google account's email address and name, through Supabase, our sign-in and database service. We store what you bought and when, so your packs work on any device, and each drive you finish or leave part-way (route, vehicle, score, time, faults and distance), so you can see your drives and best scores on any device. Your profile holds the username you choose, a name, an avatar and, if you add them, your country, city, date of birth and driving status. Only your username, avatar, country and best scores are shown to others, on the leaderboards; your email, name and date of birth are never shown. Payments go through Razorpay: we receive the payment ID, amount and status, never your card, UPI or bank details. To delete your account and purchase history, email us.</p>
           <h2>Advertising and affiliate links</h2>
           <p>Some blog articles may show ads from Google AdSense. The driving game itself never shows ads. Google and its partners use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, and read how Google uses data in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>.</p>
           <p>Some articles contain affiliate links, marked as such. If you buy through one, the seller may pay us a small commission, at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. The seller's own privacy policy applies on their site.</p>

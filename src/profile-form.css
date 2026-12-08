@@ -1,0 +1,37 @@
+/* The profile popup (src/profileForm.js), shared by the website and the game. Colours come from
+   each page's theme variables; fallbacks keep it readable on either. */
+.pf-overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(6, 10, 14, 0.66); backdrop-filter: blur(3px); }
+.pf-dialog { position: relative; width: min(620px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; background: var(--panel-solid, var(--card, #141e28)); color: var(--ink, var(--text, #f4f1ea)); border: 1px solid var(--line, rgba(255, 255, 255, 0.12)); border-radius: 18px; padding: 24px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4); font: 15px/1.5 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; text-align: left; }
+.pf-dialog h2 { margin: 0 0 6px; font-size: 24px; padding-right: 44px; }
+.pf-sub { margin: 0 0 18px; color: var(--muted, #a9b4bf); font-size: 14.5px; }
+.pf-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid var(--line, rgba(255, 255, 255, 0.12)); background: transparent; color: var(--muted, #a9b4bf); font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.pf-x:hover { color: inherit; background: rgba(127, 127, 127, 0.14); }
+.pf-avatar-row { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 18px; }
+.pf-preview { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; flex: none; border: 3px solid var(--accent, #f2a93b); display: grid; place-items: center; background: rgba(242, 169, 59, 0.16); color: var(--accent, #f2a93b); font-size: 34px; font-weight: 800; }
+.pf-pick { flex: 1; min-width: 0; }
+.pf-label { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.pf-icons { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-ic { width: 40px; height: 40px; border-radius: 50%; padding: 0; overflow: hidden; border: 2px solid transparent; cursor: pointer; background: none; }
+.pf-ic img { width: 100%; height: 100%; object-fit: cover; }
+.pf-ic.on { border-color: var(--accent, #f2a93b); box-shadow: 0 0 0 2px rgba(242, 169, 59, 0.35); }
+.pf-colours { display: flex; gap: 8px; margin-top: 10px; }
+.pf-col { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.pf-col.on { border-color: var(--ink, #fff); box-shadow: 0 0 0 2px var(--accent, #f2a93b); }
+.pf-f { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; margin-bottom: 14px; }
+.pf-f small { font-weight: 400; color: var(--muted, #a9b4bf); }
+.pf-f input, .pf-f select { font: inherit; font-size: 15px; font-weight: 400; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line, rgba(255, 255, 255, 0.15)); background: var(--bg, rgba(0, 0, 0, 0.2)); color: inherit; width: 100%; }
+.pf-f input:focus, .pf-f select:focus { outline: none; border-color: var(--accent, #f2a93b); box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.2); }
+.pf-at { display: flex; align-items: center; gap: 0; }
+.pf-at span { padding: 10px 4px 10px 12px; border: 1px solid var(--line, rgba(255, 255, 255, 0.15)); border-right: 0; border-radius: 10px 0 0 10px; color: var(--muted, #a9b4bf); font-weight: 700; font-size: 15px; }
+.pf-at input { border-radius: 0 10px 10px 0; }
+.pf-check { font-weight: 600; font-size: 13px; min-height: 1em; color: var(--muted, #a9b4bf); }
+.pf-check.ok { color: #3fbf7f; }
+.pf-check.bad { color: #e5675c; }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0 14px; }
+.pf-msg { color: #e5675c; font-weight: 600; font-size: 14px; min-height: 1em; margin: 0 0 8px; }
+.pf-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.pf-primary, .pf-secondary { font: inherit; font-weight: 700; font-size: 15px; padding: 11px 18px; border-radius: 10px; cursor: pointer; }
+.pf-primary { background: #f2a93b; color: #1b1306; border: 0; }
+.pf-primary:disabled { opacity: 0.6; }
+.pf-secondary { background: transparent; color: inherit; border: 1px solid var(--line, rgba(255, 255, 255, 0.15)); }
+@media (max-width: 520px) { .pf-avatar-row { flex-direction: column; align-items: center; } .pf-dialog { padding: 20px 16px; } }

@@ -1,6 +1,8 @@
 // The account page (/account.html): sign in, and for a signed-in player every drive they have
 // finished or left part-way, their best score on each route, their totals and their packs.
-import { accountsEnabled, currentUser, signIn, signOut, myPlays, refreshFeatures, cachedOwned } from './premium.js';
+import { accountsEnabled, currentUser, signIn, signOut, myPlays, refreshFeatures, cachedOwned, getProfile } from './premium.js';
+import { avatarHTML } from './avatars.js';
+import { openProfileForm, countryName } from './profileForm.js';
 
 const box = document.querySelector('[data-account-page]');
 const ROUTES = JSON.parse(document.getElementById('routes-data')?.textContent || '[]');
@@ -24,15 +26,28 @@ function signedOutView() {
   };
 }
 
-function view(user, data, owned) {
+const DRIVER = { learner: 'Learning to drive', licensed: 'Licensed driver', instructor: 'Driving instructor' };
+const age = (d) => Math.floor((Date.now() - new Date(d + 'T00:00:00').getTime()) / (365.25 * 86400000));
+
+function view(user, data, owned, prof) {
   const best = Object.fromEntries((data.best || []).map((b) => [b.route, b]));
   const T = data.totals || { drives: 0, finished: 0, km: 0, minutes: 0 };
-  const face = user.avatar ? `<img src="${esc(user.avatar)}" alt="" referrerpolicy="no-referrer" />` : `<span>${esc((user.name || user.email)[0].toUpperCase())}</span>`;
+  const p = prof.profile;
+  const face = avatarHTML(p?.avatar || 'google', { photo: user.avatar, name: p?.display_name || user.name || user.email });
+  const facts = p ? [
+    p.country && `<span>📍 ${esc([p.city, countryName(p.country)].filter(Boolean).join(', '))}</span>`,
+    p.driver && `<span>🚗 ${esc(DRIVER[p.driver])}</span>`,
+    p.birth_date && `<span>🎂 ${age(p.birth_date)} years old <small class="muted">(private)</small></span>`,
+    `<span>Joined ${day(p.created_at)}</span>`,
+  ].filter(Boolean).join('') : '';
   box.innerHTML = `
-    <div class="acct-card acct-head">
+    <div class="acct-card acct-head" id="profile">
       <div class="acct-face">${face}</div>
-      <div class="acct-id"><h2>${esc(user.name || 'Your account')}</h2><p class="muted">${esc(user.email)}</p></div>
-      <div class="btn-row"><a class="btn primary" href="/play.html">Drive now</a><button class="btn ghost" type="button" data-signout>Sign out</button></div>
+      <div class="acct-id"><h2>${esc(p?.display_name || user.name || 'Your account')}</h2>
+        ${p ? `<p class="acct-username">@${esc(p.username)}</p>` : '<p class="acct-username muted">No username yet</p>'}
+        <p class="muted">${esc(user.email)}</p>
+        ${facts ? `<div class="acct-facts">${facts}</div>` : ''}</div>
+      <div class="btn-row"><button class="btn primary" type="button" data-edit>${p ? 'Edit profile' : 'Choose your username'}</button><a class="btn ghost" href="/leaderboard.html">Leaderboard</a><button class="btn ghost" type="button" data-signout>Sign out</button></div>
     </div>
     <div class="acct-stats">
       <div><b>${T.drives}</b><span>drives</span></div>
@@ -66,6 +81,10 @@ function view(user, data, owned) {
     await signOut();
     location.reload();
   };
+  box.querySelector('[data-edit]').onclick = async () => {
+    const saved = await openProfileForm(prof, { welcome: !p });
+    if (saved) start();
+  };
 }
 
 async function start() {
@@ -77,8 +96,16 @@ async function start() {
   if (!user) return signedOutView();
   box.innerHTML = '<p class="muted">Loading your drives…</p>';
   try {
-    const [data] = await Promise.all([myPlays(), refreshFeatures().catch(() => null)]);
-    view(user, data, cachedOwned());
+    const [data, prof] = await Promise.all([myPlays(), getProfile(), refreshFeatures().catch(() => null)]);
+    view(user, data, cachedOwned(), prof);
+    // first time: choose a username; from the menu's "Your profile": open the editor
+    if (!prof.profile && !start.asked) {
+      start.asked = true;
+      if (await openProfileForm(prof, { welcome: true })) start();
+    } else if (location.hash === '#profile' && !start.opened) {
+      start.opened = true;
+      if (await openProfileForm(prof)) start();
+    }
   } catch (e) {
     box.innerHTML = `<div class="acct-card"><p>Your drives could not be loaded: ${esc(e.message)}</p><button class="btn ghost" type="button" onclick="location.reload()">Try again</button></div>`;
   }

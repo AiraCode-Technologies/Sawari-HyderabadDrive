@@ -29,6 +29,8 @@ function saveAccount(a) {
   } catch {
     /* no storage */
   }
+  // every account corner on the page repaints (accountMenu.js)
+  window.dispatchEvent(new CustomEvent('sawari-account'));
 }
 
 const FEATURES_KEY = 'sawari-features';
@@ -55,7 +57,9 @@ export async function currentUser() {
   }
   const m = u.user_metadata || {};
   const user = { email: u.email || '', name: m.full_name || m.name || '', avatar: m.avatar_url || m.picture || '', token: data.session.access_token };
-  saveAccount({ email: user.email, name: user.name, avatar: user.avatar });
+  // keep the profile bits (username, chosen avatar) already remembered for this account
+  const known = accountHint();
+  saveAccount({ ...(known?.email === user.email ? known : {}), email: user.email, photo: user.avatar, name: known?.email === user.email && known.name ? known.name : user.name });
   return user;
 }
 
@@ -74,23 +78,50 @@ export async function signOut() {
 
 /** Saves a drive to the player's account (nothing happens when signed out). */
 export async function recordPlay(play) {
-  if (!premiumEnabled) return;
+  if (!premiumEnabled) return false;
   try {
     const user = await currentUser();
-    if (!user) return;
-    await fetch(API + '/api/plays', {
+    if (!user) return false;
+    const res = await fetch(API + '/api/plays', {
       method: 'POST',
       keepalive: true, // still arrives if the page is closing
       headers: { 'content-type': 'application/json', authorization: `Bearer ${user.token}` },
       body: JSON.stringify(play),
     });
+    return res.ok;
   } catch {
     /* saving a drive must never get in the way of the game */
+    return false;
   }
 }
 
 /** The player's saved drives: { totals, best: [...], plays: [...] }. */
 export const myPlays = () => api('/api/plays');
+
+/** The player's profile answer: { profile (null until they choose a username), google, suggestedCountry }.
+ *  Also remembers the username and avatar for the account corner. */
+export async function getProfile() {
+  const d = await api('/api/players/profile');
+  rememberProfile(d.profile);
+  return d;
+}
+/** Creates or edits the profile; resolves with the saved profile. */
+export async function saveProfile(p) {
+  const { profile } = await api('/api/players/profile', { method: 'PUT', body: JSON.stringify(p) });
+  rememberProfile(profile);
+  return profile;
+}
+function rememberProfile(profile) {
+  const a = accountHint();
+  if (!a) return;
+  if (profile) saveAccount({ ...a, username: profile.username, avatar: profile.avatar, name: profile.display_name || a.name, country: profile.country });
+  else saveAccount({ ...a, username: null, avatar: 'google' });
+}
+/** Is a username free? { ok, reason } */
+export const checkUsername = (name) => api(`/api/players/username?name=${encodeURIComponent(name)}`);
+/** A route's leaderboard: { rows: [...], me, total } (public; signed in adds your own place). */
+export const leaderboard = ({ route, country = '', period = 'week', limit = 50 }) =>
+  api(`/api/players/leaderboard?route=${encodeURIComponent(route)}&country=${encodeURIComponent(country)}&period=${period}&limit=${limit}`);
 
 /** What the player owns and until when, from the last check: [{ sku, expires }]. */
 export function cachedOwned() {

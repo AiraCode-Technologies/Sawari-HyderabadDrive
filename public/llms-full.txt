@@ -9037,7 +9037,7 @@ OpenStreetMap is mapped by volunteers, and coverage varies from street to street
 
 ---
 
-# Sawari 1.17.0: sign in to drive every route, your drives and best scores, smarter traffic
+# Sawari 1.17.0: accounts, profiles, weekly leaderboards and smarter traffic
 
 URL: https://sawari.airacode.online/blog/sawari-1-17-0-release-notes.html
 Category: Release notes · Published 2026-12-08 · Updated 2026-12-08
@@ -9055,6 +9055,16 @@ Tank Bund Road in the car is still open to everyone, with no sign-up. Signing in
 - Your drives and best scores, saved to your account and the same on every device.
 
 Locked routes and vehicles show a **Sign in to drive** badge on the start page. Pick one and Sawari asks you to sign in, then brings you straight back to it.
+
+## Your profile
+
+The first time you sign in, Sawari asks you to choose a **username**. Every username is different, so yours is yours alone. You can also pick an **avatar** (your Google photo, or one of twelve Sawari icons in six colours) and add your name, country, city, date of birth and whether you are learning or already drive. Change any of it later from **Your profile**.
+
+Only your username, avatar and country appear to other players. Your email, name and date of birth stay private.
+
+## Leaderboards
+
+The new Leaderboard (https://sawari.airacode.online/leaderboard.html) shows the best drivers on every route: in your country or the whole world, this week or of all time. Each driver appears once, with their best score (and the faster time when two scores tie). A fresh weekly board starts every Monday, so a new driver can top it straight away. When you finish a route, the results screen tells you where you stand this week.
 
 ## Your drives and best scores
 
