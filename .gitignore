@@ -11,3 +11,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# the itch.io upload (npm run build:itch)
+dist-itch/
+sawari-itch.zip

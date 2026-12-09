@@ -34,11 +34,14 @@ for (const lang of ['', 'hi', 'ur', 'te'])
 for (const f of readdirSync(resolve(__dirname, 'blog')).filter((f) => f.endsWith('.html')))
   input[`blog-${f.replace(/\.html$/, '')}`] = resolve(__dirname, 'blog', f);
 
-export default defineConfig({
+// `--mode itch` (tools/build-itch.mjs): the game page alone, with relative paths, for itch.io.
+export default defineConfig(({ mode }) => ({
   plugins: [version],
   define: { __SAWARI_VERSION__: JSON.stringify(VERSION) },
+  base: mode === 'itch' ? './' : '/',
   build: {
     chunkSizeWarningLimit: 900,
-    rollupOptions: { input },
+    outDir: mode === 'itch' ? 'dist-itch' : 'dist',
+    rollupOptions: { input: mode === 'itch' ? { play: input.play } : input },
   },
-});
+}));

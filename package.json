@@ -1,11 +1,12 @@
 {
   "name": "hyderabad-drive",
   "private": true,
-  "version": "1.17.2",
+  "version": "1.17.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:itch": "node tools/build-itch.mjs",
     "preview": "vite preview",
     "fetch-osm": "node tools/fetch-osm.mjs",
     "build-data": "node tools/build-data.mjs"
