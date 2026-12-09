@@ -38,6 +38,7 @@ means itch.io's own payment rules don't apply.
 - **Visibility:** save as **Draft** first, play it on the page on a computer and on a phone, then switch to **Public**.
 
 ### Cover image and screenshots
+- **Banner** (Edit theme → Images → Banner): `launch/itch/banner.png` (960 × 240)
 - **Cover image:** `launch/itch/cover.jpg` (1260 × 1000, itch.io's 630 × 500 at double size)
 - **Screenshots**, in this order:
   1. `1-charminar-traffic.jpg`
