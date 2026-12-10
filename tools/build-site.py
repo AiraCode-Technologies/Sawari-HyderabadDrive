@@ -158,7 +158,7 @@ def footer(base=''):
               <li><a href="{link('features.html', base)}">Features</a></li>
               <li><a href="/blog/">Blog</a></li>
               <li><a href="{link('about.html', base)}">About &amp; FAQ</a></li>
-              <li><a href="/play.html?feedback=1">Send feedback</a></li>
+              <li><a href="/play.html?feedback=1">Send feedback</a></li><li><a href="https://airacode.itch.io/sawari" target="_blank" rel="noopener">Sawari on itch.io</a></li>
               <li><a href="/privacy.html">Privacy</a></li>
               <li><a href="/terms.html">Terms</a></li>
               <li><a href="/refunds.html">Refunds</a></li>

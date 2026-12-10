@@ -1,3 +1,4 @@
+import { ITCH, SITE } from './target.js';
 // Sharing a drive: a score card image for WhatsApp status and Instagram Stories, and a
 // "challenge a friend" link that opens the same route, time of day and traffic with the
 // score to beat. The score travels in the link itself: no accounts, no server.
@@ -22,6 +23,8 @@ export function challengeLink({ route, time, traffic, score, secs, name }) {
   // On the live site the link goes through /c (api/challenge.js), which gives chat apps a
   // preview with this challenge's own card and sends people on to the game. Locally there
   // are no server functions, so it points straight at the game.
+  // The itch.io build sends people to the live site.
+  if (ITCH) return `${SITE}/c?${q}`;
   const local = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
   return `${location.origin}/${local ? 'play.html' : 'c'}?${q}`;
 }
@@ -89,7 +92,7 @@ export async function scoreCard({ shot, route, area, score, stars, secs, km, fau
   g.fillStyle = gr; g.fillRect(0, top - 380, W, 380);
 
   // brand
-  const logo = await loadImage('/logo.svg');
+  const logo = await loadImage(ITCH ? 'logo.svg' : '/logo.svg');
   if (logo) g.drawImage(logo, 64, 64, 96, 96);
   g.fillStyle = INK;
   g.font = `700 54px ${FONT}`;

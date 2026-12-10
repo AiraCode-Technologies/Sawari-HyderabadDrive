@@ -10,6 +10,7 @@ import { welcomeIfNeeded } from './profileForm.js';
 import { HORNS, previewHorn, ENGINES } from './audio.js';
 import { previewEngine } from './engineSound.js';
 import { cleanPlate } from './game.js';
+import { ITCH, sendSiteLinksToSite } from './target.js';
 
 const app = document.getElementById('app');
 const COLORS = ['#c8202a', '#f1f1ee', '#1f4f9a', '#a9aeb4', '#202326', '#d9822b'];
@@ -21,7 +22,7 @@ const VEHICLE_CARDS = [
   ['pickup', 'Pickup truck', 'Long double cab: slow for tight turns'],
   ['bike', 'Motorbike', 'Light and quick, leans into bends'],
 ];
-const vehiclePic = (v, color) => `/img/vehicles/${v}-${String(color).replace('#', '')}.webp`;
+const vehiclePic = (v, color) => `img/vehicles/${v}-${String(color).replace('#', '')}.webp`;
 const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car', horn: 'twin', plate: '', engine: 'petrol4', graphics: 'detailed' };
 
 function loadSettings() {
@@ -97,7 +98,9 @@ applyFreeLimits();
 let index = null;
 let game = null;
 // a new version of the site: offered on the start page and the results screen, never mid-drive
-watchForUpdates({ canShow: () => !game || game.state === 'finished' });
+// itch.io serves a fixed upload, so there is no newer version to offer there
+if (!ITCH) watchForUpdates({ canShow: () => !game || game.state === 'finished' });
+sendSiteLinksToSite();
 const cache = new Map();
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
