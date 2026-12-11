@@ -6,7 +6,47 @@
     <atom:link href="https://sawari.airacode.online/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Route guides, licence help and road skills for driving in Hyderabad.</description>
     <language>en-in</language>
-    <lastBuildDate>Tue, 08 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <item>
+      <title>Which documents to carry while driving in India (and are digital copies OK?)</title>
+      <link>https://sawari.airacode.online/blog/car-documents-to-carry-india.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/car-documents-to-carry-india.html</guid>
+      <pubDate>Fri, 11 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Learning to drive</category>
+      <description>The documents you need when driving a car or bike in Hyderabad: licence, RC, insurance and PUC, and when DigiLocker or mParivahan copies are accepted instead.</description>
+    </item>
+    <item>
+      <title>Car overheating? What to do when the temperature gauge goes into the red</title>
+      <link>https://sawari.airacode.online/blog/car-overheating-what-to-do.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/car-overheating-what-to-do.html</guid>
+      <pubDate>Fri, 11 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Road skills</category>
+      <description>What to do when your car overheats in Hyderabad traffic or heat: the safe steps to take, why you must never open a hot radiator cap, and how to stop it happening again.</description>
+    </item>
+    <item>
+      <title>Driving over potholes and bad roads without damaging your car</title>
+      <link>https://sawari.airacode.online/blog/driving-over-potholes-bad-roads.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/driving-over-potholes-bad-roads.html</guid>
+      <pubDate>Fri, 11 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Road skills</category>
+      <description>How to spot potholes early, slow down without swerving, take an unavoidable pothole safely, ride a bike over broken roads, and check your car after a hard hit.</description>
+    </item>
+    <item>
+      <title>How to jump-start a car with a dead battery, step by step</title>
+      <link>https://sawari.airacode.online/blog/jump-start-car-dead-battery.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/jump-start-car-dead-battery.html</guid>
+      <pubDate>Fri, 11 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Road skills</category>
+      <description>Car won't start? How to tell if the battery is dead, connect jumper cables in the right order, push-start a manual safely, and make a weak battery last longer.</description>
+    </item>
+    <item>
+      <title>Tyre pressure and tyre care: a simple guide for Indian roads</title>
+      <link>https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html</guid>
+      <pubDate>Fri, 11 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Road skills</category>
+      <description>How to find the right tyre pressure for your car, check it properly, read tread wear and the tyre's age, and when to get alignment and balancing done in India.</description>
+    </item>
     <item>
       <title>Sawari 1.17.0: accounts, profiles, weekly leaderboards and smarter traffic</title>
       <link>https://sawari.airacode.online/blog/sawari-1-17-0-release-notes.html</link>
