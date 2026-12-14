@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (110 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (115 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -580,6 +580,78 @@ Stopping in a running lane is unsafe and can get you fined. If you want to enjoy
 
 **Can I practise Tank Bund Road before driving it?**
 Yes. Sawari has a free Tank Bund Road route in your browser on a phone, tablet, laptop or desktop. It is practice only and does not replace lessons with a licensed instructor.
+
+---
+
+# Which documents to carry while driving in India (and are digital copies OK?)
+
+URL: https://sawari.airacode.online/blog/car-documents-to-carry-india.html
+Category: Learning to drive · Published 2026-12-11 · Updated 2026-12-11
+
+Every time you drive in India you need four things for the vehicle and yourself: a valid **driving licence**, the vehicle's **registration certificate (RC)**, valid **insurance** and a **PUC certificate**. You can carry all four on your phone, as long as they are in DigiLocker or mParivahan, not as photos in your gallery.
+
+## The four documents every driver needs
+
+| Document | What it proves | Accepted digitally? |
+|---|---|---|
+| Driving licence | You are allowed to drive that class of vehicle (car, motorcycle with gear, and so on) | Yes, in DigiLocker or mParivahan |
+| Registration certificate (RC) | The vehicle is registered, and to whom | Yes, in DigiLocker or mParivahan |
+| Insurance policy | At least third-party cover is in force, which the law requires | Yes, the policy is also verified online against the vehicle number |
+| PUC certificate | The vehicle's exhaust was tested and passed | Yes, PUC records are online and checked against the number |
+
+If you are still learning, your **learner's licence** takes the place of the driving licence, and the rules that come with it apply: an "L" sign on the vehicle and a licensed driver beside you in a car. Our guide on getting a driving licence in Hyderabad (https://sawari.airacode.online/blog/how-to-get-driving-licence-hyderabad.html) walks through the steps.
+
+## DigiLocker and mParivahan: what counts
+
+The Ministry of Road Transport and Highways treats a licence and RC shown in the official **DigiLocker** or **mParivahan** apps as valid documents, because the officer is seeing the record straight from the government database. Set them up once:
+
+- Install DigiLocker or mParivahan and sign in with your mobile number linked to Aadhaar.
+
+- Pull in your driving licence using its number.
+
+- Add your vehicle's RC using the registration number and the chassis or engine number details asked for.
+
+- Open the app once while you have network, so the documents are ready when you need them.
+
+A screenshot, a scan in your gallery or a photo on WhatsApp is not an official electronic document. If that is all you have, it may not be accepted.
+
+## When paper still helps
+
+Digital is enough, but phones die and network drops, especially on highway stretches outside the city. Many drivers keep a set of photocopies in the glovebox as a backup: licence, RC, the current insurance page and the latest PUC. Never leave the original RC card in a parked car; if the car is stolen, the thief has its papers too.
+
+## Keep them valid
+
+- **Insurance**: renews every year (or as your policy says). Driving with lapsed insurance is an offence and leaves you paying for any damage yourself. See car insurance basics (https://sawari.airacode.online/blog/car-insurance-basics-india.html).
+
+- **PUC**: renew it on time at any authorised testing centre at a fuel station; it takes a few minutes. Our maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html) has the details.
+
+- **Driving licence**: renew before it expires; see licence renewal in Telangana (https://sawari.airacode.online/blog/driving-licence-renewal-telangana.html).
+
+- **Address changes**: update the licence and RC when you move, so notices and e-challans reach you.
+
+## Borrowed, rented and company cars
+
+The documents belong to the vehicle, so the car's owner should keep the RC, insurance and PUC current, but you are the one who answers for them at a check. Before driving someone else's car, ask for the RC and insurance in their DigiLocker to be shared, or keep copies in the car. For a self-drive rental, the company should give you the vehicle's papers; check that the insurance and PUC dates are current before you leave the lot.
+
+## If you are stopped
+
+Stay calm, park safely, and show the documents when asked. Our guide to being stopped by the traffic police (https://sawari.airacode.online/blog/stopped-by-traffic-police-what-to-do.html) covers your rights and what to expect, and the e-challan guide (https://sawari.airacode.online/blog/hyderabad-e-challan-guide.html) explains how to check and pay fines online. For the current rules and penalties, check the Parivahan (https://parivahan.gov.in) website.
+
+Once your papers are sorted, the next step is confidence on the road. Sawari (https://sawari.airacode.online/play.html) lets you practise on real Hyderabad routes in your browser before you take the car out.
+
+## Frequently asked questions
+
+**Is a DigiLocker driving licence valid in Telangana?**
+Yes. A licence and RC shown in DigiLocker or the mParivahan app are treated as valid electronic documents under the central motor vehicle rules, the same as the paper or card versions. A photo or scan saved in your gallery is not the same thing.
+
+**Do I need to carry the original RC?**
+You do not need to carry the original card if you can show the RC in DigiLocker or mParivahan. Many drivers still keep a photocopy in the glovebox as a backup for when the phone is dead or there is no network.
+
+**What documents do I need for a borrowed car?**
+Your own valid driving licence for that class of vehicle, plus the car's RC, insurance and PUC. The insurance should cover other drivers; check the policy if you regularly drive someone else's car.
+
+**Is a PUC certificate compulsory?**
+Yes. Every petrol, diesel and CNG vehicle needs a valid Pollution Under Control certificate once it is more than a year old. Electric vehicles do not need one.
 
 ---
 
@@ -3030,6 +3102,324 @@ Rules and office practice on this can change, so check with the Telangana Transp
 
 **Does practising on a driving simulator help with the RTA test?**
 It can help with habits such as indicating, keeping left and stopping at the line, but it cannot teach clutch control or the feel of a real car. Use it alongside lessons with a licensed instructor, not instead of them.
+
+---
+
+# Car overheating? What to do when the temperature gauge goes into the red
+
+URL: https://sawari.airacode.online/blog/car-overheating-what-to-do.html
+Category: Road skills · Published 2026-12-11 · Updated 2026-12-11
+
+If the temperature gauge climbs towards the red, a coolant warning light comes on or steam comes from under the bonnet, your engine is overheating. Switch off the AC, pull over somewhere safe, turn off the engine and let it cool. Do not open the radiator cap while it is hot.
+
+## The warning signs
+
+- The temperature needle rises above its usual position, usually the middle of the gauge.
+
+- A red thermometer-shaped warning light comes on. See our guide to dashboard warning lights (https://sawari.airacode.online/blog/car-dashboard-warning-lights.html).
+
+- Steam or a sweet, syrupy smell (hot coolant) from under the bonnet.
+
+- The engine loses power or the AC suddenly blows warm air, which some cars do to protect the engine.
+
+Hyderabad's summers, regularly above 40 °C, combined with long waits at signals and in jams around places like HITEC City and Gachibowli, are exactly the conditions that expose a weak cooling system.
+
+## What to do, step by step
+
+- **Switch off the AC.** It adds load and heat to the engine.
+
+- **Turn the heater to full and the fan to maximum**, with the windows open. It is uncomfortable, but it draws heat out of the engine through the heater core and can buy you time.
+
+- **Pull over as soon as it is safe**, off the carriageway, and switch on your hazard lights.
+
+- **Switch off the engine.** Open the bonnet only if there is no steam pouring out; this lets the heat escape faster.
+
+- **Wait at least 30 minutes.** Do not touch the radiator, hoses or cap.
+
+- **Check the coolant level** in the plastic expansion tank once the engine is cool. It is marked MIN and MAX.
+
+- **Top up if needed**, with coolant or, in an emergency, clean water, and look for obvious leaks: puddles, wet hoses or drips under the car.
+
+Never open the radiator cap or the expansion tank cap on a hot engine. The coolant is under pressure and well above 100 °C, and it can spray out and cause serious burns.
+
+## Should you drive on?
+
+If the coolant was simply low, you topped it up and the gauge stays normal, you can usually drive gently to a workshop, watching the gauge the whole way. If the temperature rises again, there is a large leak, the coolant looks oily or milky, or the engine sounds rough, stop and call roadside assistance instead. A few extra kilometres on an overheating engine can turn a cheap hose or thermostat repair into a cylinder head or gasket replacement. Our breakdown guide (https://sawari.airacode.online/blog/car-breakdown-what-to-do.html) covers staying safe while you wait.
+
+## Common causes
+
+- **Low coolant** from a leak in a hose, the radiator or the water pump.
+
+- **Radiator fan not working**, often a fuse, relay or the fan motor. The classic sign is overheating in traffic but not on the open road.
+
+- **Stuck thermostat**, which stops coolant from reaching the radiator.
+
+- **Blocked radiator**, either clogged inside with old coolant or covered outside with dust, leaves and insects.
+
+- **Worn water pump or drive belt.**
+
+## Preventing it
+
+- Check the coolant level in the expansion tank once a month, with the engine cold.
+
+- Have the coolant replaced at the interval in your service book, usually every two to four years.
+
+- Before summer, ask your mechanic to check the fan, hoses and radiator. Our summer car care guide (https://sawari.airacode.online/blog/summer-car-care-hyderabad.html) has a full checklist.
+
+- Glance at the temperature gauge as often as you check the fuel. Catching a rise early is the difference between a top-up and a big bill.
+
+- In long jams, switching off the engine at very long stops reduces heat build-up, and a smooth, steady style helps; see our traffic jam tips (https://sawari.airacode.online/blog/driving-in-traffic-jams-tips.html).
+
+Keeping calm in a jam and reading the road ahead are skills you can practise. Sawari (https://sawari.airacode.online/play.html) puts you in dense traffic on real Hyderabad routes, from the HITEC City to Jubilee Hills drive (https://sawari.airacode.online/routes.html#hitec-city) to the Old City, free in your browser.
+
+## Frequently asked questions
+
+**Can I keep driving if my car is overheating?**
+No. Pull over as soon as it is safe and switch off. Driving on with an overheating engine can warp the cylinder head or damage the head gasket, which is a far bigger repair than whatever caused the overheating.
+
+**Can I open the radiator cap to check the water?**
+Not while the engine is hot. The coolant is under pressure and far above boiling point, and it can spray out and burn you. Wait at least 30 minutes, until the bonnet is cool to the touch.
+
+**Can I use plain water instead of coolant?**
+In an emergency, clean water will get you to a workshop. Afterwards, have the system refilled with the correct coolant mixture, because plain water boils sooner and does not protect the engine from corrosion.
+
+**Why does my car overheat only in traffic?**
+In slow traffic there is little air flowing through the radiator, so the car relies on the radiator fan. If it only overheats in jams, the fan, its fuse or relay, or a low coolant level is a likely cause.
+
+---
+
+# Driving over potholes and bad roads without damaging your car
+
+URL: https://sawari.airacode.online/blog/driving-over-potholes-bad-roads.html
+Category: Road skills · Published 2026-12-11 · Updated 2026-12-11
+
+Potholes are worst in Hyderabad after the monsoon, but broken patches, sunken manholes and dug-up stretches turn up all year. The way to deal with them is simple: look further ahead, slow down early, keep a straight line, and let the car roll over any pothole you cannot avoid instead of braking hard into it.
+
+## Spot them early
+
+- **Look well ahead**, not just at the car in front. Many potholes are hidden until the car ahead swerves or bounces.
+
+- **Watch other vehicles.** Cars and bikes weaving at the same spot usually means a hole there.
+
+- **Keep a bigger gap.** A longer following distance gives you time to see the road surface. See our guide to stopping distance and following gap (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html).
+
+- **Treat every puddle as a pothole.** After rain, water hides depth completely, and some puddles hide open drains.
+
+- **Be extra careful at night**, when shadows hide holes; our night driving tips (https://sawari.airacode.online/blog/night-driving-hyderabad-tips.html) help.
+
+## Avoid them, but never swerve blindly
+
+If you see a pothole early, the best option is to slow down and steer gently around it, or straddle it between your wheels if it is small. Before moving even slightly, check your mirror for a two-wheeler beside you. A sudden swerve into the next lane, the oncoming side or a rider's path is far more dangerous than any pothole. Our mirrors and blind spots guide (https://sawari.airacode.online/blog/mirrors-and-blind-spots.html) covers the quick check.
+
+## When you cannot avoid one
+
+- **Brake before it**, in a straight line, to bring your speed right down.
+
+- **Release the brake just before the wheel drops in.** This lets the front suspension rise and use its full travel, so the hit is softer.
+
+- **Hold the steering wheel firmly** with both hands and keep the wheels pointing straight.
+
+- **Roll through**, then carry on gently.
+
+It is the same technique as a speed breaker taken properly, which our speed breakers guide (https://sawari.airacode.online/blog/speed-breakers-speed-limits-hyderabad.html) describes.
+
+Do not drive into water when you cannot see the road surface or how deep it is. Turn back or wait. More in our monsoon driving guide (https://sawari.airacode.online/blog/monsoon-driving-hyderabad.html).
+
+## On a two-wheeler
+
+A pothole that jolts a car can throw a rider off. Slow down early, keep both hands on the handlebar, stand slightly on the footpegs if you know how, and look past the hole, not into it. Avoid braking hard with the front brake while the wheel is in the hole. Our motorbike riding tips (https://sawari.airacode.online/blog/motorbike-riding-tips-hyderabad.html) cover braking on bad surfaces.
+
+## Check your car after a hard hit
+
+- Look at the tyre on that side for a **bulge, cut or crack** in the sidewall. A bulge means the tyre must be replaced.
+
+- Look at the rim for a dent; a bent rim can leak air slowly.
+
+- If the car now pulls to one side, the steering wheel sits off centre or you feel a new vibration, get the alignment and balancing checked.
+
+- Listen for new knocks or rattles over bumps, which may be suspension damage.
+
+Correct tyre pressure also matters: under-inflated tyres are much more easily damaged by potholes. Our tyre pressure and tyre care guide (https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html) explains how to check it.
+
+## Report it
+
+Within Hyderabad, report damaged roads to GHMC through its official complaint channels. Only take photos or file a complaint once you have parked safely, never while driving.
+
+Spotting road hazards early and slowing smoothly are habits you can build. Sawari does not simulate potholes, but its Old City route (https://sawari.airacode.online/routes.html#charminar) has speed breakers, tight lanes and traffic appearing from every side, and the game logs a fault if you cross a breaker too fast. Play it free in your browser (https://sawari.airacode.online/play.html).
+
+## Frequently asked questions
+
+**Should I brake while going over a pothole?**
+Brake before the pothole, then ease off the brake just before the wheel drops in. Braking hard at the moment of impact pushes the car's weight onto the front wheels and makes the hit harder.
+
+**Is it better to swerve around a pothole?**
+Only if you have checked your mirrors and there is clear space. A sudden swerve into another lane or towards a two-wheeler is far more dangerous than a pothole.
+
+**What damage can a pothole do to a car?**
+A hard hit can cause a sidewall bulge or cut, a bent rim, a knocked-out wheel alignment, or damage to the suspension and the underside of the car.
+
+**How do I report a pothole in Hyderabad?**
+Within the city you can report road damage to GHMC through its official complaint channels and app. Include the location and a photo if you can do it safely, never while driving.
+
+---
+
+# How to jump-start a car with a dead battery, step by step
+
+URL: https://sawari.airacode.online/blog/jump-start-car-dead-battery.html
+Category: Road skills · Published 2026-12-11 · Updated 2026-12-11
+
+If you turn the key and hear a slow, tired crank, a rapid clicking, or nothing at all while the dashboard lights dim, the battery is probably flat. You can usually get going again in ten minutes with a pair of jumper cables and another car, as long as you connect them in the right order.
+
+## Is it really the battery?
+
+- **Likely the battery**: slow cranking, clicking, dim or flickering dashboard lights, the car was parked for days, or the headlights or a cabin light were left on.
+
+- **Probably not the battery**: the engine cranks at normal speed but will not fire (fuel or ignition problem), or a warning light stays on after it starts. Our guide to dashboard warning lights (https://sawari.airacode.online/blog/car-dashboard-warning-lights.html) explains the battery-shaped charging light.
+
+Also check the battery terminals. White or green crust on them, or a loose clamp, can stop a healthy battery from delivering current.
+
+## What you need
+
+- A set of jumper cables, thick enough for a car (not thin bicycle-style leads).
+
+- A second car with a battery of the same voltage (almost every car is 12 V), or a charged portable jump starter.
+
+- Both cars switched off, in park or neutral, with the handbrake on.
+
+Never jump-start a battery that is cracked, leaking or swollen, and keep sparks and flames away from it: batteries can give off hydrogen gas. Electric and hybrid cars have their own procedures, so follow the owner's manual.
+
+## Jump-starting, step by step
+
+- Park the helper car close, nose to nose or side by side, without the two cars touching.
+
+- Find the positive (+, usually red cover) and negative (−) terminals on both batteries.
+
+- Clip one **red** end to the **dead** battery's positive terminal.
+
+- Clip the other **red** end to the **good** battery's positive terminal.
+
+- Clip one **black** end to the **good** battery's negative terminal.
+
+- Clip the last **black** end to bare, unpainted metal on the dead car's engine or body, away from the battery and moving parts. This is safer than the negative terminal itself.
+
+- Start the helper car and let it run for two or three minutes.
+
+- Try to start the dead car. If it does not catch, wait a few more minutes and try again; do not crank for more than about ten seconds at a time.
+
+- Once it runs, remove the cables in **reverse order**, keeping the clips from touching each other.
+
+## Push-starting a manual car
+
+With a manual and a couple of helpers you can push-start a car on a quiet, flat or gently sloping road. Switch the ignition on, press the clutch, select second gear, and have the car pushed to a brisk walking pace. Then release the clutch quickly; the engine should turn over and start. Press the clutch again straight away and keep the engine running. If you are new to the clutch, read driving a manual car (https://sawari.airacode.online/blog/how-to-drive-a-manual-car-clutch-control.html) first, and never try this in traffic or on a busy main road.
+
+## After it starts
+
+Keep the engine running and drive for at least half an hour, ideally on open roads rather than in a jam, so the alternator can charge the battery. Avoid switching it off at the first stop. If the car will not start again the next morning, get the battery tested at a battery shop or service centre; most test it for free and can tell you whether it needs charging or replacing.
+
+## Making a battery last
+
+- Most car batteries last about three to five years. Note when yours was fitted.
+
+- Hyderabad's summer heat is hard on batteries; park in the shade when you can. Our summer car care guide (https://sawari.airacode.online/blog/summer-car-care-hyderabad.html) has more.
+
+- Lots of very short trips never let the battery recharge fully. Take a longer drive once a week.
+
+- If the car will sit for more than a week or two, ask someone to start it and run it for 15 minutes, or disconnect the negative terminal.
+
+- Check the terminals for corrosion when you check your tyres and oil.
+
+If you cannot get the car going, move to safety and call your roadside assistance; our guide to what to do in a breakdown (https://sawari.airacode.online/blog/car-breakdown-what-to-do.html) covers the rest. And when the car is not available, you can still keep your road skills sharp in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads.
+
+## Frequently asked questions
+
+**In what order do you connect jumper cables?**
+Red to the dead battery's positive, red to the good battery's positive, black to the good battery's negative, and finally black to bare metal on the dead car's engine, away from the battery. Remove them in the reverse order.
+
+**How long should I drive after a jump-start?**
+Drive for at least 30 minutes, ideally on open roads rather than in a jam, so the alternator can recharge the battery. If it goes flat again soon after, the battery or charging system needs checking.
+
+**How long does a car battery last in India?**
+Usually about three to five years. Hyderabad's summer heat and lots of short trips can shorten that. Slow cranking in the morning is the usual early warning.
+
+**Can I push-start an automatic car?**
+No. Push-starting only works on a manual car. An automatic, a hybrid or an electric car needs a jump-start, a portable jump starter or roadside assistance.
+
+---
+
+# Tyre pressure and tyre care: a simple guide for Indian roads
+
+URL: https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html
+Category: Road skills · Published 2026-12-11 · Updated 2026-12-11
+
+Your tyres are the only part of the car touching the road, and on Indian roads they take a beating. The right pressure, checked every couple of weeks when the tyres are cold, plus a quick look at the tread and sidewalls, does more for grip, braking and fuel economy than almost anything else you can do in five minutes.
+
+## Find the right pressure
+
+The correct pressure for your car is on a sticker inside the **driver's door frame**, in the owner's manual, or sometimes inside the fuel flap. It is usually given in PSI (pounds per square inch) or bar, often with a higher figure for a fully loaded car. Most small cars and sedans sit somewhere around 30 to 35 PSI, but always use your car's figure.
+
+The number moulded on the tyre's sidewall is the **maximum** the tyre can safely hold. It is not the pressure to fill it to.
+
+## How to check it properly
+
+- Check when the tyres are **cold**: before driving, or after the car has stood for a few hours. Warm tyres read higher.
+
+- Unscrew the valve cap and press the gauge firmly onto the valve.
+
+- Compare the reading with the door-frame figure and add or let out air.
+
+- Do all four tyres, and the spare too, which is often forgotten until it is needed.
+
+Fuel station air machines are handy, but their gauges are not always accurate, and after a drive your tyres are warm. A small digital gauge or a portable inflator at home gives you a more reliable reading.
+
+## Why it matters
+
+- **Under-inflated tyres** flex more, heat up, wear on the outer edges, make steering heavy, increase fuel use and are more likely to fail at highway speed.
+
+- **Over-inflated tyres** wear in the centre, grip less, especially in the wet, and make the ride harsh over potholes and breakers.
+
+- Correct pressure helps your mileage; see our fuel-saving tips (https://sawari.airacode.online/blog/fuel-saving-driving-tips-india.html).
+
+## Tread, damage and age
+
+### Tread depth
+
+Look in the main grooves for small raised bars called **tread wear indicators**. When the tread is worn level with them, the tyre needs replacing. Long before that, grip in the rain drops noticeably, which matters a lot in the monsoon (https://sawari.airacode.online/blog/monsoon-driving-hyderabad.html).
+
+### Damage
+
+Walk round the car once a week and look for cuts, nails, cracks and especially **bulges** on the sidewall. A bulge, often caused by hitting a pothole or kerb hard, means the tyre's structure is damaged, and it can burst. Replace it, do not repair it.
+
+### Age
+
+Rubber hardens with age and heat even on a car that is rarely driven. On the sidewall, find a four-digit code such as 2423: that tyre was made in the 24th week of 2023. Most makers suggest replacing tyres at about five to six years whatever the tread looks like. Check this on the spare and when buying a used car too.
+
+## Rotation, alignment and balancing
+
+- **Rotation** (swapping tyres between positions) every 8,000 to 10,000 km helps them wear evenly; follow your service book.
+
+- **Wheel alignment** sets the angles of the wheels. Get it checked if the car pulls to one side, the steering wheel is off centre, or one edge of a tyre is wearing faster, and after a hard hit on a pothole or kerb.
+
+- **Wheel balancing** fixes vibration through the steering wheel at speed, and should be done whenever a tyre is replaced or repaired.
+
+## When a tyre goes flat
+
+A slow puncture shows as one tyre needing air every few days. Most cars now run tubeless tyres, which usually lose air slowly and can be plugged at a puncture shop. If a tyre goes flat on the road, our step-by-step guide to changing a flat tyre (https://sawari.airacode.online/blog/how-to-change-a-flat-tyre.html) takes you through it safely.
+
+Good tyres give you the grip, but how you brake and steer decides how you use it. Practise smooth braking and taking breakers slowly in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads.
+
+## Frequently asked questions
+
+**Where do I find the right tyre pressure for my car?**
+On the sticker inside the driver's door frame, in the owner's manual or sometimes inside the fuel flap. Do not use the maximum pressure printed on the tyre's sidewall; that is the most the tyre can hold, not what your car needs.
+
+**How often should I check tyre pressure?**
+At least once every two weeks, and before every long drive. Check when the tyres are cold, before you have driven more than a couple of kilometres.
+
+**When should I replace my car tyres?**
+When the tread is worn down to the tread wear indicator bars in the grooves, when you see cuts, bulges or cracks, or when the tyres are about five to six years old even if the tread looks fine.
+
+**Is nitrogen better than normal air for tyres?**
+Nitrogen loses pressure a little more slowly, but ordinary air works perfectly well. What matters far more is checking and correcting the pressure regularly, whichever you use.
 
 ---
 
@@ -9113,6 +9503,10 @@ Added in 1.17.2: got a coupon code? Type it under **Have a coupon code?** in the
 ## Sawari on itch.io
 
 Added in 1.17.3: Sawari is now on itch.io, the home of indie games. Play it at airacode.itch.io/sawari (https://airacode.itch.io/sawari) with every route and vehicle open and no sign-in. Accounts, leaderboards, badges and the packs stay here on the website, and the game's links bring you back here. You'll also find the itch.io link at the bottom of every page.
+
+## Five new driving guides
+
+Added in 1.17.4: five new articles on the blog: which documents to carry while driving (https://sawari.airacode.online/blog/car-documents-to-carry-india.html), jump-starting a dead battery (https://sawari.airacode.online/blog/jump-start-car-dead-battery.html), what to do when your car overheats (https://sawari.airacode.online/blog/car-overheating-what-to-do.html), tyre pressure and tyre care (https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html) and driving over potholes and bad roads (https://sawari.airacode.online/blog/driving-over-potholes-bad-roads.html).
 
 ## Try it
 

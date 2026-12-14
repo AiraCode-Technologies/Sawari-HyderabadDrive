@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (110 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (115 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -32,6 +32,7 @@ Key facts:
 - [Tank Bund Road driving guide: Hyderabad's lakeside drive along Hussain Sagar](https://sawari.airacode.online/blog/tank-bund-road-driving-guide.html): What driving on Tank Bund Road in Hyderabad is really like: lanes, statues, speed breakers, two-wheelers, busy evenings and how to practise it safely first.
 
 ## Learning to drive
+- [Which documents to carry while driving in India (and are digital copies OK?)](https://sawari.airacode.online/blog/car-documents-to-carry-india.html): The documents you need when driving a car or bike in Hyderabad: licence, RC, insurance and PUC, and when DigiLocker or mParivahan copies are accepted instead.
 - [Car dashboard warning lights: what each one means and what to do](https://sawari.airacode.online/blog/car-dashboard-warning-lights.html): Car dashboard warning lights explained: what red, amber and green lights mean, which ones mean stop now, and what to do about engine, oil, battery and brake lights.
 - [Teaching someone to drive: a guide for parents, partners and friends](https://sawari.airacode.online/blog/teaching-someone-to-drive.html): How to teach a family member or friend to drive in India: the learner's licence, where to start, how to give instructions calmly and when to hand over to a school.
 - [Buying a used car in Hyderabad: checks, test drive and RC transfer](https://sawari.airacode.online/blog/buying-a-used-car-hyderabad.html): Buying a used car in Hyderabad: checking the papers and pending challans, inspecting the car, a proper test drive, and transferring the RC and insurance to your name.
@@ -56,6 +57,10 @@ Key facts:
 - [Telangana RTA driving test tips: how to prepare and pass in Hyderabad](https://sawari.airacode.online/blog/telangana-rta-driving-test-tips.html): Telangana RTA driving test tips: what examiners in Hyderabad look for, the common reasons people fail, and a four-week practice plan to get ready for test day.
 
 ## Road skills
+- [Car overheating? What to do when the temperature gauge goes into the red](https://sawari.airacode.online/blog/car-overheating-what-to-do.html): What to do when your car overheats in Hyderabad traffic or heat: the safe steps to take, why you must never open a hot radiator cap, and how to stop it happening again.
+- [Driving over potholes and bad roads without damaging your car](https://sawari.airacode.online/blog/driving-over-potholes-bad-roads.html): How to spot potholes early, slow down without swerving, take an unavoidable pothole safely, ride a bike over broken roads, and check your car after a hard hit.
+- [How to jump-start a car with a dead battery, step by step](https://sawari.airacode.online/blog/jump-start-car-dead-battery.html): Car won't start? How to tell if the battery is dead, connect jumper cables in the right order, push-start a manual safely, and make a weak battery last longer.
+- [Tyre pressure and tyre care: a simple guide for Indian roads](https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html): How to find the right tyre pressure for your car, check it properly, read tread wear and the tyre's age, and when to get alignment and balancing done in India.
 - [Driving in narrow lanes and round blind corners: a Hyderabad guide](https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html): How to drive a car through narrow lanes, gullies and blind corners in Hyderabad: judging width, meeting oncoming traffic, using the horn, mirrors and reversing out.
 - [Driving into the sun: how to handle glare on morning and evening drives](https://sawari.airacode.online/blog/driving-into-sun-glare.html): How to drive safely into low morning and evening sun: clean windscreen, sun visor, sunglasses, slowing down, and why pedestrians and signals vanish in the glare.
 - [Driving tips for senior drivers: staying safe behind the wheel as you get older](https://sawari.airacode.online/blog/driving-tips-for-senior-drivers.html): Driving tips for senior drivers in Hyderabad: eyesight, reaction time, medicines, choosing easier times and routes, the right car, and knowing when to cut back.

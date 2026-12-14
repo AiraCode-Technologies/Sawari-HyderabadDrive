@@ -115,6 +115,25 @@
     ],
     "play-sawari-on-phone-and-tablet": [
       "game-controller"
+    ],
+    "car-documents-to-carry-india": [
+      "phone-mount"
+    ],
+    "jump-start-car-dead-battery": [
+      "warning-triangle",
+      "first-aid"
+    ],
+    "car-overheating-what-to-do": [
+      "warning-triangle",
+      "sunshade"
+    ],
+    "tyre-pressure-and-tyre-care-india": [
+      "tyre-inflator",
+      "car-care"
+    ],
+    "driving-over-potholes-bad-roads": [
+      "tyre-inflator",
+      "puncture-kit"
     ]
   },
   "cuelinksVerification": "VERIFY-CL-FNLQOKDY",
