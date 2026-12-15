@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (120 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (121 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -9793,6 +9793,49 @@ Yes. OpenStreetMap data is available under the Open Database Licence, which lets
 
 **Why does the map have gaps in some areas?**
 OpenStreetMap is mapped by volunteers, and coverage varies from street to street. Where buildings or other details are missing, Sawari fills in plausible ones, and the about page lists what is estimated.
+
+---
+
+# Sawari 1.18.0: driving-test mode and your progress
+
+URL: https://sawari.airacode.online/blog/sawari-1-18-0-release-notes.html
+Category: Release notes · Published 2026-12-15 · Updated 2026-12-15
+
+Version 1.18.0 adds two things for anyone getting ready for a driving test: a **driving-test mode** that passes or fails you the way an examiner would, and **your progress**, which shows whether your driving is getting better and what to work on next. Both come with Sawari Plus.
+
+## Driving-test mode
+
+On the start page, under **Drive as**, choose **Driving test** instead of Practice. Then drive any route the way you would on test day:
+
+- **No route band and no steering guide.** The turn-by-turn directions stay, at the top of the screen and spoken, the way an examiner tells you where to go.
+
+- **Faults stay quiet until the end.** An examiner doesn't tell you when you've made a mistake, so neither does Sawari. The corner of the screen just says **Test**.
+
+- **A pass or fail at the end.** A **serious** fault fails the test: running a red light, a collision, driving on the wrong side or the wrong way, or needing to be put back on the route. Up to 5 **minor** faults are allowed, such as speeding or a missed indicator. More than that fails it too.
+
+The results screen shows your verdict, how many serious and minor faults you made, and every fault with advice on avoiding it next time. Serious faults are marked in red.
+
+Sawari's test isn't an official RTO test, and passing it doesn't replace driving lessons. It's practice for driving with no help and nobody correcting you as you go. For the real test, read our tips for the Telangana RTA driving test (https://sawari.airacode.online/blog/telangana-rta-driving-test-tips.html).
+
+## Your progress
+
+A new **Your progress** section on Your drives (https://sawari.airacode.online/account.html) shows:
+
+- **Your scores** on your last 30 finished drives, on every route or just one. Diamonds mark driving tests. Hover over or tap a point to see the drive, and open the table to see every drive as a list.
+
+- **Your weak spots:** the faults you make most often in your last 10 drives, and whether each one is fading or growing compared with the 10 drives before. The one to work on first comes with advice and a guide from the blog.
+
+- **Driving tests:** how many you've taken and passed, and your last few results.
+
+Weak spots start counting from your first drive on 1.18. Drives from before then still show on the score chart.
+
+## Sawari Plus
+
+Driving-test mode and your progress come with **Sawari Plus**, along with every other premium pack. Get it from the Premium section at the bottom of the start page. Everything that was free stays free: every route, every vehicle, the route band, spoken directions, the score at the end of each drive, leaderboards and badges.
+
+## Try it
+
+Open Sawari (https://sawari.airacode.online/play.html), choose **Drive as: Driving test**, and see if you'd pass.
 
 ---
 

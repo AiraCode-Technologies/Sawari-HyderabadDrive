@@ -23,7 +23,7 @@ const VEHICLE_CARDS = [
   ['bike', 'Motorbike', 'Light and quick, leans into bends'],
 ];
 const vehiclePic = (v, color) => `img/vehicles/${v}-${String(color).replace('#', '')}.webp`;
-const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car', horn: 'twin', plate: '', engine: 'petrol4', graphics: 'detailed' };
+const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car', horn: 'twin', plate: '', engine: 'petrol4', graphics: 'detailed', mode: 'practice' };
 
 function loadSettings() {
   try {
@@ -87,6 +87,8 @@ if (challenge) {
 const FREE_ROUTE = 'tank-bund', FREE_VEHICLE = 'car';
 const PENDING_KEY = 'sawari-after-signin'; // what they picked before going off to sign in
 let signedIn = !!accountHint();
+// test-day mode comes with Sawari Plus (or the Test-day pack); with no accounts it is open
+const canTest = () => !premiumEnabled || owns(cachedFeatures(), 'testday');
 const allowed = (kind, v) => !accountsEnabled || signedIn || (kind === 'route' ? v === FREE_ROUTE : v === FREE_VEHICLE);
 let asked = null; // a locked route or vehicle this page was opened for (a link from the website)
 function applyFreeLimits() {
@@ -191,6 +193,9 @@ function menu() {
       </div>
       <div class="section-title">Options</div>
       <div class="options">
+        <div class="option mode-option"><label>Drive as</label><div class="seg" data-set="mode"><button data-v="practice" class="${settings.mode !== 'test' || !canTest() ? 'on' : ''}">Practice</button><button data-v="test" class="${settings.mode === 'test' && canTest() ? 'on' : ''}">Driving test<span class="lock" data-lock-mode ${canTest() ? 'hidden' : ''}>Sawari Plus</span></button></div>
+          <small>A driving test has no route band or steering guide. Faults stay hidden until the end, then you pass or fail like a real test.</small>
+          <p class="mode-note" data-mode-note role="status" hidden></p></div>
         <div class="option vehicle-option"><label>Vehicle</label><div class="seg vehicle-pick" data-set="vehicle">${VEHICLE_CARDS.map(([v, name, about]) => `<button type="button" class="vehicle-card ${settings.vehicle === v ? 'on' : ''} ${allowed('vehicle', v) ? '' : 'locked'}" data-v="${v}" aria-label="${name}: ${about}"><span class="lock-badge" ${allowed('vehicle', v) ? 'hidden' : ''}>Sign in</span><img src="${vehiclePic(v, settings.color)}" alt="" width="440" height="260" /><b>${name}</b><span>${about}</span></button>`).join('')}</div></div>
         <div class="option"><label>Colour</label><div class="seg" data-set="color">${COLORS.map((c) => `<button class="swatch ${settings.color === c ? 'on' : ''}" data-v="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
         <div class="option"><label>Time of day</label>${seg('time', [['morning', 'Morning'], ['noon', 'Midday'], ['evening', 'Evening'], ['night', 'Night']])}</div>
@@ -223,6 +228,14 @@ function menu() {
       el.querySelectorAll('.route-card').forEach((c) => c.classList.toggle('selected', c === card));
     }
     const opt = e.target.closest('.seg button');
+    if (opt?.parentElement.dataset.set === 'mode' && opt.dataset.v === 'test' && !canTest()) {
+      const note = el.querySelector('[data-mode-note]');
+      note.innerHTML = `Driving tests come with <b>Sawari Plus</b>. <button type="button" class="text-link" data-to-premium>See Premium</button>`;
+      note.hidden = false;
+      sendEvent('locked_click', { feature: 'testday' });
+      return;
+    }
+    if (e.target.closest('[data-to-premium]')) el.querySelector('[data-packs]')?.closest('.premium')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (opt) {
       const name = opt.parentElement.dataset.set;
       settings[name] = opt.dataset.v;
@@ -258,6 +271,7 @@ function menu() {
     if (e.target.closest('[data-start]') && (!allowed('route', settings.route) || !allowed('vehicle', settings.vehicle))) return askSignIn({ route: settings.route, vehicle: settings.vehicle });
     if (e.target.closest('[data-start]')) {
       settings.features = cachedFeatures();
+      if (settings.mode === 'test' && !canTest()) settings.mode = 'practice';
       if (TOUCH) landscapeFullscreen();
       saveSettings(settings);
       el.remove();
@@ -267,6 +281,8 @@ function menu() {
   });
   if (premiumEnabled) wirePremium(el);
   app.appendChild(el);
+  // a link from the account page (play.html#premium) opens at the shop
+  if (location.hash === '#premium') requestAnimationFrame(() => el.querySelector('#premium')?.scrollIntoView({ block: 'start' }));
   if (accountsEnabled) wireAccount(el);
   showAnnouncement(el.querySelector('.menu-inner'));
   // a first-time player starts with the defaults set in the admin panel (a phone keeps its
@@ -384,7 +400,7 @@ function premiumSection() {
   const f = cachedFeatures();
   const lock = (feature, pack = 'Personalise pack') => (owns(f, feature) ? '' : ` <span class="lock" data-lock="${feature}" aria-label="Premium">${pack}</span>`);
   return `
-      <div class="section-title">Premium</div>
+      <div class="section-title" id="premium">Premium</div>
       <div class="premium">
         <p class="premium-intro">Everything above stays free. Premium adds extras, and helps pay for new routes.</p>
         <div class="account" data-account>Checking your account…</div>
@@ -429,6 +445,10 @@ async function wirePremium(el) {
       : `<button type="button" class="google" data-signin>Sign in with Google</button> <span>to buy, or to restore what you bought on another device.</span>`;
     if (plate) plate.disabled = !owns(features, 'plate');
     el.querySelectorAll('.personalise [data-lock]').forEach((l) => (l.hidden = owns(features, l.dataset.lock)));
+    // the driving test unlocks with Plus (and locks again if it has ended)
+    el.querySelectorAll('[data-lock-mode]').forEach((l) => (l.hidden = owns(features, 'testday')));
+    if (!owns(features, 'testday') && settings.mode === 'test') el.querySelector('.seg[data-set="mode"] [data-v="practice"]')?.click();
+    if (owns(features, 'testday')) el.querySelector('[data-mode-note]')?.setAttribute('hidden', '');
     const hdOn = owns(features, 'graphics') && settings.graphics !== 'standard';
     el.querySelectorAll('[data-graphics]').forEach((b) => b.classList.toggle('on', (b.dataset.graphics === 'detailed') === hdOn));
     try {
@@ -584,7 +604,7 @@ async function play(id) {
     });
     game.start();
     track('route_loaded', { route: id, load_ms: Math.round(performance.now() - t0), device: TOUCH ? 'touch' : 'keyboard' });
-    track('drive_start', { route: id, vehicle: settings.vehicle, time_of_day: settings.time, traffic: settings.traffic, device: TOUCH ? 'touch' : 'keyboard', challenge: settings.challenge?.route === id });
+    track('drive_start', { route: id, vehicle: settings.vehicle, time_of_day: settings.time, traffic: settings.traffic, device: TOUCH ? 'touch' : 'keyboard', challenge: settings.challenge?.route === id, mode: settings.mode === 'test' ? 'test' : 'practice' });
     if (import.meta.env.DEV) window.__game = game; // handle for automated browser tests
   } catch (err) {
     console.error(err);

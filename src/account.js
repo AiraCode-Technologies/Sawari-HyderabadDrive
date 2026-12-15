@@ -1,6 +1,7 @@
 // The account page (/account.html): sign in, and for a signed-in player every drive they have
 // finished or left part-way, their best score on each route, their totals and their packs.
-import { accountsEnabled, currentUser, signIn, signOut, myPlays, refreshFeatures, cachedOwned, getProfile } from './premium.js';
+import { accountsEnabled, currentUser, signIn, signOut, myPlays, refreshFeatures, cachedOwned, cachedFeatures, getProfile, owns } from './premium.js';
+import { progressHTML, wireProgress } from './progress.js';
 import { avatarHTML } from './avatars.js';
 import { openProfileForm, countryName } from './profileForm.js';
 import { openBadgeShare } from './badgeShare.js';
@@ -30,7 +31,7 @@ function signedOutView() {
 const DRIVER = { learner: 'Learning to drive', licensed: 'Licensed driver', instructor: 'Driving instructor' };
 const age = (d) => Math.floor((Date.now() - new Date(d + 'T00:00:00').getTime()) / (365.25 * 86400000));
 
-function view(user, data, owned, prof) {
+function view(user, data, owned, prof, features) {
   const best = Object.fromEntries((data.best || []).map((b) => [b.route, b]));
   const T = data.totals || { drives: 0, finished: 0, km: 0, minutes: 0 };
   const p = prof.profile;
@@ -75,11 +76,12 @@ function view(user, data, owned, prof) {
         <a class="text-link" href="/play.html?route=${esc(r.id)}">${b ? 'Beat it' : 'Drive it'} →</a>
       </div>`;
     }).join('')}</div>
+    ${progressHTML(data.plays || [], ROUTES, owns(features, 'progress'))}
     <h2 class="acct-h">All your drives</h2>
     ${(data.plays || []).length ? `<div class="acct-table"><table>
       <thead><tr><th>When</th><th>Route</th><th>Vehicle</th><th>Result</th><th>Time</th><th>Faults</th><th>Distance</th></tr></thead>
       <tbody>${data.plays.map((p) => `<tr>
-        <td>${when(p.played_at)}</td><td>${esc(routeName(p.route))}</td><td>${esc(VEHICLES[p.vehicle] || p.vehicle)}</td>
+        <td>${when(p.played_at)}</td><td>${esc(routeName(p.route))}${p.mode === 'test' ? ' <span class="tag-test">Test</span>' : ''}</td><td>${esc(VEHICLES[p.vehicle] || p.vehicle)}</td>
         <td>${p.finished ? `<b>${p.score}</b> / 100${best[p.route] && best[p.route].at === p.played_at ? ' <span class="tag-best">Best</span>' : ''}` : `<span class="muted">Left at ${p.progress}%</span>`}</td>
         <td>${time(p.seconds)}</td><td>${p.faults}</td><td>${(p.distance_m / 1000).toFixed(1)} km</td></tr>`).join('')}</tbody>
     </table></div>${T.drives > data.plays.length ? `<p class="muted">Showing your latest ${data.plays.length} of ${T.drives} drives.</p>` : ''}`
@@ -89,6 +91,7 @@ function view(user, data, owned, prof) {
     await signOut();
     location.reload();
   };
+  wireProgress(box, data.plays || [], ROUTES);
   box.querySelectorAll('[data-share-badge]').forEach((btn) => {
     btn.onclick = () => openBadgeShare((data.badges || []).find((b) => b.id === btn.dataset.shareBadge), { username: p?.username });
   });
@@ -107,8 +110,8 @@ async function start() {
   if (!user) return signedOutView();
   box.innerHTML = '<p class="muted">Loading your drives…</p>';
   try {
-    const [data, prof] = await Promise.all([myPlays(), getProfile(), refreshFeatures().catch(() => null)]);
-    view(user, data, cachedOwned(), prof);
+    const [data, prof, features] = await Promise.all([myPlays(), getProfile(), refreshFeatures().catch(() => cachedFeatures())]);
+    view(user, data, cachedOwned(), prof, features || []);
     // first time: choose a username; from the menu's "Your profile": open the editor
     if (!prof.profile && !start.asked) {
       start.asked = true;
