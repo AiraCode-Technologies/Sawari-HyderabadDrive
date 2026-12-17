@@ -157,6 +157,7 @@ def footer(base=''):
               <li><a href="{link('routes.html', base)}">Routes</a></li>
               <li><a href="{link('features.html', base)}">Features</a></li>
               <li><a href="/blog/">Blog</a></li>
+              <li><a href="/llr.html">LLR mock test</a></li>
               <li><a href="{link('about.html', base)}">About &amp; FAQ</a></li>
               <li><a href="/play.html?feedback=1">Send feedback</a></li><li><a href="https://airacode.itch.io/sawari" target="_blank" rel="noopener">Sawari on itch.io</a></li>
               <li><a href="/privacy.html">Privacy</a></li>
@@ -751,12 +752,42 @@ board = board.replace('<!--SEO-->', '    <title>Leaderboard: the best Sawari dri
 (ROOT / 'leaderboard.html').write_text(seo.share_fill(blog_out(board), 'en', 'index'), encoding='utf-8')
 print('wrote leaderboard.html')
 
+# ======================= LLR MOCK TEST (src/llr/) =======================
+llr_faq = [
+    ("How many questions are in the Telangana learner's licence test?", "About 20 questions picked at random, on road signs and the rules of the road. You need 12 right (60%) to pass, and the test lasts 10 minutes, according to the Telangana Transport Department."),
+    ("Is this the official question bank?", "No. Sawari's questions are written from the Motor Vehicles Act, the Rules of the Road Regulations and the national road-sign standard, in the style of the real test. For the official practice test, use Parivahan Sarathi."),
+    ("Can I take the mock test in Telugu, Hindi or Urdu?", "Yes. Choose the language above the Start button. The questions, answers and explanations are all translated."),
+    ("Is the mock test free?", "One full mock test a day is free, with no sign-up. Sawari Plus adds unlimited tests, practice by topic with instant answers, and a round of the questions you got wrong."),
+]
+llr_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in llr_faq]}, ensure_ascii=False)
+llr = head('llr') + header('') + page_hero('LLR mock test', 'LLR mock test', "Practise for the Telangana learner's licence test: 20 questions, 10 minutes, 12 to pass, in English, Hindi, Telugu or Urdu. Free, no sign-up.") + f"""      <section class="section llr-section">
+        <div class="wrap llr-wrap" data-llr>
+          <p class="muted">Loading the test…</p>
+          <noscript><p>The mock test needs JavaScript.</p></noscript>
+        </div>
+      </section>
+      <section class="section">
+        <div class="wrap prose" style="max-width: 780px">
+          <h2>About the learner's licence test in Telangana</h2>
+          <p>The learner's licence (LLR) test is a short computer test at the RTA office. According to the <a href="https://transport.telangana.gov.in/html/faq-llr.html" target="_blank" rel="noopener">Telangana Transport Department</a>, it has about 20 questions picked at random on road signs and the rules of the road, it lasts 10 minutes, and you need 12 right to pass. Book a slot online, take your documents, and once you pass you can start practising on the road with "L" plates.</p>
+          <p>Our guides cover the rest: <a href="/blog/road-signs-india-learner-licence-test.html">road signs for the learner's licence test</a>, <a href="/blog/how-to-get-driving-licence-hyderabad.html">how to get a driving licence in Hyderabad</a> and <a href="/blog/telangana-rta-driving-test-tips.html">tips for the RTA driving test</a>. When you are ready for the road, <a href="/play.html">drive a real Hyderabad route in Sawari</a>.</p>
+          <h2>Questions</h2>
+{''.join(f'          <h3>{q}</h3>{chr(10)}          <p>{a}</p>{chr(10)}' for q, a in llr_faq)}          <p class="muted">Sawari is for practice only. It is not affiliated with the Telangana Transport Department or Parivahan.</p>
+        </div>
+      </section>
+      <script type="application/ld+json">{llr_ld}</script>
+      <script type="module" src="/src/llr/llr.js"></script>
+""" + footer()
+llr = llr.replace('<!--SEO-->', "    <title>LLR Mock Test Telangana: Free Learner's Licence Practice Test | Sawari</title>" + chr(10) + """    <meta name="description" content="Free LLR mock test for Telangana: 20 questions on road signs and rules, 10 minutes, 12 to pass, in English, Hindi, Telugu and Urdu, with answers explained." />""" + chr(10) + f'    <link rel="canonical" href="{seo.SITE_URL}/llr.html" />' + chr(10) + '    <link rel="icon" href="/logo.svg" type="image/svg+xml" />')
+(ROOT / 'llr.html').write_text(seo.share_fill(blog_out(llr), 'en', 'index'), encoding='utf-8')
+print('wrote llr.html')
+
 # ======================= PRIVACY (English only) =======================
 privacy = head('privacy') + header('') + page_hero('Privacy', 'Privacy policy', 'What Sawari stores, what it sends, and the services it uses.') + """      <section class="section">
         <div class="wrap prose" style="max-width: 780px">
           <p><strong>Last updated: 7 December 2026.</strong> Sawari is made by AiraCode Technologies. Questions: <a href="mailto:contact@airacode.online">contact@airacode.online</a>.</p>
           <h2>What stays on your device</h2>
-          <p>Your settings (vehicle, language, theme, controls) and best scores are saved in your browser's local storage. They never leave your device, and clearing your browser data removes them.</p>
+          <p>Your settings (vehicle, language, theme, controls), best scores and LLR mock test results are saved in your browser's local storage. They never leave your device, and clearing your browser data removes them.</p>
           <h2>What we receive</h2>
           <ul>
             <li><strong>Feedback</strong> you choose to send from the game: your message, and your email only if you type it. It is emailed to us through Resend.</li>
@@ -784,7 +815,7 @@ elif ads_txt.exists():
     ads_txt.unlink()
 print('wrote privacy.html' + (' and ads.txt' if ADS_CLIENT else ''))
 
-(ROOT / 'public/sitemap.xml').write_text(seo.sitemap(blog.sitemap_rows(posts)), encoding='utf-8')
+(ROOT / 'public/sitemap.xml').write_text(seo.sitemap([(f'{seo.SITE_URL}/llr.html', __import__('datetime').date.today().isoformat(), 'monthly', '0.9')] + list(blog.sitemap_rows(posts))), encoding='utf-8')
 import geo  # noqa: E402  (AI assistants: llms.txt, llms-full.txt, crawler rules)
 (ROOT / 'public/robots.txt').write_text(geo.robots(), encoding='utf-8')
 (ROOT / 'public/llms.txt').write_text(geo.llms_txt(posts, routes, total_km, list(blog.CATEGORIES)), encoding='utf-8')
