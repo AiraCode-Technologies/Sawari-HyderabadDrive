@@ -482,6 +482,7 @@ kbd { display: inline-block; min-width: 26px; text-align: center; padding: 2px 8
 .prog-chart .ln { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .prog-chart .pt { fill: var(--blue); stroke: var(--card); stroke-width: 2; }
 .prog-chart .cross { stroke: var(--muted); stroke-width: 1; }
+.prog-chart .cross[hidden] { display: none; } /* SVG ignores the hidden attribute on its own */
 .prog-chart .hit { fill: transparent; outline: none; cursor: default; }
 .prog-chart .hit:focus-visible { fill: color-mix(in srgb, var(--blue) 10%, transparent); }
 .prog-tip { position: absolute; top: 0; z-index: 2; white-space: pre-line; pointer-events: none; background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 10px; padding: 7px 10px; font-size: 13px; line-height: 1.4; }
