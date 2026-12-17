@@ -458,3 +458,39 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 @keyframes nb-pop { from { transform: scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .badge-line .nb { animation: none; } }
 .badge-line .nb-share { font: inherit; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; margin-left: 2px; }
+
+/* ---------- guided lessons (lessons.js) ---------- */
+/* the coach's line in the game: bottom centre, clear of the speed cluster and the key hint */
+.coach { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 10px 16px; max-width: min(560px, calc(100vw - 420px)); font-size: 16px; font-weight: 600; line-height: 1.35; animation: pop 0.2s ease-out; }
+.coach.hidden { display: none; }
+.coach-tag { flex: none; padding: 2px 8px; border-radius: 6px; background: var(--guide, #3d8bff); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+.touch .coach { top: calc(max(8px, env(safe-area-inset-top)) + 54px); bottom: auto; max-width: 56vw; font-size: 14px; padding: 8px 12px; }
+.touch .hud:has(.coach:not(.hidden)) .toasts { top: 128px; }
+@media (max-width: 900px) { .coach { max-width: calc(100vw - 32px); bottom: 150px; } }
+
+.section-title .sec-note { text-transform: none; letter-spacing: 0; margin-left: 8px; font-size: 13px; }
+.lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.lesson-card { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; text-align: left; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--ink); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.lesson-card:hover { border-color: rgba(242, 169, 59, 0.6); background: rgba(255, 255, 255, 0.07); }
+.lesson-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lesson-card .ln { grid-row: span 3; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; border: 1.5px solid var(--accent); color: var(--accent); }
+.lesson-card.passed .ln { background: var(--good); border-color: var(--good); color: #08140d; }
+.lesson-card b { font-size: 16px; }
+.lesson-card .ls { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.lesson-card .lm { font-size: 12px; color: var(--muted); }
+.lesson-card .lm .ok { color: var(--good); font-weight: 600; }
+.lesson-card .lm .lk { color: var(--accent); font-weight: 600; }
+:root[data-theme='light'] .menu .lesson-card { background: rgba(255, 255, 255, 0.78); box-shadow: 0 1px 3px rgba(30, 40, 50, 0.07); }
+
+.lesson-dialog h2 { margin: 0 40px 4px 0; }
+.lesson-dialog h3 { margin: 16px 0 6px; font-size: 15px; }
+.lesson-dialog ul { margin: 0; padding-left: 20px; line-height: 1.6; }
+.lesson-dialog .lesson-lock { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(242, 169, 59, 0.12); }
+.lesson-checks { list-style: none; padding: 0 !important; margin: 0 0 14px !important; }
+.lesson-checks li { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.lesson-checks li:first-child { border-top: 0; }
+.lesson-checks .mk { flex: none; width: 20px; font-weight: 700; color: var(--good); }
+.lesson-checks .no .mk { color: var(--bad); }
+.lesson-checks .no { font-weight: 600; }
+.lesson-guide { font-size: 14px; color: var(--muted); }
+.lesson-guide a { color: var(--accent); }

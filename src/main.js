@@ -11,6 +11,7 @@ import { HORNS, previewHorn, ENGINES } from './audio.js';
 import { previewEngine } from './engineSound.js';
 import { cleanPlate } from './game.js';
 import { ITCH, sendSiteLinksToSite } from './target.js';
+import { LESSONS, CHECKS, PASS_SCORE, lessonById, lessonNumber, lessonProgress, sliceRoute, addLessonBumps } from './lessons.js';
 
 const app = document.getElementById('app');
 const COLORS = ['#c8202a', '#f1f1ee', '#1f4f9a', '#a9aeb4', '#202326', '#d9822b'];
@@ -89,6 +90,8 @@ const PENDING_KEY = 'sawari-after-signin'; // what they picked before going off 
 let signedIn = !!accountHint();
 // test-day mode comes with Sawari Plus (or the Test-day pack); with no accounts it is open
 const canTest = () => !premiumEnabled || owns(cachedFeatures(), 'testday');
+// guided lessons: the first is free, the rest come with Sawari Plus (all open with no accounts)
+const canLesson = (l) => lessonNumber(l) === 1 || !premiumEnabled || owns(cachedFeatures(), 'lessons');
 const allowed = (kind, v) => !accountsEnabled || signedIn || (kind === 'route' ? v === FREE_ROUTE : v === FREE_VEHICLE);
 let asked = null; // a locked route or vehicle this page was opened for (a link from the website)
 function applyFreeLimits() {
@@ -175,6 +178,7 @@ function menu() {
       <p class="tagline">Practise famous Hyderabad roads in your browser: real streets, left-hand traffic, signals and turn-by-turn guidance.</p>
       ${challengeBanner()}
       ${signinBanner()}
+      ${lessonsSection()}
       <div class="section-title">Choose a route <a class="board-link" href="leaderboard.html">See this week's leaderboard →</a></div>
       <div class="routes">
         ${index.routes.map((r) => `
@@ -219,6 +223,8 @@ function menu() {
     </div>`;
   el.addEventListener('click', (e) => {
     if (e.target.closest('[data-signin-banner] [data-acct-signin]')) return askSignIn(asked);
+    const lessonCard = e.target.closest('[data-lesson]');
+    if (lessonCard) return openLesson(lessonById(lessonCard.dataset.lesson), el);
     const card = e.target.closest('[data-route]');
     if (card && !allowed('route', card.dataset.route)) return askSignIn({ route: card.dataset.route });
     const lockedVehicle = e.target.closest('.vehicle-pick [data-v]');
@@ -449,6 +455,7 @@ async function wirePremium(el) {
     el.querySelectorAll('[data-lock-mode]').forEach((l) => (l.hidden = owns(features, 'testday')));
     if (!owns(features, 'testday') && settings.mode === 'test') el.querySelector('.seg[data-set="mode"] [data-v="practice"]')?.click();
     if (owns(features, 'testday')) el.querySelector('[data-mode-note]')?.setAttribute('hidden', '');
+    paintLessons(el);
     const hdOn = owns(features, 'graphics') && settings.graphics !== 'standard';
     el.querySelectorAll('[data-graphics]').forEach((b) => b.classList.toggle('on', (b.dataset.graphics === 'detailed') === hdOn));
     try {
@@ -577,8 +584,78 @@ function webgl() {
   }
 }
 
+// ---------------------------------------------------------------- guided lessons (start page)
+function lessonCardHtml(l, done) {
+  const n = lessonNumber(l);
+  const r = index.routes.find((x) => x.id === l.route);
+  const status = done?.passed ? '<span class="ok">Passed ✓</span>' : !canLesson(l) ? '<span class="lk">Sawari Plus</span>' : done ? `Best score ${done.best}` : 'Not tried yet';
+  return `<button type="button" class="lesson-card ${done?.passed ? 'passed' : ''}" data-lesson="${l.id}" aria-label="Lesson ${n}: ${esc(l.title)}">
+    <span class="ln">${done?.passed ? '✓' : n}</span><b>${esc(l.title)}</b><span class="ls">${esc(l.skill)}</span>
+    <span class="lm">${esc(r?.name || '')} · ${(l.to - l.from) >= 1000 ? `${((l.to - l.from) / 1000).toFixed(1)} km` : `${l.to - l.from} m`} · ${status}</span></button>`;
+}
+function lessonsSection() {
+  const prog = lessonProgress();
+  const passed = LESSONS.filter((l) => prog[l.id]?.passed).length;
+  return `<div class="section-title">Guided lessons<span class="sec-note" data-lessons-note>${passed ? `${passed} of ${LESSONS.length} passed` : 'Short stretches of real road, one skill each, with a coach'}</span></div>
+      <div class="lessons" data-lessons>${LESSONS.map((l) => lessonCardHtml(l, prog[l.id])).join('')}</div>`;
+}
+function paintLessons(el) {
+  const box = el.querySelector('[data-lessons]');
+  if (!box) return;
+  const prog = lessonProgress();
+  box.innerHTML = LESSONS.map((l) => lessonCardHtml(l, prog[l.id])).join('');
+}
+
+// a lesson's introduction: what it teaches, how to pass, and Start (or why it is locked)
+function openLesson(l, menuEl) {
+  if (!l) return;
+  const n = lessonNumber(l);
+  const r = index.routes.find((x) => x.id === l.route);
+  const open = canLesson(l);
+  if (!open) sendEvent('locked_click', { feature: 'lessons' });
+  const when = { morning: 'in the morning', noon: 'at midday', evening: 'in the evening', night: 'at night' }[l.time];
+  const traffic = { off: 'no traffic', low: 'light traffic', medium: 'normal traffic', high: 'busy traffic', dense: 'dense traffic' }[l.traffic];
+  const pass = [...l.keys.map((k) => CHECKS[k]), `A score of ${PASS_SCORE} or more`];
+  document.querySelector('.lesson-overlay')?.remove();
+  const o = document.createElement('div');
+  o.className = 'overlay signin-overlay lesson-overlay';
+  o.innerHTML = `<div class="dialog lesson-dialog" role="dialog" aria-modal="true" aria-labelledby="lesson-title">
+    <button type="button" class="dialog-x" aria-label="Close" title="Close" data-close>×</button>
+    <h2 id="lesson-title">Lesson ${n}: ${esc(l.title)}</h2>
+    <p class="sub">${esc(r?.name || '')}, ${esc(r?.area || '')} · ${when}, ${traffic}</p>
+    <p>${esc(l.about)}</p>
+    <h3>What to do</h3><ul>${l.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    <h3>To pass</h3><ul>${pass.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    ${open ? '' : `<p class="lesson-lock">Lessons 2 to ${LESSONS.length} come with <b>Sawari Plus</b>. Lesson 1 is free.</p>`}
+    <div class="actions">${open ? '<button type="button" class="primary" data-go>Start lesson</button>' : `${premiumEnabled ? '<button type="button" class="primary" data-plus>See Sawari Plus</button>' : ''}`}<button type="button" class="secondary" data-close>Not now</button></div>
+  </div>`;
+  o.addEventListener('click', (e) => {
+    if (e.target === o || e.target.closest('[data-close]')) o.remove();
+    if (e.target.closest('[data-plus]')) {
+      o.remove();
+      menuEl?.querySelector('#premium')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (e.target.closest('[data-go]')) {
+      if (!allowed('route', l.route) || !allowed('vehicle', settings.vehicle)) { o.remove(); return askSignIn({ route: l.route, vehicle: settings.vehicle }); }
+      o.remove();
+      startLesson(l);
+    }
+  });
+  o.addEventListener('keydown', (e) => { if (e.key === 'Escape') o.remove(); e.stopPropagation(); });
+  document.body.appendChild(o);
+  o.querySelector('[data-go], [data-plus], [data-close]:not(.dialog-x)')?.focus();
+}
+
+function startLesson(l) {
+  settings.features = cachedFeatures();
+  if (TOUCH) landscapeFullscreen();
+  saveSettings(settings);
+  document.querySelector('.menu')?.remove();
+  play(l.route, l);
+}
+
 let starting = false;
-async function play(id) {
+async function play(id, lesson = null) {
   if (starting) return; // a double tap on Start driving starts one drive, not two
   starting = true;
   if (game) {
@@ -595,16 +672,28 @@ async function play(id) {
       throw new Error('this browser or device cannot show 3D graphics (WebGL is off or not supported)');
     }
     const world = await loadWorld(id);
+    // a lesson drives its own stretch of the route, at its own time of day and traffic, with
+    // the guides on (the player's saved choices are left as they were)
+    let s = settings;
+    if (lesson) {
+      addLessonBumps(world, lesson.bumps);
+      world.route = sliceRoute(world.route, lesson.from, lesson.to);
+      s = { ...settings, time: lesson.time, traffic: lesson.traffic, guides: 'on', mode: 'practice', challenge: null, lesson };
+    }
     await new Promise((r) => setTimeout(r, 30)); // let the loading screen paint
-    game = new Game(app, world, settings, (action) => {
+    game = new Game(app, world, s, (action) => {
       game.dispose();
       game = null;
-      if (action === 'restart') play(id);
+      const next = lesson && LESSONS[lessonNumber(lesson)];
+      if (action === 'restart') play(id, lesson);
+      else if (action === 'next' && next && canLesson(next)) play(next.route, next);
+      else if (action === 'next' && next) { menu(); openLesson(next, document.querySelector('.menu')); }
       else menu();
     });
     game.start();
     track('route_loaded', { route: id, load_ms: Math.round(performance.now() - t0), device: TOUCH ? 'touch' : 'keyboard' });
-    track('drive_start', { route: id, vehicle: settings.vehicle, time_of_day: settings.time, traffic: settings.traffic, device: TOUCH ? 'touch' : 'keyboard', challenge: settings.challenge?.route === id, mode: settings.mode === 'test' ? 'test' : 'practice' });
+    if (lesson) track('lesson_start', { lesson: lesson.id, route: id, vehicle: settings.vehicle, device: TOUCH ? 'touch' : 'keyboard' });
+    else track('drive_start', { route: id, vehicle: settings.vehicle, time_of_day: settings.time, traffic: settings.traffic, device: TOUCH ? 'touch' : 'keyboard', challenge: settings.challenge?.route === id, mode: settings.mode === 'test' ? 'test' : 'practice' });
     if (import.meta.env.DEV) window.__game = game; // handle for automated browser tests
   } catch (err) {
     console.error(err);
@@ -634,7 +723,8 @@ async function boot() {
     // development only: ?autostart=1 skips the menu (automated browser checks)
     if (import.meta.env.DEV && new URLSearchParams(location.search).get('autostart') === '1') {
       document.querySelector('.menu')?.remove();
-      play(settings.route);
+      const l = lessonById(params.get('lesson'));
+      l ? play(l.route, l) : play(settings.route);
     }
   } catch (err) {
     l.innerHTML = `<div class="box">Could not load the route list. Run <kbd>npm run build-data</kbd> first.</div>`;

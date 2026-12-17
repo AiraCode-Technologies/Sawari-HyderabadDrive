@@ -27,6 +27,8 @@ import { Hud } from './hud.js';
 import { Audio, HORNS, ENGINES } from './audio.js';
 import { fmtTime, clamp, angleDiff, cullTiles } from './util.js';
 import { Lighting, TIMES } from './lighting.js';
+import { ITCH, SITE } from './target.js';
+import { LESSONS, lessonCues, lessonResult, lessonNumber, saveLessonResult } from './lessons.js';
 
 const STEP = 1 / 120;
 if (import.meta.env.DEV) window.__THREE = THREE; // for automated browser tests
@@ -185,6 +187,18 @@ export class Game {
 
     this.lighting = new Lighting(this, settings.time);
     this.hazard = false;
+
+    // a guided lesson (lessons.js): the route is already cut down to its stretch (main.js);
+    // the coach speaks up before each thing to watch for
+    this.lesson = settings.lesson || null;
+    if (this.lesson) {
+      this.cues = lessonCues(this.lesson, world, world.route, settings.touch);
+      this.cueAt = 0;
+      this.hud.title(`Lesson ${lessonNumber(this.lesson)}: ${this.lesson.title}`, `${world.name} · ${this.lesson.skill}`);
+      // the night lesson starts with the lights off: switching them on is part of it
+      if (this.lesson.keys.includes('headlights')) this.lighting.setHeadlights(false);
+      this.darkTime = 0;
+    }
     this.honkTimer = 4;
 
     this.indicators = { left: false, right: false, peak: 0 };
@@ -233,7 +247,9 @@ export class Game {
   loop(now) {
     this.raf = requestAnimationFrame(this.loop);
     const raw = (now - this.last) / 1000;
-    const dt = Math.min(0.1, raw);
+    // never negative: a frame's timestamp can be older than the clock read when the world
+    // finished building, which would run the countdown backwards
+    const dt = Math.max(0, Math.min(0.1, raw));
     this.last = now;
     this.adaptResolution(raw);
     this.frame(dt, now);
@@ -297,7 +313,7 @@ export class Game {
       if (this.state === 'countdown') {
         this.countdown -= dt;
         const n = Math.ceil(this.countdown);
-        this.hud.banner(n > 0 ? (this.test ? `Driving test in ${n}…  No route band: follow the directions at the top` : `Ready in ${n}…  Keep left and follow the blue band`) : null);
+        this.hud.banner(n > 0 ? (this.test ? `Driving test in ${n}…  No route band: follow the directions at the top` : this.lesson ? `Lesson ${lessonNumber(this.lesson)} in ${n}…  ${this.lesson.skill}` : `Ready in ${n}…  Keep left and follow the blue band`) : null);
         if (this.countdown <= 0) {
           this.state = 'driving';
           this.hud.banner(null);
@@ -305,7 +321,7 @@ export class Game {
           const d0 = this.world.route.drive, k = Math.min(d0.length - 1, 8);
           const dir = Math.atan2(d0[k][0] - d0[0][0], d0[k][1] - d0[0][1]);
           const compass = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][((Math.round(dir / (Math.PI / 4)) % 8) + 8) % 8];
-          this.audio.say(this.test ? `Your driving test starts now. Head ${compass}, and keep left.` : `Head ${compass}. Keep left and follow the blue line.`);
+          this.audio.say(this.test ? `Your driving test starts now. Head ${compass}, and keep left.` : this.lesson ? `${this.lesson.title}. Head ${compass}, and follow the blue line.` : `Head ${compass}. Keep left and follow the blue line.`);
         }
       }
       this.handleIndicators(input);
@@ -342,6 +358,7 @@ export class Game {
           else if (e.type === 'honk' && e.d < 60) this.audio.distantHonk(Math.min(1, e.d / 60) * 0.6);
         }
         this.voice();
+        if (this.lesson) this.coachStep(dt);
         // Hyderabad traffic is never quiet: an occasional honk somewhere nearby
         this.honkTimer -= dt;
         if (this.honkTimer <= 0) {
@@ -525,10 +542,83 @@ export class Game {
     if (this.test && this.state === 'driving') {
       this.rules.add('reset', this.clock);
       this.toast('Back on the route. In a test, that counts as a serious fault', 'info', 2600);
+    } else if (this.lesson && this.state === 'driving') {
+      this.rules.add('reset', this.clock);
+      this.toast('Back on the route. In a lesson, that counts against the pass', 'info', 2600);
     } else this.toast('Back on the route', 'info', 1500);
   }
 
   toast(text, kind = 'bad', ms) { this.hud.toast(text, kind, ms); }
+
+  // ---------- guided lessons ----------
+  // The coach's cues as the car reaches them, on screen and spoken. Spoken directions come
+  // first: a cue waits (a few seconds at most) until the voice is free.
+  coachStep(dt) {
+    const p = this.nav.progress;
+    // cues close together are shown one after another, each for at least 3.5 seconds
+    this.coachGap = (this.coachGap || 0) - dt;
+    if (this.coachGap <= 0 && this.cueAt < this.cues.length && this.cues[this.cueAt].at <= p) {
+      const c = this.cues[this.cueAt++];
+      // a cue for something already passed (several came at once) is dropped
+      if (!(c.unlessLights && this.lighting.headlights) && p - c.at < 50) {
+        this.hud.coach(c.text);
+        this.coachSpeech = { text: c.text, wait: 3 };
+        this.coachGap = 3.5;
+      }
+    }
+    const sp = this.coachSpeech;
+    if (sp) {
+      sp.wait -= dt;
+      const busy = 'speechSynthesis' in window && speechSynthesis.speaking;
+      if (!busy) { this.audio.say(sp.text); this.coachSpeech = null; }
+      else if (sp.wait <= 0) this.coachSpeech = null;
+    }
+    // driving in the dark without headlights
+    if (this.lesson.keys.includes('headlights') && this.lighting.dark) {
+      const unlit = !this.lighting.headlights && Math.abs(this.phys.v) > 1.5;
+      this.darkTime = unlit ? this.darkTime + dt : 0;
+      if (this.darkTime > 4 && !this.saidLights) {
+        this.saidLights = true;
+        this.rules.add('headlights', this.clock, '', (f) => { this.toast(f.what); this.audio.bump(2); });
+        this.hud.coach(`Headlights on: ${this.settings.touch ? 'tap the lamp button' : 'press L'}.`);
+      }
+    }
+  }
+
+  // The end of a lesson: passed or not, a checklist of what it asked for, and what to do next.
+  finishLesson() {
+    const l = this.lesson;
+    const score = this.rules.score();
+    const faults = this.rules.faults;
+    const res = lessonResult(l, faults, score);
+    const saved = saveLessonResult(l.id, res.passed, score);
+    const n = lessonNumber(l);
+    const next = LESSONS[n];
+    track('lesson_finish', { lesson: l.id, passed: res.passed, score, seconds: Math.round(this.time), faults: faults.length, tries: saved.tries });
+    this.hud.coach(null);
+    this.audio.say(res.passed ? 'Lesson passed. Well done.' : 'Lesson over. Have another go.');
+    const checks = res.checks.map((c) => `<li class="${c.ok ? '' : 'no'}"><span class="mk">${c.ok ? '✓' : '✗'}</span><span>${c.label}${c.key === 'score' ? `: ${score}` : c.ok ? '' : ` (${c.n} time${c.n === 1 ? '' : 's'})`}</span></li>`).join('');
+    const list = faults.length
+      ? `<ul class="fault-list">${faults.map((f) => `<li><span class="t">${fmtTime(f.t - 3)}</span><div><div class="what">${f.what}</div><div class="advice">${f.advice}</div></div></li>`).join('')}</ul>`
+      : '<p class="sub">No faults at all. A clean drive.</p>';
+    this.showOverlay(
+      `<h2>${res.passed ? 'Lesson passed' : 'Not passed yet'}</h2><p class="sub">Lesson ${n} of ${LESSONS.length}: ${l.title} · ${this.world.name}</p>
+       <div class="exam ${res.passed ? 'passed' : 'failed'}"><b>${res.passed ? (next ? `Ready for lesson ${n + 1}: ${next.title}` : 'You have passed the last lesson') : 'Have another go: the stretch is short'}</b>
+         <span>${res.passed ? (saved.tries > 1 ? `Passed on try ${saved.tries}.` : 'Passed first time.') : 'A pass needs every line below ticked.'}</span></div>
+       <ul class="lesson-checks">${checks}</ul>
+       ${list}
+       ${l.guide ? `<p class="lesson-guide">More on this: <a href="${ITCH ? SITE : ''}/blog/${l.guide}.html" target="_blank" rel="noopener">read our guide</a></p>` : ''}
+       <div class="actions">${res.passed && next ? `<button class="primary" data-a="next">Next lesson: ${next.title}</button><button class="secondary" data-a="restart">Try it again</button>` : `<button class="primary" data-a="restart">${res.passed ? 'Drive it again' : 'Try again'}</button>`}<button class="secondary" data-a="exit">All lessons</button></div>
+       <p class="feedback-line">How was the lesson? <button type="button" class="text-link" data-a="feedback">Send feedback</button></p>`,
+      (o) => o.addEventListener('click', (e) => {
+        const a = e.target.closest('button')?.dataset.a;
+        if (a === 'feedback') return openFeedback({ route: this.world.id, where: `lesson ${l.id} results`, score, faults: faults.length });
+        if (a === 'next') return this.onExit('next');
+        if (a === 'restart' || a === 'exit') this.onExit(a === 'restart' ? 'restart' : 'menu');
+      }),
+      () => this.onExit('menu'),
+    );
+  }
 
   // ---------- overlays ----------
   // every overlay has a close (×) button in its top-right corner; `onClose` says what closing
@@ -619,6 +709,11 @@ export class Game {
   quitEvent(how) {
     if (this.state === 'finished' || this.quitSent) return;
     this.quitSent = true;
+    // a lesson left part-way: counted, but not a drive on the player's profile
+    if (this.lesson) {
+      track('lesson_quit', { lesson: this.lesson.id, how, seconds: Math.round(this.time || 0), progress_pct: Math.round((100 * (this.nav?.progress || 0)) / (this.nav?.length || 1)) });
+      return;
+    }
     track('drive_quit', {
       route: this.world.id, how, seconds: Math.round(this.time || 0),
       progress_pct: Math.round((100 * (this.nav?.progress || 0)) / (this.nav?.length || 1)), faults: this.rules?.faults.length || 0,
@@ -640,6 +735,7 @@ export class Game {
     this.audio.horn(false);
     this.audio.quiet(true);
     this.hud.banner(null);
+    if (this.lesson) return this.finishLesson();
     this.audio.say('You have arrived at your destination.');
     // a picture of the moment of arrival for the score card (read straight after drawing,
     // while the frame is still in the canvas)

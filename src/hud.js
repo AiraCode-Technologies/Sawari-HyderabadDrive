@@ -66,6 +66,7 @@ export class Hud {
       </div>
       <div class="panel hint">Arrows / WASD drive · Q / E indicators · H horn · L lights · C camera · Tab controls · Esc pause</div>
       <div class="banner panel hidden"></div>
+      <div class="coach panel hidden" role="status" aria-live="polite"><span class="coach-tag">Coach</span><span class="coach-text"></span></div>
       <div class="osm">${world.attribution}</div>`;
     root.appendChild(this.el);
     const $ = (s) => this.el.querySelector(s);
@@ -73,7 +74,7 @@ export class Hud {
       arrow: $('.nav-card .arrow'), dist: $('.nav-card .dist'), street: $('.nav-card .street'), toasts: $('.toasts'),
       indL: $('.ind.l'), indR: $('.ind.r'), limit: $('.limit'), kmh: $('.kmh'), gears: [...this.el.querySelectorAll('.gear span')], banner: $('.banner'),
       gearNow: $('.gear-now'), speedFill: $('.speed-fill'), rpmFill: $('.rpm-fill'), limitTick: $('.limit-tick'), cluster: $('.cluster'),
-      beam: $('.lamp.beam'), hazard: $('.lamp.hazard'), brake: $('.lamp.brake'), hint: $('.hint') };
+      coach: $('.coach'), coachText: $('.coach-text'), beam: $('.lamp.beam'), hazard: $('.lamp.hazard'), brake: $('.lamp.brake'), hint: $('.hint') };
     // the key hint fades once the drive is under way
     this.hintTimer = setTimeout(() => this.$.hint.classList.add('faded'), 14000);
     this.$.name.textContent = world.name;
@@ -136,8 +137,23 @@ export class Hud {
     if (text) this.$.banner.textContent = text;
   }
 
+  // a guided lesson's coach: one line at a time, gone after a few seconds
+  coach(text, ms = 6000) {
+    clearTimeout(this.coachTimer);
+    this.$.coachText.textContent = text || '';
+    this.$.coach.classList.toggle('hidden', !text);
+    if (text) this.coachTimer = setTimeout(() => this.$.coach.classList.add('hidden'), ms);
+  }
+
+  /** The trip panel's heading: the route, or the lesson being driven. */
+  title(name, sub) {
+    this.$.name.textContent = name;
+    this.$.sub.textContent = sub;
+  }
+
   dispose() {
     clearTimeout(this.hintTimer);
+    clearTimeout(this.coachTimer);
     this.el.remove();
   }
 }
