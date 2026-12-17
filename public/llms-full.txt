@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (121 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (122 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -2828,6 +2828,8 @@ The learner's licence test is a short computer-based test on traffic rules, road
 
 The questions are not difficult if you have prepared, but they catch people who have only skimmed the signs. Expect questions such as what a sign means, who has the right of way at a junction, and what to do when an ambulance approaches. Practice tests are available on the official Sarathi portal, and they are the best way to see the real style of question.
 
+For more practice, take Sawari's free LLR mock test (https://sawari.airacode.online/llr.html): 20 questions in 10 minutes, the same format as the Telangana test, in English, Hindi, Telugu or Urdu, with every answer explained.
+
 Spend most of your preparation time on road signs. Learn the three families (mandatory, cautionary and informatory) and the shapes that tell them apart; our guide to road signs for the learner's licence test (https://sawari.airacode.online/blog/road-signs-india-learner-licence-test.html) covers them in one place.
 
 Once you pass, you can download your learner's licence. It is valid for six months.
@@ -3034,6 +3036,8 @@ The learner's licence test is computer-based. Sign questions usually show a pict
 - Use shape and colour to rule out options before you look at the symbol.
 
 - Do the official practice test on Sarathi several times; it uses the real style of question.
+
+- Test yourself on the signs in this guide with Sawari's free LLR mock test (https://sawari.airacode.online/llr.html), in English, Hindi, Telugu or Urdu.
 
 - Learn the rules alongside the signs: right of way, giving way to emergency vehicles, and what to do at an uncontrolled junction.
 
@@ -9793,6 +9797,49 @@ Yes. OpenStreetMap data is available under the Open Database Licence, which lets
 
 **Why does the map have gaps in some areas?**
 OpenStreetMap is mapped by volunteers, and coverage varies from street to street. Where buildings or other details are missing, Sawari fills in plausible ones, and the about page lists what is estimated.
+
+---
+
+# Sawari 1.19.0: an LLR mock test in four languages
+
+URL: https://sawari.airacode.online/blog/sawari-1-19-0-release-notes.html
+Category: Release notes · Published 2026-12-17 · Updated 2026-12-17
+
+Version 1.19.0 adds an LLR mock test (https://sawari.airacode.online/llr.html): practice for the learner's licence test, the computer test you take at the RTA before you can learn on the road. It's free, needs no sign-up, and works in English, Hindi, Telugu and Urdu.
+
+## The mock test
+
+The mock test follows the format the Telangana Transport Department gives for the real one:
+
+- **20 questions picked at random** from road signs, rules of the road, signals and road markings, safe driving, and licences and documents. Eight of every twenty are road signs.
+
+- **10 minutes** on the clock.
+
+- **12 right to pass.**
+
+At the end you see whether you passed, and every question again with your answer, the right answer and a line explaining why. Your results stay in your browser, so you can see how many tests you've taken and passed.
+
+There are 136 questions, with more than 50 Indian road signs drawn in the official families: red rings forbid, blue circles order, red triangles warn and blue rectangles inform. The questions are written from the Motor Vehicles Act, the Rules of the Road Regulations and the national road-sign standard. They aren't the official question bank, so also try the practice test on Parivahan Sarathi (https://sarathi.parivahan.gov.in).
+
+## In your language
+
+Choose **Questions in** above the Start button: English, हिन्दी, తెలుగు or اردو. The questions, the answers, the explanations and the buttons all change, and Urdu reads right to left.
+
+## Sawari Plus
+
+One full mock test a day is free. Sawari Plus adds:
+
+- **Unlimited mock tests.**
+
+- **Practice by topic**, with the right answer and the reason straight after each question, and no timer.
+
+- **Questions I got wrong:** a round made only of the questions you missed, until you get them right.
+
+It comes with everything else in Sawari Plus: driving-test mode and your progress charts (https://sawari.airacode.online/blog/sawari-1-18-0-release-notes.html), and every premium pack.
+
+## Try it
+
+Take the LLR mock test (https://sawari.airacode.online/llr.html), then read our guide to road signs for the learner's licence test (https://sawari.airacode.online/blog/road-signs-india-learner-licence-test.html) for the ones you missed.
 
 ---
 
