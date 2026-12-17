@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (122 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (123 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -9819,7 +9819,7 @@ The mock test follows the format the Telangana Transport Department gives for th
 
 At the end you see whether you passed, and every question again with your answer, the right answer and a line explaining why. Your results stay in your browser, so you can see how many tests you've taken and passed.
 
-There are 136 questions, with more than 50 Indian road signs drawn in the official families: red rings forbid, blue circles order, red triangles warn and blue rectangles inform. The questions are written from the Motor Vehicles Act, the Rules of the Road Regulations and the national road-sign standard. They aren't the official question bank, so also try the practice test on Parivahan Sarathi (https://sarathi.parivahan.gov.in).
+There are 136 questions, with more than 50 Indian road signs drawn in the official families: red rings forbid, blue circles order, red triangles warn and blue rectangles inform. The questions are written from the Motor Vehicles Act, the Motor Vehicles (Driving) Regulations 2017 and the national road-sign standard. They aren't the official question bank, so also try the practice test on Parivahan Sarathi (https://sarathi.parivahan.gov.in).
 
 ## In your language
 
@@ -9840,6 +9840,43 @@ It comes with everything else in Sawari Plus: driving-test mode and your progres
 ## Try it
 
 Take the LLR mock test (https://sawari.airacode.online/llr.html), then read our guide to road signs for the learner's licence test (https://sawari.airacode.online/blog/road-signs-india-learner-licence-test.html) for the ones you missed.
+
+---
+
+# Sawari 1.20.0: guided driving lessons with a coach
+
+URL: https://sawari.airacode.online/blog/sawari-1-20-0-release-notes.html
+Category: Release notes · Published 2026-12-17 · Updated 2026-12-17
+
+Version 1.20.0 adds **guided lessons**: short stretches of real Hyderabad road, each picked to practise one skill. A coach tells you what is coming before you reach it, and at the end you pass or have another go.
+
+## The first five lessons
+
+They are on the game's start page, above the routes, in order:
+
+- **Keep left**, on Tank Bund Road: staying in your lane on a divided road, with gaps in the median where other vehicles cut across.
+
+- **Traffic signals**, on Banjara Hills Road No. 1: two signal junctions on the climb from Masab Tank. Stop at the line on red, and on amber unless you are too close to stop safely.
+
+- **Round the Charminar**: up Charminar Road and round the monument into the Old City, with an indicator before each of the three turns.
+
+- **Speed breakers**, in the Old City lanes behind the Charminar: four humps in under half a kilometre. Slow to about 15 km/h before each one.
+
+- **Driving at night**, on Necklace Road after dark. You start with your headlights off: switching them on is part of the lesson.
+
+Each lesson takes a minute or two. Before you start, it tells you what to do and what you need to pass. Each lesson has its own list of mistakes that fail it, such as a red light in the signals lesson or a speed breaker taken too fast in the speed breakers lesson. A collision fails any lesson. You also need a score of 80 or more.
+
+## The coach
+
+The route band and steering guide stay on, and a coach speaks up on screen and out loud before each thing to watch for. It warns you about a signal ahead, a speed breaker, a gap in the median, or a turn coming, with the key to press for the indicator. The results show a tick or a cross for each thing the lesson asked for, every fault with advice, and a link to our guide on the skill.
+
+## Free and Sawari Plus
+
+The first lesson is free and you don't need to sign in. Lessons 2 to 5 come with Sawari Plus, along with driving-test mode, your progress charts (https://sawari.airacode.online/blog/sawari-1-18-0-release-notes.html), unlimited LLR mock tests (https://sawari.airacode.online/blog/sawari-1-19-0-release-notes.html) and every premium pack. Your lesson results stay in your browser.
+
+## Try it
+
+Open the game (https://sawari.airacode.online/play.html) and start with lesson 1, Keep left. More lessons are on the way, including U-turns at median openings and merging from a flyover.
 
 ---
 

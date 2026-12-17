@@ -10,6 +10,7 @@ export const FAULTS = {
   collision: { what: 'Collision', guide: 'stopping-distance-and-following-gap', advice: 'Leave a bigger gap and check your steering guide before tight spots.', penalty: 15 },
   speedBreaker: { what: 'Speed breaker taken too fast', guide: 'speed-breakers-speed-limits-hyderabad', advice: 'Slow to about 15 km/h for speed breakers: watch for the yellow and black stripes.', penalty: 5 },
   indicator: { what: 'No indicator before a turn', guide: 'indicators-and-lane-discipline', advice: 'Signal at least 30 m before you turn: Q for left, E for right.', penalty: 4 },
+  headlights: { what: 'Drove in the dark without headlights', guide: 'night-driving-hyderabad-tips', advice: 'Switch your headlights on before you move off at night: L, or the lamp button.', penalty: 8 },
   reset: { what: 'Put back on the route', advice: 'In a test the examiner would have to step in: follow the directions and stay on the route.', penalty: 10 },
 };
 
