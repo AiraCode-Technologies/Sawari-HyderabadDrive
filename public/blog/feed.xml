@@ -6,7 +6,55 @@
     <atom:link href="https://sawari.airacode.online/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Route guides, licence help and road skills for driving in Hyderabad.</description>
     <language>en-in</language>
-    <lastBuildDate>Fri, 11 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <item>
+      <title>Sawari 1.18.0: driving-test mode and your progress</title>
+      <link>https://sawari.airacode.online/blog/sawari-1-18-0-release-notes.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/sawari-1-18-0-release-notes.html</guid>
+      <pubDate>Tue, 15 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Release notes</category>
+      <description>Sawari 1.18.0 adds a driving-test mode with a pass or fail, and progress charts that show your scores over time and the faults that keep coming back.</description>
+    </item>
+    <item>
+      <title>How to reverse a car safely: steering, mirrors and reversing out of tight spots</title>
+      <link>https://sawari.airacode.online/blog/how-to-reverse-a-car-safely.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/how-to-reverse-a-car-safely.html</guid>
+      <pubDate>Mon, 14 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Learning to drive</category>
+      <description>Learn to reverse a car in a straight line and round a corner, which way to turn the wheel, how to use mirrors and cameras, and how to back out of tight spots.</description>
+    </item>
+    <item>
+      <title>Driving with your dog or cat in the car: a safety guide</title>
+      <link>https://sawari.airacode.online/blog/driving-with-pets-in-car.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/driving-with-pets-in-car.html</guid>
+      <pubDate>Mon, 14 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Road skills</category>
+      <description>How to take your dog or cat in the car safely: harnesses and carriers, where they should sit, keeping them cool in Hyderabad's heat, breaks and car sickness.</description>
+    </item>
+    <item>
+      <title>Road trip checklist: what to check and pack before a long drive</title>
+      <link>https://sawari.airacode.online/blog/road-trip-checklist-car.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/road-trip-checklist-car.html</guid>
+      <pubDate>Mon, 14 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Road skills</category>
+      <description>A checklist before a long drive from Hyderabad: car checks, documents, FASTag, what to pack, planning breaks and fuel stops, and staying safe on the highway.</description>
+    </item>
+    <item>
+      <title>When to use your horn (and when not to): honking in Hyderabad</title>
+      <link>https://sawari.airacode.online/blog/horn-use-and-honking-etiquette-india.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/horn-use-and-honking-etiquette-india.html</guid>
+      <pubDate>Mon, 14 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Road skills</category>
+      <description>When honking helps, when it is pointless or illegal, silence zones near hospitals and schools, pressure horns, and how to drive in Hyderabad with less horn.</description>
+    </item>
+    <item>
+      <title>How to protect your car and bike from theft in Hyderabad</title>
+      <link>https://sawari.airacode.online/blog/car-theft-prevention-hyderabad.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/car-theft-prevention-hyderabad.html</guid>
+      <pubDate>Mon, 14 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Hyderabad roads</category>
+      <description>Simple ways to keep your car or two-wheeler safe from theft in Hyderabad: where to park, locks and trackers, what not to leave inside, and what to do if stolen.</description>
+    </item>
     <item>
       <title>Which documents to carry while driving in India (and are digital copies OK?)</title>
       <link>https://sawari.airacode.online/blog/car-documents-to-carry-india.html</link>

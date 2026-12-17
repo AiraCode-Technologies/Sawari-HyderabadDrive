@@ -2,16 +2,9 @@ import { angleDiff } from './util.js';
 import { signalState } from './signals.js';
 import { turnSide } from './nav.js';
 
-const FAULTS = {
-  speeding: { what: 'Speeding', advice: 'Watch the limit sign at the bottom right and ease off early.', penalty: 6 },
-  keepLeft: { what: 'Drove on the wrong side', advice: 'India drives on the left: stay left of the centre line unless you are overtaking or turning.', penalty: 10 },
-  wrongWay: { what: 'Wrong way on a one-way road', advice: 'Follow the route band: it always shows the legal direction.', penalty: 15 },
-  offRoad: { what: 'Left the road', advice: 'Slow down before bends and keep the car between the kerbs.', penalty: 6 },
-  redLight: { what: 'Ran a red light', advice: 'Stop at the line on red, and on amber unless you are too close to stop safely.', penalty: 20 },
-  collision: { what: 'Collision', advice: 'Leave a bigger gap and check your steering guide before tight spots.', penalty: 15 },
-  speedBreaker: { what: 'Speed breaker taken too fast', advice: 'Slow to about 15 km/h for speed breakers: watch for the yellow and black stripes.', penalty: 5 },
-  indicator: { what: 'No indicator before a turn', advice: 'Signal at least 30 m before you turn: Q for left, E for right.', penalty: 4 },
-};
+import { FAULTS, SERIOUS, MAX_MINOR } from './faults.js';
+
+export { FAULTS, SERIOUS, MAX_MINOR };
 
 export class Rules {
   constructor(nav, signals) {
@@ -119,5 +112,19 @@ export class Rules {
 
   score() {
     return Math.max(0, 100 - this.faults.reduce((a, f) => a + f.penalty, 0));
+  }
+
+  /** How many of each kind of fault: { speeding: 2, indicator: 1 }. */
+  kinds() {
+    const k = {};
+    for (const f of this.faults) k[f.key] = (k[f.key] || 0) + 1;
+    return k;
+  }
+
+  /** The driving test's result: { passed, serious: [faults], minor: [faults] }. */
+  testResult() {
+    const serious = this.faults.filter((f) => SERIOUS.has(f.key));
+    const minor = this.faults.filter((f) => !SERIOUS.has(f.key));
+    return { passed: serious.length === 0 && minor.length <= MAX_MINOR, serious, minor };
   }
 }

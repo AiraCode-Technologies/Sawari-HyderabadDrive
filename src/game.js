@@ -21,7 +21,7 @@ import { Navigator, TURN_TEXT } from './nav.js';
 import { createRouteBand, createSteeringGuide } from './guide.js';
 import { Traffic } from './traffic.js';
 import { Pedestrians } from './pedestrians.js';
-import { Rules } from './rules.js';
+import { Rules, SERIOUS, MAX_MINOR } from './rules.js';
 import { signalState } from './signals.js';
 import { Hud } from './hud.js';
 import { Audio, HORNS, ENGINES } from './audio.js';
@@ -123,13 +123,16 @@ export class Game {
     built.group.updateMatrixWorld(true);
     this.signalHeads = built.signalHeads;
 
+    // test-day mode (Sawari Plus): no route band or steering guide, faults kept quiet until the
+    // end like an examiner's notes, and a pass or fail at the end
+    this.test = settings.mode === 'test';
     // route + guides
     this.nav = new Navigator(world.route);
     this.band = createRouteBand(this.nav);
-    this.band.visible = settings.guides !== 'off';
+    this.band.visible = settings.guides !== 'off' && !this.test;
     scene.add(this.band);
     this.steerGuide = createSteeringGuide();
-    this.steerGuide.mesh.visible = settings.guides !== 'off';
+    this.steerGuide.mesh.visible = settings.guides !== 'off' && !this.test;
     scene.add(this.steerGuide.mesh);
 
     // the vehicle: car, SUV, pickup or motorbike (specs.js), its model and its physics
@@ -294,7 +297,7 @@ export class Game {
       if (this.state === 'countdown') {
         this.countdown -= dt;
         const n = Math.ceil(this.countdown);
-        this.hud.banner(n > 0 ? `Ready in ${n}…  Keep left and follow the blue band` : null);
+        this.hud.banner(n > 0 ? (this.test ? `Driving test in ${n}…  No route band: follow the directions at the top` : `Ready in ${n}…  Keep left and follow the blue band`) : null);
         if (this.countdown <= 0) {
           this.state = 'driving';
           this.hud.banner(null);
@@ -302,7 +305,7 @@ export class Game {
           const d0 = this.world.route.drive, k = Math.min(d0.length - 1, 8);
           const dir = Math.atan2(d0[k][0] - d0[0][0], d0[k][1] - d0[0][1]);
           const compass = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][((Math.round(dir / (Math.PI / 4)) % 8) + 8) % 8];
-          this.audio.say(`Head ${compass}. Keep left and follow the blue line.`);
+          this.audio.say(this.test ? `Your driving test starts now. Head ${compass}, and keep left.` : `Head ${compass}. Keep left and follow the blue line.`);
         }
       }
       this.handleIndicators(input);
@@ -328,9 +331,10 @@ export class Game {
         events = events.concat(this.traffic.update(dt, this.phys, this.clock, this.people.people));
         events = events.concat(this.people.update(dt, this.phys, this.clock, this.traffic.vehicles));
         this.nav.update(this.phys.x, this.phys.y, this.phys.h, dt);
+        // in a test the examiner says nothing until the end
         this.rules.update(dt, this.clock, this.phys, this.indicators, events,
-          (f) => { this.toast(f.what); this.audio.bump(2); },
-          (w) => this.toast(w, 'warn'));
+          (f) => { if (!this.test) { this.toast(f.what); this.audio.bump(2); } },
+          (w) => { if (!this.test) this.toast(w, 'warn'); });
         for (const e of events) {
           if (e.type === 'collision' || e.type === 'bump') this.audio.bump(e.type === 'bump' ? e.speed * 0.4 : e.speed);
           // other drivers: a bang from a crash nearby, a honk when you are in their way
@@ -413,7 +417,7 @@ export class Game {
     this.hud.update({
       kmh, limit: this.phys.surface?.road.s ?? this.rules.limit ?? 30, gear: this.phys.gear === 'R' ? 'R' : 'D', time: this.time,
       remaining: this.nav.remaining, progress: this.nav.progress, progressPct: (this.nav.progress / this.nav.length) * 100,
-      faults: this.rules.faults.length, next: this.nav.next(), blinkLeft: blink.left, blinkRight: blink.right,
+      faults: this.test ? null : this.rules.faults.length, next: this.nav.next(), blinkLeft: blink.left, blinkRight: blink.right,
       rpm: this.phys.rpm, redline: this.spec.redline, gearNum: this.phys.autoGear || 1, throttle: this.state === 'driving' ? input.throttle : 0,
       lights: this.lighting.headlights, hazard: this.hazard, handbrake: this.state === 'driving' && input.handbrake,
     });
@@ -518,7 +522,10 @@ export class Game {
     for (const v of this.traffic.vehicles) if (Math.hypot(v.x - pose.x, v.y - pose.y) < 8 + v.length / 2) v.dead = true;
     this.prevPose = null; // don't blend from where the car was before the jump
     this.rig.first = true;
-    this.toast('Back on the route', 'info', 1500);
+    if (this.test && this.state === 'driving') {
+      this.rules.add('reset', this.clock);
+      this.toast('Back on the route. In a test, that counts as a serious fault', 'info', 2600);
+    } else this.toast('Back on the route', 'info', 1500);
   }
 
   toast(text, kind = 'bad', ms) { this.hud.toast(text, kind, ms); }
@@ -549,7 +556,7 @@ export class Game {
     this.audio.quiet(true); // engine, tyres and traffic go silent while paused
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     this.showOverlay(
-      `<h2>Paused</h2><p class="sub">${this.world.name} · ${fmtTime(this.time)} · ${this.rules.faults.length} faults so far</p>
+      `<h2>Paused</h2><p class="sub">${this.world.name} · ${fmtTime(this.time)} · ${this.test ? 'driving test in progress' : `${this.rules.faults.length} faults so far`}</p>
        <div class="actions"><button class="primary" data-a="resume">Resume</button><button class="secondary" data-a="restart">Restart</button><button class="secondary" data-a="exit">Choose another route</button></div>
        <p class="feedback-line">Something not right? <button type="button" class="text-link" data-a="feedback">Send feedback</button></p>`,
       (o) => o.addEventListener('click', (e) => {
@@ -615,12 +622,14 @@ export class Game {
     track('drive_quit', {
       route: this.world.id, how, seconds: Math.round(this.time || 0),
       progress_pct: Math.round((100 * (this.nav?.progress || 0)) / (this.nav?.length || 1)), faults: this.rules?.faults.length || 0,
+      mode: this.test ? 'test' : 'practice',
     });
     // a drive left part-way still goes on the player's profile (not one barely started)
     if ((this.time || 0) >= 10) recordPlay({
       route: this.world.id, vehicle: this.settings.vehicle, finished: false, seconds: Math.round(this.time),
       faults: this.rules?.faults.length || 0, distance: Math.round(this.rules?.distance || 0),
       progress: Math.round((100 * (this.nav?.progress || 0)) / (this.nav?.length || 1)),
+      mode: this.test ? 'test' : 'practice', faultKinds: this.rules?.kinds(),
     });
   }
 
@@ -665,16 +674,25 @@ export class Game {
     const bestLine = isBest
       ? `<p class="best new">New personal best on this route${best ? ` (was ${best.score} in ${fmtTime(best.time)})` : ''}</p>`
       : `<p class="best">Your best here: ${best.score} in ${fmtTime(best.time)}</p>`;
+    const exam = this.test ? this.rules.testResult() : null;
+    const tag = (f) => (exam && SERIOUS.has(f.key) ? '<span class="serious-tag">Serious</span> ' : '');
     const list = faults.length
-      ? `<ul class="fault-list">${faults.map((f) => `<li><span class="t">${fmtTime(f.t - 3)}</span><div><div class="what">${f.what}</div><div class="advice">${f.advice}</div></div></li>`).join('')}</ul>`
-      : '<p class="sub">No faults. A clean drive — try a harder route or turn the traffic up.</p>';
+      ? `<ul class="fault-list">${faults.map((f) => `<li class="${exam && SERIOUS.has(f.key) ? 'serious' : ''}"><span class="t">${fmtTime(f.t - 3)}</span><div><div class="what">${tag(f)}${f.what}</div><div class="advice">${f.advice}</div></div></li>`).join('')}</ul>`
+      : `<p class="sub">No faults. A clean drive — ${this.test ? 'you are ready for the real thing' : 'try a harder route or turn the traffic up'}.</p>`;
+    // the test's verdict, the way an examiner would give it
+    const examBox = exam
+      ? `<div class="exam ${exam.passed ? 'passed' : 'failed'}"><b>${exam.passed ? 'You passed the test' : 'You did not pass this time'}</b>
+          <span>${exam.serious.length} serious fault${exam.serious.length === 1 ? '' : 's'} (a pass allows none) · ${exam.minor.length} minor fault${exam.minor.length === 1 ? '' : 's'} (a pass allows up to ${MAX_MINOR})</span>
+          ${exam.passed ? '' : `<span>${exam.serious.length ? 'A serious fault is one that could put someone in danger: a red light, a collision, the wrong side of the road, or needing to be put back on the route.' : `More than ${MAX_MINOR} minor faults: work on the ones listed below.`}</span>`}</div>`
+      : '';
     // a challenge from a friend's link, for this route
     const ch = this.settings.challenge?.route === this.world.id ? this.settings.challenge : null;
     const result = verdict(ch, score, this.time);
     const kinds = {};
     for (const f of faults) kinds[f.key] = (kinds[f.key] || 0) + 1;
     track('drive_finish', {
-      route: this.world.id, score, seconds: Math.round(this.time), faults: faults.length,
+      route: this.world.id, score, seconds: Math.round(this.time), faults: faults.length, mode: this.test ? 'test' : 'practice',
+      test_result: exam ? (exam.passed ? 'passed' : 'failed') : undefined,
       // e.g. "speeding:2,indicator:1" (GA4 text parameters stop at 100 characters: plenty here)
       fault_types: Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k}:${n}`).join(',') || 'none',
       top_fault: Object.entries(kinds).sort((a, b) => b[1] - a[1])[0]?.[0] || 'none',
@@ -684,6 +702,7 @@ export class Game {
       route: this.world.id, vehicle: this.settings.vehicle, finished: true, score, seconds: Math.round(this.time),
       faults: faults.length, distance: Math.round(this.rules.distance || 0),
       topFault: Object.entries(kinds).sort((a, b) => b[1] - a[1])[0]?.[0],
+      mode: this.test ? 'test' : 'practice', passed: exam ? exam.passed : undefined, faultKinds: kinds,
     });
     let myName = '';
     try {
@@ -693,7 +712,8 @@ export class Game {
     }
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     this.showOverlay(
-      `<h2>You made it</h2><p class="sub">${this.world.name} · ${this.world.area}</p>
+      `<h2>${exam ? (exam.passed ? 'Test passed' : 'Test not passed') : 'You made it'}</h2><p class="sub">${exam ? 'Driving test · ' : ''}${this.world.name} · ${this.world.area}</p>
+       ${examBox}
        <div class="score"><span class="num">${score}</span><span class="stars">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</span></div>
        ${result ? `<p class="versus ${result.won ? 'won' : ''}">${esc(result.text)}</p>` : ''}
        ${accountsEnabled ? '<p class="rank-line" data-rank hidden></p>' : ''}

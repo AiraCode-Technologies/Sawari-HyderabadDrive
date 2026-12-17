@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (115 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (121 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -580,6 +580,79 @@ Stopping in a running lane is unsafe and can get you fined. If you want to enjoy
 
 **Can I practise Tank Bund Road before driving it?**
 Yes. Sawari has a free Tank Bund Road route in your browser on a phone, tablet, laptop or desktop. It is practice only and does not replace lessons with a licensed instructor.
+
+---
+
+# How to reverse a car safely: steering, mirrors and reversing out of tight spots
+
+URL: https://sawari.airacode.online/blog/how-to-reverse-a-car-safely.html
+Category: Learning to drive · Published 2026-12-14 · Updated 2026-12-14
+
+Reversing is slow, but it is where many small bumps and some serious accidents happen, because you see less behind the car than in front. Go at walking pace, look all around before you move, look mostly over your shoulder while you go, and remember one rule: turn the wheel the way you want the back of the car to go.
+
+## Before you move
+
+- **Look all around the car**, including the blind spots, not just behind. Children, two-wheelers and animals can be very low and very close.
+
+- **Select reverse** and let the reversing lights tell others what you are doing.
+
+- **Check again** just before you release the brake; things change in a few seconds.
+
+If you cannot see behind the car, for example in a crowded lane or a basement, get out and look, or ask someone to guide you from a safe position where you can see them.
+
+## Controlling the speed
+
+Reverse at walking pace or slower. In a **manual car**, keep the clutch near the biting point and let the car creep, using little or no accelerator; press the clutch and brake to stop. Our clutch control guide (https://sawari.airacode.online/blog/how-to-drive-a-manual-car-clutch-control.html) explains the biting point. In an **automatic**, release the brake gently and let the car creep, keeping your foot over the brake. See driving an automatic (https://sawari.airacode.online/blog/how-to-drive-automatic-car-india.html).
+
+## Reversing in a straight line
+
+- Hold the wheel at the top with your left hand, turn your body to the left and look out of the rear window over your left shoulder.
+
+- Make only tiny steering corrections. Small movements of the wheel make big movements at the back.
+
+- Glance at both side mirrors regularly to check that you are staying parallel to the kerb or the lane.
+
+- If the car drifts, stop, move forward a little to straighten up, and try again.
+
+## Reversing round a corner
+
+The steering rule is simple: **turn the wheel the way you want the back of the car to go**. Reversing into a side road on your left, you look over your left shoulder, start turning left when the rear wheel reaches the start of the bend, and straighten up as the car lines up with the new road.
+
+Remember that the **front of the car swings out** the opposite way as you turn. Before and during the turn, check the front corner for walls, parked cars and passing two-wheelers. Reversing into a busy main road is never a good idea; turn round in a quieter place instead.
+
+## Mirrors, sensors and cameras
+
+Reversing sensors and cameras help, especially with judging the last few centimetres to a wall. But a camera shows a narrow strip behind the car, and sensors may not pick up thin poles or a child walking in from the side. Treat them as an extra pair of eyes, not a replacement for turning your head and checking your mirrors. Our mirrors and blind spots guide (https://sawari.airacode.online/blog/mirrors-and-blind-spots.html) shows where you cannot see.
+
+## Backing out of a parking space
+
+Reversing out of a space into a road or a busy car park is the riskiest everyday reversing, because traffic comes from both sides and you often cannot see past the cars beside you.
+
+- Creep out very slowly, a little at a time, so others see your car before you see them.
+
+- Stop and look both ways each time more of the view opens up.
+
+- Where you can, **reverse into the space when you arrive** instead, so you drive out forwards with a clear view. Our parking guide (https://sawari.airacode.online/blog/how-to-park-a-car.html) covers bay and parallel parking.
+
+## Practise it safely
+
+Practise reversing in an empty ground or a quiet lane with a patient helper, using a couple of water bottles or cones as markers. Start with straight lines, then corners, then parking.
+
+To build your feel for steering, speed and road position before you get in a real car, try Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads. The narrow streets of the Old City route (https://sawari.airacode.online/routes.html#charminar) are good for slow, careful control.
+
+## Frequently asked questions
+
+**Which way do I turn the steering wheel when reversing?**
+Turn the wheel the way you want the back of the car to go. Turn it right and the rear of the car moves to the right; turn it left and the rear moves left.
+
+**Should I look over my shoulder or use the mirrors when reversing?**
+Both. Start with a full look all around the car, then look mostly over your shoulder through the rear window, checking the side mirrors often for the front corners and the sides.
+
+**Is a reverse camera enough?**
+No. A camera shows only a narrow area behind the car and can miss a child, a bike or an animal approaching from the side. Use it as an extra, after your own checks.
+
+**How fast should I reverse?**
+At walking pace or slower. In a manual, control the speed with the clutch at the biting point rather than the accelerator; in an automatic, let it creep and cover the brake.
 
 ---
 
@@ -3102,6 +3175,229 @@ Rules and office practice on this can change, so check with the Telangana Transp
 
 **Does practising on a driving simulator help with the RTA test?**
 It can help with habits such as indicating, keeping left and stopping at the line, but it cannot teach clutch control or the feel of a real car. Use it alongside lessons with a licensed instructor, not instead of them.
+
+---
+
+# Driving with your dog or cat in the car: a safety guide
+
+URL: https://sawari.airacode.online/blog/driving-with-pets-in-car.html
+Category: Road skills · Published 2026-12-14 · Updated 2026-12-14
+
+A loose pet in a car is a distraction for the driver and, in a sudden stop, it is thrown forward with enormous force. Keep your dog or cat secured on the back seat in a harness or carrier, keep the car cool, and never leave them alone in a parked car.
+
+## Why a loose pet is dangerous
+
+An excited dog climbing into the front, a cat hiding under the brake pedal or a pet barking at a passing bike all take your attention off the road at exactly the wrong moment. In a crash or hard braking, an unrestrained pet keeps moving at the car's speed and can be badly hurt or injure the people in front. Our guide to distracted driving (https://sawari.airacode.online/blog/phone-use-and-distracted-driving.html) explains how even a second's distraction adds metres to your stopping distance.
+
+## Securing your pet
+
+- **Dogs**: a padded car harness clipped to the seat belt or an anchor point, on the back seat. Never attach the restraint to a collar, which can injure the neck.
+
+- **Larger dogs**: a sturdy crate fixed in the boot area of an SUV or hatchback, with the back seat up as a barrier.
+
+- **Cats and small pets**: a ventilated hard carrier, wedged in the footwell behind the front seat or belted in on the back seat.
+
+- **Never in the front seat**: an airbag can seriously injure a pet, and it is too close to the controls.
+
+## Heat: never leave a pet in a parked car
+
+In Hyderabad's sun, the inside of a parked car can become dangerously hot within minutes, even in the shade and even with a window slightly open. Dogs and cats cannot cool themselves well. Take them with you or leave them at home.
+
+While driving, keep the AC on and make sure the cool air reaches the back of the car. Sunshades on the rear windows help. Signs of overheating include heavy panting, drooling, restlessness and weakness; if you see them, stop somewhere cool, offer water and contact a vet. Our summer car care guide (https://sawari.airacode.online/blog/summer-car-care-hyderabad.html) covers keeping the cabin cool.
+
+## Long drives with a pet
+
+- Stop every one to two hours for water, a short walk on a lead and a toilet break, well away from traffic.
+
+- Carry water, a bowl, waste bags, a towel and an old sheet to protect the seat.
+
+- Keep the lead on before opening the door; a frightened pet can bolt straight into the road.
+
+- Bring vaccination records, and check that hotels on your route accept pets before you book.
+
+- Do not let your dog ride with its head out of the window, where dust and stones can hurt its eyes.
+
+## Car sickness and nerves
+
+Many pets dislike car journeys at first. Start with short, calm trips that end somewhere pleasant, such as a park, not only at the vet. Avoid a large meal just before travelling, keep the car cool and quiet, and drive smoothly, with gentle braking and slow cornering. If your pet is very anxious or sick on longer trips, your vet can suggest medicine.
+
+## Smooth driving helps everyone
+
+Gentle acceleration and braking make the ride calmer for pets and passengers alike. Practise smooth, steady driving on real Hyderabad roads in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator. The calm lakeside run of Tank Bund Road (https://sawari.airacode.online/routes.html#tank-bund) is a good place to start.
+
+## Frequently asked questions
+
+**Can I leave my dog in the car for a few minutes?**
+No, not in Hyderabad's heat. A closed car can become dangerously hot within minutes even in the shade or with a window slightly open. Take your pet with you or leave it at home.
+
+**Where should a dog sit in the car?**
+On the back seat with a crash-tested harness clipped to a seat belt attachment, or in a secured crate in the boot area of a hatchback or SUV. Never in the front seat or on the driver's lap.
+
+**Is it safe to let my dog put its head out of the window?**
+It is better not to. Dust, insects and small stones can injure the eyes and ears, and a dog can fall or jump out if something excites it.
+
+**How do I stop my dog getting car sick?**
+Start with short trips, keep the car cool and well ventilated, avoid feeding a big meal just before travel, and ask your vet about medicine for longer journeys.
+
+---
+
+# Road trip checklist: what to check and pack before a long drive
+
+URL: https://sawari.airacode.online/blog/road-trip-checklist-car.html
+Category: Road skills · Published 2026-12-14 · Updated 2026-12-14
+
+A good road trip starts the day before. Check the car, sort your documents and FASTag, pack the few things you will need if something goes wrong, and plan where you will stop. It takes half an hour and saves you from most of the problems that ruin long drives.
+
+## Car checks
+
+- **Tyres**: pressure set to the car's loaded figure, tread and sidewalls checked, and the **spare** inflated. See tyre pressure and tyre care (https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html).
+
+- **Fluids**: engine oil, coolant, brake fluid and washer fluid between their marks.
+
+- **Lights**: headlights (low and high beam), indicators, brake lights and hazards all working.
+
+- **Wipers**: clear the screen without streaks.
+
+- **Battery**: no slow cranking in the morning and clean terminals; see dead batteries (https://sawari.airacode.online/blog/jump-start-car-dead-battery.html).
+
+- **Service**: if it is due within the next few hundred kilometres, get it done first. Our maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html) lists the basics.
+
+## Documents and payments
+
+- Driving licence, RC, insurance and PUC, in DigiLocker or mParivahan with paper copies as backup. See which documents to carry (https://sawari.airacode.online/blog/car-documents-to-carry-india.html).
+
+- A working **FASTag** with enough balance for every toll plaza on the way. Our FASTag guide (https://sawari.airacode.online/blog/fastag-guide-hyderabad.html) explains recharging.
+
+- Your insurer's roadside assistance number saved in your phone.
+
+- Some cash, for places where UPI or cards do not work.
+
+## What to pack
+
+- Jack, wheel brace and locking wheel nut key, checked to be in the boot.
+
+- A reflective warning triangle and a torch.
+
+- A first-aid kit and any medicines you take.
+
+- Phone charger and a phone holder for navigation.
+
+- Drinking water and some snacks, especially in summer.
+
+- Offline maps downloaded for stretches with poor network.
+
+## Plan the route and the stops
+
+Check the route the night before: toll plazas, road works and diversions, and where the fuel stations and clean rest stops are. Fill up before leaving the city and do not let the tank fall below a quarter on highways. Plan a break of at least 15 minutes about every two hours, and share the driving if you can. Tiredness is a major cause of highway crashes; our guide to driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html) explains the warning signs. For ideas on where to go, see weekend road trips from Hyderabad (https://sawari.airacode.online/blog/weekend-road-trips-from-hyderabad.html).
+
+Tell someone your route and when you expect to arrive, and share your live location for long stretches.
+
+## On the highway
+
+- Keep left except to overtake, and leave a long gap behind trucks; see overtaking safely (https://sawari.airacode.online/blog/how-to-overtake-safely-india.html).
+
+- Watch for slow tractors, vehicles driving the wrong way on the shoulder, and people crossing near villages.
+
+- Slow down well before speed breakers and rumble strips near towns.
+
+- If you can, drive in daylight. At night, slow down to what your headlights show; our night driving tips (https://sawari.airacode.online/blog/night-driving-hyderabad-tips.html) have more.
+
+- If you break down, get fully off the road, put on your hazards and place the triangle well behind the car. See what to do in a breakdown (https://sawari.airacode.online/blog/car-breakdown-what-to-do.html).
+
+## Warm up before you go
+
+If it has been a while since your last long drive, a short practice session helps. Sawari (https://sawari.airacode.online/play.html) lets you drive real Hyderabad routes, including the fast Necklace Road (https://sawari.airacode.online/routes.html#necklace-road) stretch, free in your browser.
+
+## Frequently asked questions
+
+**What should I check on my car before a long drive?**
+Tyre pressure and condition including the spare, engine oil, coolant, brake fluid, wipers and washer fluid, all lights, and the battery. If a service is due soon, get it done before the trip.
+
+**How often should I take a break on a long drive?**
+Stop for at least 15 minutes about every two hours or 150 to 200 km, and sooner if you feel tired. Share the driving if you can.
+
+**What documents do I need for a road trip in India?**
+Your driving licence, the car's RC, valid insurance and PUC, which can all be in DigiLocker or mParivahan, plus a working FASTag with enough balance for tolls.
+
+**Is it safe to drive on highways at night in India?**
+It is riskier: trucks, unlit vehicles, animals and tired drivers are all more common at night. If you can, plan the trip so you drive in daylight and arrive before dark.
+
+---
+
+# When to use your horn (and when not to): honking in Hyderabad
+
+URL: https://sawari.airacode.online/blog/horn-use-and-honking-etiquette-india.html
+Category: Road skills · Published 2026-12-14 · Updated 2026-12-14
+
+Your horn is a warning, not a way to talk to traffic. Use one short tap when someone may not have seen you and you need them to; the rest of the time, slow down and wait instead. Needless or continuous honking and honking in silence zones are offences under Indian law.
+
+## When a horn really helps
+
+- **Blind bends and narrow lanes**, where a pedestrian or rider coming the other way cannot see you. See narrow lanes and blind corners (https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html).
+
+- **Someone about to step or pull out** without having seen you, such as a pedestrian looking the other way or a car reversing out of a gate.
+
+- **Overtaking on highways**, especially past trucks, to make sure the driver knows you are there. More in overtaking safely (https://sawari.airacode.online/blog/how-to-overtake-safely-india.html).
+
+- **Animals on the road**, with a short tap from a distance rather than a blast beside them; see stray animals on the road (https://sawari.airacode.online/blog/stray-animals-on-the-road.html).
+
+In each case, one short tap is enough. If it does not work, slow down; a longer blast rarely makes someone move faster and often startles them into a worse mistake.
+
+## When not to honk
+
+- At a signal that has just turned green, or at a queue that cannot move.
+
+- Behind a car waiting to turn, or waiting for a pedestrian you cannot see.
+
+- To express anger. It escalates tempers and can start road rage; see how to stay calm (https://sawari.airacode.online/blog/road-rage-how-to-stay-calm.html).
+
+- Continuously in a traffic jam. Nobody can go anywhere.
+
+- Late at night in residential areas, except in a real emergency.
+
+- Right beside a cyclist, a pedestrian or an animal, which can make them jump into your path.
+
+## Silence zones and the law
+
+The Motor Vehicles Act makes it an offence to use the horn needlessly, continuously or more than necessary, and to use it in a **silence zone**. Silence zones are areas around hospitals, schools, colleges and courts, usually marked with a no-horn sign: a horn in a red circle with a red line across it. Hyderabad Traffic Police have run "no honking" awareness and enforcement drives in the city. For current rules and penalties, check the Hyderabad Traffic Police (https://www.htp.gov.in) website.
+
+## Pressure horns and loud horns
+
+Multi-tone, musical and air pressure horns are not allowed on ordinary cars and two-wheelers. They are much louder than standard horns, can startle riders and pedestrians, and the police can fine you and have them removed. If your car or bike came with a standard horn, keep it.
+
+## Drive so you need the horn less
+
+Most honking is a sign of a driver who is too close or in too much of a hurry. A few habits cut it down:
+
+- Keep a bigger gap, so a sudden stop ahead does not need a horn to fix; see following distance (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html).
+
+- Look further ahead, so you see a pedestrian or an auto pulling out before it is close.
+
+- Use your indicators early, so others know what you are doing.
+
+- Flash your headlights once instead of honking at night, where that is clearer.
+
+- Leave earlier, so a slow car ahead is not a crisis.
+
+Our defensive driving guide (https://sawari.airacode.online/blog/defensive-driving-tips-india.html) has more.
+
+## Practise calm driving
+
+Driving through dense traffic without leaning on the horn is a skill. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, you can drive the Old City route (https://sawari.airacode.online/routes.html#charminar) full of pedestrians, scooters and autos and practise reading the street early instead of reacting late.
+
+## Frequently asked questions
+
+**Is honking unnecessarily illegal in India?**
+Yes. The Motor Vehicles Act penalises using the horn needlessly or continuously, and using it in a silence zone. Hyderabad Traffic Police also run awareness and enforcement drives against excessive honking.
+
+**What is a silence zone?**
+An area around hospitals, schools, colleges and courts where the horn should not be used. They are usually marked with a no-horn sign: a horn inside a red circle with a red line across it.
+
+**Are pressure horns and musical horns allowed?**
+No. Multi-tone, musical and air pressure horns are not allowed on ordinary cars and two-wheelers, and the police can fine you and remove them.
+
+**Should I honk at a red light when it turns green?**
+No. Give the driver ahead a moment; they may be waiting for a pedestrian or a rider you cannot see. A horn at a signal rarely makes traffic move faster.
 
 ---
 
@@ -6637,6 +6933,79 @@ Take the turn as wide as the opening safely allows. If it still will not fit, st
 
 ---
 
+# How to protect your car and bike from theft in Hyderabad
+
+URL: https://sawari.airacode.online/blog/car-theft-prevention-hyderabad.html
+Category: Hyderabad roads · Published 2026-12-14 · Updated 2026-12-14
+
+Most vehicle thefts are crimes of opportunity: an unlocked car, a bike without a lock, a key left in the ignition, or a laptop bag on the seat. You cannot make a vehicle impossible to steal, but a few habits make yours a much harder target than the one parked next to it.
+
+## Everyday habits
+
+- **Lock it every time**, even for a two-minute stop at a shop, and check the windows and sunroof are shut.
+
+- **Never leave the key** in the ignition or the engine running while you step out.
+
+- **Take the key with you**, and do not hide a spare on the car.
+
+- **Keep keyless keys away from the front door** at home; some thefts relay the key's signal from inside the house.
+
+- **Check the doors really locked**: listen for the lock and watch the indicators flash.
+
+## Where you park matters
+
+Choose busy, well-lit places where people pass, and use paid, attended parking where you can, at malls, metro stations and hospitals. In a residential street, park where your car can be seen from a house or a security guard. Avoid leaving a vehicle for days in the same quiet spot. Our Hyderabad parking guide (https://sawari.airacode.online/blog/hyderabad-parking-guide.html) covers the city's main parking options, and parking only where it is allowed also keeps you clear of towing.
+
+## Locks, alarms and trackers
+
+- **Steering wheel or gear lock**: visible from outside and slows a thief down.
+
+- **Disc lock or chain for two-wheelers**: bikes and scooters are stolen far more often than cars, and a handle lock alone is easy to break.
+
+- **Alarm and immobiliser**: most modern cars have an immobiliser; make sure any alarm actually works.
+
+- **GPS tracker**: does not stop the theft, but helps the police find the vehicle. Many new cars have connected-car apps that show location.
+
+- **Dash camera with parking mode**: can record anyone tampering with the car.
+
+## What not to leave inside
+
+Bags, laptops, phones and even loose coins on display invite a broken window. Take them with you, or put them in the boot before you arrive, not after you park where someone can watch. Never leave the original **RC card**, spare keys or a cheque book in the car; keep your documents in DigiLocker or mParivahan instead, as our documents guide (https://sawari.airacode.online/blog/car-documents-to-carry-india.html) explains.
+
+## If your vehicle is stolen
+
+- **Make sure it was not towed.** Check with the traffic police for that area first.
+
+- **Report it to the police straight away** by calling 100 (or 112), and file an FIR at the police station for the area where it was stolen. Keep a copy of the FIR.
+
+- **Inform your insurer** quickly with the FIR number. Theft is covered by comprehensive policies, not third-party-only ones; see car insurance basics (https://sawari.airacode.online/blog/car-insurance-basics-india.html).
+
+- **Inform the RTA**, so the vehicle cannot be transferred and any challans issued after the theft are not your responsibility.
+
+- **Keep everything**: both keys, the RC details, the insurance policy and the FIR. Insurers ask for all the keys when you claim.
+
+Keep a photo of your vehicle's registration number, chassis number and engine number somewhere safe on your phone. The police and your insurer will ask for them.
+
+## Keep the driving part simple
+
+Knowing the city well, including where to park and how the streets connect, helps too. Sawari (https://sawari.airacode.online/play.html) lets you drive real Hyderabad routes in your browser, from Banjara Hills Road No. 1 (https://sawari.airacode.online/routes.html#banjara-hills) to the HITEC City to Jubilee Hills drive (https://sawari.airacode.online/routes.html#hitec-city), free.
+
+## Frequently asked questions
+
+**What should I do first if my car or bike is stolen?**
+Report it to the police straight away and file an FIR at the police station for the area where it was stolen, then inform your insurer. The FIR number is needed for any insurance claim.
+
+**Does insurance cover vehicle theft?**
+A comprehensive (own damage) policy usually covers theft; a third-party-only policy does not. Check your policy and inform the insurer quickly, as most have a time limit for reporting.
+
+**Is a steering lock worth it?**
+Yes, as a visible deterrent. It will not stop a determined thief on its own, but thieves tend to pick the easier car next to yours.
+
+**Should I keep the RC in the car?**
+No. Keep the RC in DigiLocker or mParivahan and the original card at home. A car with its papers inside is easier for a thief to sell.
+
+---
+
 # FASTag guide: buying, recharging, KYC and driving through toll plazas from Hyderabad
 
 URL: https://sawari.airacode.online/blog/fastag-guide-hyderabad.html
@@ -9427,6 +9796,49 @@ OpenStreetMap is mapped by volunteers, and coverage varies from street to street
 
 ---
 
+# Sawari 1.18.0: driving-test mode and your progress
+
+URL: https://sawari.airacode.online/blog/sawari-1-18-0-release-notes.html
+Category: Release notes · Published 2026-12-15 · Updated 2026-12-15
+
+Version 1.18.0 adds two things for anyone getting ready for a driving test: a **driving-test mode** that passes or fails you the way an examiner would, and **your progress**, which shows whether your driving is getting better and what to work on next. Both come with Sawari Plus.
+
+## Driving-test mode
+
+On the start page, under **Drive as**, choose **Driving test** instead of Practice. Then drive any route the way you would on test day:
+
+- **No route band and no steering guide.** The turn-by-turn directions stay, at the top of the screen and spoken, the way an examiner tells you where to go.
+
+- **Faults stay quiet until the end.** An examiner doesn't tell you when you've made a mistake, so neither does Sawari. The corner of the screen just says **Test**.
+
+- **A pass or fail at the end.** A **serious** fault fails the test: running a red light, a collision, driving on the wrong side or the wrong way, or needing to be put back on the route. Up to 5 **minor** faults are allowed, such as speeding or a missed indicator. More than that fails it too.
+
+The results screen shows your verdict, how many serious and minor faults you made, and every fault with advice on avoiding it next time. Serious faults are marked in red.
+
+Sawari's test isn't an official RTO test, and passing it doesn't replace driving lessons. It's practice for driving with no help and nobody correcting you as you go. For the real test, read our tips for the Telangana RTA driving test (https://sawari.airacode.online/blog/telangana-rta-driving-test-tips.html).
+
+## Your progress
+
+A new **Your progress** section on Your drives (https://sawari.airacode.online/account.html) shows:
+
+- **Your scores** on your last 30 finished drives, on every route or just one. Diamonds mark driving tests. Hover over or tap a point to see the drive, and open the table to see every drive as a list.
+
+- **Your weak spots:** the faults you make most often in your last 10 drives, and whether each one is fading or growing compared with the 10 drives before. The one to work on first comes with advice and a guide from the blog.
+
+- **Driving tests:** how many you've taken and passed, and your last few results.
+
+Weak spots start counting from your first drive on 1.18. Drives from before then still show on the score chart.
+
+## Sawari Plus
+
+Driving-test mode and your progress come with **Sawari Plus**, along with every other premium pack. Get it from the Premium section at the bottom of the start page. Everything that was free stays free: every route, every vehicle, the route band, spoken directions, the score at the end of each drive, leaderboards and badges.
+
+## Try it
+
+Open Sawari (https://sawari.airacode.online/play.html), choose **Drive as: Driving test**, and see if you'd pass.
+
+---
+
 # Sawari 1.17.0: accounts, profiles, weekly leaderboards and smarter traffic
 
 URL: https://sawari.airacode.online/blog/sawari-1-17-0-release-notes.html
@@ -9504,9 +9916,11 @@ Added in 1.17.2: got a coupon code? Type it under **Have a coupon code?** in the
 
 Added in 1.17.3: Sawari is now on itch.io, the home of indie games. Play it at airacode.itch.io/sawari (https://airacode.itch.io/sawari) with every route and vehicle open and no sign-in. Accounts, leaderboards, badges and the packs stay here on the website, and the game's links bring you back here. You'll also find the itch.io link at the bottom of every page.
 
-## Five new driving guides
+## Ten new driving guides
 
 Added in 1.17.4: five new articles on the blog: which documents to carry while driving (https://sawari.airacode.online/blog/car-documents-to-carry-india.html), jump-starting a dead battery (https://sawari.airacode.online/blog/jump-start-car-dead-battery.html), what to do when your car overheats (https://sawari.airacode.online/blog/car-overheating-what-to-do.html), tyre pressure and tyre care (https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html) and driving over potholes and bad roads (https://sawari.airacode.online/blog/driving-over-potholes-bad-roads.html).
+
+Added in 1.17.5: five more: reversing a car safely (https://sawari.airacode.online/blog/how-to-reverse-a-car-safely.html), when to use your horn (https://sawari.airacode.online/blog/horn-use-and-honking-etiquette-india.html), protecting your car and bike from theft (https://sawari.airacode.online/blog/car-theft-prevention-hyderabad.html), a road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html) and driving with pets (https://sawari.airacode.online/blog/driving-with-pets-in-car.html).
 
 ## Try it
 

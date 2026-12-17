@@ -104,7 +104,8 @@ export class Hud {
     $.brake.classList.toggle('on', !!s.handbrake);
     $.time.textContent = fmtTime(s.time);
     $.left.textContent = `${(s.remaining / 1000).toFixed(1)} km left`;
-    $.faults.textContent = `${s.faults} fault${s.faults === 1 ? '' : 's'}`;
+    // a driving test keeps the count to itself until the end
+    $.faults.textContent = s.faults === null ? 'Test' : `${s.faults} fault${s.faults === 1 ? '' : 's'}`;
     $.bar.style.width = `${Math.min(100, s.progressPct)}%`;
     $.indL.classList.toggle('on', s.blinkLeft);
     $.indR.classList.toggle('on', s.blinkRight);
