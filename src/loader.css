@@ -12,6 +12,7 @@
 .sw-body { fill: var(--accent-bg, var(--accent, #f2a93b)); }
 .sw-glass { fill: #1b2a36; opacity: 0.85; }
 .sw-lamp { fill: #fff3c4; }
+.sw-tail { fill: #e5483d; }
 .sw-beam { fill: url(#sw-beam); }
 .sw-wheel { transform-box: fill-box; transform-origin: center; animation: sw-spin 0.45s linear infinite; }
 .sw-tyre { fill: #1b2530; }
