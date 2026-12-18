@@ -1,0 +1,36 @@
+// Sawari's loader (see loader.css): loaderHtml() for a screen or a panel that is waiting,
+// loadingLine() for a line of text that is waiting. Both are plain HTML strings.
+import './loader.css';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+// drawn for Sawari: a hatchback, the road and a Charminar outline (two minarets, the arch)
+export const LOADER_SVG = `<svg viewBox="0 0 150 64" width="150" height="64" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="sw-beam" x1="0" x2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity="0.55"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs>
+  <g class="sw-town">
+    <rect x="0" y="14" width="5" height="34"/><rect x="31" y="14" width="5" height="34"/>
+    <path d="M-1 14h7l-3.5-6zM30 14h7l-3.5-6z"/><circle cx="2.5" cy="7" r="1.4"/><circle cx="33.5" cy="7" r="1.4"/>
+    <path d="M5 26h26v22h-7v-10a5 5 0 0 0-12 0v10H5z"/><rect x="5" y="22" width="26" height="3"/>
+  </g>
+  <line class="sw-road" x1="0" y1="50" x2="150" y2="50"/>
+  <line class="sw-dash" x1="0" y1="58" x2="150" y2="58"/>
+  <g class="sw-wind"><line x1="26" y1="30" x2="36" y2="30"/><line x1="20" y1="36" x2="34" y2="36"/><line x1="28" y1="42" x2="38" y2="42"/></g>
+  <g class="sw-car">
+    <path class="sw-beam" d="M104 37 L134 31 L134 45 Z"/>
+    <path class="sw-body" d="M42 44 V37 Q42 33 47 32 L58 31 L67 23 Q69 21.5 72 21.5 H86 Q89 21.5 91 24 L97 31 Q103 32 104 36 V44 Q104 45 103 45 H43 Q42 45 42 44Z"/>
+    <path class="sw-glass" d="M62 31 L69 24.5 H77 V31Z M80 24.5 H86 Q88 24.5 89.5 26.5 L93 31 H80Z"/>
+    <rect class="sw-lamp" x="100" y="35" width="4" height="3" rx="1"/>
+    <g class="sw-wheel"><circle class="sw-tyre" cx="54" cy="45" r="6.5"/><circle class="sw-rim" cx="54" cy="45" r="3.4"/><path class="sw-rim" d="M54 41.6V48.4M50.6 45H57.4"/></g>
+    <g class="sw-wheel"><circle class="sw-tyre" cx="91" cy="45" r="6.5"/><circle class="sw-rim" cx="91" cy="45" r="3.4"/><path class="sw-rim" d="M91 41.6V48.4M87.6 45H94.4"/></g>
+  </g>
+</svg>`;
+
+/** The full loader, with what is happening and (optionally) a smaller second line. */
+export function loaderHtml(text = '', sub = '') {
+  return `<div class="sw-loader" role="status" aria-live="polite">${LOADER_SVG}${text ? `<div class="sw-text">${esc(text)}</div>` : ''}${sub ? `<div class="sw-sub">${esc(sub)}</div>` : ''}</div>`;
+}
+
+/** A line of text with the small signal loader in front of it. */
+export function loadingLine(text) {
+  return `<span class="sw-inline" role="status"><span class="sw-dots" aria-hidden="true"><i></i><i></i><i></i></span>${esc(text)}</span>`;
+}

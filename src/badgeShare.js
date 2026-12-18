@@ -1,6 +1,7 @@
 // Sharing a badge, like the score card: a picture of the badge (made in the browser) to post
 // or send, and the usual row of apps. Used on the account page and on the results screen.
 import './profile-form.css';
+import { loadingLine } from './loader.js';
 import { shareCard, socialRow, copyText } from './share.js';
 
 const W = 1080, H = 1350; // 4:5, the shape Instagram and WhatsApp show whole
@@ -128,7 +129,7 @@ export async function openBadgeShare(badge, { username } = {}) {
     <button type="button" class="pf-x" aria-label="Close" title="Close" data-close>×</button>
     <h2 id="bs-title">Share your badge</h2>
     <p class="pf-sub">${badge.icon} <b>${esc(badge.name)}</b>: ${esc(badge.desc)}</p>
-    <div class="bs-preview"><p class="pf-sub">Making your badge card…</p></div>
+    <div class="bs-preview"><p class="pf-sub">${loadingLine('Making your badge card…')}</p></div>
     <div class="pf-actions"><button type="button" class="pf-primary" data-card disabled>Share badge card</button><button type="button" class="pf-secondary" data-close>Close</button></div>
     <p class="bs-msg" role="status" aria-live="polite"></p>
     <p class="pf-sub bs-or">Or send a link:</p>

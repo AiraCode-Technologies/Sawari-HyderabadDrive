@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { buildWorld, paintSignalHead } from './world/build.js';
+import { loadingLine } from './loader.js';
 import { RoadIndex } from './world/roadIndex.js';
 import { Terrain } from './world/terrain.js';
 import { createVehicleModel } from './car/vehicleModels.js';
@@ -852,7 +853,7 @@ export class Game {
           if (a === 'feedback') return openFeedback({ route: this.world.id, where: 'results screen', score, faults: faults.length });
           if (a === 'card') {
             b.disabled = true;
-            msg.textContent = 'Making your score card…';
+            msg.innerHTML = loadingLine('Making your score card…');
             const n = name();
             const blob = await scoreCard({ shot, route: this.world.name, area: this.world.area, score, stars, secs: this.time, km: this.rules.distance / 1000, faults: faults.length, name: n, result });
             const how = await shareCard(blob, `${words()} ${link(n)}`);

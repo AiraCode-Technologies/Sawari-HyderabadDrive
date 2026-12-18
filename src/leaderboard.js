@@ -1,6 +1,7 @@
 // The leaderboard page (/leaderboard.html): each player's best score on a route, by country or
 // worldwide, this week or of all time, with the signed-in player's own place highlighted.
 import { accountsEnabled, leaderboard, accountHint, getProfile } from './premium.js';
+import { loaderHtml } from './loader.js';
 import { avatarHTML } from './avatars.js';
 import { countryName } from './profileForm.js';
 
@@ -51,7 +52,7 @@ async function draw() {
   history.replaceState(null, '', url);
   const route = ROUTES.find((r) => r.id === state.route);
   const where = state.country ? (state.city ? `${state.city}, ` : '') + countryName(state.country) : 'the world';
-  box.innerHTML = controls() + '<p class="muted lb-loading">Loading…</p>';
+  box.innerHTML = controls() + `<div class="lb-loading">${loaderHtml('Loading the leaderboard…')}</div>`;
   try {
     const b = await leaderboard({ route: state.route, country: state.country, city: state.country ? state.city : '', period: state.period, limit: 50 });
     cities = b.cities || [];

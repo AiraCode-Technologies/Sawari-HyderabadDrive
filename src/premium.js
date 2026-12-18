@@ -5,6 +5,8 @@
 // With them, Tank Bund Road in the car is free without signing in; a free Google sign-in
 // opens every route and vehicle.
 
+import { loaderHtml } from './loader.js';
+
 const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const SB_URL = import.meta.env.VITE_SUPABASE_URL || '';
 const SB_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
@@ -534,11 +536,8 @@ const LOADER_CSS = `
 .pay-loader { position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center; background: rgba(6, 10, 14, 0.72);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: pay-in 0.18s ease-out; }
 .pay-loader .box { display: grid; justify-items: center; gap: 14px; color: #eef2f6; font: 600 16px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; text-align: center; padding: 24px; }
-.pay-loader .spin { width: 46px; height: 46px; border-radius: 50%; border: 4px solid rgba(242, 169, 59, 0.25); border-top-color: #f2a93b; animation: pay-spin 0.8s linear infinite; }
-.pay-loader small { font-weight: 400; color: #b9c3cd; font-size: 13.5px; }
-@keyframes pay-spin { to { transform: rotate(360deg); } }
 @keyframes pay-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .pay-loader .spin { animation-duration: 2.4s; } .pay-loader { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pay-loader { animation: none; } }
 `;
 let loaderEl = null;
 function showPayLoader(text, sub = 'Secure payment by Cashfree') {
@@ -557,7 +556,7 @@ function showPayLoader(text, sub = 'Secure payment by Cashfree') {
     loaderEl.addEventListener('keydown', (e) => e.stopPropagation());
     document.body.appendChild(loaderEl);
   }
-  loaderEl.innerHTML = `<div class="box"><div class="spin" aria-hidden="true"></div><div>${text}</div><small>${sub}</small></div>`;
+  loaderEl.innerHTML = `<div class="box">${loaderHtml(text, sub)}</div>`;
 }
 function hidePayLoader() {
   loaderEl?.remove();

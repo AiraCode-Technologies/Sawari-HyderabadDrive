@@ -1,5 +1,6 @@
 import { Game } from './game.js';
 import { readChallenge, fmt } from './share.js';
+import { loaderHtml, loadingLine } from './loader.js';
 import { track } from './analytics.js';
 import { openFeedback } from './feedback.js';
 import { watchForUpdates } from './updates.js';
@@ -523,7 +524,7 @@ function premiumSection() {
   return `
       <div class="premium" id="premium">
         <p class="premium-intro">Driving, every route and every lesson stay free. Premium adds extras, and helps pay for new routes.</p>
-        <div class="account" data-account>Checking your account…</div>
+        <div class="account" data-account>${loadingLine('Checking your account…')}</div>
         <div class="packs" data-packs></div>
         <p class="premium-note" data-premium-note role="status"></p>
         <div class="options personalise">
@@ -679,7 +680,7 @@ function landscapeFullscreen() {
 function loading(text) {
   const el = document.createElement('div');
   el.className = 'loading';
-  el.innerHTML = `<div class="box"><div class="spinner"></div><div>${esc(text)}</div></div>`;
+  el.innerHTML = `<div class="box">${loaderHtml(text)}</div>`;
   app.appendChild(el);
   return el;
 }
@@ -861,6 +862,7 @@ addEventListener('pageshow', (e) => {
 });
 
 async function boot() {
+  document.getElementById('boot-loader')?.remove();
   const l = loading('Loading routes…');
   try {
     const res = await fetch('data/routes.json');

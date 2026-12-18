@@ -635,3 +635,6 @@ kbd { display: inline-block; min-width: 26px; text-align: center; padding: 2px 8
   .llr-question { font-size: 19px; }
   .llr-opt { font-size: 16px; }
 }
+
+/* waiting for the leaderboard or the account page: Sawari's loader (src/loader.css) */
+.lb-loading, .acct-loading { display: grid; place-items: center; padding: 48px 16px; }
