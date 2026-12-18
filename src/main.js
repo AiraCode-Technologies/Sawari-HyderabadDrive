@@ -524,8 +524,13 @@ function premiumSection() {
   return `
       <div class="premium" id="premium">
         <p class="premium-intro">Driving, every route and every lesson stay free. Premium adds extras, and helps pay for new routes.</p>
-        <div class="account" data-account>${loadingLine('Checking your account…')}</div>
-        <div class="packs" data-packs><div class="packs-loading">${loaderHtml('Loading the packs…')}</div></div>
+        <div class="packs-wrap" data-packs-wrap>
+          <div class="packs" data-packs><div class="packs-loading">${loaderHtml('Loading the packs…')}</div></div>
+          <div class="packs-gate" data-packs-gate hidden>
+            <button type="button" class="google" data-signin>Sign in with Google to buy</button>
+            <small>Free, with your Google account. Already bought a pack? Sign in to get it back on this device.</small>
+          </div>
+        </div>
         <p class="premium-note" data-premium-note role="status"></p>
         <div class="options personalise">
           <div class="option"><label>Horn${lock('horns')}</label><div class="seg horns">${Object.entries(HORNS).map(([k, h]) => `<button type="button" data-horn="${k}" class="${settings.horn === k ? 'on' : ''}">${h.label}</button>`).join('')}</div><small>Tap a horn to hear it.</small></div>
@@ -542,7 +547,8 @@ function premiumNote(el, text) {
 }
 
 async function wirePremium(el) {
-  const account = el.querySelector('[data-account]');
+  const packsWrap = el.querySelector('[data-packs-wrap]');
+  const gate = el.querySelector('[data-packs-gate]');
   const packs = el.querySelector('[data-packs]');
   const plate = el.querySelector('[data-plate]');
   plate?.addEventListener('input', () => {
@@ -561,9 +567,11 @@ async function wirePremium(el) {
     } catch {
       /* offline: keep what we knew */
     }
-    account.innerHTML = user
-      ? `Signed in as <b>${esc(user.email)}</b> <button type="button" class="text-link" data-signout>Sign out</button>`
-      : `<button type="button" class="google" data-signin>Sign in with Google</button> <span>to buy, or to restore what you bought on another device.</span>`;
+    // signed out: the packs show behind a sign-in button, since buying needs an account
+    const locked = Boolean(accountsEnabled && !user);
+    packsWrap.classList.toggle('locked', locked);
+    gate.hidden = !locked;
+    packs.inert = locked;
     if (plate) plate.disabled = !owns(features, 'plate');
     el.querySelectorAll('.personalise [data-lock]').forEach((l) => (l.hidden = owns(features, l.dataset.lock)));
     // the driving test unlocks with Plus (and locks again if it has ended)
@@ -602,6 +610,10 @@ async function wirePremium(el) {
       }).join('');
     } catch {
       packs.innerHTML = '<p>The shop is unavailable right now. Everything free still works.</p>';
+      // nothing to buy, so nothing to sign in for
+      packsWrap.classList.remove('locked');
+      gate.hidden = true;
+      packs.inert = false;
     }
   };
 
