@@ -9843,6 +9843,8 @@ In 1.21.5, buying a pack ends with a burst of confetti and a thank-you card show
 
 Waiting looks like Sawari now too: while a route is built, a payment is confirmed or your drives and the leaderboards load, a little car drives past the Charminar, and short waits show a traffic signal running through its lights.
 
+In 1.21.6 the loader also shows while the packs load in the shop, while a coupon code is checked, and while your drive is saved and your leaderboard place is found after a drive.
+
 ## Try it
 
 Open the game (https://sawari.airacode.online/play.html) and pick a lesson from the start page.

@@ -393,6 +393,7 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 .premium .account { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 14px; }
 .premium .account span { color: var(--muted); }
 .premium .google { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: 14px; }
+.premium .packs-loading { grid-column: 1 / -1; display: grid; place-items: center; padding: 28px 0; }
 .premium .packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 8px; }
 .premium .pack { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); }
 .premium .pack span { color: var(--muted); font-size: 13px; line-height: 1.4; flex: 1; }

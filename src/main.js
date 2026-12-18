@@ -525,7 +525,7 @@ function premiumSection() {
       <div class="premium" id="premium">
         <p class="premium-intro">Driving, every route and every lesson stay free. Premium adds extras, and helps pay for new routes.</p>
         <div class="account" data-account>${loadingLine('Checking your account…')}</div>
-        <div class="packs" data-packs></div>
+        <div class="packs" data-packs><div class="packs-loading">${loaderHtml('Loading the packs…')}</div></div>
         <p class="premium-note" data-premium-note role="status"></p>
         <div class="options personalise">
           <div class="option"><label>Horn${lock('horns')}</label><div class="seg horns">${Object.entries(HORNS).map(([k, h]) => `<button type="button" data-horn="${k}" class="${settings.horn === k ? 'on' : ''}">${h.label}</button>`).join('')}</div><small>Tap a horn to hear it.</small></div>
@@ -617,6 +617,8 @@ async function wirePremium(el) {
       return render();
     }
     f.querySelector('button').disabled = true;
+    f.querySelector('.coupon-msg')?.remove();
+    f.insertAdjacentHTML('beforeend', `<small class="coupon-msg">${loadingLine('Checking your code…')}</small>`);
     try {
       coupon = await checkCoupon(code);
       couponMsg = '';
