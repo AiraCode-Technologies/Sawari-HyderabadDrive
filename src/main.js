@@ -158,6 +158,39 @@ function challengeBanner() {
     <p><b>${esc(c.name || 'A friend')}</b> scored <b>${c.score}</b> on <b>${esc(r.name)}</b> in ${fmt(c.secs)}, ${when} with ${traffic}. Same route, same conditions: can you beat it?</p></div>`;
 }
 
+// a symbol for each route: its best-known landmark, drawn as a line icon
+const ROUTE_ICONS = {
+  // the standing Buddha statue on its rock in Hussain Sagar
+  'tank-bund': '<circle cx="12" cy="4.6" r="1.5"/><path d="M10.2 7.3h3.6l1.2 9.2H9z"/><path d="M13.9 10.2l1.7-1.9"/><path d="M8 16.5h8l-1 2H9z"/><path d="M3 21c1.5-.9 3-.9 4.5 0s3 .9 4.5 0 3-.9 4.5 0 3 .9 4.5 0"/>',
+  // a sailing boat on the lake beside Necklace Road
+  'necklace-road': '<path d="M12 3.5v12.5"/><path d="M12 5l5.5 10H12z"/><path d="M11 7.5L7 15h4"/><path d="M5 16.5h14l-2 2.5H7z"/><path d="M3 21.5c1.5-.9 3-.9 4.5 0s3 .9 4.5 0 3-.9 4.5 0 3 .9 4.5 0"/>',
+  // the Charminar: four minarets (two seen) and the great arch
+  'charminar': '<path d="M3 21h18"/><path d="M4.5 21V8.5M6.5 21V8.5M17.5 21V8.5M19.5 21V8.5"/><path d="M4.5 8.5c0-1.4.5-2.4 1-2.9.5.5 1 1.5 1 2.9M17.5 8.5c0-1.4.5-2.4 1-2.9.5.5 1 1.5 1 2.9M5.5 5.6V4M18.5 5.6V4"/><path d="M6.5 11h11M6.5 13h11"/><path d="M9 21v-4.2a3 3 0 0 1 6 0V21"/>',
+  // Cyber Towers in HITEC City: a glass tower rounded on one side
+  'hitec-city': '<path d="M3 21h18"/><path d="M6.5 21V7h5.5a6.5 6.5 0 0 1 6.5 6.5V21"/><path d="M6.5 10.5h9.6M6.5 14h12M6.5 17.5h12"/><path d="M9.5 7V3.5"/>',
+  // the rocky hills Banjara Hills is named for, with a boulder on top
+  'banjara-hills': '<path d="M2 20L8.5 9.5l3.8 5 3.4-4.7L22 20z"/><path d="M7.2 11.6c.4-1.3 2.2-1.3 2.6 0"/><circle cx="17.5" cy="5" r="1.6"/>',
+};
+// a symbol for each lesson, for the skill it teaches (our own line drawings, like the routes')
+const LESSON_ICONS = {
+  // a divided road with an arrow up the left lane
+  'keep-left': '<path d="M5 3v18M19 3v18"/><path d="M12 4v16" stroke-dasharray="2.2 2.4"/><path d="M8.5 18V8M6.5 10l2-2 2 2"/>',
+  // a traffic light on its pole
+  'signals': '<rect x="8" y="2.5" width="8" height="15.5" rx="2.2"/><circle cx="12" cy="6.4" r="1.5"/><circle cx="12" cy="10.2" r="1.5"/><circle cx="12" cy="14" r="1.5"/><path d="M12 18v3.5"/>',
+  // a road turning, with the turn arrow
+  'turns': '<path d="M7 21v-7a4.5 4.5 0 0 1 4.5-4.5H19"/><path d="M16 6.5l3 3-3 3"/>',
+  // a hump in the road, and chevrons saying slow down
+  'speed-breakers': '<path d="M2 18.5h4.5c1.8 0 2.7-5 5.5-5s3.7 5 5.5 5H22"/><path d="M9 4.5l3 2.5 3-2.5M9 8.5l3 2.5 3-2.5"/>',
+  // up one side, round the end of the median and back down the other
+  'uturn': '<path d="M7.5 21V10a4.5 4.5 0 0 1 9 0v5.5"/><path d="M13.8 13l2.7 2.8 2.7-2.8"/><rect x="11" y="15" width="2" height="6" rx="1"/>',
+  // a deck curving over the road below, on two piers
+  'flyover': '<path d="M2 15.5C6.5 8 17.5 8 22 15.5"/><path d="M2 18.5C6.5 11 17.5 11 22 18.5" opacity=".55"/><path d="M8.5 12.2V21M15.5 12.2V21"/><path d="M2 21h20"/>',
+  // a headlamp throwing its beams, under the moon
+  'night': '<path d="M10 11.5H8.6a3.5 3.5 0 0 0 0 7H10z"/><path d="M13 12.4l7-1.2M13 15h7.5M13 17.6l7 1.2"/><path d="M16.8 3.2a3.3 3.3 0 1 0 3.6 4.5 2.7 2.7 0 0 1-3.6-4.5z"/>',
+};
+const lessonIcon = (id) => (LESSON_ICONS[id] ? `<span class="lesson-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${LESSON_ICONS[id]}</svg></span>` : '');
+const routeIcon = (id) => (ROUTE_ICONS[id] ? `<span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ROUTE_ICONS[id]}</svg></span>` : '');
+
 // ---------------------------------------------------------------- start page tabs
 const TAB_KEY = 'sawari-menu-tab';
 const TABS = () => [['drive', 'Drive'], ['lessons', 'Lessons'], ['settings', 'Settings'], ...(premiumEnabled ? [['premium', 'Premium']] : [])];
@@ -230,8 +263,8 @@ function menu() {
           ${index.routes.map((r) => `
             <button class="route-card ${settings.route === r.id ? 'selected' : ''} ${allowed('route', r.id) ? '' : 'locked'}" data-route="${r.id}">
               <span class="lock-badge" ${allowed('route', r.id) ? 'hidden' : ''}>Sign in to drive</span>
-              <div class="area">${esc(r.area)}</div>
-              <h3>${esc(r.name)}</h3>
+              <div class="route-head">${routeIcon(r.id)}<div><div class="area">${esc(r.area)}</div>
+              <h3>${esc(r.name)}</h3></div></div>
               <p>${esc(r.blurb)}</p>
               <div class="route-meta">
                 <span class="chip ${r.difficulty.toLowerCase()}">${esc(r.difficulty)}</span>
@@ -676,6 +709,7 @@ function lessonStopHtml(l, done, next) {
   const cls = ['lesson-stop', done?.passed ? 'passed' : '', next ? 'next' : '', open ? '' : 'locked'].filter(Boolean).join(' ');
   return `<li><button type="button" class="${cls}" data-lesson="${l.id}" aria-label="Lesson ${n}: ${esc(l.title)}${done?.passed ? ', passed' : !open ? ', sign in to start' : ''}">
     <span class="milestone" aria-hidden="true">${done?.passed ? '✓' : n}</span>
+    ${lessonIcon(l.id)}
     <span class="stop-body"><b>${esc(l.title)}</b><span class="ls">${esc(l.skill)}</span><span class="lm">${esc(l.place || r?.name || '')} · ${len}</span></span>
     ${status}<span class="go" aria-hidden="true">›</span></button></li>`;
 }
