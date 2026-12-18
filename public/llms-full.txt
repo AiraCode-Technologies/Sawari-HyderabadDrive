@@ -9845,6 +9845,8 @@ Waiting looks like Sawari now too: while a route is built, a payment is confirme
 
 In 1.21.6 the loader also shows while the packs load in the shop, while a coupon code is checked, and while your drive is saved and your leaderboard place is found after a drive. The Premium tab is tidier too: if you aren't signed in, the packs show behind a single "Sign in with Google to buy" button.
 
+In 1.21.7 the little car in the loader faces the right way: bonnet and headlight at the front, a red tail light at the back.
+
 ## Try it
 
 Open the game (https://sawari.airacode.online/play.html) and pick a lesson from the start page.
