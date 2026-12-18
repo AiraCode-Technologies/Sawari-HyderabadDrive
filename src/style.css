@@ -34,7 +34,7 @@ button { font: inherit; cursor: pointer; }
 .brand-te { font-family: 'Nirmala UI', 'Noto Sans Telugu', 'Gautami', sans-serif; font-size: 0.62em; font-weight: 600; color: var(--accent); }
 .brand-tag { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
 .brand h1 { margin: 0; font-size: 30px; letter-spacing: 0.3px; }
-.tagline { color: var(--muted); margin: 6px 0 28px; font-size: 16px; }
+.tagline { color: var(--muted); margin: 6px 0 20px; font-size: 16px; }
 .section-title { font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); margin: 26px 0 12px; }
 .routes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .route-card {
@@ -468,19 +468,91 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 .touch .hud:has(.coach:not(.hidden)) .toasts { top: 128px; }
 @media (max-width: 900px) { .coach { max-width: calc(100vw - 32px); bottom: 150px; } }
 
-.section-title .sec-note { text-transform: none; letter-spacing: 0; margin-left: 8px; font-size: 13px; }
-.lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-.lesson-card { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; text-align: left; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--ink); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
-.lesson-card:hover { border-color: rgba(242, 169, 59, 0.6); background: rgba(255, 255, 255, 0.07); }
-.lesson-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.lesson-card .ln { grid-row: span 3; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; border: 1.5px solid var(--accent); color: var(--accent); }
-.lesson-card.passed .ln { background: var(--good); border-color: var(--good); color: #08140d; }
-.lesson-card b { font-size: 16px; }
-.lesson-card .ls { color: var(--muted); font-size: 13px; line-height: 1.4; }
-.lesson-card .lm { font-size: 12px; color: var(--muted); }
-.lesson-card .lm .ok { color: var(--good); font-weight: 600; }
-.lesson-card .lm .lk { color: var(--accent); font-weight: 600; }
-:root[data-theme='light'] .menu .lesson-card { background: rgba(255, 255, 255, 0.78); box-shadow: 0 1px 3px rgba(30, 40, 50, 0.07); }
+/* the lessons tab: one road, each lesson a numbered milestone along it */
+.lesson-head { display: flex; gap: 20px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin: 4px 0 18px; }
+.lesson-head h2 { margin: 0 0 4px; font-size: 22px; }
+.lesson-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 56ch; line-height: 1.5; }
+.lesson-progress { display: grid; gap: 6px; min-width: 180px; font-size: 13px; }
+.lesson-progress .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.lesson-progress .bar i { display: block; height: 100%; background: var(--good); border-radius: 3px; }
+.lesson-road { list-style: none; margin: 0; padding: 0; position: relative; }
+/* the road: dark tarmac with a dashed amber centre line, behind the milestones */
+.lesson-road::before { content: ''; position: absolute; left: 13px; top: 22px; bottom: 22px; width: 22px; border-radius: 11px; background: #232f3a; }
+.lesson-road::after { content: ''; position: absolute; left: 23px; top: 30px; bottom: 30px; width: 2px; background: repeating-linear-gradient(180deg, var(--accent) 0 10px, transparent 10px 20px); opacity: 0.7; }
+.lesson-road li { position: relative; z-index: 1; }
+.lesson-stop { width: 100%; display: grid; grid-template-columns: 48px 1fr auto auto; align-items: center; gap: 4px 12px; padding: 10px 12px 10px 0; background: none; border: 0; border-radius: 12px; color: var(--ink); text-align: left; }
+.lesson-stop:hover { background: rgba(255, 255, 255, 0.05); }
+.lesson-stop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.milestone { justify-self: center; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; background: #0f161d; border: 2px solid var(--accent); color: var(--accent); }
+.lesson-stop.passed .milestone { background: var(--good); border-color: var(--good); color: #08140d; }
+.lesson-stop.next .milestone { background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 0 5px rgba(242, 169, 59, 0.22); }
+.lesson-stop.locked .milestone { border-color: rgba(255, 255, 255, 0.3); color: var(--muted); }
+.stop-body { display: grid; gap: 2px; min-width: 0; }
+.stop-body b { font-size: 16px; }
+.stop-body .ls { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+.stop-body .lm { color: var(--muted); font-size: 12px; opacity: 0.85; }
+.lesson-stop .st { font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); white-space: nowrap; }
+.lesson-stop .st.ok { background: rgba(76, 195, 138, 0.18); color: #8fe3b8; }
+.lesson-stop .st.up { background: rgba(242, 169, 59, 0.18); color: var(--accent); }
+.lesson-stop .st.lk { background: none; color: var(--accent); padding: 0; }
+.lesson-stop .go { color: var(--muted); font-size: 22px; line-height: 1; grid-column: 4; }
+.lesson-free { margin: 14px 0 0 60px; font-size: 13.5px; color: var(--muted); }
+@media (max-width: 560px) {
+  .lesson-stop { grid-template-columns: 48px 1fr auto; }
+  .lesson-stop .st { grid-column: 2; justify-self: start; }
+  .lesson-stop .go { grid-column: 3; grid-row: 1 / span 2; }
+}
+:root[data-theme='light'] .lesson-road::before { background: #d9d2c5; }
+:root[data-theme='light'] .milestone { background: #fffaf2; }
+:root[data-theme='light'] .lesson-progress .bar { background: rgba(20, 30, 40, 0.1); }
+:root[data-theme='light'] .menu .lesson-stop:hover { background: rgba(255, 255, 255, 0.6); }
+:root[data-theme='light'] .lesson-stop .st { background: rgba(20, 30, 40, 0.07); }
+:root[data-theme='light'] .lesson-stop .st.ok { background: rgba(31, 138, 85, 0.13); color: #17663f; }
+:root[data-theme='light'] .lesson-stop .st.up { background: rgba(217, 134, 26, 0.16); color: #8a520a; }
+:root[data-theme='light'] .lesson-stop .st.lk { background: none; color: #8a520a; }
+:root[data-theme='light'] .lesson-stop.locked .milestone { border-color: rgba(20, 30, 40, 0.25); }
+
+/* ---------- start page tabs ---------- */
+.menu-tabs { display: flex; gap: 4px; margin: 0 0 6px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+/* phones: the tabs stay at the top of the screen as the page scrolls */
+@media (max-width: 720px) {
+  .menu-tabs { position: sticky; top: 0; z-index: 3; margin: 0 -16px 6px; padding: 6px 16px 0; background: rgba(14, 21, 28, 0.94); backdrop-filter: blur(8px); }
+  :root[data-theme='light'] .menu-tabs { background: rgba(246, 243, 238, 0.95); }
+}
+.menu-tabs::-webkit-scrollbar { display: none; }
+.menu-tabs [role='tab'] { flex: none; position: relative; padding: 10px 14px 12px; border: 0; background: none; color: var(--muted); font-size: 15px; font-weight: 600; }
+.menu-tabs [role='tab']:hover { color: var(--ink); }
+.menu-tabs [role='tab'][aria-selected='true'] { color: var(--ink); }
+/* the active tab is marked like a lane: a solid amber line under it */
+.menu-tabs [role='tab'][aria-selected='true']::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 3px; border-radius: 2px 2px 0 0; background: var(--accent); }
+.menu-tabs [role='tab']:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+.tab-count { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+.tab-panel { padding-top: 4px; }
+.tab-panel > .section-title:first-child { margin-top: 18px; }
+.tab-panel[hidden] { display: none; }
+@media (max-width: 480px) { .menu-tabs [role='tab'] { padding: 10px 11px 12px; font-size: 14.5px; } }
+
+/* drive tab: colour sits under the vehicles, and the conditions share one row */
+.colour-row { display: flex; align-items: center; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
+.colour-row label { margin: 0 !important; }
+.options.conditions { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr); }
+.options.conditions .option.mode-option { grid-column: auto; }
+.option small { display: block; margin-top: 8px; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+@media (max-width: 860px) { .options.conditions { grid-template-columns: 1fr 1fr; } .options.conditions .option.mode-option { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .options.conditions { grid-template-columns: 1fr; } }
+/* phones: route cards shrink to a line each; only the chosen one keeps its description */
+@media (max-width: 640px) {
+  .routes { gap: 10px; }
+  .route-card { padding: 12px 14px; }
+  .route-card h3 { font-size: 17px; margin: 2px 0 8px; }
+  .route-card:not(.selected) p { display: none; }
+  .route-card .area { font-size: 11px; }
+}
+.settings-grid { margin-top: 18px; }
+.controls-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 20px; margin: 0; }
+.controls-list div { display: flex; gap: 12px; align-items: center; }
+.controls-list dt { min-width: 76px; }
+.controls-list dd { margin: 0; color: var(--muted); font-size: 14px; }
 
 .lesson-dialog h2 { margin: 0 40px 4px 0; }
 .lesson-dialog h3 { margin: 16px 0 6px; font-size: 15px; }
@@ -494,3 +566,5 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 .lesson-checks .no { font-weight: 600; }
 .lesson-guide { font-size: 14px; color: var(--muted); }
 .lesson-guide a { color: var(--accent); }
+.tab-panel > .premium { margin-top: 18px; }
+.tab-panel[data-panel='settings'] .controls-list { margin-bottom: 22px; }

@@ -9825,6 +9825,10 @@ Some ramps on the free routes climbed far too steeply, where the map data gives 
 
 Lessons are no longer part of Sawari Plus. Lesson 1 is open without signing in, and lessons 2 to 7 only need you to sign in with your Google account. There is nothing to pay. If you bought Sawari Plus, it still gives you driving-test mode, your progress charts, unlimited LLR mock tests and every premium pack.
 
+## 1.21.1: a start page with tabs
+
+The start page is split into four tabs, so there is far less scrolling: **Drive** (route, vehicle and conditions), **Lessons**, **Settings** and **Premium**. The lessons are drawn as stops along one road, in order, with the next one to try marked. The page remembers the tab you used last, and links such as play.html#lessons (https://sawari.airacode.online/play.html#lessons) open a tab directly.
+
 ## Try it
 
 Open the game (https://sawari.airacode.online/play.html) and pick a lesson from the start page.
