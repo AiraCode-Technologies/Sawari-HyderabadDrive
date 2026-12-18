@@ -1,6 +1,7 @@
 // The account page (/account.html): sign in, and for a signed-in player every drive they have
 // finished or left part-way, their best score on each route, their totals and their packs.
 import { accountsEnabled, currentUser, signIn, signOut, myPlays, refreshFeatures, cachedOwned, cachedFeatures, getProfile, owns } from './premium.js';
+import { loaderHtml } from './loader.js';
 import { progressHTML, wireProgress } from './progress.js';
 import { avatarHTML } from './avatars.js';
 import { openProfileForm, countryName } from './profileForm.js';
@@ -108,7 +109,7 @@ async function start() {
   }
   const user = await currentUser().catch(() => null);
   if (!user) return signedOutView();
-  box.innerHTML = '<p class="muted">Loading your drives…</p>';
+  box.innerHTML = `<div class="acct-loading">${loaderHtml('Loading your drives…')}</div>`;
   try {
     const [data, prof, features] = await Promise.all([myPlays(), getProfile(), refreshFeatures().catch(() => cachedFeatures())]);
     view(user, data, cachedOwned(), prof, features || []);

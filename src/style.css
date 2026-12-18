@@ -82,8 +82,6 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 /* ---------- loading ---------- */
 .loading { position: absolute; inset: 0; display: grid; place-items: center; background: #0d141b; z-index: 20; }
 .loading .box { text-align: center; }
-.spinner { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.15); border-top-color: var(--accent); animation: spin 0.9s linear infinite; margin: 0 auto 14px; }
-@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- HUD ---------- */
 .hud { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
@@ -233,7 +231,6 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 :root[data-theme='light'] .menu .credit { color: #6b7580; }
 :root[data-theme='light'] .menu .credit a { color: #2b5b86; }
 :root[data-theme='light'] .menu .theme-btn { background: #fff; }
-:root[data-theme='light'] .loading .spinner { border-color: rgba(20, 30, 40, 0.15); border-top-color: var(--accent); }
 :root[data-theme='light'] .menu .swatch:not(.on) { border-color: rgba(20, 30, 40, 0.22) !important; }
 
 /* ---------- phones and tablets: on-screen controls (touch.js) ---------- */

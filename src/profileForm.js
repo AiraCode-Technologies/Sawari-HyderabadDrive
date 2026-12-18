@@ -2,6 +2,7 @@
 // username"), and later from their account to edit it. Username (unique, checked as they type),
 // name, avatar, country, city, date of birth and driving status.
 import './profile-form.css';
+import { loadingLine } from './loader.js';
 import { ICONS, ICON_NAMES, COLOURS, avatarHTML } from './avatars.js';
 import { checkUsername, saveProfile, getProfile } from './premium.js';
 
@@ -97,7 +98,7 @@ export function openProfileForm(data, { welcome = false } = {}) {
       timer = setTimeout(async () => {
         const name = f.username.value;
         if (name === (p.username || '')) { check.textContent = 'This is your username.'; lastOk = true; return; }
-        check.textContent = 'Checking…';
+        check.innerHTML = loadingLine('Checking…');
         const r = await checkUsername(name).catch(() => null);
         if (f.username.value !== name) return;
         lastOk = !!r?.ok;

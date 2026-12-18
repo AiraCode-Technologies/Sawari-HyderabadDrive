@@ -1,10 +1,11 @@
 // Sawari accounts and premium in the browser: Google sign-in (Supabase Auth), the player's
-// saved drives, what the player owns, and buying a pack (Cashfree or Razorpay checkout, whichever
-// the backend uses). The backend is
+// saved drives, what the player owns, and buying a pack through Cashfree's checkout. The backend is
 // a separate project (sawari-api) at VITE_API_URL. Without the three VITE_ settings there are
 // no accounts: sign-in, premium and the route locks all stay off and every route is open.
 // With them, Tank Bund Road in the car is free without signing in; a free Google sign-in
 // opens every route and vehicle.
+
+import { loaderHtml } from './loader.js';
 
 const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const SB_URL = import.meta.env.VITE_SUPABASE_URL || '';
@@ -312,6 +313,8 @@ export async function finishReturnedPayment() {
     const e = await confirmCashfree(orderId);
     saveFeatures(e.features || []);
     saveOwned(e.owned || []);
+    hidePayLoader();
+    showThankYou(e.receipt);
     return e.features || [];
   } finally {
     hidePayLoader();
@@ -334,6 +337,7 @@ function payWithCashfree(order) {
         saveFeatures(e.features || []);
         saveOwned(e.owned || []);
         resolve(e.features || []);
+        showThankYou(e.receipt);
       } catch (err) {
         if (err.body?.pending) {
           // not paid: closed by the player, or the payment failed
@@ -346,16 +350,184 @@ function payWithCashfree(order) {
   });
 }
 
-// ---------- Razorpay ----------
-function loadCheckout() {
-  if (window.Razorpay) return Promise.resolve();
-  return new Promise((ok, fail) => {
-    const s = document.createElement('script');
-    s.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    s.onload = ok;
-    s.onerror = () => fail(new Error('Could not load the payment window. Check your connection.'));
-    document.head.appendChild(s);
+
+// ---------- Thank you ----------
+// After a pack is paid for (or given by a 100% coupon): a burst of confetti and a receipt card
+// with what was bought, what was paid and the ids to quote if the player writes to us.
+const THANKS_CSS = `
+.pay-thanks { position: fixed; inset: 0; z-index: 2147483646; display: grid; place-items: center; padding: 16px; overflow-y: auto;
+  background: rgba(6, 10, 14, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: pay-in 0.2s ease-out; }
+.pay-thanks .ticket { position: relative; width: min(420px, 100%); color: #eef2f6; background: #141d26; border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55); font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  animation: thanks-pop 0.42s cubic-bezier(0.2, 1.3, 0.4, 1); }
+.pay-thanks .top { padding: 26px 24px 20px; text-align: center; }
+.pay-thanks .seal { width: 64px; height: 64px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 50%; background: #f2a93b; color: #1b1306; box-shadow: 0 0 0 7px rgba(242, 169, 59, 0.18); }
+.pay-thanks h2 { margin: 0; font-size: 25px; line-height: 1.2; }
+.pay-thanks .lead { margin: 6px 0 0; color: #c9d2db; }
+.pay-thanks .lead strong { color: #fff; }
+.pay-thanks .tear { position: relative; height: 0; border-top: 2px dashed rgba(255, 255, 255, 0.16); margin: 0 18px; }
+.pay-thanks dl { margin: 0; padding: 16px 24px 4px; display: grid; grid-template-columns: auto 1fr; gap: 9px 16px; font-size: 14px; }
+.pay-thanks dt { color: #9eabb8; }
+.pay-thanks dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pay-thanks dd.big { font-size: 17px; font-weight: 700; color: #fff; }
+.pay-thanks dd.id { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 13px; user-select: all; }
+.pay-thanks .test { margin: 12px 24px 0; padding: 8px 12px; border-radius: 10px; background: rgba(120, 180, 255, 0.12); color: #bcd8ff; font-size: 13px; }
+.pay-thanks .foot { margin: 12px 24px 0; color: #9eabb8; font-size: 13px; }
+.pay-thanks .foot a { color: #f2c27a; }
+.pay-thanks .actions { display: flex; gap: 10px; padding: 16px 24px 22px; }
+.pay-thanks .actions button { flex: 1; font: inherit; font-weight: 600; border-radius: 10px; padding: 11px 14px; border: 0; cursor: pointer; }
+.pay-thanks .go { background: #f2a93b; color: #1b1306; }
+.pay-thanks .copy { background: rgba(255, 255, 255, 0.08); color: inherit; }
+.pay-thanks button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.pay-thanks .x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.pay-confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2147483647; pointer-events: none; }
+@keyframes thanks-pop { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pay-thanks, .pay-thanks .ticket { animation: none; } }
+`;
+
+const rupees = (paise, currency = 'INR') =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency, minimumFractionDigits: paise % 100 ? 2 : 0 }).format(paise / 100);
+const when = (iso, withTime = true) =>
+  new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', ...(withTime ? { hour: 'numeric', minute: '2-digit' } : {}) });
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** Confetti from both lower corners, falling over the page for a few seconds. */
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas');
+  c.className = 'pay-confetti';
+  c.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(c);
+  const ctx = c.getContext('2d');
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const W = innerWidth, H = innerHeight;
+  c.width = W * dpr;
+  c.height = H * dpr;
+  ctx.scale(dpr, dpr);
+  const colours = ['#f2a93b', '#ffd27a', '#ffffff', '#4cc38a', '#5aa9ff', '#ff6b6b', '#c58cff'];
+  const n = W < 600 ? 110 : 180;
+  const bits = [];
+  for (let i = 0; i < n; i++) {
+    const left = i % 2 === 0;
+    // up and in towards the middle, from each corner
+    const angle = -Math.PI / 2 + (left ? 0.35 : -0.35) + (Math.random() - 0.5) * 0.7;
+    const speed = (0.55 + Math.random() * 0.6) * Math.min(H, 900) * 1.9;
+    bits.push({
+      x: left ? -10 : W + 10, y: H * 0.92,
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+      w: 6 + Math.random() * 6, h: 9 + Math.random() * 9, round: Math.random() < 0.25,
+      rot: Math.random() * Math.PI, spin: (Math.random() - 0.5) * 12, flip: Math.random() * Math.PI, flipSpeed: 6 + Math.random() * 8,
+      colour: colours[i % colours.length], delay: Math.random() * 0.25,
+    });
+  }
+  const start = performance.now();
+  let last = start;
+  const LIFE = 4.2;
+  const frame = (now) => {
+    const t = (now - start) / 1000;
+    const dt = Math.min(0.033, (now - last) / 1000);
+    last = now;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = t > LIFE - 0.8 ? Math.max(0, (LIFE - t) / 0.8) : 1;
+    for (const b of bits) {
+      if (t < b.delay) continue;
+      b.vy += 1400 * dt; // gravity
+      b.vx *= 1 - 1.6 * dt; // air
+      b.vy *= 1 - 1.6 * dt;
+      b.x += (b.vx + Math.sin(t * 3 + b.flip) * 30) * dt;
+      b.y += b.vy * dt;
+      b.rot += b.spin * dt;
+      b.flip += b.flipSpeed * dt;
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.rot);
+      ctx.scale(1, Math.cos(b.flip));
+      ctx.fillStyle = b.colour;
+      if (b.round) {
+        ctx.beginPath();
+        ctx.arc(0, 0, b.w / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+      ctx.restore();
+    }
+    if (t < LIFE) requestAnimationFrame(frame);
+    else c.remove();
+  };
+  requestAnimationFrame(frame);
+}
+
+/** The thank-you card for a receipt from the backend. */
+export function showThankYou(r) {
+  if (!r) return;
+  if (!document.getElementById('pay-thanks-css')) {
+    const st = document.createElement('style');
+    st.id = 'pay-thanks-css';
+    st.textContent = THANKS_CSS;
+    document.head.appendChild(st);
+  }
+  document.querySelector('.pay-thanks')?.remove();
+  const free = r.amount === 0;
+  const rows = [
+    ['Pack', esc(r.name)],
+    [free ? 'Paid' : 'Amount paid', free ? `Free with coupon ${esc(r.coupon)}` : rupees(r.amount, r.currency), 'big'],
+    ...(r.coupon && !free ? [['Coupon', esc(r.coupon)]] : []),
+    ['Valid', r.expiresAt ? `Until ${when(r.expiresAt, false)}` : 'For life'],
+    ['Date', r.paidAt ? when(r.paidAt) : when(new Date().toISOString())],
+    ...(r.paymentId ? [['Transaction ID', esc(r.paymentId), 'id']] : []),
+    ['Order ID', esc(r.orderId), 'id'],
+  ];
+  const text = [
+    'Sawari purchase', ...rows.map(([k, v]) => `${k}: ${String(v).replace(/&#(\d+);/g, (_, d) => String.fromCharCode(d))}`),
+    ...(r.test ? ['Test payment: no real money was taken.'] : []),
+  ].join('\n');
+  const o = document.createElement('div');
+  o.className = 'pay-thanks';
+  o.innerHTML = `<div class="ticket" role="dialog" aria-modal="true" aria-labelledby="pay-thanks-title" aria-describedby="pay-thanks-lead">
+    <button type="button" class="x" aria-label="Close" title="Close" data-close>×</button>
+    <div class="top">
+      <div class="seal" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 id="pay-thanks-title">Thank you!</h2>
+      <p class="lead" id="pay-thanks-lead"><strong>${esc(r.name)}</strong> is unlocked on your account, on every device you sign in on.</p>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+    <dl>${rows.map(([k, v, cls]) => `<dt>${k}</dt><dd${cls ? ` class="${cls}"` : ''}>${v}</dd>`).join('')}</dl>
+    ${r.test ? '<p class="test">Test payment: no real money was taken.</p>' : ''}
+    <p class="foot">Keep these details. If you need help with this purchase, <a href="/contact.html" target="_blank" rel="noopener">contact us</a> with the order ID.</p>
+    <div class="actions"><button type="button" class="go" data-close>Start driving</button><button type="button" class="copy" data-copy>Copy details</button></div>
+  </div>`;
+  const opener = document.activeElement;
+  const close = () => {
+    o.remove();
+    document.querySelector('.pay-confetti')?.remove();
+    opener?.focus?.();
+  };
+  o.addEventListener('click', async (e) => {
+    if (e.target === o || e.target.closest('[data-close]')) return close();
+    const copy = e.target.closest('[data-copy]');
+    if (copy) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copy.textContent = 'Copied';
+      } catch {
+        copy.textContent = 'Could not copy';
+      }
+      setTimeout(() => (copy.textContent = 'Copy details'), 2000);
+    }
   });
+  o.addEventListener('keydown', (e) => {
+    e.stopPropagation();
+    if (e.key === 'Escape') close();
+    // keep Tab inside the card
+    if (e.key === 'Tab') {
+      const f = [...o.querySelectorAll('button, a')];
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) (e.preventDefault(), f.at(-1).focus());
+      else if (!e.shiftKey && i === f.length - 1) (e.preventDefault(), f[0].focus());
+    }
+  });
+  document.body.appendChild(o);
+  o.querySelector('.go').focus();
+  confetti();
 }
 
 // A full-screen loader while the payment window gets ready (and while a payment is confirmed):
@@ -364,15 +536,11 @@ const LOADER_CSS = `
 .pay-loader { position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center; background: rgba(6, 10, 14, 0.72);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: pay-in 0.18s ease-out; }
 .pay-loader .box { display: grid; justify-items: center; gap: 14px; color: #eef2f6; font: 600 16px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; text-align: center; padding: 24px; }
-.pay-loader .spin { width: 46px; height: 46px; border-radius: 50%; border: 4px solid rgba(242, 169, 59, 0.25); border-top-color: #f2a93b; animation: pay-spin 0.8s linear infinite; }
-.pay-loader small { font-weight: 400; color: #b9c3cd; font-size: 13.5px; }
-@keyframes pay-spin { to { transform: rotate(360deg); } }
 @keyframes pay-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .pay-loader .spin { animation-duration: 2.4s; } .pay-loader { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pay-loader { animation: none; } }
 `;
 let loaderEl = null;
-let gatewayName = 'Razorpay';
-function showPayLoader(text, sub = `Secure payment by ${gatewayName}`) {
+function showPayLoader(text, sub = 'Secure payment by Cashfree') {
   if (!document.getElementById('pay-loader-css')) {
     const st = document.createElement('style');
     st.id = 'pay-loader-css';
@@ -388,7 +556,7 @@ function showPayLoader(text, sub = `Secure payment by ${gatewayName}`) {
     loaderEl.addEventListener('keydown', (e) => e.stopPropagation());
     document.body.appendChild(loaderEl);
   }
-  loaderEl.innerHTML = `<div class="box"><div class="spin" aria-hidden="true"></div><div>${text}</div><small>${sub}</small></div>`;
+  loaderEl.innerHTML = `<div class="box">${loaderHtml(text, sub)}</div>`;
 }
 function hidePayLoader() {
   loaderEl?.remove();
@@ -417,7 +585,7 @@ export async function buy(sku, coupon) {
         hidePayLoader();
         phone = await askPhone(phone ? 'That number was not accepted. Enter your 10-digit mobile number.' : '');
         if (!phone) return null;
-        showPayLoader('Opening the payment window…', 'Secure payment by Cashfree');
+        showPayLoader('Opening the payment window…');
       }
     }
     if (order.free) {
@@ -425,65 +593,14 @@ export async function buy(sku, coupon) {
       hidePayLoader();
       saveFeatures(order.features || []);
       saveOwned(order.owned || []);
+      showThankYou(order.receipt);
       return order.features || [];
     }
-    gatewayName = order.provider === 'cashfree' ? 'Cashfree' : 'Razorpay';
     if (coupon) showPayLoader('Opening the payment window…');
-    if (order.provider === 'cashfree') {
-      await loadScript('https://sdk.cashfree.com/js/v3/cashfree.js', 'Cashfree');
-      return payWithCashfree(order);
-    }
-    await loadCheckout();
+    await loadScript('https://sdk.cashfree.com/js/v3/cashfree.js', 'Cashfree');
   } catch (err) {
     hidePayLoader();
     throw err;
   }
-  return new Promise((resolve, reject) => {
-    const done = (fn) => (v) => { hidePayLoader(); fn(v); };
-    resolve = done(resolve);
-    reject = done(reject);
-    const rzp = new window.Razorpay({
-      key: order.keyId,
-      order_id: order.orderId,
-      amount: order.amount,
-      currency: order.currency,
-      name: 'Sawari',
-      description: order.name,
-      prefill: { email: order.email },
-      theme: { color: '#f2a93b' },
-      modal: { ondismiss: () => resolve(null) },
-      handler: async (r) => {
-        showPayLoader('Confirming your payment…', 'Please don’t close this page');
-        try {
-          const e = await api('/api/verify', {
-            method: 'POST',
-            body: JSON.stringify({ orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature }),
-          });
-          saveFeatures(e.features || []);
-          saveOwned(e.owned || []);
-          resolve(e.features || []);
-        } catch (err) {
-          reject(err);
-        }
-      },
-    });
-    rzp.on('payment.failed', (r) => reject(new Error(r?.error?.description || 'The payment did not go through. You have not been charged.')));
-    rzp.open();
-    // Razorpay's window starts blank while it loads: keep the loader on top of it until its
-    // content has loaded (or 15 seconds at most), then hand over
-    if (loaderEl) document.body.appendChild(loaderEl);
-    const handOver = () => {
-      removeEventListener('message', onMessage);
-      if (loaderEl?.textContent.includes('Opening')) hidePayLoader();
-    };
-    // Razorpay's window posts {"event":"render"} once it has drawn the payment options
-    function onMessage(e) {
-      if (e.origin !== 'https://api.razorpay.com') return;
-      let d = e.data;
-      try { if (typeof d === 'string') d = JSON.parse(d); } catch { return; }
-      if (d?.event === 'render') setTimeout(handOver, 250);
-    }
-    addEventListener('message', onMessage);
-    setTimeout(handOver, 15000);
-  });
+  return payWithCashfree(order);
 }
