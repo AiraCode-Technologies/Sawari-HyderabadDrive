@@ -1,6 +1,5 @@
 // Sawari accounts and premium in the browser: Google sign-in (Supabase Auth), the player's
-// saved drives, what the player owns, and buying a pack (Cashfree or Razorpay checkout, whichever
-// the backend uses). The backend is
+// saved drives, what the player owns, and buying a pack through Cashfree's checkout. The backend is
 // a separate project (sawari-api) at VITE_API_URL. Without the three VITE_ settings there are
 // no accounts: sign-in, premium and the route locks all stay off and every route is open.
 // With them, Tank Bund Road in the car is free without signing in; a free Google sign-in
@@ -346,17 +345,6 @@ function payWithCashfree(order) {
   });
 }
 
-// ---------- Razorpay ----------
-function loadCheckout() {
-  if (window.Razorpay) return Promise.resolve();
-  return new Promise((ok, fail) => {
-    const s = document.createElement('script');
-    s.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    s.onload = ok;
-    s.onerror = () => fail(new Error('Could not load the payment window. Check your connection.'));
-    document.head.appendChild(s);
-  });
-}
 
 // A full-screen loader while the payment window gets ready (and while a payment is confirmed):
 // the page behind is darkened and blurred, so it's clear something is happening.
@@ -371,8 +359,7 @@ const LOADER_CSS = `
 @media (prefers-reduced-motion: reduce) { .pay-loader .spin { animation-duration: 2.4s; } .pay-loader { animation: none; } }
 `;
 let loaderEl = null;
-let gatewayName = 'Razorpay';
-function showPayLoader(text, sub = `Secure payment by ${gatewayName}`) {
+function showPayLoader(text, sub = 'Secure payment by Cashfree') {
   if (!document.getElementById('pay-loader-css')) {
     const st = document.createElement('style');
     st.id = 'pay-loader-css';
@@ -417,7 +404,7 @@ export async function buy(sku, coupon) {
         hidePayLoader();
         phone = await askPhone(phone ? 'That number was not accepted. Enter your 10-digit mobile number.' : '');
         if (!phone) return null;
-        showPayLoader('Opening the payment window…', 'Secure payment by Cashfree');
+        showPayLoader('Opening the payment window…');
       }
     }
     if (order.free) {
@@ -427,63 +414,11 @@ export async function buy(sku, coupon) {
       saveOwned(order.owned || []);
       return order.features || [];
     }
-    gatewayName = order.provider === 'cashfree' ? 'Cashfree' : 'Razorpay';
     if (coupon) showPayLoader('Opening the payment window…');
-    if (order.provider === 'cashfree') {
-      await loadScript('https://sdk.cashfree.com/js/v3/cashfree.js', 'Cashfree');
-      return payWithCashfree(order);
-    }
-    await loadCheckout();
+    await loadScript('https://sdk.cashfree.com/js/v3/cashfree.js', 'Cashfree');
   } catch (err) {
     hidePayLoader();
     throw err;
   }
-  return new Promise((resolve, reject) => {
-    const done = (fn) => (v) => { hidePayLoader(); fn(v); };
-    resolve = done(resolve);
-    reject = done(reject);
-    const rzp = new window.Razorpay({
-      key: order.keyId,
-      order_id: order.orderId,
-      amount: order.amount,
-      currency: order.currency,
-      name: 'Sawari',
-      description: order.name,
-      prefill: { email: order.email },
-      theme: { color: '#f2a93b' },
-      modal: { ondismiss: () => resolve(null) },
-      handler: async (r) => {
-        showPayLoader('Confirming your payment…', 'Please don’t close this page');
-        try {
-          const e = await api('/api/verify', {
-            method: 'POST',
-            body: JSON.stringify({ orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature }),
-          });
-          saveFeatures(e.features || []);
-          saveOwned(e.owned || []);
-          resolve(e.features || []);
-        } catch (err) {
-          reject(err);
-        }
-      },
-    });
-    rzp.on('payment.failed', (r) => reject(new Error(r?.error?.description || 'The payment did not go through. You have not been charged.')));
-    rzp.open();
-    // Razorpay's window starts blank while it loads: keep the loader on top of it until its
-    // content has loaded (or 15 seconds at most), then hand over
-    if (loaderEl) document.body.appendChild(loaderEl);
-    const handOver = () => {
-      removeEventListener('message', onMessage);
-      if (loaderEl?.textContent.includes('Opening')) hidePayLoader();
-    };
-    // Razorpay's window posts {"event":"render"} once it has drawn the payment options
-    function onMessage(e) {
-      if (e.origin !== 'https://api.razorpay.com') return;
-      let d = e.data;
-      try { if (typeof d === 'string') d = JSON.parse(d); } catch { return; }
-      if (d?.event === 'render') setTimeout(handOver, 250);
-    }
-    addEventListener('message', onMessage);
-    setTimeout(handOver, 15000);
-  });
+  return payWithCashfree(order);
 }
