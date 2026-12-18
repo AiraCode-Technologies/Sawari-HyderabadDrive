@@ -233,6 +233,18 @@ function buildRoute(def) {
     return d;
   };
 
+  // ---- the ground (needed for ramp grades below; heights are added to it further down) ----
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const r of roads) for (const p of r.pts) {
+    if (p[0] < minX) minX = p[0];
+    if (p[1] < minY) minY = p[1];
+    if (p[0] > maxX) maxX = p[0];
+    if (p[1] > maxY) maxY = p[1];
+  }
+  const toLatLon = (x, y) => [lat0 + y / ky, lon0 + x / kx];
+  const terr = terrainGrid(ELEV, toLatLon, { minX: minX - 300, minY: minY - 300, maxX: maxX + 300, maxY: maxY + 300 }, 10, 4, 3); // ~70 m smoothing: removes building and monument spikes, keeps real hills
+  const e0 = terr.sample(0, 0);
+  const ground = (x, y) => terr.sample(x, y) - e0;
   // ---- heights: bridges/flyovers lifted, ramps interpolated ----
   // Bridge chains (connected bridge ways) shorter than 80 m are culverts: keep them low.
   const bridgeIdx = roads.map((r, i) => (r.bridge ? i : -1)).filter((i) => i >= 0);
@@ -250,14 +262,86 @@ function buildRoute(def) {
     r.lift = H;
     for (const k of r.keys) nodeH.set(k, Math.max(nodeH.get(k) || 0, H));
   }
+  // A ramp too short to climb a deck's full height (OSM often marks only the middle of a
+  // flyover as the bridge) would be a wall of road: cap the deck's height where such a ramp
+  // meets it to what the ramp can climb at RAMP_GRADE, and let the deck itself slope down to
+  // that height at the same grade.
+  const RAMP_GRADE = 0.065;
+  const rampAnchors = (r, s) => {
+    const anchors = [];
+    for (let i = 0; i < r.pts.length; i++) {
+      const k = r.keys[i];
+      if (nodeH.has(k)) anchors.push({ i, k, h: nodeH.get(k) });
+      else if (i === 0 || i === r.pts.length - 1 || degree(k) > 2) anchors.push({ i, h: 0 });
+    }
+    return anchors;
+  };
+  // only where a deck ends: a slip road leaving mid-deck must not pull the deck down
+  const deckEnds = new Map();
+  for (const i of bridgeIdx) roads[i].keys.forEach((k, j, ks) => deckEnds.set(k, (deckEnds.get(k) || 0) + (j === 0 || j === ks.length - 1 ? 1 : 2)));
+  const cap = new Map();
+  const ramps = []; // ramps from a deck's end down to the ground, straightened below
+  for (const r of roads) {
+    if (r.bridge) continue;
+    const s = [0];
+    for (let i = 1; i < r.pts.length; i++) s.push(s[i - 1] + dist(r.pts[i - 1], r.pts[i]));
+    const anchors = rampAnchors(r, s);
+    anchors.forEach((A, a) => {
+      if (A.h <= 0.5 || deckEnds.get(A.k) !== 1) return;
+      for (const dirSign of [-1, 1]) {
+        for (let b = a + dirSign; b >= 0 && b < anchors.length; b += dirSign) {
+          if (anchors[b].h > 0) break; // runs on to another deck: not a ramp to the ground
+          const run = Math.abs(s[anchors[b].i] - s[A.i]);
+          // the ramp climbs the deck's lift plus any rise of the ground towards the deck
+          const rise = ground(r.pts[A.i][0], r.pts[A.i][1]) - ground(r.pts[anchors[b].i][0], r.pts[anchors[b].i][1]);
+          const most = run * RAMP_GRADE - rise;
+          if (deckEnds.get(A.k) === 1 && run < 160) ramps.push({ r, a: A.i, b: anchors[b].i });
+          if (most < A.h) cap.set(A.k, Math.min(cap.get(A.k) ?? A.h, Math.max(0.5, most)));
+          break;
+        }
+      }
+    });
+  }
+  // ...but not where the lowered deck would pass too low over a road beside or under it (a
+  // service road running along the flyover): there the deck keeps its height
+  for (const [k, h] of cap) {
+    const i0 = bridgeIdx.find((i) => roads[i].keys[0] === k || roads[i].keys.at(-1) === k);
+    const r = roads[i0];
+    if (!r) continue;
+    const from = r.keys[0] === k ? 0 : r.pts.length - 1;
+    const linked = new Set(r.keys);
+    let s = 0, low = false;
+    for (let j = from; j >= 0 && j < r.pts.length && !low; j += from === 0 ? 1 : -1) {
+      if (j !== from) s += dist(r.pts[j - (from === 0 ? 1 : -1)], r.pts[j]);
+      const lift = h + RAMP_GRADE * s;
+      if (lift >= r.lift || lift >= 5) break;
+      const p = r.pts[j];
+      for (const o of roads) {
+        if (o.bridge || o.keys.some((x) => linked.has(x)) || o.keys.some((x) => nodeH.has(x))) continue;
+        for (let m = 1; m < o.pts.length; m++) {
+          if (segDist(p, o.pts[m - 1], o.pts[m]) < (o.width + r.width) / 2 - 1) { low = true; break; }
+        }
+        if (low) break;
+      }
+    }
+    if (low) cap.delete(k);
+  }
+  for (const [k, h] of cap) nodeH.set(k, h);
+  // decks first: full height, except sloping down to a capped end (see RAMP_GRADE); a road
+  // leaving the deck where it slopes starts from the deck's height there
+  for (const r of roads) {
+    if (!r.bridge) continue;
+    const s = [0];
+    for (let i = 1; i < r.pts.length; i++) s.push(s[i - 1] + dist(r.pts[i - 1], r.pts[i]));
+    const ends = r.keys.map((k, i) => (cap.has(k) ? { i, h: cap.get(k) } : null)).filter(Boolean);
+    r.h = r.pts.map((_, i) => ends.reduce((h, e) => Math.min(h, e.h + RAMP_GRADE * Math.abs(s[i] - s[e.i])), r.lift));
+    if (ends.length) r.keys.forEach((k, i) => nodeH.set(k, Math.min(nodeH.get(k), r.h[i])));
+  }
   for (const r of roads) {
     const n = r.pts.length;
     const s = [0];
     for (let i = 1; i < n; i++) s.push(s[i - 1] + dist(r.pts[i - 1], r.pts[i]));
-    if (r.bridge) {
-      r.h = r.pts.map(() => r.lift);
-      continue;
-    }
+    if (r.bridge) continue;
     // anchors: elevated nodes (bridge contact) and zero nodes (junctions / ends not on a bridge)
     const anchors = [];
     for (let i = 0; i < n; i++) {
@@ -283,17 +367,6 @@ function buildRoute(def) {
   }
 
   // ---- real terrain: every height becomes ground elevation + bridge lift ----
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  for (const r of roads) for (const p of r.pts) {
-    if (p[0] < minX) minX = p[0];
-    if (p[1] < minY) minY = p[1];
-    if (p[0] > maxX) maxX = p[0];
-    if (p[1] > maxY) maxY = p[1];
-  }
-  const toLatLon = (x, y) => [lat0 + y / ky, lon0 + x / kx];
-  const terr = terrainGrid(ELEV, toLatLon, { minX: minX - 300, minY: minY - 300, maxX: maxX + 300, maxY: maxY + 300 }, 10, 4, 3); // ~70 m smoothing: removes building and monument spikes, keeps real hills
-  const e0 = terr.sample(0, 0);
-  const ground = (x, y) => terr.sample(x, y) - e0;
   for (const r of roads) {
     r.lh = r.h; // lift above the ground
     let base;
@@ -308,6 +381,19 @@ function buildRoute(def) {
       });
     } else base = r.pts.map((p) => ground(p[0], p[1]));
     r.h = base.map((v, i) => v + r.lh[i]);
+  }
+  // a ramp off a deck's end climbs at one steady grade: the ground under it (smoothed
+  // elevation data, which can still carry some of the flyover itself) would put kinks in it
+  for (const { r, a, b } of ramps) {
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    const s = [0];
+    for (let i = lo + 1; i <= hi; i++) s.push(s[s.length - 1] + dist(r.pts[i - 1], r.pts[i]));
+    const total = s[s.length - 1] || 1;
+    for (let i = lo + 1; i < hi; i++) {
+      r.h[i] = r.h[lo] + ((r.h[hi] - r.h[lo]) * s[i - lo]) / total;
+      r.lh[i] = r.h[i] - ground(r.pts[i][0], r.pts[i][1]);
+      (r.ramp ??= new Set()).add(i); // left alone by the ground smoothing below
+    }
   }
 
   // ---- give divided roads room for their lanes ----
@@ -394,7 +480,7 @@ function buildRoute(def) {
   // road meet at a common height, and a side road eases out of a junction with a bigger
   // road at no more than about 6 %. Shared junction points stay identical on every road.
   {
-    const flat = (r, i) => !r.bridge && r.lh[i] <= 0.6;
+    const flat = (r, i) => !r.bridge && r.lh[i] <= 0.6 && !r.ramp?.has(i);
     const want = roads.map((r) => r.h.slice());
     // (1) paired carriageways: a one-way road with another one-way road alongside running
     // the opposite way, beyond the edge of its own carriageway (a median between them)
@@ -694,14 +780,15 @@ function buildRoute(def) {
   const startDir = bearing(routePts[0], pointAlong(routePts, 12).p);
 
   // ---- area of interest: everything within 650 m of the route ----
+  // (plus the route's extra `areas`, built the same way though no route drives them)
+  const areaLines = (def.areas || []).map((line) => line.map(([lat, lon]) => proj(lat, lon)));
+  const areaSegs = [];
+  for (const line of [routePts, ...areaLines]) for (let i = 1; i < line.length; i++) areaSegs.push([line[i - 1], line[i]]);
   const routeGrid = new Grid(100);
-  for (let i = 1; i < routePts.length; i++) {
-    const a = routePts[i - 1], b = routePts[i];
-    routeGrid.addBox(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1]), i);
-  }
+  areaSegs.forEach(([a, b], i) => routeGrid.addBox(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1]), i));
   function routeDist(p, cap = 700) {
     let best = Infinity;
-    for (const i of routeGrid.near(p[0], p[1], cap)) best = Math.min(best, segDist(p, routePts[i - 1], routePts[i]));
+    for (const i of routeGrid.near(p[0], p[1], cap)) best = Math.min(best, segDist(p, areaSegs[i][0], areaSegs[i][1]));
     return best;
   }
   const KEEP = 650;
@@ -872,7 +959,7 @@ function buildRoute(def) {
   {
     const pinned = new Set();
     for (const [k, inc] of nodeRoads) if (inc.length > 1) pinned.add(k);
-    const flatAt = (r, i) => !r.bridge && r.lh[i] <= 0.6;
+    const flatAt = (r, i) => !r.bridge && r.lh[i] <= 0.6 && !r.ramp?.has(i);
     let worstBefore = 0, worstAfter = 0;
     const kink = (r, h, i) => {
       const a = dist(r.pts[i - 1], r.pts[i]), b = dist(r.pts[i], r.pts[i + 1]);
@@ -983,6 +1070,19 @@ function buildRoute(def) {
       }
     }
     if (fixedPts) console.log(`   ${fixedPts} shared points given one height (worst step was ${(worst * 100).toFixed(0)} cm)`);
+  }
+
+  // deck-end ramps straight again between their (now final) two ends
+  for (const { r, a, b } of ramps) {
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    let total = 0;
+    for (let i = lo + 1; i <= hi; i++) total += dist(r.pts[i - 1], r.pts[i]);
+    for (let i = lo + 1, s = 0; i < hi; i++) {
+      s += dist(r.pts[i - 1], r.pts[i]);
+      const h = r.h[lo] + ((r.h[hi] - r.h[lo]) * s) / (total || 1);
+      r.lh[i] += h - r.h[i];
+      r.h[i] = h;
+    }
   }
 
   // road heights may also have changed since routing (long decks raised clear of the ground)
@@ -1432,8 +1532,9 @@ function buildRoute(def) {
       }
       return best;
     };
-    const [bx0, by0] = [Math.min(...routePts.map((p) => p[0])) - 200, Math.min(...routePts.map((p) => p[1])) - 200];
-    const [bx1, by1] = [Math.max(...routePts.map((p) => p[0])) + 200, Math.max(...routePts.map((p) => p[1])) + 200];
+    const allPts = [...routePts, ...areaLines.flat()];
+    const [bx0, by0] = [Math.min(...allPts.map((p) => p[0])) - 200, Math.min(...allPts.map((p) => p[1])) - 200];
+    const [bx1, by1] = [Math.max(...allPts.map((p) => p[0])) + 200, Math.max(...allPts.map((p) => p[1])) + 200];
     // clear of every road and its footpaths at any height: a plot under a ramp or a flyover
     // would stand in its way (clearOfCorridors only looks at roads on the ground)
     const clearOfAllRoads = (q) => {

@@ -6,7 +6,15 @@
     <atom:link href="https://sawari.airacode.online/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Route guides, licence help and road skills for driving in Hyderabad.</description>
     <language>en-in</language>
-    <lastBuildDate>Thu, 17 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <item>
+      <title>Sawari 1.21.0: U-turn and flyover lessons, all lessons free</title>
+      <link>https://sawari.airacode.online/blog/sawari-1-21-0-release-notes.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/sawari-1-21-0-release-notes.html</guid>
+      <pubDate>Fri, 18 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Release notes</category>
+      <description>Sawari 1.21.0 adds two guided lessons: a U-turn through a median gap on Banjara Hills Road No. 1, and the Masab Tank flyover. Every lesson is now free.</description>
+    </item>
     <item>
       <title>Sawari 1.19.0: an LLR mock test in four languages</title>
       <link>https://sawari.airacode.online/blog/sawari-1-19-0-release-notes.html</link>

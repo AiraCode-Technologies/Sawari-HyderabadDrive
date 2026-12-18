@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (123 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (124 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -137,6 +137,7 @@ Key facts:
 - [How we built Hyderabad in 3D from OpenStreetMap](https://sawari.airacode.online/blog/how-we-built-hyderabad-in-3d.html): How Sawari builds 3D Hyderabad: OpenStreetMap data via Overpass, flyovers, terrain from open elevation tiles, low-poly Three.js rendering and traffic AI.
 
 ## Release notes
+- [Sawari 1.21.0: U-turn and flyover lessons, all lessons free](https://sawari.airacode.online/blog/sawari-1-21-0-release-notes.html): Sawari 1.21.0 adds two guided lessons: a U-turn through a median gap on Banjara Hills Road No. 1, and the Masab Tank flyover. Every lesson is now free.
 - [Sawari 1.19.0: an LLR mock test in four languages](https://sawari.airacode.online/blog/sawari-1-19-0-release-notes.html): Sawari 1.19.0 adds a free LLR mock test in the format of the Telangana learner's licence test, in English, Hindi, Telugu and Urdu, with every answer explained.
 - [Sawari 1.20.0: guided driving lessons with a coach](https://sawari.airacode.online/blog/sawari-1-20-0-release-notes.html): Sawari 1.20.0 adds five guided lessons on real Hyderabad roads: keeping left, traffic signals, turns, speed breakers and night driving, each with a coach and a pass mark.
 - [Sawari 1.18.0: driving-test mode and your progress](https://sawari.airacode.online/blog/sawari-1-18-0-release-notes.html): Sawari 1.18.0 adds a driving-test mode with a pass or fail, and progress charts that show your scores over time and the faults that keep coming back.

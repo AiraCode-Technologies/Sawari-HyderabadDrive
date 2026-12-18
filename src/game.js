@@ -194,7 +194,7 @@ export class Game {
     if (this.lesson) {
       this.cues = lessonCues(this.lesson, world, world.route, settings.touch);
       this.cueAt = 0;
-      this.hud.title(`Lesson ${lessonNumber(this.lesson)}: ${this.lesson.title}`, `${world.name} · ${this.lesson.skill}`);
+      this.hud.title(`Lesson ${lessonNumber(this.lesson)}: ${this.lesson.title}`, `${this.lesson.place ?? world.name} · ${this.lesson.skill}`);
       // the night lesson starts with the lights off: switching them on is part of it
       if (this.lesson.keys.includes('headlights')) this.lighting.setHeadlights(false);
       this.darkTime = 0;
