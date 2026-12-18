@@ -90,8 +90,9 @@ const PENDING_KEY = 'sawari-after-signin'; // what they picked before going off 
 let signedIn = !!accountHint();
 // test-day mode comes with Sawari Plus (or the Test-day pack); with no accounts it is open
 const canTest = () => !premiumEnabled || owns(cachedFeatures(), 'testday');
-// guided lessons: the first is free, the rest come with Sawari Plus (all open with no accounts)
-const canLesson = (l) => lessonNumber(l) === 1 || !premiumEnabled || owns(cachedFeatures(), 'lessons');
+// guided lessons: lesson 1 is open to everyone, the rest are free with a sign-in (no payment;
+// all open when accounts are off)
+const canLesson = (l) => lessonNumber(l) === 1 || !accountsEnabled || signedIn;
 const allowed = (kind, v) => !accountsEnabled || signedIn || (kind === 'route' ? v === FREE_ROUTE : v === FREE_VEHICLE);
 let asked = null; // a locked route or vehicle this page was opened for (a link from the website)
 function applyFreeLimits() {
@@ -341,7 +342,7 @@ function askSignIn(want) {
     <button type="button" class="dialog-x" aria-label="Close" title="Close" data-close>×</button>
     <h2 id="si-title">${what ? `Sign in to ${want?.vehicle === 'bike' && !(want.route && want.route !== FREE_ROUTE) ? 'ride' : 'drive'} ${esc(what)}` : 'Sign in to Sawari'}</h2>
     <p class="sub">Signing in is free with your Google account. It opens every route and vehicle, and saves all your drives and your best score on each route.</p>
-    <ul class="si-list"><li>All five routes, from Necklace Road to HITEC City</li><li>Car, SUV, pickup and motorbike</li><li>Your drives and best scores, on any device</li></ul>
+    <ul class="si-list"><li>All five routes, from Necklace Road to HITEC City</li><li>Car, SUV, pickup and motorbike</li><li>Every guided lesson, with a coach</li><li>Your drives and best scores, on any device</li></ul>
     <p class="sub">Tank Bund Road in the car is open without signing in.</p>
     <div class="actions"><button type="button" class="primary" data-go>Sign in with Google</button><button type="button" class="secondary" data-close>Not now</button></div>
   </div>`;
@@ -367,6 +368,7 @@ async function wireAccount(el) {
     el.querySelectorAll('[data-route]').forEach((c) => { const ok = allowed('route', c.dataset.route); c.classList.toggle('locked', !ok); c.querySelector('.lock-badge').hidden = ok; });
     el.querySelectorAll('.vehicle-pick [data-v]').forEach((c) => { const ok = allowed('vehicle', c.dataset.v); c.classList.toggle('locked', !ok); c.querySelector('.lock-badge').hidden = ok; });
     if (signedIn) el.querySelector('[data-signin-banner]')?.remove();
+    paintLessons(el);
   };
   paint(signedIn ? accountHint() : null);
   // the real check (also finishes a Google sign-in that just came back here)
@@ -387,6 +389,7 @@ async function wireAccount(el) {
     }
     if (want?.route) el.querySelector(`[data-route="${want.route}"]`)?.click();
     if (want?.vehicle) el.querySelector(`.vehicle-pick [data-v="${want.vehicle}"]`)?.click();
+    if (want?.lesson && lessonById(want.lesson)) openLesson(lessonById(want.lesson), el);
   } else {
     // a saved choice from an earlier signed-in visit: back to what is open
     const before = { route: settings.route, vehicle: settings.vehicle };
@@ -588,7 +591,7 @@ function webgl() {
 function lessonCardHtml(l, done) {
   const n = lessonNumber(l);
   const r = index.routes.find((x) => x.id === l.route);
-  const status = done?.passed ? '<span class="ok">Passed ✓</span>' : !canLesson(l) ? '<span class="lk">Sawari Plus</span>' : done ? `Best score ${done.best}` : 'Not tried yet';
+  const status = done?.passed ? '<span class="ok">Passed ✓</span>' : !canLesson(l) ? '<span class="lk">Sign in</span>' : done ? `Best score ${done.best}` : 'Not tried yet';
   return `<button type="button" class="lesson-card ${done?.passed ? 'passed' : ''}" data-lesson="${l.id}" aria-label="Lesson ${n}: ${esc(l.title)}">
     <span class="ln">${done?.passed ? '✓' : n}</span><b>${esc(l.title)}</b><span class="ls">${esc(l.skill)}</span>
     <span class="lm">${esc(l.place || r?.name || '')} · ${lessonLength(l) >= 1000 ? `${(lessonLength(l) / 1000).toFixed(1)} km` : `${lessonLength(l)} m`} · ${status}</span></button>`;
@@ -607,12 +610,11 @@ function paintLessons(el) {
 }
 
 // a lesson's introduction: what it teaches, how to pass, and Start (or why it is locked)
-function openLesson(l, menuEl) {
+function openLesson(l) {
   if (!l) return;
   const n = lessonNumber(l);
   const r = index.routes.find((x) => x.id === l.route);
   const open = canLesson(l);
-  if (!open) sendEvent('locked_click', { feature: 'lessons' });
   const when = { morning: 'in the morning', noon: 'at midday', evening: 'in the evening', night: 'at night' }[l.time];
   const traffic = { off: 'no traffic', low: 'light traffic', medium: 'normal traffic', high: 'busy traffic', dense: 'dense traffic' }[l.traffic];
   const pass = [...l.keys.map((k) => CHECKS[k]), `A score of ${PASS_SCORE} or more`];
@@ -626,14 +628,20 @@ function openLesson(l, menuEl) {
     <p>${esc(l.about)}</p>
     <h3>What to do</h3><ul>${l.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
     <h3>To pass</h3><ul>${pass.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-    ${open ? '' : `<p class="lesson-lock">Lessons 2 to ${LESSONS.length} come with <b>Sawari Plus</b>. Lesson 1 is free.</p>`}
-    <div class="actions">${open ? '<button type="button" class="primary" data-go>Start lesson</button>' : `${premiumEnabled ? '<button type="button" class="primary" data-plus>See Sawari Plus</button>' : ''}`}<button type="button" class="secondary" data-close>Not now</button></div>
+    ${open ? '' : `<p class="lesson-lock">Lessons 2 to ${LESSONS.length} are free: just sign in with your Google account. Lesson 1 is open without signing in.</p>`}
+    <div class="actions">${open ? '<button type="button" class="primary" data-go>Start lesson</button>' : '<button type="button" class="primary" data-signin>Sign in with Google</button>'}<button type="button" class="secondary" data-close>Not now</button></div>
   </div>`;
   o.addEventListener('click', (e) => {
     if (e.target === o || e.target.closest('[data-close]')) o.remove();
-    if (e.target.closest('[data-plus]')) {
-      o.remove();
-      menuEl?.querySelector('#premium')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (e.target.closest('[data-signin]')) {
+      // back on this lesson's introduction once they have signed in
+      try {
+        sessionStorage.setItem(PENDING_KEY, JSON.stringify({ lesson: l.id }));
+      } catch {
+        /* no storage: they pick it again after signing in */
+      }
+      e.target.closest('[data-signin]').disabled = true;
+      signIn('/play.html');
     }
     if (e.target.closest('[data-go]')) {
       if (!allowed('route', l.route) || !allowed('vehicle', settings.vehicle)) { o.remove(); return askSignIn({ route: l.route, vehicle: settings.vehicle }); }
@@ -643,7 +651,7 @@ function openLesson(l, menuEl) {
   });
   o.addEventListener('keydown', (e) => { if (e.key === 'Escape') o.remove(); e.stopPropagation(); });
   document.body.appendChild(o);
-  o.querySelector('[data-go], [data-plus], [data-close]:not(.dialog-x)')?.focus();
+  o.querySelector('[data-go], [data-signin], [data-close]:not(.dialog-x)')?.focus();
 }
 
 function startLesson(l) {
@@ -692,7 +700,7 @@ async function play(id, lesson = null) {
       const next = lesson && LESSONS[lessonNumber(lesson)];
       if (action === 'restart') play(id, lesson);
       else if (action === 'next' && next && canLesson(next)) play(next.route, next);
-      else if (action === 'next' && next) { menu(); openLesson(next, document.querySelector('.menu')); }
+      else if (action === 'next' && next) { menu(); openLesson(next); }
       else menu();
     });
     game.start();

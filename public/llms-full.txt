@@ -9800,12 +9800,12 @@ OpenStreetMap is mapped by volunteers, and coverage varies from street to street
 
 ---
 
-# Sawari 1.21.0: U-turn and flyover lessons, smoother ramps
+# Sawari 1.21.0: U-turn and flyover lessons, all lessons free
 
 URL: https://sawari.airacode.online/blog/sawari-1-21-0-release-notes.html
 Category: Release notes · Published 2026-12-18 · Updated 2026-12-18
 
-Version 1.21.0 adds two more guided lessons (https://sawari.airacode.online/blog/sawari-1-20-0-release-notes.html), both in and around Banjara Hills: a U-turn through a gap in the median, and a drive over the Masab Tank flyover. There are now seven lessons.
+Version 1.21.0 adds two more guided lessons (https://sawari.airacode.online/blog/sawari-1-20-0-release-notes.html), both in and around Banjara Hills: a U-turn through a gap in the median, and a drive over the Masab Tank flyover. There are now seven lessons, and all of them are free.
 
 ## Lesson 5: U-turn at a median gap
 
@@ -9821,9 +9821,9 @@ Driving at night moves to lesson 7. Your results for the other lessons are kept.
 
 Some ramps on the free routes climbed far too steeply, where the map data gives a flyover's height but not the length of its ramp. Most ramps now rise at a gradient close to the real ones, with the deck kept level on top and enough clearance over any road that passes underneath. The Khairatabad flyover on the Necklace Road route and the ramp at Lower Tank Bund are the biggest changes.
 
-## Free and Sawari Plus
+## Every lesson is free
 
-Lesson 1 is still free and needs no sign-in. The other six lessons come with Sawari Plus.
+Lessons are no longer part of Sawari Plus. Lesson 1 is open without signing in, and lessons 2 to 7 only need you to sign in with your Google account. There is nothing to pay. If you bought Sawari Plus, it still gives you driving-test mode, your progress charts, unlimited LLR mock tests and every premium pack.
 
 ## Try it
 
@@ -9902,6 +9902,8 @@ Each lesson takes a minute or two. Before you start, it tells you what to do and
 The route band and steering guide stay on, and a coach speaks up on screen and out loud before each thing to watch for. It warns you about a signal ahead, a speed breaker, a gap in the median, or a turn coming, with the key to press for the indicator. The results show a tick or a cross for each thing the lesson asked for, every fault with advice, and a link to our guide on the skill.
 
 ## Free and Sawari Plus
+
+**Update in 1.21.0 (https://sawari.airacode.online/blog/sawari-1-21-0-release-notes.html):** every lesson is now free. Lesson 1 needs no sign-in, and the rest only need you to sign in with Google. What follows is how it was at 1.20.0.
 
 The first lesson is free and you don't need to sign in. Lessons 2 to 5 come with Sawari Plus, along with driving-test mode, your progress charts (https://sawari.airacode.online/blog/sawari-1-18-0-release-notes.html), unlimited LLR mock tests (https://sawari.airacode.online/blog/sawari-1-19-0-release-notes.html) and every premium pack. Your lesson results stay in your browser.
 
