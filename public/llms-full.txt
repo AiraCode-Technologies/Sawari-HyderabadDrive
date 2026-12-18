@@ -9833,6 +9833,10 @@ The start page is split into four tabs, so there is far less scrolling: **Drive*
 
 Each route card now shows its landmark: the Buddha statue for Tank Bund Road, a sailing boat for Necklace Road, the Charminar, Cyber Towers for HITEC City and the hills for Banjara Hills. Each lesson has a symbol for its skill, such as a traffic light, a speed breaker or a U-turn. We drew them all ourselves for Sawari.
 
+## 1.21.3: paying with Cashfree
+
+Sawari Plus and the premium packs are now paid through Cashfree Payments, by UPI, card, net banking or wallet, in a secure window over the game. Cashfree asks for your mobile number for the payment and its receipt: you type it once, and it stays in your browser for next time. If your browser can't open the payment window, you pay on Cashfree's page and come straight back, with your pack unlocked.
+
 ## Try it
 
 Open the game (https://sawari.airacode.online/play.html) and pick a lesson from the start page.
