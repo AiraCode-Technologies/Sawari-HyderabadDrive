@@ -158,6 +158,50 @@ function challengeBanner() {
     <p><b>${esc(c.name || 'A friend')}</b> scored <b>${c.score}</b> on <b>${esc(r.name)}</b> in ${fmt(c.secs)}, ${when} with ${traffic}. Same route, same conditions: can you beat it?</p></div>`;
 }
 
+// ---------------------------------------------------------------- start page tabs
+const TAB_KEY = 'sawari-menu-tab';
+const TABS = () => [['drive', 'Drive'], ['lessons', 'Lessons'], ['settings', 'Settings'], ...(premiumEnabled ? [['premium', 'Premium']] : [])];
+// the tab to open: a link's #hash, then a friend's challenge (a drive), then the last one used
+function startTab() {
+  const ids = TABS().map(([id]) => id);
+  const hash = location.hash.slice(1);
+  if (ids.includes(hash)) return hash;
+  if (settings.challenge) return 'drive';
+  try {
+    const t = localStorage.getItem(TAB_KEY);
+    if (ids.includes(t)) return t;
+  } catch {
+    /* no storage */
+  }
+  return 'drive';
+}
+function menuTabs() {
+  const prog = lessonProgress();
+  const passed = LESSONS.filter((l) => prog[l.id]?.passed).length;
+  return `<div class="menu-tabs" role="tablist" aria-label="Start page">${TABS().map(([id, label]) => `<button type="button" role="tab" id="tab-btn-${id}" aria-controls="tab-${id}" aria-selected="false" tabindex="-1" data-tab="${id}">${label}${id === 'lessons' ? ` <span class="tab-count" data-lessons-count>${passed}/${LESSONS.length}</span>` : ''}</button>`).join('')}</div>`;
+}
+function showTab(el, id, { focus = false, remember = true } = {}) {
+  el.querySelectorAll('[data-tab]').forEach((b) => {
+    const on = b.dataset.tab === id;
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+    if (on && focus) b.focus();
+  });
+  el.querySelectorAll('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== id));
+  if (remember) {
+    try {
+      localStorage.setItem(TAB_KEY, id);
+    } catch {
+      /* no storage */
+    }
+    // the address shows the tab, so it can be shared or bookmarked (the drive tab is the plain page)
+    history.replaceState(null, '', id === 'drive' ? location.pathname + location.search : `#${id}`);
+  }
+  // back to the top of the page when the tabs have scrolled away
+  const tabs = el.querySelector('.menu-tabs');
+  if (tabs && el.scrollTop > tabs.offsetTop) el.scrollTop = tabs.offsetTop;
+}
+
 function menu() {
   let bests = {};
   try {
@@ -179,50 +223,74 @@ function menu() {
       <p class="tagline">Practise famous Hyderabad roads in your browser: real streets, left-hand traffic, signals and turn-by-turn guidance.</p>
       ${challengeBanner()}
       ${signinBanner()}
-      ${lessonsSection()}
-      <div class="section-title">Choose a route <a class="board-link" href="leaderboard.html">See this week's leaderboard →</a></div>
-      <div class="routes">
-        ${index.routes.map((r) => `
-          <button class="route-card ${settings.route === r.id ? 'selected' : ''} ${allowed('route', r.id) ? '' : 'locked'}" data-route="${r.id}">
-            <span class="lock-badge" ${allowed('route', r.id) ? 'hidden' : ''}>Sign in to drive</span>
-            <div class="area">${esc(r.area)}</div>
-            <h3>${esc(r.name)}</h3>
-            <p>${esc(r.blurb)}</p>
-            <div class="route-meta">
-              <span class="chip ${r.difficulty.toLowerCase()}">${esc(r.difficulty)}</span>
-              <span class="chip">${(r.length / 1000).toFixed(1)} km</span>
-              <span class="chip">${r.turns ? `${r.turns} turn${r.turns > 1 ? 's' : ''}` : 'No turns'}</span>
-            </div>
-            ${bests[r.id] ? `<div class="pb">Your best: ${bests[r.id].score} · ${Math.floor(bests[r.id].time / 60)}:${String(bests[r.id].time % 60).padStart(2, '0')}</div>` : ''}
-          </button>`).join('')}
-      </div>
-      <div class="section-title">Options</div>
-      <div class="options">
-        <div class="option mode-option"><label>Drive as</label><div class="seg" data-set="mode"><button data-v="practice" class="${settings.mode !== 'test' || !canTest() ? 'on' : ''}">Practice</button><button data-v="test" class="${settings.mode === 'test' && canTest() ? 'on' : ''}">Driving test<span class="lock" data-lock-mode ${canTest() ? 'hidden' : ''}>Sawari Plus</span></button></div>
-          <small>A driving test has no route band or steering guide. Faults stay hidden until the end, then you pass or fail like a real test.</small>
-          <p class="mode-note" data-mode-note role="status" hidden></p></div>
-        <div class="option vehicle-option"><label>Vehicle</label><div class="seg vehicle-pick" data-set="vehicle">${VEHICLE_CARDS.map(([v, name, about]) => `<button type="button" class="vehicle-card ${settings.vehicle === v ? 'on' : ''} ${allowed('vehicle', v) ? '' : 'locked'}" data-v="${v}" aria-label="${name}: ${about}"><span class="lock-badge" ${allowed('vehicle', v) ? 'hidden' : ''}>Sign in</span><img src="${vehiclePic(v, settings.color)}" alt="" width="440" height="260" /><b>${name}</b><span>${about}</span></button>`).join('')}</div></div>
-        <div class="option"><label>Colour</label><div class="seg" data-set="color">${COLORS.map((c) => `<button class="swatch ${settings.color === c ? 'on' : ''}" data-v="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
-        <div class="option"><label>Time of day</label>${seg('time', [['morning', 'Morning'], ['noon', 'Midday'], ['evening', 'Evening'], ['night', 'Night']])}</div>
-        <div class="option"><label>Traffic</label>${seg('traffic', [['off', 'None'], ['low', 'Light'], ['medium', 'Normal'], ['high', 'Busy'], ['dense', 'Dense']])}</div>
-        <div class="option"><label>Route band and steering guide</label>${seg('guides', [['on', 'Show'], ['off', 'Hide']])}</div>
-        <div class="option"><label>Spoken directions</label>${seg('voice', [['on', 'On'], ['off', 'Off']])}</div>
-        <div class="option"><label>Graphics</label>${seg('quality', [['high', 'High (shadows)'], ['low', 'Fast']])}</div>
-        <div class="option"><label>Start in</label>${seg('camera', [['chase', 'Chase view'], ['cockpit', 'Driver’s seat']])}</div>
-        ${TOUCH ? `<div class="option"><label>Steering wheel on</label>${seg('wheel', [['left', 'Left (pedals right)'], ['right', 'Right (pedals left)']])}</div>` : ''}
-      </div>
-      ${TOUCH
-        ? `<p class="keys touch-how">Hold your phone sideways. Turn the steering wheel with your thumb and use <b>GO</b> and <b>BRAKE</b> (hold BRAKE when stopped to reverse). Pick which side the wheel goes in the options below.</p>
-      <div class="start-row sticky"><button class="primary" data-start>Start driving</button></div>`
-        : `<div class="start-row">
-        <button class="primary" data-start>Start driving</button>
-        <div class="keys"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> drive · <kbd>Q</kbd> <kbd>E</kbd> indicators · <kbd>C</kbd> camera · <kbd>Tab</kbd> all controls</div>
-      </div>`}
-      ${premiumEnabled ? premiumSection() : ''}
+      ${menuTabs()}
+      <section class="tab-panel" id="tab-drive" role="tabpanel" aria-labelledby="tab-btn-drive" data-panel="drive">
+        <div class="section-title">Choose a route <a class="board-link" href="leaderboard.html">See this week's leaderboard →</a></div>
+        <div class="routes">
+          ${index.routes.map((r) => `
+            <button class="route-card ${settings.route === r.id ? 'selected' : ''} ${allowed('route', r.id) ? '' : 'locked'}" data-route="${r.id}">
+              <span class="lock-badge" ${allowed('route', r.id) ? 'hidden' : ''}>Sign in to drive</span>
+              <div class="area">${esc(r.area)}</div>
+              <h3>${esc(r.name)}</h3>
+              <p>${esc(r.blurb)}</p>
+              <div class="route-meta">
+                <span class="chip ${r.difficulty.toLowerCase()}">${esc(r.difficulty)}</span>
+                <span class="chip">${(r.length / 1000).toFixed(1)} km</span>
+                <span class="chip">${r.turns ? `${r.turns} turn${r.turns > 1 ? 's' : ''}` : 'No turns'}</span>
+              </div>
+              ${bests[r.id] ? `<div class="pb">Your best: ${bests[r.id].score} · ${Math.floor(bests[r.id].time / 60)}:${String(bests[r.id].time % 60).padStart(2, '0')}</div>` : ''}
+            </button>`).join('')}
+        </div>
+        <div class="section-title">Vehicle</div>
+        <div class="options">
+          <div class="option vehicle-option"><div class="seg vehicle-pick" data-set="vehicle" role="group" aria-label="Vehicle">${VEHICLE_CARDS.map(([v, name, about]) => `<button type="button" class="vehicle-card ${settings.vehicle === v ? 'on' : ''} ${allowed('vehicle', v) ? '' : 'locked'}" data-v="${v}" aria-label="${name}: ${about}"><span class="lock-badge" ${allowed('vehicle', v) ? 'hidden' : ''}>Sign in</span><img src="${vehiclePic(v, settings.color)}" alt="" width="440" height="260" /><b>${name}</b><span>${about}</span></button>`).join('')}</div>
+            <div class="colour-row"><label>Colour</label><div class="seg" data-set="color">${COLORS.map((c) => `<button class="swatch ${settings.color === c ? 'on' : ''}" data-v="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div></div>
+        </div>
+        <div class="section-title">Conditions</div>
+        <div class="options conditions">
+          <div class="option mode-option"><label>Drive as</label><div class="seg" data-set="mode"><button data-v="practice" class="${settings.mode !== 'test' || !canTest() ? 'on' : ''}">Practice</button><button data-v="test" class="${settings.mode === 'test' && canTest() ? 'on' : ''}">Driving test<span class="lock" data-lock-mode ${canTest() ? 'hidden' : ''}>Sawari Plus</span></button></div>
+            <small>A test has no route band or steering guide, and you pass or fail at the end.</small>
+            <p class="mode-note" data-mode-note role="status" hidden></p></div>
+          <div class="option"><label>Time of day</label>${seg('time', [['morning', 'Morning'], ['noon', 'Midday'], ['evening', 'Evening'], ['night', 'Night']])}</div>
+          <div class="option"><label>Traffic</label>${seg('traffic', [['off', 'None'], ['low', 'Light'], ['medium', 'Normal'], ['high', 'Busy'], ['dense', 'Dense']])}</div>
+        </div>
+        ${TOUCH
+          ? `<div class="start-row sticky"><button class="primary" data-start>Start driving</button></div>`
+          : `<div class="start-row">
+          <button class="primary" data-start>Start driving</button>
+          <div class="keys"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> drive · <kbd>Q</kbd> <kbd>E</kbd> indicators · <kbd>C</kbd> camera · <kbd>Tab</kbd> all controls</div>
+        </div>`}
+      </section>
+      <section class="tab-panel" id="tab-lessons" role="tabpanel" aria-labelledby="tab-btn-lessons" data-panel="lessons" hidden>
+        ${lessonsSection()}
+      </section>
+      <section class="tab-panel" id="tab-settings" role="tabpanel" aria-labelledby="tab-btn-settings" data-panel="settings" hidden>
+        <div class="options settings-grid">
+          <div class="option"><label>Route band and steering guide</label>${seg('guides', [['on', 'Show'], ['off', 'Hide']])}<small>The blue band on the road and the guide lines for the front wheels.</small></div>
+          <div class="option"><label>Spoken directions</label>${seg('voice', [['on', 'On'], ['off', 'Off']])}</div>
+          <div class="option"><label>Graphics</label>${seg('quality', [['high', 'High (shadows)'], ['low', 'Fast']])}<small>Pick Fast if the game stutters.</small></div>
+          <div class="option"><label>Start in</label>${seg('camera', [['chase', 'Chase view'], ['cockpit', 'Driver’s seat']])}</div>
+          ${TOUCH ? `<div class="option"><label>Steering wheel on</label>${seg('wheel', [['left', 'Left (pedals right)'], ['right', 'Right (pedals left)']])}</div>` : ''}
+        </div>
+        ${TOUCH
+          ? `<p class="keys touch-how">Hold your phone sideways. Turn the steering wheel with your thumb and use <b>GO</b> and <b>BRAKE</b>. Hold BRAKE when stopped to reverse.</p>`
+          : `<div class="section-title">Controls</div>
+        <dl class="controls-list">
+          <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Accelerate, brake and reverse</dd></div>
+          <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Steer</dd></div>
+          <div><dt><kbd>Q</kbd> <kbd>E</kbd></dt><dd>Left and right indicators</dd></div>
+          <div><dt><kbd>C</kbd></dt><dd>Change camera</dd></div>
+          <div><dt><kbd>L</kbd></dt><dd>Headlights</dd></div>
+          <div><dt><kbd>Tab</kbd></dt><dd>Every control, while driving</dd></div>
+        </dl>`}
+      </section>
+      ${premiumEnabled ? `<section class="tab-panel" id="tab-premium" role="tabpanel" aria-labelledby="tab-btn-premium" data-panel="premium" hidden>${premiumSection()}</section>` : ''}
       <p class="feedback-line">Found a bug, have an idea or want a new route? <button type="button" class="text-link" data-feedback>Send feedback</button></p>
       <p class="credit">Road, building and lake data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the ODbL. For practice only: this simulator does not replace driving lessons, and routes are not official test routes.</p>
     </div>`;
   el.addEventListener('click', (e) => {
+    const tabBtn = e.target.closest('[data-tab]');
+    if (tabBtn) return showTab(el, tabBtn.dataset.tab);
     if (e.target.closest('[data-signin-banner] [data-acct-signin]')) return askSignIn(asked);
     const lessonCard = e.target.closest('[data-lesson]');
     if (lessonCard) return openLesson(lessonById(lessonCard.dataset.lesson), el);
@@ -242,7 +310,7 @@ function menu() {
       sendEvent('locked_click', { feature: 'testday' });
       return;
     }
-    if (e.target.closest('[data-to-premium]')) el.querySelector('[data-packs]')?.closest('.premium')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (e.target.closest('[data-to-premium]')) showTab(el, 'premium');
     if (opt) {
       const name = opt.parentElement.dataset.set;
       settings[name] = opt.dataset.v;
@@ -286,10 +354,20 @@ function menu() {
     }
     saveSettings(settings);
   });
+  // arrow keys move between the tabs
+  el.querySelector('.menu-tabs').addEventListener('keydown', (e) => {
+    const ids = TABS().map(([id]) => id);
+    const at = ids.indexOf(e.target.dataset.tab);
+    if (at < 0) return;
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: ids.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    showTab(el, ids[(to + ids.length) % ids.length], { focus: true });
+  });
   if (premiumEnabled) wirePremium(el);
   app.appendChild(el);
   // a link from the account page (play.html#premium) opens at the shop
-  if (location.hash === '#premium') requestAnimationFrame(() => el.querySelector('#premium')?.scrollIntoView({ block: 'start' }));
+  showTab(el, startTab(), { remember: false });
   if (accountsEnabled) wireAccount(el);
   showAnnouncement(el.querySelector('.menu-inner'));
   // a first-time player starts with the defaults set in the admin panel (a phone keeps its
@@ -387,6 +465,7 @@ async function wireAccount(el) {
     } catch {
       /* no storage */
     }
+    if (want?.route || want?.vehicle) showTab(el, 'drive');
     if (want?.route) el.querySelector(`[data-route="${want.route}"]`)?.click();
     if (want?.vehicle) el.querySelector(`.vehicle-pick [data-v="${want.vehicle}"]`)?.click();
     if (want?.lesson && lessonById(want.lesson)) openLesson(lessonById(want.lesson), el);
@@ -409,9 +488,8 @@ function premiumSection() {
   const f = cachedFeatures();
   const lock = (feature, pack = 'Personalise pack') => (owns(f, feature) ? '' : ` <span class="lock" data-lock="${feature}" aria-label="Premium">${pack}</span>`);
   return `
-      <div class="section-title" id="premium">Premium</div>
-      <div class="premium">
-        <p class="premium-intro">Everything above stays free. Premium adds extras, and helps pay for new routes.</p>
+      <div class="premium" id="premium">
+        <p class="premium-intro">Driving, every route and every lesson stay free. Premium adds extras, and helps pay for new routes.</p>
         <div class="account" data-account>Checking your account…</div>
         <div class="packs" data-packs></div>
         <p class="premium-note" data-premium-note role="status"></p>
@@ -588,25 +666,40 @@ function webgl() {
 }
 
 // ---------------------------------------------------------------- guided lessons (start page)
-function lessonCardHtml(l, done) {
+// the lessons are a sequence, so they are drawn as stops along one road, not as route cards
+function lessonStopHtml(l, done, next) {
   const n = lessonNumber(l);
   const r = index.routes.find((x) => x.id === l.route);
-  const status = done?.passed ? '<span class="ok">Passed ✓</span>' : !canLesson(l) ? '<span class="lk">Sign in</span>' : done ? `Best score ${done.best}` : 'Not tried yet';
-  return `<button type="button" class="lesson-card ${done?.passed ? 'passed' : ''}" data-lesson="${l.id}" aria-label="Lesson ${n}: ${esc(l.title)}">
-    <span class="ln">${done?.passed ? '✓' : n}</span><b>${esc(l.title)}</b><span class="ls">${esc(l.skill)}</span>
-    <span class="lm">${esc(l.place || r?.name || '')} · ${lessonLength(l) >= 1000 ? `${(lessonLength(l) / 1000).toFixed(1)} km` : `${lessonLength(l)} m`} · ${status}</span></button>`;
+  const open = canLesson(l);
+  const len = lessonLength(l) >= 1000 ? `${(lessonLength(l) / 1000).toFixed(1)} km` : `${lessonLength(l)} m`;
+  const status = done?.passed ? `<span class="st ok">Passed · ${done.best}</span>` : !open ? '<span class="st lk">Sign in</span>' : done ? `<span class="st">Best ${done.best}</span>` : next ? '<span class="st up">Up next</span>' : '';
+  const cls = ['lesson-stop', done?.passed ? 'passed' : '', next ? 'next' : '', open ? '' : 'locked'].filter(Boolean).join(' ');
+  return `<li><button type="button" class="${cls}" data-lesson="${l.id}" aria-label="Lesson ${n}: ${esc(l.title)}${done?.passed ? ', passed' : !open ? ', sign in to start' : ''}">
+    <span class="milestone" aria-hidden="true">${done?.passed ? '✓' : n}</span>
+    <span class="stop-body"><b>${esc(l.title)}</b><span class="ls">${esc(l.skill)}</span><span class="lm">${esc(l.place || r?.name || '')} · ${len}</span></span>
+    ${status}<span class="go" aria-hidden="true">›</span></button></li>`;
 }
-function lessonsSection() {
+function lessonsInner() {
   const prog = lessonProgress();
   const passed = LESSONS.filter((l) => prog[l.id]?.passed).length;
-  return `<div class="section-title">Guided lessons<span class="sec-note" data-lessons-note>${passed ? `${passed} of ${LESSONS.length} passed` : 'Short stretches of real road, one skill each, with a coach'}</span></div>
-      <div class="lessons" data-lessons>${LESSONS.map((l) => lessonCardHtml(l, prog[l.id])).join('')}</div>`;
+  const next = LESSONS.find((l) => !prog[l.id]?.passed && canLesson(l));
+  return `<div class="lesson-head">
+      <div><h2>Guided lessons</h2><p>Short stretches of real road, one skill each. A coach tells you what is coming; pass with a score of ${PASS_SCORE} and no key faults.</p></div>
+      <div class="lesson-progress" aria-label="${passed} of ${LESSONS.length} lessons passed"><b>${passed} of ${LESSONS.length} passed</b><span class="bar"><i style="width:${Math.round((passed / LESSONS.length) * 100)}%"></i></span></div>
+    </div>
+    <ol class="lesson-road" data-lessons>${LESSONS.map((l) => lessonStopHtml(l, prog[l.id], l === next)).join('')}</ol>
+    ${accountsEnabled && !signedIn ? `<p class="lesson-free">Lesson 1 needs no sign-in. Lessons 2 to ${LESSONS.length} are free too: just sign in with Google.</p>` : ''}`;
+}
+function lessonsSection() {
+  return `<div class="lessons-wrap" data-lessons-wrap>${lessonsInner()}</div>`;
 }
 function paintLessons(el) {
-  const box = el.querySelector('[data-lessons]');
+  const box = el.querySelector('[data-lessons-wrap]');
   if (!box) return;
+  box.innerHTML = lessonsInner();
   const prog = lessonProgress();
-  box.innerHTML = LESSONS.map((l) => lessonCardHtml(l, prog[l.id])).join('');
+  const count = el.querySelector('[data-lessons-count]');
+  if (count) count.textContent = `${LESSONS.filter((l) => prog[l.id]?.passed).length}/${LESSONS.length}`;
 }
 
 // a lesson's introduction: what it teaches, how to pass, and Start (or why it is locked)
