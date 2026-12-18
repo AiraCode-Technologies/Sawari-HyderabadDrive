@@ -3,7 +3,7 @@ import { readChallenge, fmt } from './share.js';
 import { track } from './analytics.js';
 import { openFeedback } from './feedback.js';
 import { watchForUpdates } from './updates.js';
-import { premiumEnabled, accountsEnabled, accountHint, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, shop, buy, checkCoupon, owns } from './premium.js';
+import { premiumEnabled, accountsEnabled, accountHint, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, shop, buy, checkCoupon, owns, finishReturnedPayment } from './premium.js';
 import { sendEvent, siteSettings, showAnnouncement } from './live.js';
 import { accountCorner } from './accountMenu.js';
 import { welcomeIfNeeded } from './profileForm.js';
@@ -656,6 +656,14 @@ async function wirePremium(el) {
     }
   });
   render();
+  // back from paying on Cashfree's own page (play.html?paid=<order>#premium)
+  finishReturnedPayment()
+    .then((f) => {
+      if (!f) return;
+      premiumNote(el, 'Thank you! Your pack is unlocked.');
+      render();
+    })
+    .catch((err) => premiumNote(el, err.body?.pending ? 'Your payment is still being confirmed. Your pack will unlock in a few minutes; reload this page to check.' : err.message));
 }
 
 // Phones: the whole screen, held sideways (Android allows both from a tap; iPhones

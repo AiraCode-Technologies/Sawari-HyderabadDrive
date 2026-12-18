@@ -660,7 +660,7 @@ index = blog.index_page(posts, head, header, footer, cta, page_hero)
 print(f'wrote blog: index + {len(posts)} posts ({sum(p["words"] for p in posts):,} words) + feed.xml')
 
 # ======================= TERMS, REFUNDS, CONTACT (English only) =======================
-# Who sells Sawari premium, from content/monetization.json ("seller"). Razorpay checks that
+# Who sells Sawari premium, from content/monetization.json ("seller"). The payment gateway checks that
 # these pages exist and name the seller.
 SELLER = MONEY.get('seller', {})
 SELLER_NAME = SELLER.get('name', 'AiraCode Technologies')
@@ -689,7 +689,7 @@ simple_page('terms', 'Terms', 'Terms of use and sale', 'The rules for using Sawa
             <li><strong>Your account:</strong> purchases belong to the Google account you sign in with. Sign in with the same account on another device to use them there. Please don't share your account.</li>
             <li><strong>Price:</strong> shown in Indian rupees before you pay. We don't currently charge GST.</li>
             <li><strong>How long a pack lasts</strong> is shown on it before you buy. Time-limited packs run from the moment you pay and <strong>do not renew automatically</strong>. Packs marked "Yours for good" last for as long as Sawari is offered.</li>
-            <li><strong>Payment:</strong> handled by Razorpay. We never see or store your card, UPI or bank details.</li>
+            <li><strong>Payment:</strong> handled by Cashfree Payments, our payment partner. We never see or store your card, UPI or bank details.</li>
             <li><strong>Delivery:</strong> your pack unlocks straight after payment, on the start page. If it hasn't unlocked within an hour, email us with your payment ID.</li>
           </ul>
           <h2>Changes</h2>
@@ -705,7 +705,7 @@ simple_page('refunds', 'Refunds', 'Refunds, cancellations and delivery', 'When y
           <ul>
             <li>If a pack doesn't work for you, or you bought it by mistake, email <a href="mailto:{SELLER_EMAIL}">{SELLER_EMAIL}</a> <strong>within 7 days</strong> of buying it, with your payment ID. We'll refund the full amount.</li>
             <li>Approved refunds go back to the way you paid within <strong>5 to 7 working days</strong>.</li>
-            <li>If money left your account but the payment failed, Razorpay or your bank returns it automatically, usually within 5 to 7 working days. If it hasn't arrived, email us with the details.</li>
+            <li>If money left your account but the payment failed, Cashfree or your bank returns it automatically, usually within 5 to 7 working days. If it hasn't arrived, email us with the details.</li>
           </ul>
           <h2>Cancellations</h2>
           <p>Nothing renews automatically, so there is nothing to cancel. A time-limited pack simply ends after the time shown on it.</p>
@@ -794,7 +794,7 @@ privacy = head('privacy') + header('') + page_hero('Privacy', 'Privacy policy', 
             <li><strong>Usage statistics</strong>: pages visited and game events such as starting a route, without your name. We use Vercel Web Analytics (cookie-free), Google Tag Manager (which loads Google's measurement tags), and Microsoft Clarity (heatmaps and session recordings, with text in forms hidden). We also count page views and game events on our own server (Supabase) with a random ID kept in your browser, never linked to your name, email or account. If your browser sends Do Not Track or Global Privacy Control, we don't count you.</li>
           </ul>
           <h2>If you sign in or buy a pack</h2>
-          <p>Signing in is free and optional: Tank Bund Road in the car works without it, and signing in opens every route and vehicle and is needed for premium packs. If you sign in with Google, we receive your Google account's email address and name, through Supabase, our sign-in and database service. We store what you bought and when, so your packs work on any device, and each drive you finish or leave part-way (route, vehicle, score, time, faults and distance), so you can see your drives and best scores on any device. Your profile holds the username you choose, a name, an avatar and, if you add them, your country, city, date of birth and driving status. Only your username, avatar, country and best scores are shown to others, on the leaderboards; your email, name and date of birth are never shown. Payments go through Razorpay: we receive the payment ID, amount and status, never your card, UPI or bank details. To delete your account and purchase history, email us.</p>
+          <p>Signing in is free and optional: Tank Bund Road in the car works without it, and signing in opens every route and vehicle and is needed for premium packs. If you sign in with Google, we receive your Google account's email address and name, through Supabase, our sign-in and database service. We store what you bought and when, so your packs work on any device, and each drive you finish or leave part-way (route, vehicle, score, time, faults and distance), so you can see your drives and best scores on any device. Your profile holds the username you choose, a name, an avatar and, if you add them, your country, city, date of birth and driving status. Only your username, avatar, country and best scores are shown to others, on the leaderboards; your email, name and date of birth are never shown. Payments go through Cashfree Payments: we receive the payment ID, amount and status, never your card, UPI or bank details. Cashfree needs a mobile number for each payment; you type it when you pay, it is kept only in your browser for next time, and we pass it to Cashfree without storing it ourselves. To delete your account and purchase history, email us.</p>
           <h2>Advertising and affiliate links</h2>
           <p>Some blog articles may show ads from Google AdSense. The driving game itself never shows ads. Google and its partners use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, and read how Google uses data in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>.</p>
           <p>Some articles contain affiliate links, marked as such. If you buy through one, the seller may pay us a small commission, at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. The seller's own privacy policy applies on their site.</p>
