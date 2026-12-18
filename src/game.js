@@ -904,6 +904,8 @@ export class Game {
             rankEl.innerHTML = '<a href="account.html#profile">Choose a username</a> to appear on the leaderboard.';
             rankEl.hidden = false;
           } else {
+            rankEl.innerHTML = loadingLine('Saving your drive and finding your place…');
+            rankEl.hidden = false;
             saving.then((r) => {
               // a streak and any badges this drive just earned
               const box = o.querySelector('[data-badges]');
@@ -914,11 +916,11 @@ export class Game {
               box.onclick = (ev) => { const b = ev.target.closest('[data-nb]'); if (b) openBadgeShare(r.newBadges[+b.dataset.nb], { username: who.username }); };
               return r;
             }).then((ok) => (ok ? leaderboard({ route: this.world.id, country: who.country || '', period: 'week', limit: 3 }) : null)).then((b) => {
-              if (!b?.me || !rankEl.isConnected) return;
+              if (!b?.me || !rankEl.isConnected) { rankEl.hidden = true; return; }
               const where = who.country ? new Intl.DisplayNames(['en'], { type: 'region' }).of(who.country) : 'the world';
               rankEl.innerHTML = `${b.me.rank === 1 ? '🏆 ' : ''}You're <b>#${b.me.rank}</b> of ${b.me.of} in ${esc(where)} on this route this week. <a href="leaderboard.html?route=${this.world.id}">See the leaderboard</a>`;
               rankEl.hidden = false;
-            }).catch(() => {});
+            }).catch(() => { rankEl.hidden = true; });
           }
         }
       },

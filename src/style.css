@@ -390,9 +390,16 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 /* ---- premium on the start page (src/premium.js); hidden unless the backend is configured */
 .premium { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: rgba(242, 169, 59, 0.05); }
 .premium-intro { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
-.premium .account { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 14px; }
-.premium .account span { color: var(--muted); }
+/* signed out: the packs blurred behind a sign-in button */
+.premium .packs-wrap { position: relative; }
+.premium .packs-wrap.locked .packs { filter: blur(3px); opacity: 0.55; user-select: none; }
+.premium .packs-gate { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; }
+.premium .packs-gate[hidden] { display: none; }
+.premium .packs-gate .google { font-size: 16px; padding: 12px 22px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35); }
+.premium .packs-gate small { max-width: 340px; font-size: 13px; color: var(--ink, inherit); background: var(--panel, rgba(13, 20, 27, 0.8)); padding: 6px 10px; border-radius: 8px; }
+.premium .packs-wrap.locked { min-height: 180px; }
 .premium .google { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: 14px; }
+.premium .packs-loading { grid-column: 1 / -1; display: grid; place-items: center; padding: 28px 0; }
 .premium .packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 8px; }
 .premium .pack { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); }
 .premium .pack span { color: var(--muted); font-size: 13px; line-height: 1.4; flex: 1; }
