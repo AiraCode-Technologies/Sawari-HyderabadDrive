@@ -11,7 +11,7 @@ import { HORNS, previewHorn, ENGINES } from './audio.js';
 import { previewEngine } from './engineSound.js';
 import { cleanPlate } from './game.js';
 import { ITCH, sendSiteLinksToSite } from './target.js';
-import { LESSONS, CHECKS, PASS_SCORE, lessonById, lessonNumber, lessonProgress, sliceRoute, addLessonBumps } from './lessons.js';
+import { LESSONS, CHECKS, PASS_SCORE, lessonById, lessonNumber, lessonProgress, sliceRoute, addLessonBumps, lessonLength } from './lessons.js';
 
 const app = document.getElementById('app');
 const COLORS = ['#c8202a', '#f1f1ee', '#1f4f9a', '#a9aeb4', '#202326', '#d9822b'];
@@ -591,7 +591,7 @@ function lessonCardHtml(l, done) {
   const status = done?.passed ? '<span class="ok">Passed ✓</span>' : !canLesson(l) ? '<span class="lk">Sawari Plus</span>' : done ? `Best score ${done.best}` : 'Not tried yet';
   return `<button type="button" class="lesson-card ${done?.passed ? 'passed' : ''}" data-lesson="${l.id}" aria-label="Lesson ${n}: ${esc(l.title)}">
     <span class="ln">${done?.passed ? '✓' : n}</span><b>${esc(l.title)}</b><span class="ls">${esc(l.skill)}</span>
-    <span class="lm">${esc(r?.name || '')} · ${(l.to - l.from) >= 1000 ? `${((l.to - l.from) / 1000).toFixed(1)} km` : `${l.to - l.from} m`} · ${status}</span></button>`;
+    <span class="lm">${esc(l.place || r?.name || '')} · ${lessonLength(l) >= 1000 ? `${(lessonLength(l) / 1000).toFixed(1)} km` : `${lessonLength(l)} m`} · ${status}</span></button>`;
 }
 function lessonsSection() {
   const prog = lessonProgress();
@@ -622,7 +622,7 @@ function openLesson(l, menuEl) {
   o.innerHTML = `<div class="dialog lesson-dialog" role="dialog" aria-modal="true" aria-labelledby="lesson-title">
     <button type="button" class="dialog-x" aria-label="Close" title="Close" data-close>×</button>
     <h2 id="lesson-title">Lesson ${n}: ${esc(l.title)}</h2>
-    <p class="sub">${esc(r?.name || '')}, ${esc(r?.area || '')} · ${when}, ${traffic}</p>
+    <p class="sub">${esc(l.place || r?.name || '')}, ${esc(r?.area || '')} · ${when}, ${traffic}</p>
     <p>${esc(l.about)}</p>
     <h3>What to do</h3><ul>${l.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
     <h3>To pass</h3><ul>${pass.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -677,7 +677,12 @@ async function play(id, lesson = null) {
     let s = settings;
     if (lesson) {
       addLessonBumps(world, lesson.bumps);
-      world.route = sliceRoute(world.route, lesson.from, lesson.to);
+      if (lesson.data) {
+        // its own drive line on this world's roads (tools/lesson-routes.mjs)
+        const res = await fetch(`data/lessons/${lesson.data}.json`);
+        if (!res.ok) throw new Error(`Could not load the lesson (HTTP ${res.status})`);
+        world.route = (await res.json()).route;
+      } else world.route = sliceRoute(world.route, lesson.from, lesson.to);
       s = { ...settings, time: lesson.time, traffic: lesson.traffic, guides: 'on', mode: 'practice', challenge: null, lesson };
     }
     await new Promise((r) => setTimeout(r, 30)); // let the loading screen paint

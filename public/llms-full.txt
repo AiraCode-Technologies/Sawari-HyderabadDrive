@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (123 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (124 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -9797,6 +9797,37 @@ Yes. OpenStreetMap data is available under the Open Database Licence, which lets
 
 **Why does the map have gaps in some areas?**
 OpenStreetMap is mapped by volunteers, and coverage varies from street to street. Where buildings or other details are missing, Sawari fills in plausible ones, and the about page lists what is estimated.
+
+---
+
+# Sawari 1.21.0: U-turn and flyover lessons, smoother ramps
+
+URL: https://sawari.airacode.online/blog/sawari-1-21-0-release-notes.html
+Category: Release notes · Published 2026-12-18 · Updated 2026-12-18
+
+Version 1.21.0 adds two more guided lessons (https://sawari.airacode.online/blog/sawari-1-20-0-release-notes.html), both in and around Banjara Hills: a U-turn through a gap in the median, and a drive over the Masab Tank flyover. There are now seven lessons.
+
+## Lesson 5: U-turn at a median gap
+
+Most junctions on Hyderabad's divided roads are closed off, so to go back the way you came you turn round through a gap in the median. You climb Banjara Hills Road No. 1, indicate right, move into the right-hand lane, and slow right down before the gap. Then you turn into the left lane of the other side and drive back down. The lesson fails if you don't indicate before the turn. The coach reminds you which key to press, and our guide to U-turns in Hyderabad (https://sawari.airacode.online/blog/u-turns-in-hyderabad.html) explains the rest.
+
+## Lesson 6: Over a flyover
+
+You go up the Masab Tank flyover, stay in your lane across the top, and come down the steeper far ramp. Mahavir Marg traffic joins from your left at the bottom, just before a signal. Speeding fails this lesson. The streets around the far end are now built in full, with buildings and shops where before there was empty ground. More in our guide to driving on flyovers (https://sawari.airacode.online/blog/driving-on-flyovers-hyderabad.html).
+
+Driving at night moves to lesson 7. Your results for the other lessons are kept.
+
+## Smoother flyover ramps
+
+Some ramps on the free routes climbed far too steeply, where the map data gives a flyover's height but not the length of its ramp. Most ramps now rise at a gradient close to the real ones, with the deck kept level on top and enough clearance over any road that passes underneath. The Khairatabad flyover on the Necklace Road route and the ramp at Lower Tank Bund are the biggest changes.
+
+## Free and Sawari Plus
+
+Lesson 1 is still free and needs no sign-in. The other six lessons come with Sawari Plus.
+
+## Try it
+
+Open the game (https://sawari.airacode.online/play.html) and pick a lesson from the start page.
 
 ---
 

@@ -10,6 +10,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const rawDir = join(here, 'raw');
 mkdirSync(rawDir, { recursive: true });
 const force = process.argv.includes('--force');
+// --only=<route id>: download just that route (with --force, again)
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
 const ENDPOINT = 'https://overpass-api.de/api/interpreter';
 
 function bbox(waypoints) {
@@ -85,7 +87,7 @@ nwr["amenity"="place_of_worship"](${b});
 out center tags;`;
 }
 
-const jobs = ROUTES.flatMap((route) => [
+const jobs = ROUTES.filter((r) => !only || r.id === only).flatMap((route) => [
   { route, file: join(rawDir, `${route.id}.worship.json`), q: worshipQuery },
   { route, file: join(rawDir, `${route.id}.pois.json`), q: poiQuery },
   { route, file: join(rawDir, `${route.id}.json`), q: query },
@@ -98,7 +100,7 @@ for (const { route, file, q } of jobs) {
     console.log(`${file}: cached`);
     continue;
   }
-  const b = bbox(route.waypoints);
+  const b = bbox([...route.waypoints, ...(route.areas || []).flat()]);
   console.log(`${route.id}: downloading ${b}`);
   let text = null;
   for (let attempt = 0, wait = 10; attempt < 6; attempt++, wait *= 2) {

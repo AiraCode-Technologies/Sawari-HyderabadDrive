@@ -1,7 +1,8 @@
 // Famous Hyderabad drives. Each route is the cheapest legal path through its
 // waypoints [lat, lon, onRoad?, heading?]. `onRoad` pins a waypoint to roads with
 // that name; `heading` (degrees from north) picks the carriageway of a divided road;
-// roads matching `prefer` are made cheaper so the route sticks to its namesake.
+// roads matching `prefer` are made cheaper so the route sticks to its namesake. `areas` are
+// extra lines [[lat, lon], ...] whose surroundings are downloaded and built like the route's.
 // Waypoint order follows the legal one-way direction of each road in OSM.
 export const ROUTES = [
   {
@@ -57,6 +58,9 @@ export const ROUTES = [
     difficulty: 'Medium',
     waypoints: [[17.4040, 78.4522, /^Road Number 1$/], [17.4250, 78.4482, /^Road Number 1$/]],
     prefer: /^Road Number 1$/i,
+    // also built in full detail (not driven by the route): the Masab Tank flyover, for the
+    // flyover lesson (tools/lesson-routes.mjs)
+    areas: [[[17.39965, 78.45045], [17.40012, 78.45073], [17.40375, 78.456], [17.40354, 78.4564], [17.403, 78.45754]]],
   },
 ];
 

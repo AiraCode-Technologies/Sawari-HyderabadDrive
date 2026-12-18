@@ -1,7 +1,9 @@
 // Guided lessons: a short stretch of a real route, chosen for one skill, with a coach that
 // speaks up before each thing to watch for, and a pass mark at the end.
 //
-// A lesson drives part of a route (`from` to `to`, metres along its drive line) at a set time
+// A lesson drives part of a route (`from` to `to`, metres along its drive line), or its own
+// drive line on that route's roads (`data`: public/data/lessons/<data>.json, made by
+// tools/lesson-routes.mjs, for a U-turn or a flyover the routes never take), at a set time
 // of day and traffic. It fails on any of its `keys` faults (plus being put back on the route)
 // or a score under PASS_SCORE. Coach cues come from the lesson's own `cues` and from what is
 // on the stretch: speed breakers, signals, median openings and turns.
@@ -80,6 +82,46 @@ export const LESSONS = [
     guide: 'speed-breakers-speed-limits-hyderabad',
   },
   {
+    id: 'uturn',
+    title: 'U-turn at a median gap',
+    route: 'banjara-hills', data: 'uturn', length: 590, time: 'noon', traffic: 'medium',
+    skill: 'Turning round through a gap in the median',
+    about: 'Divided roads in Hyderabad close most junctions, so to go back the way you came you turn round through a gap in the median. Climb Road No. 1, turn round at the gap, and come back down.',
+    tips: [
+      'Indicate right and move into the right-hand lane well before the gap.',
+      'Slow right down, and give way to traffic coming down the other side.',
+      'Turn into the left lane of the other side, then pick up speed.',
+    ],
+    keys: ['indicator', 'collision', 'offRoad'],
+    cues: [
+      { at: 15, text: 'The gap is about 300 metres ahead, on your right.' },
+      { at: 115, text: 'Indicate right ({right}) and move into the right-hand lane.' },
+      { at: 225, text: 'Slow right down. Wait for a gap in the traffic coming down, then turn.' },
+      { at: 330, text: 'Now keep left on the way down.' },
+    ],
+    guide: 'u-turns-in-hyderabad',
+  },
+  {
+    id: 'flyover',
+    title: 'Over a flyover',
+    route: 'banjara-hills', data: 'flyover', place: 'Masab Tank', length: 1060, time: 'noon', traffic: 'medium',
+    skill: 'Keeping your lane up top, and merging at the bottom',
+    about: 'The Masab Tank flyover carries you over the junction below. At the far end it comes down into Mahavir Marg, where traffic from the road underneath joins from your left.',
+    tips: [
+      'Pick your lane at the foot of the ramp and stay in it over the top.',
+      'Keep to the limit, and ease off before the far ramp: it is steeper.',
+      'At the bottom, check your left mirror for traffic joining, and be ready to stop at the signal.',
+    ],
+    keys: ['speeding', 'collision', 'offRoad'],
+    cues: [
+      { at: 10, text: 'Up onto the flyover. Pick the left lane and stay in it.' },
+      { at: 560, text: 'Over the top. No need to change lanes up here.' },
+      { at: 830, text: 'The ramp down is steeper. Ease off now.' },
+      { at: 885, text: 'Traffic joins from your left at the bottom. Check your mirror, and be ready to stop at the signal.' },
+    ],
+    guide: 'driving-on-flyovers-hyderabad',
+  },
+  {
     id: 'night',
     title: 'Driving at night',
     route: 'necklace-road', from: 0, to: 1800, time: 'night', traffic: 'low',
@@ -102,6 +144,8 @@ export const LESSONS = [
 
 export const lessonById = (id) => LESSONS.find((l) => l.id === id);
 export const lessonNumber = (l) => LESSONS.indexOf(l) + 1;
+/** Metres of road a lesson covers. */
+export const lessonLength = (l) => l.length ?? l.to - l.from;
 
 // What each lesson fault means as a line on the results checklist
 export const CHECKS = {
@@ -200,11 +244,14 @@ export function addLessonBumps(world, positions) {
 /** Where along the stretch each thing to watch for is: [{ at, kind, side? }]. */
 function hazards(world, route) {
   const pts = route.drive, cum = route.along;
-  const find = (x, y, max) => {
+  // h: the thing's height, when known; one on the road below a flyover deck (or above an
+  // underpass) is not on this drive
+  const find = (x, y, max, h) => {
     let best = null;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i];
       const q = segDist(x, y, a[0], a[1], b[0], b[1]);
+      if (h !== undefined && a.length > 2 && Math.abs(a[2] + q.t * (b[2] - a[2]) - h) > 2.5) continue;
       if (q.d < max && (!best || q.d < best.d)) best = { d: q.d, s: cum[i - 1] + q.t * (cum[i] - cum[i - 1]) };
     }
     return best?.s;
@@ -212,23 +259,25 @@ function hazards(world, route) {
   const out = [];
   const add = (list, kind, max) => {
     for (const o of list || []) {
-      const s = find(o.x, o.y, max);
+      const s = find(o.x, o.y, max, o.h);
       // one cue per place: a junction's several signal heads, a hump's two halves
       if (s !== undefined && !out.some((h) => h.kind === kind && Math.abs(h.at - s) < 40)) out.push({ at: s, kind });
     }
   };
   // a hump the car will cross: within its half-width of the drive line
   for (const o of world.bumps || []) {
-    const s = find(o.x, o.y, o.w / 2 + 0.5);
+    const s = find(o.x, o.y, o.w / 2 + 0.5, o.h);
     if (s !== undefined && !out.some((h) => h.kind === 'bump' && Math.abs(h.at - s) < 25)) out.push({ at: s, kind: 'bump' });
   }
   add(world.signals, 'signal', 14);
   add(world.uturns, 'uturn', 14);
   for (const s of route.instructions) {
     const side = turnSide(s.type);
-    if (side && !s.type.startsWith('slight')) out.push({ at: s.at, kind: 'turn', side });
+    if (side && !s.type.startsWith('slight')) out.push({ at: s.at, kind: 'turn', side, turn: s.type });
   }
-  return out.sort((a, b) => a.at - b.at);
+  // the gap a U-turn goes through is not a hazard to warn about: it is the turn
+  const turns = out.filter((h) => h.turn === 'uturn');
+  return out.filter((h) => h.kind !== 'uturn' || !turns.some((t) => Math.abs(t.at - h.at) < 40)).sort((a, b) => a.at - b.at);
 }
 
 /** Every cue for the lesson, in order: [{ at, text, unlessLights? }]. */
@@ -238,9 +287,11 @@ export function lessonCues(lesson, world, route, touch) {
     if (h.kind === 'bump') return { at: h.at - 70, text: 'Speed breaker ahead. Slow to about 15 km/h.' };
     if (h.kind === 'signal') return { at: h.at - 110, text: 'Traffic signal ahead. Be ready to stop at the line.' };
     if (h.kind === 'uturn') return { at: h.at - 80, text: 'A gap in the median ahead. Vehicles may turn across: ease off.' };
+    if (h.turn === 'uturn') return null; // the U-turn lesson's own cues cover it
     return { at: h.at - 75, text: `${h.side === 'left' ? 'Left' : 'Right'} turn coming. Indicate now: ${key(h.side)}.` };
-  });
-  const all = [...lesson.cues, ...auto].filter((c) => c.at > 0).sort((a, b) => a.at - b.at);
+  }).filter(Boolean);
+  const own = lesson.cues.map((c) => ({ ...c, text: c.text.replace('{right}', key('right')).replace('{left}', key('left')) }));
+  const all = [...own, ...auto].filter((c) => c.at > 0).sort((a, b) => a.at - b.at);
   // the same words twice within a few seconds (two turns back to back) are said once
   return all.filter((c, i) => !all.slice(0, i).some((o) => o.text === c.text && c.at - o.at < 40));
 }
