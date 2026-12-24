@@ -2,7 +2,7 @@
 // saved drives, what the player owns, and buying a pack through Cashfree's checkout. The backend is
 // a separate project (sawari-api) at VITE_API_URL. Without the three VITE_ settings there are
 // no accounts: sign-in, premium and the route locks all stay off and every route is open.
-// With them, Tank Bund Road in the car is free without signing in; a free Google sign-in
+// With them, each city's free route (cities.js) in the car is open without signing in; a free Google sign-in
 // opens every route and vehicle.
 
 import { loaderHtml } from './loader.js';
