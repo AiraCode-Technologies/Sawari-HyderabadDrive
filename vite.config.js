@@ -24,11 +24,11 @@ const version = {
   },
 };
 
-// Multi-page site: the website pages in English (root) and in Hindi, Urdu and
-// Telugu (/hi/, /ur/, /te/), the blog (/blog/), a 404 page, plus the game itself (play.html).
+// Multi-page site: the website pages in English (root) and in Hindi, Urdu, Telugu and
+// Kannada (/hi/, /ur/, /te/, /kn/), the blog (/blog/), a 404 page, plus the game itself (play.html).
 const pages = ['index', 'routes', 'features', 'about'];
 const input = { play: resolve(__dirname, 'play.html'), notFound: resolve(__dirname, '404.html'), privacy: resolve(__dirname, 'privacy.html'), terms: resolve(__dirname, 'terms.html'), refunds: resolve(__dirname, 'refunds.html'), contact: resolve(__dirname, 'contact.html'), account: resolve(__dirname, 'account.html'), leaderboard: resolve(__dirname, 'leaderboard.html'), llr: resolve(__dirname, 'llr.html') };
-for (const lang of ['', 'hi', 'ur', 'te'])
+for (const lang of ['', 'hi', 'ur', 'te', 'kn'])
   for (const p of pages) input[`${lang || 'en'}-${p}`] = resolve(__dirname, lang, `${p}.html`);
 // The blog (English only), written to blog/ by tools/build-site.py from content/blog/.
 for (const f of readdirSync(resolve(__dirname, 'blog')).filter((f) => f.endsWith('.html')))

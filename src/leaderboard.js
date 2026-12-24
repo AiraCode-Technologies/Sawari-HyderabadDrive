@@ -7,6 +7,9 @@ import { countryName } from './profileForm.js';
 
 const box = document.querySelector('[data-leaderboard]');
 const ROUTES = JSON.parse(document.getElementById('routes-data')?.textContent || '[]');
+// the route tabs, grouped by city in the order the cities first appear
+const CITY_NAMES = { hyderabad: 'Hyderabad', bengaluru: 'Bengaluru' };
+const ROUTE_CITIES = [...new Set(ROUTES.map((r) => r.city || 'hyderabad'))].map((c) => [c, ROUTES.filter((r) => (r.city || 'hyderabad') === c)]);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const time = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 const VEHICLES = { car: 'Car', suv: 'SUV', pickup: 'Pickup', bike: 'Motorbike' };
@@ -25,7 +28,7 @@ let cities = []; // the cities on the current country's board
 function controls() {
   const countries = [...new Set([state.country, me?.country, ...CODES].filter(Boolean))].map((c) => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1]));
   return `<div class="lb-controls">
-    <div class="lb-routes" role="tablist" aria-label="Route">${ROUTES.map((r) => `<button type="button" role="tab" aria-selected="${r.id === state.route}" class="${r.id === state.route ? 'on' : ''}" data-route="${esc(r.id)}">${esc(r.name)}</button>`).join('')}</div>
+    <div class="lb-routes" role="tablist" aria-label="Route">${ROUTE_CITIES.map(([city, list]) => `<span class="lb-city" aria-hidden="true">${esc(CITY_NAMES[city] || city)}</span>${list.map((r) => `<button type="button" role="tab" aria-selected="${r.id === state.route}" class="${r.id === state.route ? 'on' : ''}" data-route="${esc(r.id)}">${esc(r.name)}</button>`).join('')}`).join('')}</div>
     <div class="lb-filters">
       <div class="lb-where"><label>Where <select data-country><option value="" ${state.country ? '' : 'selected'}>Whole world</option>${countries.map(([c, n]) => `<option value="${c}" ${state.country === c ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
       ${state.country ? `<label>City <select data-city><option value="">All cities</option>${[...new Set([state.city, ...cities.map((c) => c.name)].filter(Boolean))].map((c) => `<option ${state.city === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>` : ''}</div>

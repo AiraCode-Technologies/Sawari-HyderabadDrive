@@ -1,7 +1,7 @@
 // Website pages: light/dark theme toggle, mobile menu, language menu, footer year.
 // (The theme itself is applied by a tiny inline script in each page's <head>,
 // before the page paints, so there is no flash of the wrong theme.)
-// Every language is its own static page (/, /hi/, /ur/, /te/), so search engines
+// Every language is its own static page (/, /hi/, /ur/, /te/, /kn/), so search engines
 // can index each one; the language menu simply links between them.
 import { watchForUpdates } from './updates.js';
 import { accountCorner } from './accountMenu.js';

@@ -327,6 +327,9 @@ home = head('index') + header('./') + f"""      <section class="hero">
           <h3 class="city-head">Bengaluru</h3>
           <div class="grid g3">
 {chr(10).join(route_card(r) for r in by_city['bengaluru'])}
+            <a class="route-card" href="play.html?route=vidhana-soudha" style="justify-content:center;align-items:center;padding:28px;text-align:center">
+              <div class="body" style="justify-content:center;align-items:center">{icon('building')}<h3>Start in Bengaluru</h3><p>Vidhana Soudha and Cubbon Park is free to drive, with no sign-in.</p></div>
+            </a>
           </div>
         </div>
       </section>
@@ -612,8 +615,8 @@ write('404.html', head('404') + header('') + """      <section class="page-hero"
 """ + footer())
 
 # ======================= LANGUAGES, SEO, SITEMAP =======================
-# Each page is written in English at the site root and in Hindi, Urdu and Telugu
-# under /hi/, /ur/ and /te/, each with its own title, description, canonical and
+# Each page is written in English at the site root and in Hindi, Urdu, Telugu and Kannada
+# under /hi/, /ur/, /te/ and /kn/, each with its own title, description, canonical and
 # hreflang links, social cards and structured data.
 def tr(text, lang):
     v = T.get(text)

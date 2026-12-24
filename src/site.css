@@ -127,6 +127,10 @@ p { margin: 0; }
 
 /* ---------- cards and grids ---------- */
 .grid { display: grid; gap: 20px; }
+/* the city above each set of route cards on the home page */
+.city-head { display: flex; align-items: center; gap: 14px; font-size: 21px; margin: 0 0 18px; }
+.city-head::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.grid + .city-head { margin-top: 44px; }
 .grid.g3 { grid-template-columns: repeat(3, 1fr); }
 .grid.g2 { grid-template-columns: repeat(2, 1fr); }
 .grid.g4 { grid-template-columns: repeat(4, 1fr); }
@@ -300,12 +304,13 @@ kbd { display: inline-block; min-width: 26px; text-align: center; padding: 2px 8
 .site-header .wrap, .site-footer .wrap { width: 100%; max-width: none; padding-inline: clamp(16px, 3.2vw, 48px); }
 @media (min-width: 821px) { .footer-grid { grid-template-columns: 2fr 1fr 1.2fr 1fr; } }
 
-/* scripts: Devanagari, Telugu and Urdu (right to left) */
+/* scripts: Devanagari, Telugu, Kannada and Urdu (right to left) */
 :root[lang='hi'] body { font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', 'Segoe UI', sans-serif; }
 :root[lang='te'] body { font-family: 'Nirmala UI', 'Noto Sans Telugu', 'Gautami', 'Segoe UI', sans-serif; }
+:root[lang='kn'] body { font-family: 'Nirmala UI', 'Noto Sans Kannada', 'Tunga', 'Segoe UI', sans-serif; }
 :root[lang='ur'] body { font-family: 'Segoe UI', 'Noto Naskh Arabic', 'Arial', sans-serif; line-height: 1.75; }
-:root[lang='hi'] h1, :root[lang='hi'] h2, :root[lang='te'] h1, :root[lang='te'] h2, :root[lang='ur'] h1, :root[lang='ur'] h2 { line-height: 1.35; }
-:root[lang='hi'] .eyebrow, :root[lang='te'] .eyebrow, :root[lang='ur'] .eyebrow, :root[lang='hi'] .logo-tag, :root[lang='te'] .logo-tag, :root[lang='ur'] .logo-tag { letter-spacing: 0; text-transform: none; }
+:root[lang='hi'] h1, :root[lang='hi'] h2, :root[lang='te'] h1, :root[lang='te'] h2, :root[lang='ur'] h1, :root[lang='ur'] h2, :root[lang='kn'] h1, :root[lang='kn'] h2 { line-height: 1.35; }
+:root[lang='hi'] .eyebrow, :root[lang='te'] .eyebrow, :root[lang='ur'] .eyebrow, :root[lang='hi'] .logo-tag, :root[lang='te'] .logo-tag, :root[lang='ur'] .logo-tag, :root[lang='kn'] .eyebrow, :root[lang='kn'] .logo-tag { letter-spacing: 0; text-transform: none; }
 [dir='rtl'] .hero-bg::after { background: linear-gradient(180deg, rgba(8, 12, 16, 0.2) 0%, rgba(8, 12, 16, 0.55) 55%, rgba(8, 12, 16, 0.88) 100%), linear-gradient(270deg, rgba(8, 12, 16, 0.75) 0%, rgba(8, 12, 16, 0) 65%); }
 [dir='rtl'] .watch { padding-left: 0; padding-right: 18px; }
 [dir='rtl'] .skip { left: auto; right: 12px; }
@@ -318,11 +323,19 @@ kbd { display: inline-block; min-width: 26px; text-align: center; padding: 2px 8
 @media (max-width: 1000px) { .site-header .wrap { gap: 12px; } .nav a { padding: 8px 10px; } }
 .lang-menu .native { justify-self: start; }
 /* the Telugu kicker above the hero heading repeats the heading once the page is in Telugu */
-:root[lang='te'] .hero .te { display: none; }
+:root[lang='te'] .hero .te, :root[lang='kn'] .hero .te { display: none; }
+/* Telugu and Kannada words run long: keep the header on one line, and give the menu button the room sooner */
+:root[lang='te'] .nav a, :root[lang='kn'] .nav a, .site-header .header-cta, .logo-tag { white-space: nowrap; }
+@media (max-width: 1400px) { :root[lang='kn'] .nav a, :root[lang='te'] .nav a { padding: 8px 8px; font-size: 14px; } :root[lang='kn'] .logo-tag, :root[lang='te'] .logo-tag { display: none; } }
+@media (max-width: 1100px) {
+  :root[lang='kn'] .menu-btn, :root[lang='te'] .menu-btn { display: grid; place-items: center; }
+  :root[lang='kn'] .nav, :root[lang='te'] .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; padding: 10px 16px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  :root[lang='kn'] .nav.open, :root[lang='te'] .nav.open { display: flex; }
+}
 /* Telugu and Devanagari glyphs run larger than Latin: keep big headings to similar line counts */
-:root[lang='te'] .hero h1, :root[lang='hi'] .hero h1 { font-size: clamp(32px, 4.8vw, 54px); }
-:root[lang='te'] .page-hero h1, :root[lang='hi'] .page-hero h1 { font-size: clamp(30px, 4.2vw, 46px); }
-:root[lang='te'] .section-head h2, :root[lang='hi'] .section-head h2 { font-size: clamp(26px, 3.2vw, 36px); }
+:root[lang='te'] .hero h1, :root[lang='hi'] .hero h1, :root[lang='kn'] .hero h1 { font-size: clamp(32px, 4.8vw, 54px); }
+:root[lang='te'] .page-hero h1, :root[lang='hi'] .page-hero h1, :root[lang='kn'] .page-hero h1 { font-size: clamp(30px, 4.2vw, 46px); }
+:root[lang='te'] .section-head h2, :root[lang='hi'] .section-head h2, :root[lang='kn'] .section-head h2 { font-size: clamp(26px, 3.2vw, 36px); }
 
 
 /* footer: share Sawari */
@@ -523,6 +536,9 @@ kbd { display: inline-block; min-width: 26px; text-align: center; padding: 2px 8
 .lb-controls { display: grid; gap: 12px; }
 .lb-routes { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
 .lb-routes button { flex: none; font: inherit; font-weight: 700; font-size: 14px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.lb-city { flex: none; align-self: center; font-size: 12.5px; font-weight: 700; color: var(--muted); padding: 0 2px 0 6px; }
+.lb-city:first-child { padding-left: 0; }
+.lb-city:not(:first-child) { margin-left: 10px; padding-left: 16px; border-left: 1px solid var(--line); }
 .lb-routes button.on { background: var(--accent-bg); color: var(--accent-ink); border-color: transparent; }
 .lb-filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 .lb-filters label { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
