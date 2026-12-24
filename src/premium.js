@@ -6,6 +6,7 @@
 // opens every route and vehicle.
 
 import { loaderHtml } from './loader.js';
+import { mergeLessonProgress } from './lessons.js';
 
 const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const SB_URL = import.meta.env.VITE_SUPABASE_URL || '';
@@ -603,4 +604,25 @@ export async function buy(sku, coupon) {
     throw err;
   }
   return payWithCashfree(order);
+}
+
+// ---------- lesson progress on the account ----------
+// Kept in the player's own account details (Supabase user metadata), so passed lessons and
+// lesson badges follow them to every device. Resolves with this browser's progress merged with
+// the account's, and saves the merge back when the account was behind.
+const stable = (o) => JSON.stringify(Object.keys(o || {}).sort().map((k) => [k, Object.keys(o[k] || {}).sort().map((f) => [f, o[k][f]])]));
+export async function syncLessons(local) {
+  if (!premiumEnabled) return local;
+  try {
+    const c = await client();
+    const { data } = await c.auth.getSession();
+    const u = data.session?.user;
+    if (!u) return local;
+    const remote = u.user_metadata?.lessons || {};
+    const merged = mergeLessonProgress(local, remote);
+    if (stable(merged) !== stable(remote)) await c.auth.updateUser({ data: { lessons: merged } });
+    return merged;
+  } catch {
+    return local; // offline: the next sync catches up
+  }
 }

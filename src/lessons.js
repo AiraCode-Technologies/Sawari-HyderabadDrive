@@ -13,9 +13,20 @@ import { turnSide } from './nav.js';
 export const PASS_SCORE = 80;
 const STORE = 'sawari-lessons';
 
+// Lessons come in chapters, in order; finishing a chapter earns its badge (lessonBadges.js)
+export const CHAPTERS = [
+  { id: 'start', name: 'Starting out' },
+  { id: 'oldcity', name: 'The Old City' },
+  { id: 'junctions', name: 'Junctions and turns' },
+  { id: 'fast', name: 'Faster roads' },
+  { id: 'night', name: 'Evening and night' },
+  { id: 'final', name: 'The final drive' },
+];
+
 export const LESSONS = [
   {
     id: 'keep-left',
+    chapter: 'start',
     title: 'Keep left',
     route: 'tank-bund', from: 0, to: 900, time: 'noon', traffic: 'low',
     skill: 'Staying in your lane on a divided road',
@@ -34,7 +45,47 @@ export const LESSONS = [
     guide: 'tank-bund-road-driving-guide',
   },
   {
+    id: 'steady-speed',
+    chapter: 'start',
+    title: 'Keeping to the limit',
+    route: 'tank-bund', from: 0, to: 1671, time: 'morning', traffic: 'medium',
+    skill: 'Holding a steady speed under the limit',
+    about: 'The whole of Tank Bund in the morning: a wide, straight road where it is easy to creep over 60 km/h without noticing.',
+    tips: [
+      'Check the speedometer every few seconds, not just at the start.',
+      'Pick a speed a little under the limit, like 50, and hold it.',
+      'Ease off the accelerator early rather than braking hard.',
+    ],
+    keys: ['speeding', 'keepLeft', 'collision'],
+    cues: [
+      { at: 15, text: 'The limit here is 60. Build up to about 50 and hold it.' },
+      { at: 700, text: 'Glance at your speed. Long straight roads make it creep up.' },
+      { at: 1450, text: 'Last stretch. Keep it steady to the end.' },
+    ],
+    guide: 'tank-bund-road-driving-guide',
+  },
+  {
+    id: 'median-gaps',
+    chapter: 'start',
+    title: 'Gaps in the median',
+    route: 'tank-bund', from: 100, to: 1150, time: 'noon', traffic: 'high',
+    skill: 'Watching for vehicles turning across',
+    about: 'Tank Bund has openings in its median where autos, bikes and cars turn round or cut across. In busy traffic, someone may pull out right in front of you.',
+    tips: [
+      'Spot each gap from a distance: the median kerb stops.',
+      'Ease off as you pass a gap, and cover the brake.',
+      'Keep left, so a vehicle coming through the gap has room to see you.',
+    ],
+    keys: ['collision', 'keepLeft', 'offRoad'],
+    cues: [
+      { at: 10, text: 'Busy traffic. Three median gaps ahead: watch for anyone turning across.' },
+      { at: 600, text: 'Two gaps done, one to come. Same again: ease off and look.' },
+    ],
+    guide: 'u-turns-in-hyderabad',
+  },
+  {
     id: 'signals',
+    chapter: 'start',
     title: 'Traffic signals',
     route: 'banjara-hills', from: 0, to: 560, time: 'noon', traffic: 'medium',
     skill: 'Stopping at the line, and when to go',
@@ -49,7 +100,26 @@ export const LESSONS = [
     guide: 'hyderabad-traffic-rules-guide',
   },
   {
+    id: 'lakeside-signal',
+    chapter: 'start',
+    title: 'Lakeside signal',
+    route: 'necklace-road', from: 4200, to: 4993, place: 'Necklace Road', time: 'noon', traffic: 'medium',
+    skill: 'Reading a signal from far away',
+    about: 'The end of Necklace Road, past a median gap, to the signal by the lake. A signal you can see from a long way off gives you time to plan.',
+    tips: [
+      'As soon as you see the signal, ask: will it change before I get there?',
+      'Lift off early if it has been green for a while.',
+      'Stop behind the line, and wait for green.',
+    ],
+    keys: ['redLight', 'collision', 'keepLeft'],
+    cues: [
+      { at: 10, text: 'A median gap first, then a signal near the end. Keep left.' },
+    ],
+    guide: 'hyderabad-traffic-rules-guide',
+  },
+  {
     id: 'turns',
+    chapter: 'oldcity',
     title: 'Round the Charminar',
     route: 'charminar', from: 560, to: 1130, time: 'noon', traffic: 'medium',
     skill: 'Signalling every turn',
@@ -64,7 +134,28 @@ export const LESSONS = [
     guide: 'charminar-old-city-driving-guide',
   },
   {
+    id: 'speed-zones',
+    chapter: 'oldcity',
+    title: 'Changing speed limits',
+    route: 'charminar', from: 150, to: 1060, time: 'noon', traffic: 'medium',
+    skill: 'Slowing down when the limit drops',
+    about: 'Towards the Charminar the limit falls from 60 to 50, then to 30 in the Old City. Each drop comes with a sign, and the speed you were doing is suddenly too fast.',
+    tips: [
+      'The limit is shown on your speedometer: watch it change.',
+      'Be at the new speed by the time you pass the sign, not after it.',
+      'Narrow streets and people crossing are why the limit is 30.',
+    ],
+    keys: ['speeding', 'redLight', 'collision'],
+    cues: [
+      { at: 10, text: 'The limit drops twice on this stretch: from 60, to 50, then 30.' },
+      { at: 520, text: 'Coming into the 50 zone. Ease off.' },
+      { at: 820, text: 'The Old City is 30. Slow right down now.' },
+    ],
+    guide: 'speed-breakers-speed-limits-hyderabad',
+  },
+  {
     id: 'speed-breakers',
+    chapter: 'oldcity',
     title: 'Speed breakers',
     route: 'charminar', from: 1095, to: 1530, time: 'noon', traffic: 'medium',
     skill: 'Slowing down in time for humps',
@@ -82,7 +173,27 @@ export const LESSONS = [
     guide: 'speed-breakers-speed-limits-hyderabad',
   },
   {
+    id: 'pathergatti',
+    chapter: 'oldcity',
+    title: 'Through the bazaar',
+    route: 'charminar', from: 1540, to: 2110, place: 'Pathergatti', time: 'noon', traffic: 'dense',
+    skill: 'Driving slowly through crowds and stops',
+    about: 'Pathergatti Road, lined with shops under its stone arcades. Autos stop anywhere, people step out between cars, and the road bends left twice.',
+    tips: [
+      'Stay slow even though the limit rises to 60: the crowd sets the speed.',
+      'Indicate for each left turn, and check for bikes on your left.',
+      'Leave room in front: whatever stops ahead will stop suddenly.',
+    ],
+    keys: ['indicator', 'collision', 'speeding'],
+    cues: [
+      { at: 10, text: 'A busy market road. Go slowly and keep room in front of you.' },
+      { at: 400, text: 'Autos pull in and out here. Be ready to stop.' },
+    ],
+    guide: 'charminar-old-city-driving-guide',
+  },
+  {
     id: 'uturn',
+    chapter: 'junctions',
     title: 'U-turn at a median gap',
     route: 'banjara-hills', data: 'uturn', length: 590, time: 'noon', traffic: 'medium',
     skill: 'Turning round through a gap in the median',
@@ -102,7 +213,83 @@ export const LESSONS = [
     guide: 'u-turns-in-hyderabad',
   },
   {
+    id: 'rush-hour',
+    chapter: 'junctions',
+    title: 'Rush hour in HITEC City',
+    route: 'hitec-city', from: 100, to: 800, place: 'HITEC City', time: 'morning', traffic: 'dense',
+    skill: 'A signal and a speed breaker in heavy traffic',
+    about: 'HITEC City Road at office time: a signal, then a speed breaker, with traffic nose to tail. Patience is the skill here.',
+    tips: [
+      'Keep a gap to the car in front, even when it crawls.',
+      'Stop at the line on red, even if others creep forward.',
+      'Slow for the speed breaker before you reach it.',
+    ],
+    keys: ['redLight', 'speedBreaker', 'collision'],
+    // a speed breaker added for the lesson (metres along the full route), like the Old City ones
+    bumps: [560],
+    cues: [
+      { at: 10, text: 'Office traffic. A signal soon, then a speed breaker. Keep your gap.' },
+    ],
+    guide: 'hyderabad-traffic-hotspots-peak-hours',
+  },
+  {
+    id: 'inorbit-junctions',
+    chapter: 'junctions',
+    title: 'Junction after junction',
+    route: 'hitec-city', from: 1150, to: 1900, place: 'Inorbit Mall Road', time: 'noon', traffic: 'medium',
+    skill: 'Signals close together, and a left turn between them',
+    about: 'Near Inorbit Mall the signals come one after another, with a left turn onto Inorbit Mall Road in between. Each light needs its own decision.',
+    tips: [
+      'Treat every signal on its own: a green behind you means nothing for the next one.',
+      'Indicate left early, and move to the left lane before the turn.',
+      'Do not stop inside a junction box: wait behind the line until there is space.',
+    ],
+    keys: ['redLight', 'indicator', 'collision'],
+    cues: [
+      { at: 10, text: 'Several signals close together, and a left turn. Take them one at a time.' },
+    ],
+    guide: 'indicators-and-lane-discipline',
+  },
+  {
+    id: 'jubilee-turns',
+    chapter: 'junctions',
+    title: 'Left, left, right',
+    route: 'hitec-city', from: 5850, to: 7372, place: 'Jubilee Hills', time: 'noon', traffic: 'medium',
+    skill: 'Following directions through a run of turns',
+    about: 'Into Jubilee Hills: left onto Road No. 1 at a signal, left again onto Road No. 36, then right. Listen to the directions and get in lane early.',
+    tips: [
+      'Listen for the next turn, then indicate as soon as it is close.',
+      'For a right turn, move towards the centre of the road first.',
+      'The limit changes between 50 and 60: keep an eye on it.',
+    ],
+    keys: ['indicator', 'redLight', 'speeding'],
+    cues: [
+      { at: 10, text: 'Three turns and two signals ahead. I will tell you each one.' },
+    ],
+    guide: 'hitec-city-to-jubilee-hills-drive',
+  },
+  {
+    id: 'following-gap',
+    chapter: 'fast',
+    title: 'Keeping your distance',
+    route: 'necklace-road', from: 1800, to: 3600, time: 'noon', traffic: 'dense',
+    skill: 'A safe gap to the vehicle in front',
+    about: 'Necklace Road in dense traffic. Most crashes in a city are someone running into the back of someone else. The fix is space.',
+    tips: [
+      'Keep at least two seconds behind the vehicle ahead: count as it passes a lamp post.',
+      'If someone cuts in, drop back again.',
+      'Look past the car in front to see brake lights further ahead.',
+    ],
+    keys: ['collision', 'keepLeft', 'speeding'],
+    cues: [
+      { at: 10, text: 'Dense traffic. Keep two seconds behind the car in front.' },
+      { at: 900, text: 'Halfway. Check your gap: is it still two seconds?' },
+    ],
+    guide: 'stopping-distance-and-following-gap',
+  },
+  {
     id: 'flyover',
+    chapter: 'fast',
     title: 'Over a flyover',
     route: 'banjara-hills', data: 'flyover', place: 'Masab Tank', length: 1060, time: 'noon', traffic: 'medium',
     skill: 'Keeping your lane up top, and merging at the bottom',
@@ -122,7 +309,65 @@ export const LESSONS = [
     guide: 'driving-on-flyovers-hyderabad',
   },
   {
+    id: 'cable-bridge',
+    chapter: 'fast',
+    title: 'Over Durgam Cheruvu Bridge',
+    route: 'hitec-city', from: 2050, to: 3300, place: 'Durgam Cheruvu', time: 'evening', traffic: 'medium',
+    skill: 'Two signals, then a long bridge at speed',
+    about: 'Through two signals and onto the cable bridge over Durgam Cheruvu lake. Up on the bridge the road is wide and fast, and the view pulls your eyes away.',
+    tips: [
+      'Plan each of the two signals before the bridge.',
+      'On the bridge, hold your lane and keep to 60.',
+      'Enjoy the view only in glances: keep your eyes on the road.',
+    ],
+    keys: ['redLight', 'speeding', 'keepLeft'],
+    cues: [
+      { at: 10, text: 'Two signals, then the bridge over the lake.' },
+      { at: 620, text: 'Onto the bridge. Hold your lane, and keep to 60.' },
+    ],
+    guide: 'hyderabad-flyovers-and-underpasses',
+  },
+  {
+    id: 'lane-discipline',
+    chapter: 'fast',
+    title: 'Lane discipline',
+    route: 'hitec-city', from: 3300, to: 5300, place: 'Road No. 45', time: 'noon', traffic: 'high',
+    skill: 'Staying in one lane on a fast, busy road',
+    about: 'Two kilometres of fast road towards Jubilee Hills with busy traffic. Weaving between lanes gains seconds and causes crashes.',
+    tips: [
+      'Choose the left lane and stay in it.',
+      'Change lanes only to pass, with an indicator and a look in the mirror.',
+      'Keep to the limit even when others go faster.',
+    ],
+    keys: ['keepLeft', 'speeding', 'collision'],
+    cues: [
+      { at: 10, text: 'A long, busy road. Pick the left lane and stay in it.' },
+      { at: 1000, text: 'Halfway. No weaving: hold your lane.' },
+    ],
+    guide: 'indicators-and-lane-discipline',
+  },
+  {
+    id: 'dusk-lights',
+    chapter: 'night',
+    title: 'Lights at dusk',
+    route: 'necklace-road', from: 0, to: 1500, time: 'evening', traffic: 'low',
+    skill: 'Switching your headlights on as the light fades',
+    about: 'Necklace Road as the sun goes down. Dusk is when drivers forget their lights: you can still see, but others cannot see you.',
+    tips: [
+      'Headlights on as soon as street lights come on: press L, or tap the lamp button.',
+      'The low sun can dazzle: slow down if you cannot see well.',
+      'Watch for cycles and people walking in the half-light.',
+    ],
+    keys: ['headlights', 'speeding', 'keepLeft'],
+    cues: [
+      { at: 3, text: 'The street lights are on. Switch your headlights on too.', unlessLights: true },
+      { at: 700, text: 'Dusk hides people in dark clothes. Look along the footpath.' },
+    ],
+    guide: 'headlights-high-beam-hazard-lights',
+  },
+  {
     id: 'night',
+    chapter: 'night',
     title: 'Driving at night',
     route: 'necklace-road', from: 0, to: 1800, time: 'night', traffic: 'low',
     skill: 'Headlights, speed and seeing people in the dark',
@@ -139,6 +384,63 @@ export const LESSONS = [
       { at: 1100, text: 'Watch the footpath on your left for people walking.' },
     ],
     guide: 'night-driving-hyderabad-tips',
+  },
+  {
+    id: 'old-city-night',
+    chapter: 'night',
+    title: 'Old City by night',
+    route: 'charminar', from: 1095, to: 1800, place: 'Old City', time: 'night', traffic: 'medium',
+    skill: 'Narrow lanes, humps and turns in the dark',
+    about: 'The lanes behind the Charminar after dark. The speed breakers are harder to see, the turns come quickly, and the streets are still full of people.',
+    tips: [
+      'Lights on before you move.',
+      'Faded speed breakers are almost invisible at night: slow down early.',
+      'Indicate every turn, and watch for people stepping out.',
+    ],
+    keys: ['headlights', 'speedBreaker', 'indicator', 'collision'],
+    bumps: [1160, 1400, 1470],
+    cues: [
+      { at: 2, text: 'It is dark in the lanes. Headlights on.', unlessLights: true },
+    ],
+    guide: 'driving-in-narrow-lanes-blind-corners',
+  },
+  {
+    id: 'evening-rush',
+    chapter: 'night',
+    title: 'Evening rush on Road No. 1',
+    route: 'banjara-hills', from: 1100, to: 2000, place: 'Road No. 1', time: 'evening', traffic: 'dense',
+    skill: 'Signals and brake lights in the evening rush',
+    about: 'Road No. 1 at going-home time: a median gap and three signals, with dense traffic and the light fading.',
+    tips: [
+      'Headlights on: it is getting dark.',
+      'Watch the brake lights two or three cars ahead.',
+      'Stop at the line for every red, however close the car behind is.',
+    ],
+    keys: ['headlights', 'redLight', 'collision'],
+    cues: [
+      { at: 3, text: 'Evening traffic. Headlights on.', unlessLights: true },
+      { at: 30, text: 'Three signals in under a kilometre. Plan each one.' },
+    ],
+    guide: 'night-driving-hyderabad-tips',
+  },
+  {
+    id: 'grand-tour',
+    chapter: 'final',
+    title: 'The final drive',
+    route: 'charminar', from: 0, to: 2110, place: 'Charminar and Pathergatti', time: 'noon', traffic: 'medium',
+    skill: 'Everything together, start to finish',
+    about: 'The whole Charminar route: signals, falling speed limits, turns round the Charminar, speed breakers in the lanes and the bazaar. Use everything the lessons taught.',
+    tips: [
+      'Stop for the signals, and slow down as the limit drops.',
+      'Indicate every turn, and take every speed breaker slowly.',
+      'Stay calm in the crowds: smooth beats quick.',
+    ],
+    keys: ['redLight', 'speeding', 'indicator', 'speedBreaker', 'collision', 'wrongWay'],
+    bumps: [1160, 1400, 1470],
+    cues: [
+      { at: 10, text: 'Your final lesson. Everything you have learned, on one drive.' },
+    ],
+    guide: 'charminar-old-city-driving-guide',
   },
 ];
 
@@ -309,11 +611,41 @@ export function lessonProgress() {
 export function saveLessonResult(id, passed, score) {
   const all = lessonProgress();
   const was = all[id] || {};
-  all[id] = { passed: !!(was.passed || passed), best: Math.max(was.best || 0, score), tries: (was.tries || 0) + 1, at: new Date().toISOString().slice(0, 10) };
+  all[id] = {
+    passed: !!(was.passed || passed), best: Math.max(was.best || 0, score), tries: (was.tries || 0) + 1, at: new Date().toISOString().slice(0, 10),
+    // passed on the very first go (for the "Natural" badge)
+    ...(was.first || (passed && !was.tries) ? { first: true } : {}),
+    ...(passed ? { passedAt: was.passedAt || new Date().toISOString().slice(0, 10) } : was.passedAt ? { passedAt: was.passedAt } : {}),
+  };
   try {
     localStorage.setItem(STORE, JSON.stringify(all));
   } catch {
     /* no storage: progress lasts this visit only */
   }
   return all[id];
+}
+
+/** This browser's progress and the account's, together: a lesson passed on either counts. */
+export function mergeLessonProgress(a = {}, b = {}) {
+  const out = { ...a };
+  for (const [id, r] of Object.entries(b || {})) {
+    const l = out[id];
+    if (!l) { out[id] = r; continue; }
+    out[id] = {
+      passed: !!(l.passed || r.passed), best: Math.max(l.best || 0, r.best || 0), tries: Math.max(l.tries || 0, r.tries || 0),
+      at: [l.at, r.at].filter(Boolean).sort().pop(),
+      ...(l.first || r.first ? { first: true } : {}),
+      ...(l.passedAt || r.passedAt ? { passedAt: [l.passedAt, r.passedAt].filter(Boolean).sort()[0] } : {}),
+    };
+  }
+  return out;
+}
+
+/** Replaces this browser's progress (after merging in the account's). */
+export function setLessonProgress(all) {
+  try {
+    localStorage.setItem(STORE, JSON.stringify(all));
+  } catch {
+    /* no storage */
+  }
 }

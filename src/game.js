@@ -14,7 +14,7 @@ import { Input } from './input.js';
 import { TouchControls } from './touch.js';
 import { scoreCard, shareCard, shareLink, challengeLink, verdict, socialRow, copyText } from './share.js';
 import { track } from './analytics.js';
-import { recordPlay, accountsEnabled, accountHint, leaderboard } from './premium.js';
+import { recordPlay, accountsEnabled, accountHint, leaderboard, syncLessons } from './premium.js';
 import { openBadgeShare } from './badgeShare.js';
 import { openFeedback } from './feedback.js';
 import { CameraRig } from './cameraRig.js';
@@ -29,7 +29,8 @@ import { Audio, HORNS, ENGINES } from './audio.js';
 import { fmtTime, clamp, angleDiff, cullTiles } from './util.js';
 import { Lighting, TIMES } from './lighting.js';
 import { ITCH, SITE } from './target.js';
-import { LESSONS, lessonCues, lessonResult, lessonNumber, saveLessonResult } from './lessons.js';
+import { LESSONS, lessonCues, lessonResult, lessonNumber, saveLessonResult, lessonProgress } from './lessons.js';
+import { newLessonBadges, medalSvg } from './lessonBadges.js';
 
 const STEP = 1 / 120;
 if (import.meta.env.DEV) window.__THREE = THREE; // for automated browser tests
@@ -592,7 +593,12 @@ export class Game {
     const score = this.rules.score();
     const faults = this.rules.faults;
     const res = lessonResult(l, faults, score);
+    const before = lessonProgress();
     const saved = saveLessonResult(l.id, res.passed, score);
+    // badges this lesson just earned, and the progress saved to the account (other devices)
+    const won = newLessonBadges(before, lessonProgress());
+    for (const b of won) track('lesson_badge', { badge: b.id, lesson: l.id });
+    syncLessons(lessonProgress()).catch(() => {});
     const n = lessonNumber(l);
     const next = LESSONS[n];
     track('lesson_finish', { lesson: l.id, passed: res.passed, score, seconds: Math.round(this.time), faults: faults.length, tries: saved.tries });
@@ -606,6 +612,7 @@ export class Game {
       `<h2>${res.passed ? 'Lesson passed' : 'Not passed yet'}</h2><p class="sub">Lesson ${n} of ${LESSONS.length}: ${l.title} · ${this.world.name}</p>
        <div class="exam ${res.passed ? 'passed' : 'failed'}"><b>${res.passed ? (next ? `Ready for lesson ${n + 1}: ${next.title}` : 'You have passed the last lesson') : 'Have another go: the stretch is short'}</b>
          <span>${res.passed ? (saved.tries > 1 ? `Passed on try ${saved.tries}.` : 'Passed first time.') : 'A pass needs every line below ticked.'}</span></div>
+       ${won.length ? `<div class="lesson-won">${won.map((b) => `<div class="lw">${medalSvg(b, 52)}<span><small>New badge</small><b>${b.name}</b><em>${b.desc}</em></span></div>`).join('')}</div>` : ''}
        <ul class="lesson-checks">${checks}</ul>
        ${list}
        ${l.guide ? `<p class="lesson-guide">More on this: <a href="${ITCH ? SITE : ''}/blog/${l.guide}.html" target="_blank" rel="noopener">read our guide</a></p>` : ''}
