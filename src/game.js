@@ -19,6 +19,8 @@ import { openBadgeShare } from './badgeShare.js';
 import { openFeedback } from './feedback.js';
 import { CameraRig } from './cameraRig.js';
 import { Navigator, TURN_TEXT } from './nav.js';
+import { city } from './cities.js';
+import { spoken } from './speech.js';
 import { createRouteBand, createSteeringGuide } from './guide.js';
 import { Traffic } from './traffic.js';
 import { Pedestrians } from './pedestrians.js';
@@ -184,6 +186,8 @@ export class Game {
     };
     root.addEventListener('pointerdown', this.unlockAudio);
     this.audio.voiceOn = settings.voice !== 'off';
+    // directions in Kannada in Bengaluru (and the practice town, when Bengaluru is the city)
+    this.audio.voiceLang = settings.voiceLang === 'kn' && city().id === 'bengaluru' ? 'kn' : 'en';
     this.audio.hornType = owns('horns') && HORNS[settings.horn] ? settings.horn : 'twin';
     this.audio.engineType = owns('engines') && ENGINES[settings.engine] ? settings.engine : 'petrol4';
 
@@ -323,7 +327,7 @@ export class Game {
           const d0 = this.world.route.drive, k = Math.min(d0.length - 1, 8);
           const dir = Math.atan2(d0[k][0] - d0[0][0], d0[k][1] - d0[0][1]);
           const compass = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][((Math.round(dir / (Math.PI / 4)) % 8) + 8) % 8];
-          this.audio.say(this.test ? `Your driving test starts now. Head ${compass}, and keep left.` : this.lesson ? `${this.lesson.title}. Head ${compass}, and follow the blue line.` : `Head ${compass}. Keep left and follow the blue line.`);
+          this.audio.say(spoken.start(compass, { test: this.test, lesson: this.lesson, lessonNo: this.lesson ? lessonNumber(this.lesson) : 0 }));
         }
       }
       this.handleIndicators(input);
@@ -361,7 +365,7 @@ export class Game {
         }
         this.voice();
         if (this.lesson) this.coachStep(dt);
-        // Hyderabad traffic is never quiet: an occasional honk somewhere nearby
+        // city traffic is never quiet: an occasional honk somewhere nearby
         this.honkTimer -= dt;
         if (this.honkTimer <= 0) {
           const busy = this.traffic.vehicles.length;
@@ -447,7 +451,7 @@ export class Game {
     const mins = this.tod.clock * 60 + this.time / 60 * 1; // the clock runs in real time
     const hh = Math.floor(mins / 60) % 24, mm = Math.floor(mins % 60);
     const temp = { morning: 26, noon: 33, evening: 30, night: 25 }[this.settings.time] ?? 31;
-    const stations = [['92.7', 'Telugu film songs'], ['94.3', 'Traffic update · Hyderabad'], ['98.3', 'Evening request show'], ['104.8', 'Classic Hindi hits']];
+    const stations = city().radio;
     const st = stations[Math.floor(this.time / 180) % stations.length];
     const avg = this.time > 5 ? (this.rules.distance / this.time) * 3.6 : 0;
     return {
@@ -482,29 +486,22 @@ export class Game {
     const d = n.at - this.nav.progress;
     const v = Math.abs(this.phys.v);
     const key = `${n.at}`;
-    const turn = (s) => `${TURN_TEXT[s.type].toLowerCase()}${s.street ? ` onto ${s.street}` : ''}`;
-    const dist = (m) => {
-      if (m >= 950) {
-        const km = Math.round(m / 100) / 10;
-        return km === 1 ? '1 kilometre' : `${km} kilometres`;
-      }
-      return `${m >= 300 ? Math.round(m / 100) * 100 : Math.max(50, Math.round(m / 50) * 50)} metres`;
-    };
-    const say = (tag, text) => { if (!this.spoken.has(key + tag)) { this.spoken.add(key + tag); this.audio.say(text); } };
+    // every phrase in English and Kannada (speech.js); the audio speaks the chosen one
+    const say = (tag, phrase) => { if (!this.spoken.has(key + tag)) { this.spoken.add(key + tag); this.audio.say(phrase); } };
     if (n.type === 'arrive') {
-      if (d < 215 && d > 60) say('prep', `In ${dist(d)}, you will reach your destination.`);
+      if (d < 215 && d > 60) say('prep', spoken.nearDestination(d));
       return;
     }
     // just after a turn, with a long way to the next one: how long to keep going
     const prev = list[i - 1];
-    if (prev?.street && d > 900 && this.nav.progress - prev.at > 20) say('cont', `Continue on ${prev.street} for ${dist(d)}.`);
-    if (d < 520 && d > 430 && v > 11) say('far', `In ${dist(d)}, ${turn(n)}.`);
-    else if (d < 215 && d > Math.max(70, v * 6)) say('prep', `In ${dist(d)}, ${turn(n)}.`);
+    if (prev?.street && d > 900 && this.nav.progress - prev.at > 20) say('cont', spoken.continueFor(prev, d));
+    if (d < 520 && d > 430 && v > 11) say('far', spoken.turnIn(n, d));
+    else if (d < 215 && d > Math.max(70, v * 6)) say('prep', spoken.turnIn(n, d));
     // the last call: a few seconds out; a second turn close behind gets a "then"
     const after = list[i + 1];
-    const then = after && after.type !== 'arrive' && after.at - n.at < 130 ? `, then ${TURN_TEXT[after.type].toLowerCase()}` : '';
+    const then = after && after.type !== 'arrive' && after.at - n.at < 130 ? after : null;
     if (d < Math.max(30, v * 3.2)) {
-      say('now', `${TURN_TEXT[n.type]}${n.street ? ` onto ${n.street}` : ''}${then}.`);
+      say('now', spoken.turnNow(n, then));
       if (then) this.spoken.add(`${after.at}prep`); // already announced: at it, just "Turn right"
     }
   }
@@ -564,7 +561,7 @@ export class Game {
       // a cue for something already passed (several came at once) is dropped
       if (!(c.unlessLights && this.lighting.headlights) && p - c.at < 50) {
         this.hud.coach(c.text);
-        this.coachSpeech = { text: c.text, wait: 3 };
+        this.coachSpeech = { text: c.kn ? { en: c.text, kn: c.kn } : c.text, wait: 3 };
         this.coachGap = 3.5;
       }
     }
@@ -603,7 +600,7 @@ export class Game {
     const next = LESSONS[n];
     track('lesson_finish', { lesson: l.id, passed: res.passed, score, seconds: Math.round(this.time), faults: faults.length, tries: saved.tries });
     this.hud.coach(null);
-    this.audio.say(res.passed ? 'Lesson passed. Well done.' : 'Lesson over. Have another go.');
+    this.audio.say(spoken.lessonOver(res.passed));
     const checks = res.checks.map((c) => `<li class="${c.ok ? '' : 'no'}"><span class="mk">${c.ok ? '✓' : '✗'}</span><span>${c.label}${c.key === 'score' ? `: ${score}` : c.ok ? '' : ` (${c.n} time${c.n === 1 ? '' : 's'})`}</span></li>`).join('');
     const list = faults.length
       ? `<ul class="fault-list">${faults.map((f) => `<li><span class="t">${fmtTime(f.t - 3)}</span><div><div class="what">${f.what}</div><div class="advice">${f.advice}</div></div></li>`).join('')}</ul>`
@@ -744,7 +741,7 @@ export class Game {
     this.audio.quiet(true);
     this.hud.banner(null);
     if (this.lesson) return this.finishLesson();
-    this.audio.say('You have arrived at your destination.');
+    this.audio.say(spoken.arrived());
     // a picture of the moment of arrival for the score card (read straight after drawing,
     // while the frame is still in the canvas)
     let shot = null;
@@ -851,8 +848,8 @@ export class Game {
         const link = (n) => challengeLink({ route: this.world.id, time: this.settings.time, traffic: this.settings.traffic, score, secs: this.time, name: n });
         const words = () =>
           result?.won
-            ? `I beat ${result.who} on ${this.world.name} in Sawari: ${score} against ${result.theirs}! It's the free driving simulator on real Hyderabad roads. Your turn:`
-            : `I scored ${score}/100 ${'★'.repeat(stars)} on ${this.world.name} in Sawari, the free driving simulator on real Hyderabad roads. Can you beat me?`;
+            ? `I beat ${result.who} on ${this.world.name} in Sawari: ${score} against ${result.theirs}! It's the free driving simulator on real ${city().name} roads. Your turn:`
+            : `I scored ${score}/100 ${'★'.repeat(stars)} on ${this.world.name} in Sawari, the free driving simulator on real ${city().name} roads. Can you beat me?`;
         o.addEventListener('click', async (e) => {
           const b = e.target.closest('button');
           const a = b?.dataset.a;

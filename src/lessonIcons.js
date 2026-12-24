@@ -29,12 +29,12 @@ export const LESSON_ICONS = {
   'rush-hour': '<circle cx="12" cy="13" r="8"/><path d="M12 8.5V13l3 2"/><path d="M5 4.5L3 6.5M19 4.5l2 2"/>',
   // a crossroads, seen from above
   'inorbit-junctions': '<path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3" stroke-dasharray="1.5 1.6"/>',
-  // a route that turns one way and then the other
-  'jubilee-turns': '<path d="M17 21v-5H8V9h7V4.5"/><path d="M12.2 6.8L15 4l2.8 2.8"/>',
+  // a route that turns right, and right again
+  'jubilee-turns': '<path d="M6 21V6h11v11"/><path d="M14.3 14.3L17 17l2.7-2.7"/>',
   // two cars, one behind the other, with the gap between them marked
   'following-gap': '<rect x="8" y="2.5" width="8" height="5.5" rx="1.5"/><rect x="8" y="16" width="8" height="5.5" rx="1.5"/><path d="M12 9.5v5M10.4 11l1.6-1.5 1.6 1.5M10.4 13l1.6 1.5 1.6-1.5"/>',
-  // a cable-stayed pylon over the lake
-  'cable-bridge': '<path d="M12 3v13"/><path d="M12 5L3.5 15M12 5l8.5 10M12 8.5L7 15M12 8.5l5 6.5"/><path d="M2 15h20"/><path d="M3 19.5c1.5-.9 3-.9 4.5 0s3 .9 4.5 0 3-.9 4.5 0 3 .9 4.5 0"/>',
+  // a long bridge on piers over the lake
+  'cable-bridge': '<path d="M2 11.5h20M2 14h20"/><path d="M5.5 14v3.5M12 14v3.5M18.5 14v3.5"/><path d="M3 20.5c1.5-.9 3-.9 4.5 0s3 .9 4.5 0 3-.9 4.5 0 3 .9 4.5 0"/>',
   // three lanes, with an arrow staying in the left one
   'lane-discipline': '<path d="M4 3v18M20 3v18"/><path d="M9.3 4v16M14.7 4v16" stroke-dasharray="2 2.4"/><path d="M6.6 17V8M5 9.6l1.6-1.6 1.6 1.6"/>',
   // the sun setting on the horizon

@@ -12,7 +12,8 @@ mkdirSync(rawDir, { recursive: true });
 const force = process.argv.includes('--force');
 // --only=<route id>: download just that route (with --force, again)
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
-const ENDPOINT = 'https://overpass-api.de/api/interpreter';
+// the public Overpass servers, tried in turn when one is busy (OVP=<url> to use just one)
+const ENDPOINTS = process.env.OVP ? [process.env.OVP] : ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 
 function bbox(waypoints) {
   const lats = waypoints.map((w) => w[0]);
@@ -87,7 +88,7 @@ nwr["amenity"="place_of_worship"](${b});
 out center tags;`;
 }
 
-const jobs = ROUTES.filter((r) => !only || r.id === only).flatMap((route) => [
+const jobs = ROUTES.filter((r) => !r.synthetic && (!only || r.id === only)).flatMap((route) => [
   { route, file: join(rawDir, `${route.id}.worship.json`), q: worshipQuery },
   { route, file: join(rawDir, `${route.id}.pois.json`), q: poiQuery },
   { route, file: join(rawDir, `${route.id}.json`), q: query },
@@ -103,7 +104,8 @@ for (const { route, file, q } of jobs) {
   const b = bbox([...route.waypoints, ...(route.areas || []).flat()]);
   console.log(`${route.id}: downloading ${b}`);
   let text = null;
-  for (let attempt = 0, wait = 10; attempt < 6; attempt++, wait *= 2) {
+  for (let attempt = 0, wait = 10; attempt < 8; attempt++, wait = Math.min(wait * 2, 120)) {
+    const ENDPOINT = ENDPOINTS[attempt % ENDPOINTS.length];
     const res = await fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'driving-sim-data-builder/0.1' },
@@ -114,7 +116,7 @@ for (const { route, file, q } of jobs) {
       break;
     }
     if (![429, 502, 503, 504].includes(res.status)) throw new Error(`${route.id}: HTTP ${res.status} ${await res.text()}`);
-    console.log(`${route.id}: server busy (HTTP ${res.status}), retrying in ${wait}s`);
+    console.log(`${route.id}: ${new URL(ENDPOINT).host} busy (HTTP ${res.status}), retrying in ${wait}s`);
     await new Promise((r) => setTimeout(r, wait * 1000));
   }
   if (!text) throw new Error(`${route.id}: gave up after retries`);
@@ -133,7 +135,7 @@ const tileY = (lat) => {
   return Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * 2 ** DEM_ZOOM);
 };
 const tiles = new Set();
-for (const route of ROUTES) {
+for (const route of ROUTES.filter((r) => !r.synthetic)) {
   const lats = route.waypoints.map((w) => w[0]), lons = route.waypoints.map((w) => w[1]);
   const m = (MARGIN_M + 1200) / 111320;
   const mLon = m / Math.cos((lats[0] * Math.PI) / 180);

@@ -1,7 +1,7 @@
 {
-  "name": "Sawari · Drive Hyderabad",
+  "name": "Sawari · Drive Hyderabad and Bengaluru",
   "short_name": "Sawari",
-  "description": "Practise driving on real Hyderabad roads in your browser. A free 3D driving simulator with Tank Bund, Charminar and HITEC City routes, local traffic and road rules.",
+  "description": "Practise driving on real Hyderabad and Bengaluru roads in your browser. A free 3D driving simulator with ten routes, local traffic, road rules and guided lessons.",
   "lang": "en",
   "start_url": "/",
   "display": "standalone",

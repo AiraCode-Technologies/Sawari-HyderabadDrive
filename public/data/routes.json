@@ -3,6 +3,7 @@
   "routes": [
     {
       "id": "tank-bund",
+      "city": "hyderabad",
       "name": "Tank Bund Road",
       "area": "Hussain Sagar",
       "blurb": "The classic drive along the east bank of Hussain Sagar, past the lake and its row of statues.",
@@ -12,6 +13,7 @@
     },
     {
       "id": "necklace-road",
+      "city": "hyderabad",
       "name": "Necklace Road",
       "area": "Hussain Sagar",
       "blurb": "A sweeping lakeside loop around the west and north shores of Hussain Sagar.",
@@ -21,30 +23,94 @@
     },
     {
       "id": "charminar",
+      "city": "hyderabad",
       "name": "Charminar and Pathergatti",
       "area": "Old City",
       "blurb": "Up Charminar Road, round the Charminar itself, then north along the bustling Pathergatti Road.",
       "difficulty": "Hard",
       "length": 2094.9,
-      "turns": 9
+      "turns": 8
     },
     {
       "id": "hitec-city",
+      "city": "hyderabad",
       "name": "Cyber Towers to Jubilee Hills",
       "area": "HITEC City",
       "blurb": "From Cyber Towers past Inorbit Mall, across the Durgam Cheruvu cable bridge and along Road No. 36 to Jubilee Hills Checkpost.",
       "difficulty": "Medium",
       "length": 7371.6,
-      "turns": 10
+      "turns": 8
     },
     {
       "id": "banjara-hills",
+      "city": "hyderabad",
       "name": "Banjara Hills Road No. 1",
       "area": "Banjara Hills",
       "blurb": "Uphill from Masab Tank along Road No. 1, one of the city’s busiest arterials.",
       "difficulty": "Medium",
       "length": 2645,
       "turns": 0
+    },
+    {
+      "id": "vidhana-soudha",
+      "city": "bengaluru",
+      "name": "Vidhana Soudha and Cubbon Park",
+      "area": "Central Bengaluru",
+      "blurb": "Up Ambedkar Veedhi between the Vidhana Soudha and the High Court, then along Cubbon Road beside the park.",
+      "difficulty": "Easy",
+      "length": 3348.9,
+      "turns": 2
+    },
+    {
+      "id": "mg-road",
+      "city": "bengaluru",
+      "name": "MG Road and Brigade Road",
+      "area": "MG Road",
+      "blurb": "East along MG Road under the metro line, then down busy Brigade Road with its shops and crowds.",
+      "difficulty": "Medium",
+      "length": 1936.1,
+      "turns": 1
+    },
+    {
+      "id": "indiranagar",
+      "city": "bengaluru",
+      "name": "Indiranagar 100 Feet Road",
+      "area": "Indiranagar",
+      "blurb": "North up the tree-lined 100 Feet Road, past cafes, shops and busy junctions.",
+      "difficulty": "Easy",
+      "length": 2368.9,
+      "turns": 0
+    },
+    {
+      "id": "hebbal",
+      "city": "bengaluru",
+      "name": "Bellary Road and Hebbal Flyover",
+      "area": "Hebbal",
+      "blurb": "North up Bellary Road from Mekhri Circle, over the Ganga Nagar flyover and onto the Hebbal flyover.",
+      "difficulty": "Medium",
+      "length": 3335.7,
+      "turns": 2
+    },
+    {
+      "id": "basavanagudi",
+      "city": "bengaluru",
+      "name": "Basavanagudi and Gandhi Bazaar",
+      "area": "Basavanagudi",
+      "blurb": "Up D V Gundappa Road, through crowded Gandhi Bazaar, then down Bull Temple Road to the Nandi temple.",
+      "difficulty": "Hard",
+      "length": 1937,
+      "turns": 2
+    },
+    {
+      "id": "practice-town",
+      "city": "none",
+      "hidden": true,
+      "name": "Practice town",
+      "area": "Practice town",
+      "blurb": "The town the guided lessons are driven in.",
+      "difficulty": "Easy",
+      "length": 10114.9,
+      "turns": 8
     }
   ]
 }

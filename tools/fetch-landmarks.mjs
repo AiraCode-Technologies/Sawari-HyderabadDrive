@@ -23,9 +23,13 @@ function bbox(waypoints, extra = 600) {
   return [Math.min(...lats) - dLat, Math.min(...lons) - dLon, Math.max(...lats) + dLat, Math.max(...lons) + dLon].map((v) => v.toFixed(5)).join(',');
 }
 
-const pattern = FAMOUS.map((f) => f.osm).join('|');
+// --only=<route id>: just that route
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
 
-for (const route of ROUTES) {
+for (const route of ROUTES.filter((r) => !r.synthetic && (!only || r.id === only))) {
+  // only the names of this city's famous places
+  const cityRoutes = new Set(ROUTES.filter((r) => r.city === route.city).map((r) => r.id));
+  const pattern = FAMOUS.filter((f) => f.routes.some((id) => cityRoutes.has(id))).map((f) => f.osm).join('|');
   const out = join(rawDir, `${route.id}.landmarks.json`);
   if (existsSync(out) && !force) {
     console.log(`${route.id}: cached`);

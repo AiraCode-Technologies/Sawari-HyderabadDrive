@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Geo, UP, c3, P } from './geo.js';
 import { mergeColored, m4, hash01, pointInPolygon, addTiled, instancedTiled } from '../util.js';
 import { adMat, adTexture, TELUGU_FONT } from './ads.js';
+import { city } from '../cities.js';
 
 // Building classes from the data builder.
 const K = { house: 0, apartments: 1, shops: 2, office: 3, temple: 4, mosque: 5, industrial: 6, institution: 7, construction: 8, church: 9 };
@@ -24,8 +25,10 @@ const OLD_CITY = ['#e9d9b8', '#d9c9a3', '#cfe0d0', '#e8d0c0', '#d6d9e8', '#f0e2c
 const VILLAS = ['#f4f2ec', '#ecebe6', '#e9e4da', '#dfe2e3', '#f2ece0'];
 const SIGN_BG = ['#c0392b', '#f1c40f', '#2e86c1', '#27ae60', '#8e44ad', '#e67e22', '#f4f4f0', '#16a085', '#d35400', '#1f3a93', '#b71c5c', '#2d3436'];
 const SHUTTER = [c3('#5b5f63'), c3('#6d5a44'), c3('#4a5560'), c3('#7a6248')];
-// Generic boards for shops with no mapped name: the usual Hyderabad high street.
-const GENERIC = [
+// Generic boards for shops with no mapped name: the usual high street of each city, in its
+// own language beside the English.
+const GENERIC_BY_CITY = {};
+GENERIC_BY_CITY.hyderabad = [
   'Irani Chai & Osmania Biscuits|ఇరానీ చాయ్', 'Tiffin Centre|టిఫిన్ సెంటర్', 'Kirana General Store|కిరాణా జనరల్ స్టోర్',
   'Medical & General|మెడికల్ & జనరల్', 'Mobiles & Accessories|మొబైల్స్', 'Biryani House|బిర్యానీ హౌస్',
   'Sweets & Bakery|స్వీట్స్ & బేకరీ', 'Xerox & Stationery|జిరాక్స్ & స్టేషనరీ', 'Hardware & Paints|హార్డ్‌వేర్ & పెయింట్స్',
@@ -33,11 +36,20 @@ const GENERIC = [
   'Fruits & Vegetables|పండ్లు & కూరగాయలు', 'Hair Salon|హెయిర్ సెలూన్', 'Electricals|ఎలక్ట్రికల్స్',
   'Pan Shop|పాన్ షాప్', 'Juice Centre|జ్యూస్ సెంటర్', 'Bangles & Pearls|గాజులు & ముత్యాలు',
 ];
+GENERIC_BY_CITY.bengaluru = [
+  'Darshini & Filter Coffee|ದರ್ಶಿನಿ', 'Tiffin Centre|ಟಿಫಿನ್ ಸೆಂಟರ್', 'Kirana General Store|ಕಿರಾಣಿ ಜನರಲ್ ಸ್ಟೋರ್',
+  'Medical & General|ಮೆಡಿಕಲ್ & ಜನರಲ್', 'Mobiles & Accessories|ಮೊಬೈಲ್ಸ್', 'Military Hotel|ಮಿಲಿಟರಿ ಹೋಟೆಲ್',
+  'Sweets & Bakery|ಸ್ವೀಟ್ಸ್ & ಬೇಕರಿ', 'Xerox & Stationery|ಜೆರಾಕ್ಸ್ & ಸ್ಟೇಷನರಿ', 'Hardware & Paints|ಹಾರ್ಡ್‌ವೇರ್ & ಪೇಂಟ್ಸ್',
+  'Ladies Tailors|ಲೇಡೀಸ್ ಟೈಲರ್ಸ್', 'Fancy Store|ಫ್ಯಾನ್ಸಿ ಸ್ಟೋರ್', 'Optical Centre|ಆಪ್ಟಿಕಲ್ಸ್',
+  'Fruits & Vegetables|ಹಣ್ಣು & ತರಕಾರಿ', 'Hair Salon|ಹೇರ್ ಸಲೂನ್', 'Electricals|ಎಲೆಕ್ಟ್ರಿಕಲ್ಸ್',
+  'Pan Shop|ಪಾನ್ ಶಾಪ್', 'Juice Centre|ಜ್ಯೂಸ್ ಸೆಂಟರ್', 'Silk Sarees|ರೇಷ್ಮೆ ಸೀರೆಗಳು',
+];
 
 
 // Local-style shop names for boards with no mapped name: a common Hyderabad
 // prefix (a deity, a blessing, a place) and a trade, written in Telugu and English.
-const PREFIX = {
+const PREFIX_BY_CITY = {};
+PREFIX_BY_CITY.hyderabad = {
   common: [['Sri Lakshmi', 'శ్రీ లక్ష్మి'], ['Sri Venkateswara', 'శ్రీ వెంకటేశ్వర'], ['Sai Krishna', 'సాయి కృష్ణ'], ['Balaji', 'బాలాజీ'],
     ['Durga', 'దుర్గా'], ['Ganesh', 'గణేష్'], ['Hanuman', 'హనుమాన్'], ['Sri Rama', 'శ్రీ రామ'], ['Annapurna', 'అన్నపూర్ణ'],
     ['Raghavendra', 'రాఘవేంద్ర'], ['Vijaya', 'విజయ'], ['Padmavathi', 'పద్మావతి'], ['Mahalakshmi', 'మహాలక్ష్మి'],
@@ -45,12 +57,27 @@ const PREFIX = {
   old: [['Bismillah', 'బిస్మిల్లా'], ['Al-Madina', 'అల్ మదీనా'], ['Noor', 'నూర్'], ['Ameer', 'అమీర్'], ['Golconda', 'గోల్కొండ'],
     ['New Hyderabad', 'న్యూ హైదరాబాద్'], ['Sri Lakshmi', 'శ్రీ లక్ష్మి'], ['Balaji', 'బాలాజీ'], ['Deccan', 'డెక్కన్']],
 };
-const TRADE = [['General Stores', 'జనరల్ స్టోర్స్'], ['Tiffins', 'టిఫిన్స్'], ['Kirana', 'కిరాణా'], ['Medicals', 'మెడికల్స్'],
+PREFIX_BY_CITY.bengaluru = {
+  common: [['Sri Lakshmi', 'ಶ್ರೀ ಲಕ್ಷ್ಮಿ'], ['Sri Venkateshwara', 'ಶ್ರೀ ವೆಂಕಟೇಶ್ವರ'], ['Sri Manjunatha', 'ಶ್ರೀ ಮಂಜುನಾಥ'], ['Sri Raghavendra', 'ಶ್ರೀ ರಾಘವೇಂದ್ರ'],
+    ['Chamundeshwari', 'ಚಾಮುಂಡೇಶ್ವರಿ'], ['Ganesh', 'ಗಣೇಶ್'], ['Hanuman', 'ಹನುಮಾನ್'], ['Sri Rama', 'ಶ್ರೀ ರಾಮ'], ['Annapoorna', 'ಅನ್ನಪೂರ್ಣ'],
+    ['Banashankari', 'ಬನಶಂಕರಿ'], ['Vijaya', 'ವಿಜಯ'], ['Kaveri', 'ಕಾವೇರಿ'], ['Karnataka', 'ಕರ್ನಾಟಕ'], ['Namma', 'ನಮ್ಮ'],
+    ['New Bangalore', 'ನ್ಯೂ ಬೆಂಗಳೂರು'], ['Mysore', 'ಮೈಸೂರು']],
+  old: [['Sri Basaveshwara', 'ಶ್ರೀ ಬಸವೇಶ್ವರ'], ['Sri Manjunatha', 'ಶ್ರೀ ಮಂಜುನಾಥ'], ['Gavi Gangadhareshwara', 'ಗವಿ ಗಂಗಾಧರೇಶ್ವರ'], ['Sri Lakshmi', 'ಶ್ರೀ ಲಕ್ಷ್ಮಿ'],
+    ['Vidyarthi', 'ವಿದ್ಯಾರ್ಥಿ'], ['Kaveri', 'ಕಾವೇರಿ'], ['Mysore', 'ಮೈಸೂರು'], ['Annapoorna', 'ಅನ್ನಪೂರ್ಣ'], ['Namma', 'ನಮ್ಮ']],
+};
+const TRADE_BY_CITY = {};
+TRADE_BY_CITY.bengaluru = [['General Stores', 'ಜನರಲ್ ಸ್ಟೋರ್ಸ್'], ['Tiffins', 'ಟಿಫಿನ್ಸ್'], ['Kirana', 'ಕಿರಾಣಿ'], ['Medicals', 'ಮೆಡಿಕಲ್ಸ್'],
+  ['Mobiles', 'ಮೊಬೈಲ್ಸ್'], ['Sweets', 'ಸ್ವೀಟ್ಸ್'], ['Bakery', 'ಬೇಕರಿ'], ['Hotel', 'ಹೋಟೆಲ್'], ['Tailors', 'ಟೈಲರ್ಸ್'],
+  ['Electricals', 'ಎಲೆಕ್ಟ್ರಿಕಲ್ಸ್'], ['Hardware', 'ಹಾರ್ಡ್‌ವೇರ್'], ['Fancy Store', 'ಫ್ಯಾನ್ಸಿ ಸ್ಟೋರ್'], ['Jewellers', 'ಜ್ಯುವೆಲ್ಲರ್ಸ್'],
+  ['Textiles', 'ಟೆಕ್ಸ್‌ಟೈಲ್ಸ್'], ['Opticals', 'ಆಪ್ಟಿಕಲ್ಸ್'], ['Xerox', 'ಜೆರಾಕ್ಸ್'], ['Hair Saloon', 'ಹೇರ್ ಸಲೂನ್'],
+  ['Darshini', 'ದರ್ಶಿನಿ'], ['Condiments', 'ಕಾಂಡಿಮೆಂಟ್ಸ್'], ['Flower Stall', 'ಹೂವಿನ ಅಂಗಡಿ']];
+TRADE_BY_CITY.hyderabad = [['General Stores', 'జనరల్ స్టోర్స్'], ['Tiffins', 'టిఫిన్స్'], ['Kirana', 'కిరాణా'], ['Medicals', 'మెడికల్స్'],
   ['Mobiles', 'మొబైల్స్'], ['Sweets', 'స్వీట్స్'], ['Bakery', 'బేకరీ'], ['Hotel', 'హోటల్'], ['Tailors', 'టైలర్స్'],
   ['Electricals', 'ఎలక్ట్రికల్స్'], ['Hardware', 'హార్డ్‌వేర్'], ['Fancy Store', 'ఫ్యాన్సీ స్టోర్'], ['Jewellers', 'జ్యువెలర్స్'],
   ['Textiles', 'టెక్స్‌టైల్స్'], ['Opticals', 'ఆప్టికల్స్'], ['Xerox', 'జిరాక్స్'], ['Hair Saloon', 'హెయిర్ సెలూన్'],
   ['Biryani Point', 'బిర్యానీ పాయింట్'], ['Irani Cafe', 'ఇరానీ కేఫ్'], ['Fruit Juice', 'ఫ్రూట్ జ్యూస్']];
 function localNames(style, n) {
+  const PREFIX = PREFIX_BY_CITY[city().id] || PREFIX_BY_CITY.hyderabad, TRADE = TRADE_BY_CITY[city().id] || TRADE_BY_CITY.hyderabad;
   const pre = style === 'old' ? PREFIX.old : PREFIX.common;
   const out = [];
   for (let i = 0; out.length < n && i < n * 4; i++) {
@@ -202,7 +229,7 @@ function signAtlas(names) {
         while (g.measureText(text).width > max && size > 16) g.font = `bold ${(size -= 2)}px ${family}`;
       };
       if (te) {
-        // Telugu above, English below, as on most Hyderabad shop boards
+        // the local script above, English below, as on most shop boards
         fitFont(te, 34, TELUGU_FONT, CW - 40);
         g.fillText(te, x + CW / 2, y + 27);
         fitFont(en, 26, '"Arial Narrow", Arial, sans-serif', CW - 40);
@@ -232,6 +259,7 @@ export function buildBuildings(world, group, quality, T, index) {
   const names = [];
   for (const b of world.buildings) for (const n of b.s || []) if (!names.includes(n) && names.length < 110) names.push(n);
   const LOCAL = localNames(style, 56);
+  const GENERIC = GENERIC_BY_CITY[city().id] || GENERIC_BY_CITY.hyderabad;
   for (const n of [...GENERIC, ...LOCAL]) names.push(n);
   const BOARDS = [...LOCAL, ...LOCAL, ...GENERIC]; // local names twice as common as plain trade boards
   const atlas = signAtlas(names);

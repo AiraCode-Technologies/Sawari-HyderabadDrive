@@ -35,14 +35,14 @@ export const LESSON_BADGES = [
   { id: 'lesson_ten', tier: 'silver', glyph: GLYPHS.shield, icon: '🛡️', name: 'Getting there', desc: 'Pass 10 lessons.', goal: 10, count: (p) => passedIds(p).length },
   ...CHAPTERS.filter((c) => c.id !== 'final').map((c) => ({
     id: `chapter_${c.id}`, tier: 'silver', chapter: c.id,
-    glyph: { start: LESSON_ICONS['keep-left'], oldcity: GLYPHS.charminar, junctions: LESSON_ICONS.signals, fast: LESSON_ICONS.flyover, night: LESSON_ICONS.night }[c.id] || GLYPHS.shield,
-    icon: { start: '🛣️', oldcity: '🕌', junctions: '🚦', fast: '🌉', night: '🌙' }[c.id] || '🏅',
-    name: { start: 'Road ready', oldcity: 'Old City expert', junctions: 'Junction master', fast: 'Fast-road pro', night: 'Night owl' }[c.id] || c.name,
+    glyph: { start: LESSON_ICONS['keep-left'], oldcity: LESSON_ICONS.pathergatti, junctions: LESSON_ICONS.signals, fast: LESSON_ICONS.flyover, night: LESSON_ICONS.night }[c.id] || GLYPHS.shield,
+    icon: { start: '🛣️', oldcity: '🛍️', junctions: '🚦', fast: '🌉', night: '🌙' }[c.id] || '🏅',
+    name: { start: 'Road ready', oldcity: 'Market master', junctions: 'Junction master', fast: 'Fast-road pro', night: 'Night owl' }[c.id] || c.name,
     desc: `Pass every lesson in “${c.name}”.`, goal: inChapter(c.id).length, count: (p) => chapterCount(p, c.id),
   })),
   { id: 'lesson_natural', tier: 'silver', glyph: GLYPHS.star, icon: '⭐', name: 'Natural', desc: 'Pass 5 lessons on your first try.', goal: 5, count: (p) => LESSONS.filter((l) => p[l.id]?.first).length },
   { id: 'lesson_top', tier: 'gold', glyph: GLYPHS.target, icon: '🎯', name: 'Top marks', desc: 'Score 95 or more in 5 lessons.', goal: 5, count: (p) => LESSONS.filter((l) => (p[l.id]?.best || 0) >= 95 && p[l.id]?.passed).length },
-  { id: 'lesson_final', tier: 'gold', glyph: GLYPHS.trophy, icon: '🏆', name: 'Final drive', desc: 'Pass the final drive round the Old City.', goal: 1, count: (p) => (p['grand-tour']?.passed ? 1 : 0) },
+  { id: 'lesson_final', tier: 'gold', glyph: GLYPHS.trophy, icon: '🏆', name: 'Final drive', desc: 'Pass the final drive across the practice town.', goal: 1, count: (p) => (p['grand-tour']?.passed ? 1 : 0) },
   { id: 'lesson_all', tier: 'gold', glyph: GLYPHS.cap, icon: '🎓', name: 'Graduate', desc: `Pass all ${LESSONS.length} lessons.`, goal: LESSONS.length, count: (p) => passedIds(p).length },
 ];
 

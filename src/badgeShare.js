@@ -121,7 +121,7 @@ export async function badgeCard({ badge, username, at }) {
 
 /** The share popup for a badge: the card, a Share button, and the app row. */
 export async function openBadgeShare(badge, { username } = {}) {
-  const text = `I earned the "${badge.name}" badge on Sawari${username ? ` as @${username}` : ''}: ${badge.desc.replace(/\.$/, '')}. Practise on real Hyderabad roads, free in your browser.`;
+  const text = `I earned the "${badge.name}" badge on Sawari${username ? ` as @${username}` : ''}: ${badge.desc.replace(/\.$/, '')}. Practise on real Hyderabad and Bengaluru roads, free in your browser.`;
   const url = `${SITE}/?ref=badge-${badge.id}`;
   const o = document.createElement('div');
   o.className = 'pf-overlay';

@@ -66,6 +66,26 @@ export function previewHorn(type) {
   stop(previewCtx.currentTime + 0.7);
 }
 
+// The best voice for `lang` ('en' or 'kn'): for English, Indian English first, then British,
+// Australian and American; in every language the neural / natural / online / enhanced voices
+// (Edge's Microsoft Natural voices, Chrome's and Android's Google voices, Apple's enhanced
+// ones) ahead of the basic built-in ones; novelty voices never.
+function bestVoice(voices, want) {
+  const score = (v) => {
+    const n = v.name.toLowerCase(), lang = v.lang.toLowerCase().replace('_', '-');
+    if (!lang.startsWith(want)) return -1;
+    if (/compact|eloquence|espeak|novelty|bad news|bells|whisper|zarvox|trinoids|albert|bubbles|cellos|jester|organ|superstar|wobble|boing|bahh|good news|pipe|junior|ralph|kathy|fred/.test(n)) return -1;
+    let s = want !== 'en' ? 20 : lang === 'en-in' ? 30 : /en-(gb|au|ie|nz)/.test(lang) ? 16 : lang === 'en-us' ? 14 : 8;
+    if (/natural|neural|wavenet|studio|premium|enhanced|online/.test(n)) s += 26;
+    if (/google/.test(n)) s += 18;
+    if (/neerja|prabhat|veena|rishi|isha|heera|ravi|samantha|serena|karen|moira|sonia|libby|aria|jenny|sapna|gagan/.test(n)) s += 6;
+    if (!v.localService) s += 2; // cloud voices are usually the natural-sounding ones
+    return s;
+  };
+  const best = voices.map((v) => [score(v), v]).filter((x) => x[0] >= 0).sort((a, b) => b[0] - a[0])[0];
+  return best ? best[1] : null;
+}
+
 export class Audio {
   constructor() {
     this.muted = false;
@@ -363,39 +383,38 @@ export class Audio {
     o.stop(ctx.currentTime + 0.32);
   }
 
-  // The most natural English voice this device has, like a navigation app's: Indian
-  // English first, then British, Australian and American; the neural / natural / online
-  // / enhanced voices (Edge's Microsoft Natural voices, Chrome's and Android's Google
-  // voices, Apple's enhanced ones) ahead of the basic built-in ones; novelty voices never.
+  // The most natural English voice this device has, like a navigation app's (bestVoice).
   pickVoice() {
     if (this.guideVoice !== undefined) return this.guideVoice;
     const voices = speechSynthesis.getVoices();
     if (!voices.length) return null; // not loaded yet: ask again next time
-    const score = (v) => {
-      const n = v.name.toLowerCase(), lang = v.lang.toLowerCase().replace('_', '-');
-      if (!lang.startsWith('en')) return -1;
-      if (/compact|eloquence|espeak|novelty|bad news|bells|whisper|zarvox|trinoids|albert|bubbles|cellos|jester|organ|superstar|wobble|boing|bahh|good news|pipe|junior|ralph|kathy|fred/.test(n)) return -1;
-      let s = lang === 'en-in' ? 30 : /en-(gb|au|ie|nz)/.test(lang) ? 16 : lang === 'en-us' ? 14 : 8;
-      if (/natural|neural|wavenet|studio|premium|enhanced|online/.test(n)) s += 26;
-      if (/google/.test(n)) s += 18;
-      if (/neerja|prabhat|veena|rishi|isha|heera|ravi|samantha|serena|karen|moira|sonia|libby|aria|jenny/.test(n)) s += 6;
-      if (!v.localService) s += 2; // cloud voices are usually the natural-sounding ones
-      return s;
-    };
-    const best = voices.map((v) => [score(v), v]).filter((x) => x[0] >= 0).sort((a, b) => b[0] - a[0])[0];
-    this.guideVoice = best ? best[1] : null;
-    return this.guideVoice;
+    return (this.guideVoice = bestVoice(voices, 'en'));
   }
 
+  // a Kannada voice, if this device has one (Google's on Android and Chrome, Microsoft's
+  // online voices in Edge); null when there is none, and the English one speaks instead
+  pickLocalVoice() {
+    if (this.localVoice !== undefined) return this.localVoice;
+    const voices = speechSynthesis.getVoices();
+    if (!voices.length) return null;
+    return (this.localVoice = bestVoice(voices, 'kn'));
+  }
+
+  // `text` is a string, or { en, kn } for a phrase written in both languages (speech.js)
   say(text) {
     if (!this.voiceOn || this.muted || !('speechSynthesis' in window)) return;
     if (!this.voicesHooked) {
       // voices load in the background: choose again once the full list arrives
       this.voicesHooked = true;
-      speechSynthesis.addEventListener?.('voiceschanged', () => { this.guideVoice = undefined; });
+      speechSynthesis.addEventListener?.('voiceschanged', () => { this.guideVoice = undefined; this.localVoice = undefined; });
     }
-    const u = new SpeechSynthesisUtterance(text);
-    const v = this.pickVoice();
+    let words = typeof text === 'string' ? text : text.en, v = null;
+    if (typeof text !== 'string' && text.kn && this.voiceLang === 'kn') {
+      v = this.pickLocalVoice();
+      if (v) words = text.kn;
+    }
+    v ||= this.pickVoice();
+    const u = new SpeechSynthesisUtterance(words);
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-IN';
     u.rate = 1.0;
     u.pitch = 1.0;

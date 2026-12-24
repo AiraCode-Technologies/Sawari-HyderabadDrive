@@ -7,11 +7,11 @@ Key facts:
 - Made by: AiraCode Technologies (https://www.airacode.online)
 - Price: free; no download. Tank Bund Road in the car plays without signing in; a free Google sign-in opens every route and vehicle and saves your drives; plays at https://sawari.airacode.online/play.html
 - Devices: phones and tablets (held sideways, on-screen steering wheel and GO/BRAKE pedals), laptops and desktops (keyboard or gamepad)
-- Routes (5, 18.8 km in all): Tank Bund Road (1.7 km, easy), Necklace Road (5.0 km, easy), Charminar and Pathergatti (2.1 km, hard), Cyber Towers to Jubilee Hills (7.4 km, medium), Banjara Hills Road No. 1 (2.6 km, medium)
+- Routes (10, 31.7 km in all): Tank Bund Road (1.7 km, easy), Necklace Road (5.0 km, easy), Charminar and Pathergatti (2.1 km, hard), Cyber Towers to Jubilee Hills (7.4 km, medium), Banjara Hills Road No. 1 (2.6 km, medium), Vidhana Soudha and Cubbon Park (3.3 km, easy), MG Road and Brigade Road (1.9 km, medium), Indiranagar 100 Feet Road (2.4 km, easy), Bellary Road and Hebbal Flyover (3.3 km, medium), Basavanagudi and Gandhi Bazaar (1.9 km, hard)
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (125 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (135 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -32,6 +32,10 @@ Key facts:
 - [Tank Bund Road driving guide: Hyderabad's lakeside drive along Hussain Sagar](https://sawari.airacode.online/blog/tank-bund-road-driving-guide.html): What driving on Tank Bund Road in Hyderabad is really like: lanes, statues, speed breakers, two-wheelers, busy evenings and how to practise it safely first.
 
 ## Learning to drive
+- [12 common mistakes new drivers make (and how to avoid them)](https://sawari.airacode.online/blog/common-mistakes-new-drivers.html): The mistakes almost every new driver makes in India, from looking too close and late indicators to riding the clutch and tailgating, with a fix for each.
+- [Car safety features explained: ABS, EBD, ESC, airbags, ISOFIX and more](https://sawari.airacode.online/blog/car-safety-features-explained.html): What ABS, EBD, ESC, hill hold, ISOFIX, TPMS and airbags actually do, which safety features matter most in India, and what Bharat NCAP stars mean.
+- [Driving on a learner's licence in Telangana: the rules you must follow](https://sawari.airacode.online/blog/learner-licence-rules-telangana.html): What you can and cannot do with a learner's licence in Hyderabad: the L sign, who must sit beside you, validity, and how to use your six months well.
+- [The right driving position: setting your seat, steering wheel, mirrors and headrest](https://sawari.airacode.online/blog/driving-position-seat-and-steering-setup.html): How to set up your driving position: seat distance and height, steering wheel reach, where to hold it, mirror angles and headrest, for comfort and safety.
 - [How to reverse a car safely: steering, mirrors and reversing out of tight spots](https://sawari.airacode.online/blog/how-to-reverse-a-car-safely.html): Learn to reverse a car in a straight line and round a corner, which way to turn the wheel, how to use mirrors and cameras, and how to back out of tight spots.
 - [Which documents to carry while driving in India (and are digital copies OK?)](https://sawari.airacode.online/blog/car-documents-to-carry-india.html): The documents you need when driving a car or bike in Hyderabad: licence, RC, insurance and PUC, and when DigiLocker or mParivahan copies are accepted instead.
 - [Car dashboard warning lights: what each one means and what to do](https://sawari.airacode.online/blog/car-dashboard-warning-lights.html): Car dashboard warning lights explained: what red, amber and green lights mean, which ones mean stop now, and what to do about engine, oil, battery and brake lights.
@@ -58,6 +62,11 @@ Key facts:
 - [Telangana RTA driving test tips: how to prepare and pass in Hyderabad](https://sawari.airacode.online/blog/telangana-rta-driving-test-tips.html): Telangana RTA driving test tips: what examiners in Hyderabad look for, the common reasons people fail, and a four-week practice plan to get ready for test day.
 
 ## Road skills
+- [How to turn right at a junction safely on Indian roads](https://sawari.airacode.online/blog/turning-right-at-junctions.html): A step-by-step guide to turning right at junctions in India: lane position, judging gaps in oncoming traffic, where to wait, and turns at signals.
+- [How to wash and clean your car at home, inside and out](https://sawari.airacode.online/blog/how-to-wash-and-clean-your-car-at-home.html): A simple routine to wash your car at home with two buckets, clean the windows and interior, and protect the paint from Hyderabad's sun and dust.
+- [Tailgating: why it is dangerous and what to do when someone tailgates you](https://sawari.airacode.online/blog/tailgating-and-being-tailgated.html): Why following too closely causes so many rear-end crashes, how to keep a safe gap in Hyderabad traffic, and the calm way to deal with a driver tailgating you.
+- [Using Google Maps and navigation apps while driving, safely](https://sawari.airacode.online/blog/using-navigation-apps-while-driving.html): How to use Google Maps and navigation apps in Hyderabad without distraction: set the route before you go, phone mounts, voice guidance and offline maps.
+- [Who goes first? Right of way rules on Indian roads, explained simply](https://sawari.airacode.online/blog/right-of-way-rules-india.html): Who has right of way at junctions, roundabouts, zebra crossings and narrow roads in India, what to do when no one gives way, and why giving way keeps you safe.
 - [Driving with your dog or cat in the car: a safety guide](https://sawari.airacode.online/blog/driving-with-pets-in-car.html): How to take your dog or cat in the car safely: harnesses and carriers, where they should sit, keeping them cool in Hyderabad's heat, breaks and car sickness.
 - [Road trip checklist: what to check and pack before a long drive](https://sawari.airacode.online/blog/road-trip-checklist-car.html): A checklist before a long drive from Hyderabad: car checks, documents, FASTag, what to pack, planning breaks and fuel stops, and staying safe on the highway.
 - [When to use your horn (and when not to): honking in Hyderabad](https://sawari.airacode.online/blog/horn-use-and-honking-etiquette-india.html): When honking helps, when it is pointless or illegal, silence zones near hospitals and schools, pressure horns, and how to drive in Hyderabad with less horn.
@@ -106,6 +115,7 @@ Key facts:
 - [U-turns in Hyderabad: how to use median openings safely](https://sawari.airacode.online/blog/u-turns-in-hyderabad.html): U-turns in Hyderabad have replaced many right turns. How to choose the opening, position the car, signal, judge the gap and watch for two-wheelers as you turn.
 
 ## Hyderabad roads
+- [Hyderabad to Warangal by car: route, stops and what to see](https://sawari.airacode.online/blog/hyderabad-to-warangal-drive.html): Driving from Hyderabad to Warangal on NH 163: the route via Bhongir and Jangaon, driving time, stops like Yadagirigutta, and what to see in Warangal.
 - [How to protect your car and bike from theft in Hyderabad](https://sawari.airacode.online/blog/car-theft-prevention-hyderabad.html): Simple ways to keep your car or two-wheeler safe from theft in Hyderabad: where to park, locks and trackers, what not to leave inside, and what to do if stolen.
 - [FASTag guide: buying, recharging, KYC and driving through toll plazas from Hyderabad](https://sawari.airacode.online/blog/fastag-guide-hyderabad.html): A practical FASTag guide for Hyderabad drivers: where to buy one, KYC, recharging, how tolls on the ORR and highways work, and fixing a tag that will not read.
 - [Stopped by the traffic police in Hyderabad: what to do, and what to show](https://sawari.airacode.online/blog/stopped-by-traffic-police-what-to-do.html): What to do when Hyderabad Traffic Police stop you: pulling over safely, the documents to show, digital copies on DigiLocker or mParivahan, and paying a challan properly.
