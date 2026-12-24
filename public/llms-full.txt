@@ -11,7 +11,7 @@ Key facts:
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (124 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (125 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -9797,6 +9797,41 @@ Yes. OpenStreetMap data is available under the Open Database Licence, which lets
 
 **Why does the map have gaps in some areas?**
 OpenStreetMap is mapped by volunteers, and coverage varies from street to street. Where buildings or other details are missing, Sawari fills in plausible ones, and the about page lists what is estimated.
+
+---
+
+# Sawari 1.22.0: 22 guided lessons in six chapters, and lesson badges
+
+URL: https://sawari.airacode.online/blog/sawari-1-22-0-release-notes.html
+Category: Release notes · Published 2026-12-24 · Updated 2026-12-24
+
+Version 1.22.0 takes the guided lessons (https://sawari.airacode.online/blog/sawari-1-21-0-release-notes.html) from 7 to 22. They are grouped into six chapters, from your first drive on Tank Bund to a final drive round the Old City. There are 12 lesson badges to earn along the way, and your lessons and badges now follow you to every device you sign in on.
+
+## Six chapters
+
+Each lesson is still a short stretch of real road with one skill to practise. A coach tells you what is coming, and you pass with a score of 80 and none of that lesson's key faults. The lessons now come in order:
+
+  - **Starting out:** keep left, keeping to the limit on Tank Bund, gaps in the median, traffic signals, and a lakeside signal at the end of Necklace Road.
+
+  - **The Old City:** round the Charminar, speed limits that drop from 60 to 30, speed breakers, and the bazaar on Pathergatti Road.
+
+  - **Junctions and turns:** a U-turn at a median gap, rush hour in HITEC City, junction after junction near Inorbit Mall, and left, left, right into Jubilee Hills.
+
+  - **Faster roads:** keeping your distance in dense traffic, the Masab Tank flyover, the Durgam Cheruvu cable bridge, and lane discipline on a fast, busy road.
+
+  - **Evening and night:** lights at dusk, driving at night, the Old City by night, and the evening rush on Road No. 1.
+
+  - **The final drive:** the whole Charminar route, with everything the lessons taught.
+
+Your results for the first seven lessons are kept. Their numbers change, because the new lessons sit between them.
+
+## Lesson badges
+
+Every lesson badge is a medal of its own, in bronze, silver or gold. You earn them for your first lesson, for 5, 10 and all 22, for finishing each chapter, for passing 5 lessons on your first try, for scoring 95 or more in 5 lessons, and for passing the final drive. The Lessons tab shows how close you are to each one. A badge you have just earned appears on the lesson's results, and you can share it from your account page.
+
+## Lessons on every device
+
+When you are signed in, your lesson results are saved to your account. Pass a lesson on your phone and it shows as passed on your computer too. Lesson 1 still needs no sign-in, and every other lesson is free with a Google sign-in.
 
 ---
 

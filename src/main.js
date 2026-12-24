@@ -4,7 +4,7 @@ import { loaderHtml, loadingLine } from './loader.js';
 import { track } from './analytics.js';
 import { openFeedback } from './feedback.js';
 import { watchForUpdates } from './updates.js';
-import { premiumEnabled, accountsEnabled, accountHint, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, shop, buy, checkCoupon, owns, finishReturnedPayment } from './premium.js';
+import { premiumEnabled, accountsEnabled, accountHint, currentUser, signIn, signOut, cachedFeatures, cachedOwned, refreshFeatures, shop, buy, checkCoupon, owns, finishReturnedPayment, syncLessons } from './premium.js';
 import { sendEvent, siteSettings, showAnnouncement } from './live.js';
 import { accountCorner } from './accountMenu.js';
 import { welcomeIfNeeded } from './profileForm.js';
@@ -12,7 +12,9 @@ import { HORNS, previewHorn, ENGINES } from './audio.js';
 import { previewEngine } from './engineSound.js';
 import { cleanPlate } from './game.js';
 import { ITCH, sendSiteLinksToSite } from './target.js';
-import { LESSONS, CHECKS, PASS_SCORE, lessonById, lessonNumber, lessonProgress, sliceRoute, addLessonBumps, lessonLength } from './lessons.js';
+import { LESSON_ICONS } from './lessonIcons.js';
+import { lessonBadges, medalSvg } from './lessonBadges.js';
+import { LESSONS, CHECKS, PASS_SCORE, lessonById, lessonNumber, lessonProgress, setLessonProgress, CHAPTERS, sliceRoute, addLessonBumps, lessonLength } from './lessons.js';
 
 const app = document.getElementById('app');
 const COLORS = ['#c8202a', '#f1f1ee', '#1f4f9a', '#a9aeb4', '#202326', '#d9822b'];
@@ -171,23 +173,6 @@ const ROUTE_ICONS = {
   'hitec-city': '<path d="M3 21h18"/><path d="M6.5 21V7h5.5a6.5 6.5 0 0 1 6.5 6.5V21"/><path d="M6.5 10.5h9.6M6.5 14h12M6.5 17.5h12"/><path d="M9.5 7V3.5"/>',
   // the rocky hills Banjara Hills is named for, with a boulder on top
   'banjara-hills': '<path d="M2 20L8.5 9.5l3.8 5 3.4-4.7L22 20z"/><path d="M7.2 11.6c.4-1.3 2.2-1.3 2.6 0"/><circle cx="17.5" cy="5" r="1.6"/>',
-};
-// a symbol for each lesson, for the skill it teaches (our own line drawings, like the routes')
-const LESSON_ICONS = {
-  // a divided road with an arrow up the left lane
-  'keep-left': '<path d="M5 3v18M19 3v18"/><path d="M12 4v16" stroke-dasharray="2.2 2.4"/><path d="M8.5 18V8M6.5 10l2-2 2 2"/>',
-  // a traffic light on its pole
-  'signals': '<rect x="8" y="2.5" width="8" height="15.5" rx="2.2"/><circle cx="12" cy="6.4" r="1.5"/><circle cx="12" cy="10.2" r="1.5"/><circle cx="12" cy="14" r="1.5"/><path d="M12 18v3.5"/>',
-  // a road turning, with the turn arrow
-  'turns': '<path d="M7 21v-7a4.5 4.5 0 0 1 4.5-4.5H19"/><path d="M16 6.5l3 3-3 3"/>',
-  // a hump in the road, and chevrons saying slow down
-  'speed-breakers': '<path d="M2 18.5h4.5c1.8 0 2.7-5 5.5-5s3.7 5 5.5 5H22"/><path d="M9 4.5l3 2.5 3-2.5M9 8.5l3 2.5 3-2.5"/>',
-  // up one side, round the end of the median and back down the other
-  'uturn': '<path d="M7.5 21V10a4.5 4.5 0 0 1 9 0v5.5"/><path d="M13.8 13l2.7 2.8 2.7-2.8"/><rect x="11" y="15" width="2" height="6" rx="1"/>',
-  // a deck curving over the road below, on two piers
-  'flyover': '<path d="M2 15.5C6.5 8 17.5 8 22 15.5"/><path d="M2 18.5C6.5 11 17.5 11 22 18.5" opacity=".55"/><path d="M8.5 12.2V21M15.5 12.2V21"/><path d="M2 21h20"/>',
-  // a headlamp throwing its beams, under the moon
-  'night': '<path d="M10 11.5H8.6a3.5 3.5 0 0 0 0 7H10z"/><path d="M13 12.4l7-1.2M13 15h7.5M13 17.6l7 1.2"/><path d="M16.8 3.2a3.3 3.3 0 1 0 3.6 4.5 2.7 2.7 0 0 1-3.6-4.5z"/>',
 };
 const lessonIcon = (id) => (LESSON_ICONS[id] ? `<span class="lesson-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${LESSON_ICONS[id]}</svg></span>` : '');
 const routeIcon = (id) => (ROUTE_ICONS[id] ? `<span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ROUTE_ICONS[id]}</svg></span>` : '');
@@ -491,6 +476,8 @@ async function wireAccount(el) {
   if (signedIn) {
     // first time here after signing up: choose a username (then the corner shows it)
     welcomeIfNeeded().then(() => { if (el.isConnected) corner.paint(accountHint()); });
+    // lessons passed on another device (and this one's, saved to the account)
+    syncLessons(lessonProgress()).then((m) => { setLessonProgress(m); if (el.isConnected) paintLessons(el); });
     // pick up what they chose before signing in, or what the link asked for
     let want = asked;
     try {
@@ -744,8 +731,23 @@ function lessonsInner() {
       <div><h2>Guided lessons</h2><p>Short stretches of real road, one skill each. A coach tells you what is coming; pass with a score of ${PASS_SCORE} and no key faults.</p></div>
       <div class="lesson-progress" aria-label="${passed} of ${LESSONS.length} lessons passed"><b>${passed} of ${LESSONS.length} passed</b><span class="bar"><i style="width:${Math.round((passed / LESSONS.length) * 100)}%"></i></span></div>
     </div>
-    <ol class="lesson-road" data-lessons>${LESSONS.map((l) => lessonStopHtml(l, prog[l.id], l === next)).join('')}</ol>
+    ${lessonBadgeStrip(prog)}
+    ${CHAPTERS.map((c, ci) => {
+      const ls = LESSONS.filter((l) => l.chapter === c.id);
+      const done = ls.filter((l) => prog[l.id]?.passed).length;
+      return `<h3 class="lesson-chapter"><span>Chapter ${ci + 1}: ${esc(c.name)}</span><small>${done} of ${ls.length}</small></h3>
+    <ol class="lesson-road" data-lessons start="${lessonNumber(ls[0])}">${ls.map((l) => lessonStopHtml(l, prog[l.id], l === next)).join('')}</ol>`;
+    }).join('')}
     ${accountsEnabled && !signedIn ? `<p class="lesson-free">Lesson 1 needs no sign-in. Lessons 2 to ${LESSONS.length} are free too: just sign in with Google.</p>` : ''}`;
+}
+// the lesson badges: earned ones in their metal, the rest grey with how far along they are
+function lessonBadgeStrip(prog) {
+  const all = lessonBadges(prog);
+  const got = all.filter((b) => b.earned).length;
+  return `<details class="lesson-badges" ${got ? '' : 'open'}>
+    <summary><b>Lesson badges</b> <span>${got} of ${all.length} earned</span></summary>
+    <ul>${all.map((b) => `<li class="${b.earned ? 'got' : ''}" title="${esc(b.desc)}">${medalSvg(b, 46)}<span><b>${esc(b.name)}</b><small>${b.earned ? 'Earned' : `${b.progress} of ${b.goal}`} · ${esc(b.desc)}</small></span></li>`).join('')}</ul>
+  </details>`;
 }
 function lessonsSection() {
   return `<div class="lessons-wrap" data-lessons-wrap>${lessonsInner()}</div>`;

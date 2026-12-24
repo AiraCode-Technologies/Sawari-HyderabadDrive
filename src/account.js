@@ -1,6 +1,8 @@
 // The account page (/account.html): sign in, and for a signed-in player every drive they have
 // finished or left part-way, their best score on each route, their totals and their packs.
-import { accountsEnabled, currentUser, signIn, signOut, myPlays, refreshFeatures, cachedOwned, cachedFeatures, getProfile, owns } from './premium.js';
+import { accountsEnabled, currentUser, signIn, signOut, myPlays, refreshFeatures, cachedOwned, cachedFeatures, getProfile, owns, syncLessons } from './premium.js';
+import { LESSONS, lessonProgress, setLessonProgress } from './lessons.js';
+import { lessonBadges, medalSvg } from './lessonBadges.js';
 import { loaderHtml } from './loader.js';
 import { progressHTML, wireProgress } from './progress.js';
 import { avatarHTML } from './avatars.js';
@@ -15,6 +17,20 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const time = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 const when = (iso) => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 const day = (iso) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+// guided lessons: how many passed, and the lesson badges as medals
+function lessonsBlock() {
+  const prog = lessonProgress();
+  const passed = LESSONS.filter((l) => prog[l.id]?.passed).length;
+  const all = lessonBadges(prog);
+  return `<h2 class="acct-h">Lesson badges <span class="muted acct-count">${all.filter((b) => b.earned).length} of ${all.length} · ${passed} of ${LESSONS.length} lessons passed</span></h2>
+    <div class="acct-badges">${all.map((b) => `<div class="acct-badge lbadge ${b.earned ? 'got' : ''}" title="${esc(b.desc)}">
+      ${medalSvg(b, 46)}
+      <div><b>${esc(b.name)}</b><span>${esc(b.desc)}</span>
+      ${b.earned ? `<small>Earned</small><button type="button" class="bd-share" data-share-lbadge="${esc(b.id)}">Share</button>` : `<div class="bd-bar" role="img" aria-label="${b.progress} of ${b.goal}"><i style="width:${Math.round((100 * b.progress) / b.goal)}%"></i></div><small>${b.progress} / ${b.goal}</small>`}</div>
+    </div>`).join('')}</div>
+    ${passed < LESSONS.length ? '<p class="muted"><a href="/play.html#lessons">Take the next lesson</a></p>' : ''}`;
+}
 
 function signedOutView() {
   box.innerHTML = `<div class="acct-card signin-card">
@@ -65,6 +81,7 @@ function view(user, data, owned, prof, features) {
       <div><b>${esc(b.name)}</b><span>${esc(b.desc)}</span>
       ${b.earned ? `<small>Earned ${day(b.at)}</small><button type="button" class="bd-share" data-share-badge="${esc(b.id)}">Share</button>` : `<div class="bd-bar" role="img" aria-label="${b.progress} of ${b.goal}"><i style="width:${Math.round((100 * b.progress) / b.goal)}%"></i></div><small>${b.progress} / ${b.goal}</small>`}</div>
     </div>`).join('')}</div>
+    ${lessonsBlock()}
     <h2 class="acct-h">Best score on each route</h2>
     <div class="acct-routes">${ROUTES.map((r) => {
       const b = best[r.id];
@@ -96,6 +113,9 @@ function view(user, data, owned, prof, features) {
   box.querySelectorAll('[data-share-badge]').forEach((btn) => {
     btn.onclick = () => openBadgeShare((data.badges || []).find((b) => b.id === btn.dataset.shareBadge), { username: p?.username });
   });
+  box.querySelectorAll('[data-share-lbadge]').forEach((btn) => {
+    btn.onclick = () => openBadgeShare(lessonBadges(lessonProgress()).find((b) => b.id === btn.dataset.shareLbadge), { username: p?.username });
+  });
   box.querySelector('[data-edit]').onclick = async () => {
     const saved = await openProfileForm(prof, { welcome: !p });
     if (saved) start();
@@ -111,7 +131,8 @@ async function start() {
   if (!user) return signedOutView();
   box.innerHTML = `<div class="acct-loading">${loaderHtml('Loading your drives…')}</div>`;
   try {
-    const [data, prof, features] = await Promise.all([myPlays(), getProfile(), refreshFeatures().catch(() => cachedFeatures())]);
+    const [data, prof, features, lessons] = await Promise.all([myPlays(), getProfile(), refreshFeatures().catch(() => cachedFeatures()), syncLessons(lessonProgress())]);
+    setLessonProgress(lessons);
     view(user, data, cachedOwned(), prof, features || []);
     // first time: choose a username; from the menu's "Your profile": open the editor
     if (!prof.profile && !start.asked) {

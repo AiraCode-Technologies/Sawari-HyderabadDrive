@@ -6,7 +6,15 @@
     <atom:link href="https://sawari.airacode.online/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Route guides, licence help and road skills for driving in Hyderabad.</description>
     <language>en-in</language>
-    <lastBuildDate>Fri, 18 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <item>
+      <title>Sawari 1.22.0: 22 guided lessons in six chapters, and lesson badges</title>
+      <link>https://sawari.airacode.online/blog/sawari-1-22-0-release-notes.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/sawari-1-22-0-release-notes.html</guid>
+      <pubDate>Thu, 24 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Release notes</category>
+      <description>Sawari 1.22.0 adds 15 guided lessons on real Hyderabad roads, grouped into six chapters, plus 12 lesson badges that follow you to every device.</description>
+    </item>
     <item>
       <title>Sawari 1.21.0: U-turn and flyover lessons, all lessons free</title>
       <link>https://sawari.airacode.online/blog/sawari-1-21-0-release-notes.html</link>
