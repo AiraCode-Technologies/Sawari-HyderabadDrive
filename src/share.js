@@ -1,4 +1,5 @@
 import { ITCH, SITE } from './target.js';
+import { city } from './cities.js';
 // Sharing a drive: a score card image for WhatsApp status and Instagram Stories, and a
 // "challenge a friend" link that opens the same route, time of day and traffic with the
 // score to beat. The score travels in the link itself: no accounts, no server.
@@ -161,7 +162,7 @@ export async function scoreCard({ shot, route, area, score, stars, secs, km, fau
   g.font = `800 50px ${FONT}`;
   g.fillText(name ? `${name} drove it. Can you beat it?` : 'Can you beat it?', 104, foot + 72, W - 208);
   g.font = `600 34px ${FONT}`;
-  g.fillText(`${location.host} · free, real Hyderabad roads`, 104, foot + 128, W - 208);
+  g.fillText(`${location.host} · free, real ${city().name} roads`, 104, foot + 128, W - 208);
 
   return new Promise((res) => c.toBlob(res, 'image/png'));
 }
@@ -172,7 +173,7 @@ export async function shareCard(blob, text) {
   const file = new File([blob], 'sawari-score.png', { type: 'image/png' });
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], text, title: 'Sawari · Drive Hyderabad' });
+      await navigator.share({ files: [file], text, title: `Sawari · Drive ${city().name}` });
       return 'shared';
     } catch (e) {
       if (e?.name === 'AbortError') return 'cancelled';
@@ -197,7 +198,7 @@ export async function shareCard(blob, text) {
 export async function shareLink(text, url) {
   if (navigator.share) {
     try {
-      await navigator.share({ text, url, title: 'Sawari · Drive Hyderabad' });
+      await navigator.share({ text, url, title: `Sawari · Drive ${city().name}` });
       return 'shared';
     } catch (e) {
       if (e?.name === 'AbortError') return 'cancelled';

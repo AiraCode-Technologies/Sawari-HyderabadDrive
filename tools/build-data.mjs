@@ -170,7 +170,10 @@ function assembleRings(ways) {
 }
 
 // ---------- per-route build ----------
+// the language a city's boards and street names are written in, beside English
+const CITY_LANG = { hyderabad: 'te', bengaluru: 'kn', none: 'kn' }; // the practice town: Kannada names for the Kannada voice
 function buildRoute(def) {
+  const lang = CITY_LANG[def.city] || 'te';
   const raw = JSON.parse(readFileSync(join(rawDir, `${def.id}.json`), 'utf8')).elements;
   const waterFile = join(rawDir, `${def.id}.water.json`);
   const waterRel = existsSync(waterFile) ? JSON.parse(readFileSync(waterFile, 'utf8')).elements : [];
@@ -210,7 +213,7 @@ function buildRoute(def) {
       keys.push(rawKeys[i]);
     }
     roads.push({
-      osm: e.id, name: t.name || t.ref || '', ...info, keys, pts,
+      osm: e.id, name: t.name || t.ref || '', local: (t[`name:${lang}`] || '').trim(), ...info, keys, pts,
       // a way on layer 1 or above is a deck over whatever it crosses, bridge tag or not
       // (parts of the Telugu Talli Flyover are tagged only layer=1)
       bridge: (!!t.bridge && t.bridge !== 'no') || ((parseInt(t.layer, 10) || 0) >= 1 && /flyover|bridge|overpass|elevated|skyway/i.test(t.name || '')), tunnel: !!t.tunnel && t.tunnel !== 'no', round: t.junction === 'roundabout',
@@ -242,7 +245,7 @@ function buildRoute(def) {
     if (p[1] > maxY) maxY = p[1];
   }
   const toLatLon = (x, y) => [lat0 + y / ky, lon0 + x / kx];
-  const terr = terrainGrid(ELEV, toLatLon, { minX: minX - 300, minY: minY - 300, maxX: maxX + 300, maxY: maxY + 300 }, 10, 4, 3); // ~70 m smoothing: removes building and monument spikes, keeps real hills
+  const terr = terrainGrid(def.elevation || ELEV, toLatLon, { minX: minX - 300, minY: minY - 300, maxX: maxX + 300, maxY: maxY + 300 }, 10, 4, 3); // ~70 m smoothing: removes building and monument spikes, keeps real hills
   const e0 = terr.sample(0, 0);
   const ground = (x, y) => terr.sample(x, y) - e0;
   // ---- heights: bridges/flyovers lifted, ramps interpolated ----
@@ -769,11 +772,31 @@ function buildRoute(def) {
     // following the same road around a bend or roundabout needs no prompt
     if (type.startsWith('slight') && prevName && prevName === nextName) continue;
     const prev = instructions.at(-1);
-    if (prev && along[i] - prev.at < 20) {
-      if (type !== 'continue') { prev.type = type; prev.street = nextName || prev.street; }
+    // two prompts close together (a short link between carriageways, a slip at a junction) are
+    // one manoeuvre: say it once, as the net turn from before the first to after the second
+    if (prev && along[i] - prev.at < 50) {
+      if (type !== 'continue') {
+        const net = angleDiff(prev.din, dout), nd = Math.abs(net) * 180 / Math.PI;
+        // (turning round to the left through two turns is a tight left, not a U-turn: in
+        // left-hand traffic a U-turn is made to the right)
+        prev.type = nd > 140 ? (net > 0 ? 'uturn' : 'sharp-left') : nd > 100 ? (net > 0 ? 'sharp-right' : 'sharp-left') : nd > 45 ? (net > 0 ? 'right' : 'left') : nd > 22 ? (net > 0 ? 'slight-right' : 'slight-left') : 'continue';
+        prev.street = nextName || prev.street;
+        if (nextName && roads[segRoad[i]].local) prev.ls = roads[segRoad[i]].local; else if (nextName) delete prev.ls;
+      }
       continue;
     }
-    instructions.push({ at: r1(along[i]), type, street: nextName, x: r1(routePts[i][0]), y: r1(routePts[i][1]) });
+    // the street's name in the city's language too, for directions spoken in it
+    const local = roads[segRoad[i]].local;
+    instructions.push({ at: r1(along[i]), type, street: nextName, ...(local && nextName ? { ls: local } : {}), x: r1(routePts[i][0]), y: r1(routePts[i][1]), din, from: prevName });
+  }
+  // a merged prompt that nets out to going straight on along the same road is no prompt at all
+  // and a jog that stays on the same street just before the real turn is part of that turn
+  for (let j = instructions.length - 1; j >= 0; j--) {
+    const s = instructions[j], from = s.from;
+    delete s.din;
+    delete s.from;
+    if (s.type === 'continue' && s.street === instructions[j - 1]?.street) instructions.splice(j, 1);
+    else if (s.street && s.street === from && instructions[j + 1] && instructions[j + 1].at - s.at < 80) instructions.splice(j, 1);
   }
   const total = along.at(-1);
   instructions.push({ at: r1(total), type: 'arrive', street: def.name, x: r1(routePts.at(-1)[0]), y: r1(routePts.at(-1)[1]) });
@@ -1219,10 +1242,11 @@ function buildRoute(def) {
   // The catalogue is tools/landmarks.config.mjs; footprints come from
   // tools/raw/<id>.landmarks.json (fetch-landmarks.mjs) or, by id, from the main extract.
   {
-    // every route's download (they are all one city); distance to this route decides
+    // every download of this route's city; distance to this route decides
     const lmEls = [];
     const seenEl = new Set();
     for (const rt of ROUTES) {
+      if (rt.city !== def.city) continue;
       const f = join(rawDir, `${rt.id}.landmarks.json`);
       if (!existsSync(f)) continue;
       for (const e of JSON.parse(readFileSync(f, 'utf8')).elements) {
@@ -1708,8 +1732,8 @@ function buildRoute(def) {
     }
     if (!target) continue;
     target.s ||= [];
-    // keep the Telugu name alongside when OSM has one: "English|తెలుగు"
-    const te = (e.tags['name:te'] || '').trim();
+    // keep the local-language name alongside when OSM has one: "English|తెలుగు" / "English|ಕನ್ನಡ"
+    const te = (e.tags[`name:${lang}`] || '').trim();
     const label = te && te !== name ? `${name}|${te}` : name;
     if (target.s.length < 2 && !target.s.includes(label)) {
       target.s.push(label);
@@ -2284,6 +2308,19 @@ function buildRoute(def) {
     return false;
   };
   const hiddenRamps = new Set(roadsNear.filter((r) => /underpass/i.test(r.name) && !routeRoadSet.has(r) && r.pts.some((p, i) => i > 0 && i < r.pts.length - 1 && onOther(r, p, r.h[i]))));
+  // a raised slip road mapped alongside the route's own deck, inside its width (the Hebbal
+  // flyover's loops merge into the main deck that way): drawn, its parapet and side wall stand
+  // in the lane being driven, so it is left out
+  const routeDecks = [...routeRoadSet];
+  for (const r of roadsNear) {
+    if (routeRoadSet.has(r) || !r.link || !r.lh.some((v) => v > 0.8)) continue;
+    let inside = 0;
+    r.pts.forEach((p, i) => {
+      if (routeDecks.some((rr) => rr.pts.some((q, j) => j > 0 && segDist(p, rr.pts[j - 1], q) < rr.width / 2 + r.width / 2 - 0.3 && Math.abs(rr.h[j] - r.h[i]) < 3))) inside++;
+    });
+    if (inside >= Math.max(3, r.pts.length * 0.25)) hiddenRamps.add(r);
+  }
+  if (hiddenRamps.size) console.log(`   ${hiddenRamps.size} ramps left out (under or squeezed against the route's roads)`);
   const outRoads = roadsNear.filter((r) => !hiddenRamps.has(r)).map((r) => {
     const o = {
       n: r.name, k: r.cls, w: r1(r.width), l: r.lanes, o: r.oneway ? 1 : 0, s: r.speed,
@@ -2299,6 +2336,22 @@ function buildRoute(def) {
     if (r.wv && r.wv.some((v) => Math.abs(v - r.width) > 0.05)) o.wv = rev(r, r.wv).map(r1); // tapers into wider decks
     return o;
   });
+  // speed breakers sit on the road as finally graded (they were placed before the levelling;
+  // the game draws a hump at its own height, so a few centimetres off shows as a floating hump)
+  for (const b of X.bumps) {
+    let best = null;
+    for (const r of outRoads) {
+      if (r.b) continue;
+      for (let i = 1; i < r.p.length; i++) {
+        const a = r.p[i - 1], c = r.p[i];
+        const dx = c[0] - a[0], dy = c[1] - a[1], l2 = dx * dx + dy * dy || 1;
+        const t = Math.max(0, Math.min(1, ((b.x - a[0]) * dx + (b.y - a[1]) * dy) / l2));
+        const d = Math.hypot(a[0] + dx * t - b.x, a[1] + dy * t - b.y), h = a[2] + (c[2] - a[2]) * t;
+        if (d < r.w / 2 + 0.5 && Math.abs(h - b.h) < 1.5 && (!best || d < best.d)) best = { d, h };
+      }
+    }
+    if (best) b.h = r2(best.h);
+  }
   const xs = drive.map((d) => d[0]), ys = drive.map((d) => d[1]);
   const bounds = { minX: Math.min(...xs) - KEEP, minY: Math.min(...ys) - KEEP, maxX: Math.max(...xs) + KEEP, maxY: Math.max(...ys) + KEEP };
 
@@ -2327,13 +2380,13 @@ function buildRoute(def) {
   const terrain = { x0: tx0, y0: ty0, d: TD, nx: tnx, ny: tny, s: 100, z: Buffer.from(zi.buffer).toString('base64') };
 
   const world = {
-    id: def.id, name: def.name, area: def.area, blurb: def.blurb, difficulty: def.difficulty,
-    origin: { lat: lat0, lon: lon0, elevation: Math.round(e0) }, attribution: ATTRIBUTION + '; terrain: Mapzen/AWS Terrain Tiles (SRTM)', generated: new Date().toISOString(),
+    id: def.id, city: def.city, name: def.name, area: def.area, blurb: def.blurb, difficulty: def.difficulty,
+    origin: { lat: lat0, lon: lon0, elevation: Math.round(e0) }, attribution: def.synthetic ? 'A made-up town for Sawari’s lessons (not a real place)' : ATTRIBUTION + '; terrain: Mapzen/AWS Terrain Tiles (SRTM)', generated: new Date().toISOString(),
     bounds, terrain,
     landuse: X.landuse.map((l) => ({ k: l.k, p: l.p.map((q) => [r1(q[0]), r1(q[1])]) })),
     rocks: X.rocks, shrubs: X.shrubs, walls: X.walls, rails: X.rails, stations: X.stations,
     busStops: X.busStops, fuel: X.fuel, bumps: X.bumps, uturns: X.uturns, stalls, parked, hoardings, worship,
-    style: { charminar: 'old', 'hitec-city': 'tech', 'banjara-hills': 'upscale' }[def.id] || 'central',
+    style: { charminar: 'old', 'hitec-city': 'tech', 'banjara-hills': 'upscale', indiranagar: 'upscale' }[def.id] || 'central',
     route: {
       length: r1(total), drive, along: along.map(r1), instructions,
       start: { x: drive[0][0], y: drive[0][1], h: drive[0][2], heading: r1(startDir) },
@@ -2368,9 +2421,13 @@ function buildRoute(def) {
     if (seq.length && seq.at(-1)[0] === n) seq.at(-1)[1] += l; else seq.push([n, l]);
   });
   console.log('   roads: ' + seq.map(([n, l]) => `${n} ${Math.round(l)}m`).join(' > '));
-  return { id: def.id, name: def.name, area: def.area, blurb: def.blurb, difficulty: def.difficulty, length: r1(total), turns: instructions.length - 1 };
+  return { id: def.id, city: def.city, ...(def.hidden ? { hidden: true } : {}), name: def.name, area: def.area, blurb: def.blurb, difficulty: def.difficulty, length: r1(total), turns: instructions.length - 1 };
 }
 
-const index = ROUTES.map(buildRoute);
+// --only=<id>[,<id>]: build just those routes, keeping the others' entries in routes.json
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
+const before = only && existsSync(join(outDir, 'routes.json')) ? JSON.parse(readFileSync(join(outDir, 'routes.json'), 'utf8')).routes : [];
+const built = new Map(ROUTES.filter((r) => !only || only.includes(r.id)).map((r) => [r.id, buildRoute(r)]));
+const index = ROUTES.map((r) => built.get(r.id) || before.find((b) => b.id === r.id)).filter(Boolean);
 writeFileSync(join(outDir, 'routes.json'), JSON.stringify({ attribution: ATTRIBUTION, routes: index }, null, 2));
 console.log('wrote routes.json');

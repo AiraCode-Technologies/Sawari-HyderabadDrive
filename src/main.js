@@ -13,6 +13,7 @@ import { previewEngine } from './engineSound.js';
 import { cleanPlate } from './game.js';
 import { ITCH, sendSiteLinksToSite } from './target.js';
 import { LESSON_ICONS } from './lessonIcons.js';
+import { CITIES, CITY_IDS, cityById, setCity, DEFAULT_CITY } from './cities.js';
 import { lessonBadges, medalSvg } from './lessonBadges.js';
 import { LESSONS, CHECKS, PASS_SCORE, lessonById, lessonNumber, lessonProgress, setLessonProgress, CHAPTERS, sliceRoute, addLessonBumps, lessonLength } from './lessons.js';
 
@@ -27,7 +28,7 @@ const VEHICLE_CARDS = [
   ['bike', 'Motorbike', 'Light and quick, leans into bends'],
 ];
 const vehiclePic = (v, color) => `img/vehicles/${v}-${String(color).replace('#', '')}.webp`;
-const DEFAULTS = { v: SETTINGS_VERSION, route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car', horn: 'twin', plate: '', engine: 'petrol4', graphics: 'detailed', mode: 'practice' };
+const DEFAULTS = { v: SETTINGS_VERSION, city: DEFAULT_CITY, voiceLang: 'kn', route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car', horn: 'twin', plate: '', engine: 'petrol4', graphics: 'detailed', mode: 'practice' };
 
 function loadSettings() {
   try {
@@ -86,9 +87,12 @@ if (challenge) {
   track('challenge_opened', { route: challenge.route, challenger_score: challenge.score });
 }
 // ---------------------------------------------------------------- sign-in to play everything
-// Without signing in: Tank Bund Road in the car. A free Google sign-in opens every route and
-// vehicle. (With no accounts set up, VITE_ settings missing, everything stays open.)
-const FREE_ROUTE = 'tank-bund', FREE_VEHICLE = 'car';
+// Without signing in: one route in each city (Tank Bund Road, Vidhana Soudha) in the car, and
+// the practice town the lessons use. A free Google sign-in opens every route and vehicle.
+// (With no accounts set up, VITE_ settings missing, everything stays open.)
+const PRACTICE = 'practice-town';
+const FREE_ROUTES = new Set([...Object.values(CITIES).map((c) => c.free), PRACTICE]), FREE_VEHICLE = 'car';
+const freeRoute = () => cityById(settings.city).free;
 const PENDING_KEY = 'sawari-after-signin'; // what they picked before going off to sign in
 let signedIn = !!accountHint();
 // test-day mode comes with Sawari Plus (or the Test-day pack); with no accounts it is open
@@ -96,10 +100,10 @@ const canTest = () => !premiumEnabled || owns(cachedFeatures(), 'testday');
 // guided lessons: lesson 1 is open to everyone, the rest are free with a sign-in (no payment;
 // all open when accounts are off)
 const canLesson = (l) => lessonNumber(l) === 1 || !accountsEnabled || signedIn;
-const allowed = (kind, v) => !accountsEnabled || signedIn || (kind === 'route' ? v === FREE_ROUTE : v === FREE_VEHICLE);
+const allowed = (kind, v) => !accountsEnabled || signedIn || (kind === 'route' ? FREE_ROUTES.has(v) : v === FREE_VEHICLE);
 let asked = null; // a locked route or vehicle this page was opened for (a link from the website)
 function applyFreeLimits() {
-  if (!allowed('route', settings.route)) { asked = { ...asked, route: settings.route }; settings.route = FREE_ROUTE; }
+  if (!allowed('route', settings.route)) { asked = { ...asked, route: settings.route }; settings.route = freeRoute(); }
   if (!allowed('vehicle', settings.vehicle)) { asked = { ...asked, vehicle: settings.vehicle }; settings.vehicle = FREE_VEHICLE; }
 }
 applyFreeLimits();
@@ -161,6 +165,20 @@ function challengeBanner() {
     <p><b>${esc(c.name || 'A friend')}</b> scored <b>${c.score}</b> on <b>${esc(r.name)}</b> in ${fmt(c.secs)}, ${when} with ${traffic}. Same route, same conditions: can you beat it?</p></div>`;
 }
 
+// the chosen city's routes (the practice town belongs to the lessons and is never listed)
+const cityOf = (r) => r.city || DEFAULT_CITY;
+const cityRoutes = () => index.routes.filter((r) => cityOf(r) === settings.city && !r.hidden);
+// an example plate in the chosen city's style: "TS 09 AB 1234", "KA 01 AB 1234"
+const samplePlate = () => { const c = cityById(settings.city); return `${c.plate.state} ${c.plate.rto[0]} AB 1234`; };
+// a city: its free route, unless the chosen route is already one of its own
+function chooseCity(id) {
+  settings.city = CITIES[id] ? id : DEFAULT_CITY;
+  const here = cityRoutes();
+  if (!here.some((r) => r.id === settings.route)) settings.route = (here.find((r) => r.id === freeRoute()) || here[0])?.id || settings.route;
+  const voice = document.querySelector('[data-voice-lang]');
+  if (voice) voice.hidden = settings.city !== 'bengaluru';
+}
+
 // a symbol for each route: its best-known landmark, drawn as a line icon
 const ROUTE_ICONS = {
   // the standing Buddha statue on its rock in Hussain Sagar
@@ -173,6 +191,16 @@ const ROUTE_ICONS = {
   'hitec-city': '<path d="M3 21h18"/><path d="M6.5 21V7h5.5a6.5 6.5 0 0 1 6.5 6.5V21"/><path d="M6.5 10.5h9.6M6.5 14h12M6.5 17.5h12"/><path d="M9.5 7V3.5"/>',
   // the rocky hills Banjara Hills is named for, with a boulder on top
   'banjara-hills': '<path d="M2 20L8.5 9.5l3.8 5 3.4-4.7L22 20z"/><path d="M7.2 11.6c.4-1.3 2.2-1.3 2.6 0"/><circle cx="17.5" cy="5" r="1.6"/>',
+  // Bengaluru: the Vidhana Soudha, its portico and great dome
+  'vidhana-soudha': '<path d="M3 21h18"/><path d="M4 21v-8h16v8"/><path d="M8 13v-2.5h8V13"/><path d="M9 10.5a3 3 0 0 1 6 0"/><path d="M12 7.5v-2"/><path d="M7 21v-5M10 21v-5M14 21v-5M17 21v-5"/>',
+  // MG Road: the metro on its viaduct above the road
+  'mg-road': '<path d="M2 10h20M2 12h20"/><path d="M6 12v9M18 12v9"/><path d="M4 7h7v3H4zM13 7h7v3h-7z"/><path d="M2 21h20"/>',
+  // Indiranagar: the tree-lined 100 Feet Road
+  'indiranagar': '<path d="M9 21l1.5-9M15 21l-1.5-9"/><path d="M12 21v-2M12 16v-2"/><circle cx="5" cy="8.5" r="3"/><path d="M5 11.5V21"/><circle cx="19" cy="8.5" r="3"/><path d="M19 11.5V21"/>',
+  // Hebbal: the flyover rising over the junction
+  'hebbal': '<path d="M2 17c4 0 6-6 10-6s6 6 10 6"/><path d="M2 21h20"/><path d="M8 14v7M16 14v7M12 11v10"/>',
+  // Basavanagudi: Nandi, the bull of the Bull Temple
+  'basavanagudi': '<path d="M4 17c0-3 2-5 6-5h5c2.5 0 4 1.5 4.5 3.5l1.5 1.5"/><path d="M17.5 12l1-2.5 1 1M15.5 12l-.5-2.5-1 1"/><path d="M6 17v3M9 17v3M14 17v3"/><path d="M3 21h18"/>',
 };
 const lessonIcon = (id) => (LESSON_ICONS[id] ? `<span class="lesson-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${LESSON_ICONS[id]}</svg></span>` : '');
 const routeIcon = (id) => (ROUTE_ICONS[id] ? `<span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ROUTE_ICONS[id]}</svg></span>` : '');
@@ -234,19 +262,19 @@ function menu() {
     <div class="menu-inner">
       <div class="brand">
         <div class="brand-mark"><img src="logo.svg" alt="" width="48" height="48" /></div>
-        <div><h1 class="brand-name">Sawari</h1><div class="brand-tag">Drive Hyderabad</div></div>
+        <div><h1 class="brand-name">Sawari</h1><div class="brand-tag">Drive ${esc(cityById(settings.city).name)}</div></div>
         <a class="home-link" href="index.html" aria-label="Back to the website">← <span class="hl-full">Back to the website</span><span class="hl-short">Website</span></a>
         ${themeButton()}
         ${accountsEnabled ? '<div class="acct" data-acct></div>' : ''}
       </div>
-      <p class="tagline">Practise famous Hyderabad roads in your browser: real streets, left-hand traffic, signals and turn-by-turn guidance.</p>
+      <p class="tagline">${esc(cityById(settings.city).tagline)}</p>
       ${challengeBanner()}
       ${signinBanner()}
       ${menuTabs()}
       <section class="tab-panel" id="tab-drive" role="tabpanel" aria-labelledby="tab-btn-drive" data-panel="drive">
-        <div class="section-title">Choose a route <a class="board-link" href="leaderboard.html">See this week's leaderboard →</a></div>
+        <div class="section-title">Choose a route in ${esc(cityById(settings.city).name)} <button type="button" class="city-switch" data-city-change>${CITY_IDS.length > 1 ? 'Change city' : ''}</button> <a class="board-link" href="leaderboard.html">See this week's leaderboard →</a></div>
         <div class="routes">
-          ${index.routes.map((r) => `
+          ${cityRoutes().map((r) => `
             <button class="route-card ${settings.route === r.id ? 'selected' : ''} ${allowed('route', r.id) ? '' : 'locked'}" data-route="${r.id}">
               <span class="lock-badge" ${allowed('route', r.id) ? 'hidden' : ''}>Sign in to drive</span>
               <div class="route-head">${routeIcon(r.id)}<div><div class="area">${esc(r.area)}</div>
@@ -285,6 +313,8 @@ function menu() {
       </section>
       <section class="tab-panel" id="tab-settings" role="tabpanel" aria-labelledby="tab-btn-settings" data-panel="settings" hidden>
         <div class="options settings-grid">
+          <div class="option city-option"><label>City</label><div class="seg" data-set="city">${CITY_IDS.map((id) => `<button data-v="${id}" class="${settings.city === id ? 'on' : ''}">${esc(CITIES[id].name)} <span lang="${CITIES[id].lang}">${CITIES[id].local}</span></button>`).join('')}</div><small>The Drive tab shows this city's routes. Shop boards and hoardings are in its language.</small></div>
+          <div class="option" data-voice-lang ${settings.city === 'bengaluru' ? '' : 'hidden'}><label>Directions spoken in</label><div class="seg" data-set="voiceLang"><button data-v="kn" class="${settings.voiceLang !== 'en' ? 'on' : ''}"><span lang="kn">ಕನ್ನಡ</span> Kannada</button><button data-v="en" class="${settings.voiceLang === 'en' ? 'on' : ''}">English</button></div><small>Kannada needs a Kannada voice on your device (most Android phones and Chrome have one). Without it, directions are in English.</small></div>
           <div class="option"><label>Route band and steering guide</label>${seg('guides', [['on', 'Show'], ['off', 'Hide']])}<small>The blue band on the road and the guide lines for the front wheels.</small></div>
           <div class="option"><label>Spoken directions</label>${seg('voice', [['on', 'On'], ['off', 'Off']])}</div>
           <div class="option"><label>Graphics</label>${seg('quality', [['high', 'High (shadows)'], ['low', 'Fast']])}<small>Pick Fast if the game stutters.</small></div>
@@ -310,6 +340,22 @@ function menu() {
   el.addEventListener('click', (e) => {
     const tabBtn = e.target.closest('[data-tab]');
     if (tabBtn) return showTab(el, tabBtn.dataset.tab);
+    if (e.target.closest('[data-city-change]')) {
+      showTab(el, 'settings');
+      el.querySelector('.city-option button.on')?.focus();
+      return;
+    }
+    const cityBtn = e.target.closest('.seg[data-set="city"] button');
+    if (cityBtn) {
+      if (cityBtn.dataset.v !== settings.city) {
+        chooseCity(cityBtn.dataset.v);
+        saveSettings(settings);
+        // the page again, for the new city's routes (the Settings tab stays open)
+        el.remove();
+        menu();
+      }
+      return;
+    }
     if (e.target.closest('[data-signin-banner] [data-acct-signin]')) return askSignIn(asked);
     const lessonCard = e.target.closest('[data-lesson]');
     if (lessonCard) return openLesson(lessonById(lessonCard.dataset.lesson), el);
@@ -410,7 +456,7 @@ const VEHICLE_NAMES = { car: 'the car', suv: 'the SUV', pickup: 'the pickup', bi
 // "Charminar and Pathergatti on the motorbike", "Necklace Road", "the SUV"
 function wantText(w) {
   if (!w) return '';
-  const route = w.route && w.route !== FREE_ROUTE ? routeName(w.route) : '';
+  const route = w.route && !FREE_ROUTES.has(w.route) ? routeName(w.route) : '';
   const veh = w.vehicle && w.vehicle !== FREE_VEHICLE ? VEHICLE_NAMES[w.vehicle] : '';
   if (route && veh) return `${route} ${w.vehicle === 'bike' ? 'on' : 'in'} ${veh}`;
   return route || veh;
@@ -419,7 +465,7 @@ function wantText(w) {
 // a note at the top when the page was opened for something that needs signing in
 function signinBanner() {
   if (!accountsEnabled || signedIn || !asked) return '';
-  return `<div class="signin-banner" role="note" data-signin-banner><div><b>Sign in to ${asked.vehicle === 'bike' && !asked.route ? 'ride' : 'drive'} ${esc(wantText(asked))}.</b> It's free with your Google account, and your drives and best scores are saved. Tank Bund Road in the car is open without signing in.</div><button type="button" class="primary small" data-acct-signin>Sign in with Google</button></div>`;
+  return `<div class="signin-banner" role="note" data-signin-banner><div><b>Sign in to ${asked.vehicle === 'bike' && !asked.route ? 'ride' : 'drive'} ${esc(wantText(asked))}.</b> It's free with your Google account, and your drives and best scores are saved. ${esc(routeName(freeRoute()))} in the car is open without signing in.</div><button type="button" class="primary small" data-acct-signin>Sign in with Google</button></div>`;
 }
 
 // the popup for a locked route or vehicle
@@ -437,10 +483,10 @@ function askSignIn(want) {
   o.className = 'overlay signin-overlay';
   o.innerHTML = `<div class="dialog signin-dialog" role="dialog" aria-modal="true" aria-labelledby="si-title">
     <button type="button" class="dialog-x" aria-label="Close" title="Close" data-close>×</button>
-    <h2 id="si-title">${what ? `Sign in to ${want?.vehicle === 'bike' && !(want.route && want.route !== FREE_ROUTE) ? 'ride' : 'drive'} ${esc(what)}` : 'Sign in to Sawari'}</h2>
+    <h2 id="si-title">${what ? `Sign in to ${want?.vehicle === 'bike' && !(want.route && !FREE_ROUTES.has(want.route)) ? 'ride' : 'drive'} ${esc(what)}` : 'Sign in to Sawari'}</h2>
     <p class="sub">Signing in is free with your Google account. It opens every route and vehicle, and saves all your drives and your best score on each route.</p>
-    <ul class="si-list"><li>All five routes, from Necklace Road to HITEC City</li><li>Car, SUV, pickup and motorbike</li><li>Every guided lesson, with a coach</li><li>Your drives and best scores, on any device</li></ul>
-    <p class="sub">Tank Bund Road in the car is open without signing in.</p>
+    <ul class="si-list"><li>All ${index.routes.filter((r) => !r.hidden).length} routes, in ${CITY_IDS.map((c) => CITIES[c].name).join(' and ')}</li><li>Car, SUV, pickup and motorbike</li><li>Every guided lesson, with a coach</li><li>Your drives and best scores, on any device</li></ul>
+    <p class="sub">${esc(routeName(freeRoute()))} in the car is open without signing in.</p>
     <div class="actions"><button type="button" class="primary" data-go>Sign in with Google</button><button type="button" class="secondary" data-close>Not now</button></div>
   </div>`;
   o.addEventListener('click', (e) => {
@@ -523,7 +569,7 @@ function premiumSection() {
           <div class="option"><label>Horn${lock('horns')}</label><div class="seg horns">${Object.entries(HORNS).map(([k, h]) => `<button type="button" data-horn="${k}" class="${settings.horn === k ? 'on' : ''}">${h.label}</button>`).join('')}</div><small>Tap a horn to hear it.</small></div>
           <div class="option"><label>Engine sound${lock('engines', 'Engine sounds pack')}</label><div class="seg engines">${Object.entries(ENGINES).map(([k, e]) => `<button type="button" data-engine="${k}" class="${settings.engine === k ? 'on' : ''}">${e.label}</button>`).join('')}</div><small>Tap one to hear a rev.</small></div>
           <div class="option"><label>Traffic and people${lock('graphics', 'Graphics pack')}</label><div class="seg graphics"><button type="button" data-graphics="standard" class="${!owns(f, 'graphics') || settings.graphics === 'standard' ? 'on' : ''}">Standard</button><button type="button" data-graphics="detailed" class="${owns(f, 'graphics') && settings.graphics !== 'standard' ? 'on' : ''}">Detailed</button></div><small>Detailed vehicles have mirrors, alloys and door lines; people walk with bending knees and elbows. Uses a little more of your device.</small></div>
-          <div class="option"><label for="plate-text">Your number plate${lock('plate')}</label><input id="plate-text" data-plate maxlength="12" placeholder="TS 09 AB 1234" value="${esc(settings.plate || '')}" ${owns(f, 'plate') ? '' : 'disabled'} /><div class="plate-preview" aria-hidden="true"><span class="ind">IND</span><b data-plate-preview>${esc(settings.plate || 'TS 09 AB 1234')}</b></div><small>Capitals, digits and spaces. Shows on your vehicle in the game.</small></div>
+          <div class="option"><label for="plate-text">Your number plate${lock('plate')}</label><input id="plate-text" data-plate maxlength="12" placeholder="${samplePlate()}" value="${esc(settings.plate || '')}" ${owns(f, 'plate') ? '' : 'disabled'} /><div class="plate-preview" aria-hidden="true"><span class="ind">IND</span><b data-plate-preview>${esc(settings.plate || samplePlate())}</b></div><small>Capitals, digits and spaces. Shows on your vehicle in the game.</small></div>
         </div>
       </div>`;
 }
@@ -540,7 +586,7 @@ async function wirePremium(el) {
   const plate = el.querySelector('[data-plate]');
   plate?.addEventListener('input', () => {
     settings.plate = cleanPlate(plate.value);
-    el.querySelector('[data-plate-preview]').textContent = settings.plate || 'TS 09 AB 1234';
+    el.querySelector('[data-plate-preview]').textContent = settings.plate || samplePlate();
     saveSettings(settings);
   });
 
@@ -728,7 +774,7 @@ function lessonsInner() {
   const passed = LESSONS.filter((l) => prog[l.id]?.passed).length;
   const next = LESSONS.find((l) => !prog[l.id]?.passed && canLesson(l));
   return `<div class="lesson-head">
-      <div><h2>Guided lessons</h2><p>Short stretches of real road, one skill each. A coach tells you what is coming; pass with a score of ${PASS_SCORE} and no key faults.</p></div>
+      <div><h2>Guided lessons</h2><p>Short drives round a practice town, one skill each, the same lessons whichever city you choose. A coach tells you what is coming; pass with a score of ${PASS_SCORE} and no key faults.</p></div>
       <div class="lesson-progress" aria-label="${passed} of ${LESSONS.length} lessons passed"><b>${passed} of ${LESSONS.length} passed</b><span class="bar"><i style="width:${Math.round((passed / LESSONS.length) * 100)}%"></i></span></div>
     </div>
     ${lessonBadgeStrip(prog)}
@@ -832,6 +878,9 @@ async function play(id, lesson = null) {
       throw new Error('this browser or device cannot show 3D graphics (WebGL is off or not supported)');
     }
     const world = await loadWorld(id);
+    // the city whose language the boards and voice use: the route's own, or for the practice
+    // town (which belongs to no city) the player's chosen one
+    setCity(world.city && world.city !== 'none' ? world.city : settings.city);
     // a lesson drives its own stretch of the route, at its own time of day and traffic, with
     // the guides on (the player's saved choices are left as they were)
     let s = settings;
@@ -883,14 +932,17 @@ async function boot() {
   try {
     const res = await fetch('data/routes.json');
     index = await res.json();
-    if (!index.routes.some((r) => r.id === settings.route)) settings.route = index.routes[0].id;
+    // a link to a route opens its city; otherwise the city chosen last time
+    const linked = index.routes.find((r) => r.id === (wanted || settings.route));
+    if (linked && !linked.hidden) settings.city = cityOf(linked);
+    chooseCity(settings.city);
     menu();
     if (params.get('feedback') === '1') openFeedback({ where: 'website link' });
     // development only: ?autostart=1 skips the menu (automated browser checks)
     if (import.meta.env.DEV && new URLSearchParams(location.search).get('autostart') === '1') {
       document.querySelector('.menu')?.remove();
       const l = lessonById(params.get('lesson'));
-      l ? play(l.route, l) : play(settings.route);
+      l ? play(l.route, l) : play(wanted || settings.route);
     }
   } catch (err) {
     l.innerHTML = `<div class="box">Could not load the route list. Run <kbd>npm run build-data</kbd> first.</div>`;

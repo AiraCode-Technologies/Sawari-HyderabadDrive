@@ -3,7 +3,8 @@
 //   osm    Overpass name pattern (case-insensitive) used by tools/fetch-landmarks.mjs
 //   match  the stricter test a found place's name must pass
 //   style  the 3D model (see src/world/famous.js)
-//   name / te  the name on its signs, in English and Telugu
+//   name / te  the name on its signs, in English and the city's language (`te` holds Kannada
+//          for a Bengaluru place: it is the local-language line, whatever the language)
 //   routes which routes it belongs to (it must also be near that route)
 //   h      overall height in metres; size [w, d] when the map has only a point
 // Map data © OpenStreetMap contributors, ODbL.
@@ -40,4 +41,22 @@ export const FAMOUS = [
   { id: 'citycenter', osm: 'City Cent', match: /^city cent(er|re)/i, style: 'mall', name: 'City Center Mall', te: 'సిటీ సెంటర్ మాల్', routes: ['banjara-hills'], h: 22, palette: ['#e6d3b8', '#7a2e1f', '#d9a441'] },
   { id: 'tajkrishna', osm: 'Taj Krishna', match: /taj krishna/i, style: 'heritage-hotel', name: 'Taj Krishna', te: 'తాజ్ కృష్ణ', routes: ['banjara-hills'], h: 30 },
   { id: 'tajdeccan', osm: 'Taj Deccan', match: /taj deccan/i, style: 'hotel-tower', name: 'Taj Deccan', te: 'తాజ్ దక్కన్', routes: ['banjara-hills'], h: 36 },
+
+  // ================================================================ Bengaluru
+  // ---- Vidhana Soudha, Cubbon Park and MG Road ----
+  { id: 'vidhanasoudha', osm: 'Vidhana Soudha', match: /^vidhana soudha$/i, style: 'soudha', name: 'Vidhana Soudha', te: 'ವಿಧಾನ ಸೌಧ', routes: ['vidhana-soudha'], h: 46, size: [200, 110] },
+  { id: 'vikasasoudha', osm: 'Vikasa Soudha', match: /^vikasa soudha$/i, style: 'soudha', name: 'Vikasa Soudha', te: 'ವಿಕಾಸ ಸೌಧ', routes: ['vidhana-soudha'], h: 34, size: [120, 80] },
+  { id: 'attarakacheri', osm: 'Attara Kacheri|High Court of Karnataka|Karnataka High Court', match: /attara kacheri|high court of karnataka|karnataka high court/i, style: 'colonnade', name: 'High Court of Karnataka', te: 'ಕರ್ನಾಟಕ ಉಚ್ಚ ನ್ಯಾಯಾಲಯ', routes: ['vidhana-soudha'], h: 18, size: [110, 40] },
+  { id: 'centrallibrary', osm: 'State Central Library|Seshadri Iyer', match: /state central library|seshadri iyer/i, style: 'colonnade', name: 'State Central Library', te: 'ರಾಜ್ಯ ಕೇಂದ್ರ ಗ್ರಂಥಾಲಯ', routes: ['vidhana-soudha'], h: 16, size: [60, 30] },
+  { id: 'cubbonpark', park: true, osm: 'Cubbon Park|Sri Chamarajendra Park', match: /cubbon park|chamarajendra park/i, style: 'gateway', name: 'Cubbon Park', te: 'ಕಬ್ಬನ್ ಉದ್ಯಾನ', routes: ['vidhana-soudha', 'mg-road'] },
+  { id: 'chinnaswamy', osm: 'Chinnaswamy', match: /chinnaswamy stadium/i, style: 'stadium', name: 'M. Chinnaswamy Stadium', te: 'ಎಂ. ಚಿನ್ನಸ್ವಾಮಿ ಕ್ರೀಡಾಂಗಣ', routes: ['vidhana-soudha', 'mg-road'], h: 24, size: [190, 170] },
+  { id: 'stmarks', osm: 'Mark.?s Cathedral', match: /mark.?s cathedral/i, style: 'church', name: 'St. Mark’s Cathedral', te: 'ಸೇಂಟ್ ಮಾರ್ಕ್ಸ್ ಕೆಥೆಡ್ರಲ್', routes: ['mg-road', 'vidhana-soudha'], h: 22, size: [40, 25] },
+  { id: 'trinity', osm: 'Holy Trinity', match: /holy trinity church/i, style: 'church', name: 'Holy Trinity Church', te: 'ಹೋಲಿ ಟ್ರಿನಿಟಿ ಚರ್ಚ್', routes: ['mg-road', 'vidhana-soudha'], h: 30, size: [40, 20] },
+  { id: 'garuda', osm: 'Garuda Mall', match: /^garuda mall$/i, style: 'mall', name: 'Garuda Mall', te: 'ಗರುಡ ಮಾಲ್', routes: ['mg-road'], h: 22, palette: ['#e8e2d6', '#2a4d7a', '#c8202a'] },
+  // ---- Hebbal ----
+  { id: 'esteem', osm: 'Esteem Mall', match: /esteem mall/i, style: 'mall', name: 'Esteem Mall', te: 'ಎಸ್ಟೀಮ್ ಮಾಲ್', routes: ['hebbal'], h: 20, palette: ['#e6e1d8', '#335c81', '#e39b2f'] },
+  // ---- Basavanagudi ----
+  { id: 'bulltemple', osm: 'Dodda Basavana|Bull Temple|Nandi Temple', match: /dodda basavana|bull temple|nandi temple/i, style: 'gopuram', name: 'Bull Temple', te: 'ದೊಡ್ಡ ಬಸವನ ಗುಡಿ', routes: ['basavanagudi'], h: 16, size: [24, 30] },
+  { id: 'doddaganapathi', osm: 'Dodda Ganapathi|Dodda Ganesha', match: /dodda gana(pathi|pati|esha)/i, style: 'gopuram', name: 'Dodda Ganapathi Temple', te: 'ದೊಡ್ಡ ಗಣಪತಿ ದೇವಸ್ಥಾನ', routes: ['basavanagudi'], h: 12, size: [18, 24] },
+  { id: 'buglerock', park: true, osm: 'Bugle Rock', match: /bugle rock/i, style: 'gateway', name: 'Bugle Rock Park', te: 'ಬ್ಯೂಗಲ್ ರಾಕ್ ಉದ್ಯಾನ', routes: ['basavanagudi'] },
 ];

@@ -1,5 +1,5 @@
-// Builds the drive lines for guided lessons that leave their world's main route: a U-turn
-// through a median opening, and a run over a flyover that merges back into traffic.
+// Builds the drive lines for guided lessons that leave their world's main route: the U-turn
+// through a median opening on the practice town's Lake Road.
 //
 //   node tools/lesson-routes.mjs        → public/data/lessons/<lesson>.json
 //
@@ -94,14 +94,15 @@ function easeOffsets(samples, span = 6) {
 }
 
 // ---------------------------------------------------------------- the U-turn lesson
-// Banjara Hills Road No. 1, climbing north: move to the right-hand lane, turn round through the
-// median opening at about 775 m along the route, and come back down the other carriageway.
+// The practice town's Lake Road, heading east: move to the right-hand lane, turn round through
+// the median opening at about 1452 m along the tour, and come back along the other carriageway.
+const UTURN = { world: 'practice-town', gapAt: 1452, startAt: 1152, street: 'Lake Road' };
 function uturnLesson() {
-  const w = load('banjara-hills');
+  const w = load(UTURN.world);
   const route = w.route;
   const rc = cum(route.drive);
   const gapOnRoute = (u) => project(route.drive, rc, u.x, u.y);
-  const gap = w.uturns.map((u) => ({ u, q: gapOnRoute(u) })).filter((g) => g.q.d < 15).sort((a, b) => Math.abs(a.q.s - 775) - Math.abs(b.q.s - 775))[0].u;
+  const gap = w.uturns.map((u) => ({ u, q: gapOnRoute(u) })).filter((g) => g.q.d < 15).sort((a, b) => Math.abs(a.q.s - UTURN.gapAt) - Math.abs(b.q.s - UTURN.gapAt))[0].u;
   // the two carriageways at the opening: the one we climb and the one coming back down
   const near = w.roads.filter((r) => r.o && r.p.some((p) => Math.hypot(p[0] - gap.x, p[1] - gap.y) < 16));
   const up = near.find((r) => { const c = cum(r.p), q = project(r.p, c, gap.x, gap.y); return Math.abs(Math.sin(at(r.p, c, q.s).dir - gap.dir)) < 0.5 && Math.cos(at(r.p, c, q.s).dir - gap.dir) > 0; });
@@ -114,7 +115,7 @@ function uturnLesson() {
   // turn's diameter (a wide U-turn, finishing in the left lane)
   const a = left(at(up.p, uc, sUp), rightLane(up)), b = left(at(down.p, dc, sDown), leftLane(down));
   const R = Math.hypot(a.x - b.x, a.y - b.y) / 2;
-  const [sx, sy] = atRoute(route, rc, 490); // just past the signal junction at about 480 m
+  const [sx, sy] = atRoute(route, rc, UTURN.startAt); // about 300 m before the gap
   const s0 = project(up.p, uc, sx, sy).s;
   const sTurn = sUp - R; // the turn starts R before the opening, so its widest point is in the gap
   const laneOff = (s) => {
@@ -137,8 +138,8 @@ function uturnLesson() {
   const apex = turn[Math.floor(turn.length / 2)];
   return {
     lesson: 'uturn',
-    world: 'banjara-hills',
-    route: finish([...climb, ...turn, ...back], [{ ...apex, type: 'uturn', street: 'Road No. 1' }], 'the end of the lesson'),
+    world: UTURN.world,
+    route: finish([...climb, ...turn, ...back], [{ ...apex, type: 'uturn', street: UTURN.street }], 'the end of the lesson'),
     notes: { radius: r1(R), gap: { x: gap.x, y: gap.y } },
   };
 }
@@ -147,44 +148,8 @@ function atRoute(route, rc, s) {
   return [q.x, q.y];
 }
 
-// ---------------------------------------------------------------- the flyover lesson
-// The Masab Tank flyover, north-east: up the ramp, over the junction, down the far ramp and
-// into Mahavir Marg, where the traffic from Masab Tank Road below joins.
-function flyoverLesson() {
-  const w = load('banjara-hills');
-  const find = (name, from, to) => {
-    const r = w.roads.find((r) => r.n === name && Math.hypot(r.p[0][0] - from[0], r.p[0][1] - from[1]) < 4 && Math.hypot(r.p.at(-1)[0] - to[0], r.p.at(-1)[1] - to[1]) < 4);
-    if (!r) throw new Error(`flyover lesson: ${name} ${from} → ${to} not found`);
-    return r;
-  };
-  const chain = [
-    find('Masab Tank Flyover', [-186.2, -481.4], [-155.8, -429.5]),
-    find('Masab Tank Flyover', [-155.8, -429.5], [404.1, -28.4]),
-    find('Masab Tank Flyover', [404.1, -28.4], [445.5, -51.4]),
-    find('Mahavir Marg', [445.5, -51.4], [567, -111]),
-  ];
-  let samples = [];
-  for (const r of chain) {
-    const len = cum(r.p).at(-1);
-    samples.push(...along(r, 0, len, () => 0).map((q) => ({ ...q, offRaw: leftLane(r) })));
-  }
-  // re-offset with the eased lane offset (the ramps are wider than the deck)
-  samples = easeOffsets(samples).map((q) => ({ ...left({ ...q }, q.off) }));
-  // the side the road from below joins on, at the merge (for the coach's words)
-  const merge = chain[3].p[0], below = w.roads.find((r) => r.n === 'Masab Tank Road' && Math.hypot(r.p.at(-1)[0] - merge[0], r.p.at(-1)[1] - merge[1]) < 4);
-  const into = chain[3].p[1], from = below.p.at(-3);
-  const side = (into[0] - merge[0]) * (from[1] - merge[1]) - (into[1] - merge[1]) * (from[0] - merge[0]) > 0 ? 'left' : 'right';
-  const rise = chain.map((r) => { const c = cum(r.p); let m = 0; for (let i = 1; i < r.p.length; i++) m = Math.max(m, Math.abs(r.p[i][2] - r.p[i - 1][2]) / ((c[i] - c[i - 1]) || 1)); return r2(m * 100); });
-  return {
-    lesson: 'flyover',
-    world: 'banjara-hills',
-    route: finish(samples, [{ x: merge[0], y: merge[1], type: 'continue', street: 'Mahavir Marg' }], 'the end of the lesson'),
-    notes: { mergeFrom: side, steepestGradePct: rise, deckLength: r1(cum(chain[1].p).at(-1)) },
-  };
-}
-
 fs.mkdirSync('public/data/lessons', { recursive: true });
-for (const make of [uturnLesson, flyoverLesson]) {
+for (const make of [uturnLesson]) {
   const out = make();
   fs.writeFileSync(`public/data/lessons/${out.lesson}.json`, JSON.stringify({ world: out.world, route: out.route }));
   console.log(`${out.lesson}: ${out.route.length} m, ${out.route.drive.length} points, instructions ${out.route.instructions.map((s) => `${Math.round(s.at)}:${s.type}`).join(' ')}`, JSON.stringify(out.notes));

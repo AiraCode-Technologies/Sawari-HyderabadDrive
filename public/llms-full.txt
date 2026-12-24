@@ -7,11 +7,11 @@ Key facts:
 - Made by: AiraCode Technologies (https://www.airacode.online)
 - Price: free; no download. Tank Bund Road in the car plays without signing in; a free Google sign-in opens every route and vehicle and saves your drives; plays at https://sawari.airacode.online/play.html
 - Devices: phones and tablets (held sideways, on-screen steering wheel and GO/BRAKE pedals), laptops and desktops (keyboard or gamepad)
-- Routes (5, 18.8 km in all): Tank Bund Road (1.7 km, easy), Necklace Road (5.0 km, easy), Charminar and Pathergatti (2.1 km, hard), Cyber Towers to Jubilee Hills (7.4 km, medium), Banjara Hills Road No. 1 (2.6 km, medium)
+- Routes (10, 31.7 km in all): Tank Bund Road (1.7 km, easy), Necklace Road (5.0 km, easy), Charminar and Pathergatti (2.1 km, hard), Cyber Towers to Jubilee Hills (7.4 km, medium), Banjara Hills Road No. 1 (2.6 km, medium), Vidhana Soudha and Cubbon Park (3.3 km, easy), MG Road and Brigade Road (1.9 km, medium), Indiranagar 100 Feet Road (2.4 km, easy), Bellary Road and Hebbal Flyover (3.3 km, medium), Basavanagudi and Gandhi Bazaar (1.9 km, hard)
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu and Telugu; blog (125 articles) in English
+- Languages: website in English, Hindi, Urdu and Telugu; blog (135 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with the Telangana Transport Department (RTA) or the traffic police
 
@@ -580,6 +580,296 @@ Stopping in a running lane is unsafe and can get you fined. If you want to enjoy
 
 **Can I practise Tank Bund Road before driving it?**
 Yes. Sawari has a free Tank Bund Road route in your browser on a phone, tablet, laptop or desktop. It is practice only and does not replace lessons with a licensed instructor.
+
+---
+
+# 12 common mistakes new drivers make (and how to avoid them)
+
+URL: https://sawari.airacode.online/blog/common-mistakes-new-drivers.html
+Category: Learning to drive · Published 2026-12-24 · Updated 2026-12-24
+
+Every new driver makes mistakes; the trick is to make them on quiet roads and grow out of them quickly. These are the twelve that come up again and again with learners in Indian cities, with a simple fix for each.
+
+## Where you look
+
+### 1. Looking just in front of the bonnet
+
+New drivers stare at the bumper of the car ahead. Lift your eyes and look 10 to 15 seconds up the road, then glance back down. You will see brake lights, pedestrians and autos pulling out much earlier, and your steering will become smoother too.
+
+### 2. Forgetting the mirrors
+
+Check your mirrors every few seconds, and always before you slow down, change lanes or turn. Our guide to mirrors and blind spots (https://sawari.airacode.online/blog/mirrors-and-blind-spots.html) explains the routine.
+
+### 3. Skipping the shoulder check
+
+Mirrors miss a two-wheeler riding beside your rear door. Before you move sideways, a quick look over your shoulder catches it.
+
+## Speed and space
+
+### 4. Following too closely
+
+Leave at least a two-second gap to the vehicle ahead, more in rain and at night. See stopping distance and following gap (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html).
+
+### 5. Driving at the speed of the traffic, not the conditions
+
+The cars around you may be going too fast for a narrow, crowded road. Drive at a speed at which you could stop for what you can see.
+
+### 6. Braking late and hard
+
+Ease off the accelerator early when you see a signal turning or traffic slowing, and brake gently and progressively. Hard, late braking is a sign you were not looking far enough ahead.
+
+## Signals and junctions
+
+### 7. Indicating late, or not at all
+
+Indicate a few seconds before you turn or change lanes, not as you move. And cancel it afterwards. Our indicators and lane discipline guide (https://sawari.airacode.online/blog/indicators-and-lane-discipline.html) has more.
+
+### 8. Hesitating at junctions
+
+Uncertainty causes as many problems as rushing. Decide early which lane you need, slow down on the approach, and when you have a safe gap, go. If you are unsure, wait for the next gap.
+
+### 9. Cutting corners on right turns
+
+Turning right too early takes you across the path of traffic waiting to come out of the road you are entering. Turn when you reach the centre of the junction.
+
+## Car control
+
+### 10. Riding the clutch
+
+In a manual car, keep your left foot off the clutch except when changing gear or moving off. Resting on it wears it out. Our clutch control guide (https://sawari.airacode.online/blog/how-to-drive-a-manual-car-clutch-control.html) covers the biting point.
+
+### 11. Staying in a low gear too long
+
+A roaring engine at 40 km/h in second gear wastes fuel. Change up smoothly as your speed builds.
+
+## Attitude
+
+### 12. Letting other drivers rush you
+
+A horn behind you does not make it safe to pull out. Go at your own pace, and if someone is tailgating, let them pass. Our guide to staying calm on the road (https://sawari.airacode.online/blog/road-rage-how-to-stay-calm.html) helps here. And keep your phone out of reach while you drive.
+
+## Practise the basics
+
+Most of these mistakes fade with practice on quiet roads before busy ones. The guided lessons (https://sawari.airacode.online/play.html#lessons) in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, take one skill at a time, from keeping left and traffic signals to keeping your distance in dense traffic, and a coach tells you what you did wrong. For more on real roads, read our beginner's guide to driving in Hyderabad (https://sawari.airacode.online/blog/driving-in-hyderabad-for-beginners.html).
+
+## Frequently asked questions
+
+**What is the most common mistake new drivers make?**
+Looking too close to the front of the car. New drivers watch the bumper ahead instead of the road 10 to 15 seconds further on, so they see hazards late and brake suddenly.
+
+**How long does it take to feel confident driving?**
+It varies, but most people feel much more relaxed after a few months of regular driving. Short, frequent drives on familiar roads build confidence faster than occasional long ones.
+
+**Is it bad to rest my foot on the clutch?**
+Yes. Resting on the clutch, even lightly, wears it out faster. Keep your left foot on the floor or the footrest except when you are changing gear or moving off.
+
+**Should new drivers avoid driving at night?**
+Not forever, but build up to it. Drive at night first on roads you already know well in daylight, with an experienced driver beside you, and avoid heavy rain at night until you are confident.
+
+---
+
+# Car safety features explained: ABS, EBD, ESC, airbags, ISOFIX and more
+
+URL: https://sawari.airacode.online/blog/car-safety-features-explained.html
+Category: Learning to drive · Published 2026-12-24 · Updated 2026-12-24
+
+Modern cars carry a string of safety acronyms on the brochure. Some help you avoid a crash, some protect you in one, and they work best when you know what they do. Here is what each common feature means, in plain words.
+
+## Features that help you stop and steer
+
+### ABS: anti-lock braking system
+
+In an emergency stop, wheels can lock and skid, and a skidding front wheel cannot steer. ABS releases and reapplies the brakes many times a second to stop that, so you can still steer around an obstacle. With ABS, **press the brake hard and keep pressing**; the buzzing or pulsing in the pedal is normal. ABS is standard on new cars in India. Our guide to emergency braking and skids (https://sawari.airacode.online/blog/emergency-braking-skids-brake-failure.html) explains how to use it.
+
+### EBD: electronic brakeforce distribution
+
+EBD works with ABS and shares the braking force between the front and rear wheels depending on the load, for example when the boot and back seat are full. You never notice it working, but it makes the car more stable under braking.
+
+### ESC: electronic stability control
+
+ESC (also called ESP, VSC or DSC by different makers) watches where you are steering and where the car is actually going. If the car starts to slide in a bend or a sudden swerve, it brakes individual wheels to bring it back in line. It is one of the most effective safety features there is, and well worth choosing a variant that has it.
+
+### Traction control
+
+Stops the wheels from spinning when you accelerate on a slippery surface, such as a wet, oily road in the monsoon.
+
+### Hill hold assist
+
+Holds the brakes for a second or two when you move your foot from the brake to the accelerator on a slope, so the car does not roll back. Useful on Hyderabad's climbs like Banjara Hills; see hill starts (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html).
+
+## Features that protect you in a crash
+
+### Airbags
+
+Front airbags are compulsory on new cars in India, and many cars now offer side and curtain airbags as well. Airbags only work properly with the seat belt on and the right sitting position. Never put a rear-facing child seat in front of an active airbag. Our guide to seat belts and airbags (https://sawari.airacode.online/blog/seat-belts-and-airbags-india.html) covers this.
+
+### Seat belt reminders and pretensioners
+
+Reminders beep until the belt is fastened. Pretensioners tighten the belt in the first moment of a crash so you are held firmly in the seat.
+
+### ISOFIX child seat anchors
+
+Metal anchor points in the rear seats that a compatible child seat clips into directly. They make it much easier to fit a child seat correctly. See driving with children safely (https://sawari.airacode.online/blog/driving-with-children-safely.html).
+
+## Helpful extras
+
+- **TPMS (tyre pressure monitoring)**: warns you when a tyre loses pressure. Still check pressures yourself; see tyre pressure and tyre care (https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html).
+
+- **Reversing sensors and cameras**: help in tight spaces, but do not replace looking; see reversing safely (https://sawari.airacode.online/blog/how-to-reverse-a-car-safely.html).
+
+- **ADAS** (advanced driver assistance, such as automatic emergency braking and lane-keep assist): now on some cars in India. They can help, but they are assistants, and Indian roads with unmarked lanes and mixed traffic often confuse them. You are still the driver.
+
+## Safety ratings: Bharat NCAP
+
+**Bharat NCAP** is India's own crash-test programme, started by the government in 2023. Cars are crash-tested and given star ratings, up to five, for adult occupant protection and for child occupant protection. When buying a car, check whether the model and variant you want has been tested and what it scored, and compare variants: the safety features can differ a lot between the base and top models. Our guide to choosing a first car (https://sawari.airacode.online/blog/hatchback-sedan-or-suv-first-car.html) has more buying advice.
+
+No feature beats a good driver. ABS and ESC cannot overcome the laws of physics, so keep a safe gap and a sensible speed.
+
+To build those habits, practise in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads.
+
+## Frequently asked questions
+
+**What does ABS do?**
+ABS (anti-lock braking system) stops the wheels from locking when you brake hard, so you can still steer while braking. Press the brake firmly and keep pressing; the pulsing you feel through the pedal is normal.
+
+**What is the difference between ABS and ESC?**
+ABS works only when you brake. ESC (electronic stability control) works all the time and brakes individual wheels to stop the car sliding or spinning in a bend or a sudden swerve.
+
+**What is ISOFIX?**
+ISOFIX is a standard set of metal anchor points between the seat and the backrest that a compatible child seat clips into directly, making it quicker and more secure to fit than with a seat belt.
+
+**What is Bharat NCAP?**
+Bharat NCAP is India's own crash-test rating programme, run by the government since 2023. Cars are tested in crashes and given separate star ratings, up to five, for adult and child occupant protection.
+
+---
+
+# Driving on a learner's licence in Telangana: the rules you must follow
+
+URL: https://sawari.airacode.online/blog/learner-licence-rules-telangana.html
+Category: Learning to drive · Published 2026-12-24 · Updated 2026-12-24
+
+A learner's licence lets you practise on real roads, but only under conditions: an "L" sign on the vehicle, and in a car, a fully licensed driver sitting beside you. It is valid for six months, and you can take the driving test after 30 days. Here is what that means in practice in Hyderabad.
+
+## What the learner's licence is for
+
+The learner's licence (often called LL or LLR) shows that you have passed the test on traffic rules and road signs and may now learn to drive on public roads. It is not a licence to drive freely. Our step-by-step guide to getting a driving licence in Hyderabad (https://sawari.airacode.online/blog/how-to-get-driving-licence-hyderabad.html) covers how to apply for it and what comes next.
+
+## The rules while you learn
+
+- **Show the L sign**: a red letter L on a white background, on the front and back of the vehicle. Magnetic or stick-on L boards are sold at accessory shops.
+
+- **A licensed driver beside you**: in a car, the person in the front passenger seat must hold a valid driving licence for that type of vehicle. They are there to guide you and take responsibility, so they should be sober, alert and not on the phone.
+
+- **Only the vehicle class on your licence**: a learner's licence for a car does not let you learn on a motorcycle, and the other way round.
+
+- **Carry the licence**: in DigiLocker or mParivahan, or on paper, along with the vehicle's papers. See which documents to carry (https://sawari.airacode.online/blog/car-documents-to-carry-india.html).
+
+- **All the normal traffic rules apply**: seat belts, speed limits, no phone, and helmets on two-wheelers.
+
+Two-wheeler learners: the conditions for riding are printed on your learner's licence and set by the transport department. Check them, and the current rules on the Telangana Transport Department (https://transport.telangana.gov.in) website, rather than relying on what friends say.
+
+## Validity and the 30-day wait
+
+The learner's licence is valid for **six months**. You must hold it for at least **30 days** before you can take the driving test for a permanent licence. In practice, book your driving test slot early, as slots at busy Hyderabad RTA offices can be weeks away, and if the licence expires before you pass, you will have to apply again.
+
+## Using the six months well
+
+- **Start somewhere quiet**: an empty ground or a quiet colony road early on a Sunday morning.
+
+- **Practise the basics**: moving off, stopping smoothly, steering, gears and the right driving position (https://sawari.airacode.online/blog/driving-position-seat-and-steering-setup.html).
+
+- **Add traffic gradually**: from colony roads to main roads outside rush hour, then busier times.
+
+- **Practise the test manoeuvres**: our RTA driving test tips (https://sawari.airacode.online/blog/telangana-rta-driving-test-tips.html) explain what the examiner looks for.
+
+- **Drive in different conditions**: dusk, light rain and a little night driving, with your supervisor.
+
+If you are the one sitting beside a learner, our guide to teaching someone to drive (https://sawari.airacode.online/blog/teaching-someone-to-drive.html) will help you stay calm and useful.
+
+## Lessons with a driving school
+
+Many learners in Hyderabad take a course at a licensed motor driving school, whose cars have dual brakes so the instructor can stop the car. It is a safer way to make your first trips into traffic, and a good instructor will spot bad habits early.
+
+## Extra practice at home
+
+Between drives, you can keep the rules and the road fresh in your head. Sawari (https://sawari.airacode.online/play.html) is a free browser driving simulator on real Hyderabad roads, and its guided lessons (https://sawari.airacode.online/play.html#lessons) take you from keeping left on Tank Bund to a final drive round the Old City, one skill at a time. It is practice, not a replacement for real lessons.
+
+## Frequently asked questions
+
+**Can I drive alone with a learner's licence?**
+Not a car. A learner driving a car must have someone with a valid driving licence for that vehicle sitting beside them. On a motorcycle the rules are different; check the conditions printed on your learner's licence.
+
+**How long is a learner's licence valid?**
+Six months from the date it is issued. You must wait at least 30 days after getting it before you can take the driving test for a permanent licence.
+
+**Is the L sign compulsory?**
+Yes. A vehicle driven by a learner must show the L sign, a red L on a white background, on the front and back of the vehicle.
+
+**What happens if my learner's licence expires before the test?**
+You cannot keep driving on it. You would need to apply for a new learner's licence. Book your driving test slot well before the six months run out.
+
+---
+
+# The right driving position: setting your seat, steering wheel, mirrors and headrest
+
+URL: https://sawari.airacode.online/blog/driving-position-seat-and-steering-setup.html
+Category: Learning to drive · Published 2026-12-24 · Updated 2026-12-24
+
+A good driving position takes one minute and makes everything else easier: you see more, you reach the pedals fully, you steer smoothly and the seat belt and airbag protect you as designed. Set it before you start the engine, in this order: seat, steering wheel, headrest, seat belt, mirrors.
+
+## Seat distance
+
+Slide the seat so that you can press the brake (and the clutch, in a manual) all the way down with your knee still slightly bent. If your leg is fully straight at the bottom of the pedal, you are too far back; if your knees touch the dashboard or the wheel, you are too close. Sit right back in the seat, with your bottom against the backrest, before you judge it.
+
+## Seat height and backrest
+
+- **Height**: high enough to see over the wheel and the bonnet clearly, with at least a hand's width between your head and the roof.
+
+- **Backrest**: close to upright, slightly reclined. With your shoulders against the seat, you should be able to rest your wrists on the top of the wheel with your arms straight.
+
+- **Lumbar support**, if your seat has it, should fill the curve of your lower back, which helps a lot on long drives.
+
+Shorter drivers often pull the seat forward to see better, which brings them too close to the airbag. Raise the seat instead, or use a firm cushion, and keep about 25 cm between your chest and the centre of the wheel.
+
+## Steering wheel and how to hold it
+
+If your wheel adjusts for height or reach, set it so that you can see the instruments through it and your arms are comfortably bent when you hold it. Point it at your chest, not your face.
+
+Hold the wheel with both hands at roughly **quarter to three** or **ten to two** on a clock face, thumbs resting along the rim. Keep the grip light. Do not steer with one hand on top of the wheel, rest an elbow on the window or hold the wheel from the inside, which can injure your wrist if the airbag goes off or the wheel kicks over a pothole.
+
+## Headrest and seat belt
+
+Raise the headrest so its top is level with the top of your head, and close to the back of your head. It is there to stop whiplash in a rear-end crash, and it only works if it is high enough. Then fasten the seat belt: the lap part low across your hips, the shoulder part across the middle of your shoulder and chest, not your neck. Many cars let you adjust the belt's height on the door pillar. Our guide to seat belts and airbags (https://sawari.airacode.online/blog/seat-belts-and-airbags-india.html) explains why the fit matters.
+
+## Mirrors last
+
+Set the mirrors once you are in your final position, because moving the seat changes what they show.
+
+- **Inside mirror**: frame the whole rear window.
+
+- **Side mirrors**: just a sliver of your own car at the inner edge, with the horizon around the middle.
+
+Our guide to mirrors and blind spots (https://sawari.airacode.online/blog/mirrors-and-blind-spots.html) shows what they cannot cover.
+
+## If you share the car
+
+Every driver needs their own setting. Check the seat, wheel, headrest and mirrors every time you get in after someone else has driven. Some cars have seat memory buttons that save it for you. A quick check is especially important for learners; see our guide to learning to drive as an adult (https://sawari.airacode.online/blog/learning-to-drive-as-an-adult.html).
+
+With a comfortable position, practice is easier too. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, the guided lessons (https://sawari.airacode.online/play.html#lessons) start with keeping left on Tank Bund and build up from there.
+
+## Frequently asked questions
+
+**How far should I sit from the steering wheel?**
+Far enough that your wrists rest on top of the wheel with your arms straight and your shoulders against the seat. That usually leaves about 25 cm between your chest and the airbag in the wheel's centre.
+
+**Where should I hold the steering wheel?**
+With both hands at about the 'quarter to three' or 'ten to two' position, thumbs resting along the rim, not hooked inside it. Keep a light, relaxed grip.
+
+**How high should my seat be?**
+High enough to see clearly over the wheel and the bonnet, with a hand's width or more between your head and the roof. Short drivers should raise the seat rather than sit closer.
+
+**Where should the headrest be?**
+The top of the headrest should be level with the top of your head, or at least above your eyes and ears, and close to the back of your head. A low headrest can make whiplash worse in a crash.
 
 ---
 
@@ -3179,6 +3469,353 @@ Rules and office practice on this can change, so check with the Telangana Transp
 
 **Does practising on a driving simulator help with the RTA test?**
 It can help with habits such as indicating, keeping left and stopping at the line, but it cannot teach clutch control or the feel of a real car. Use it alongside lessons with a licensed instructor, not instead of them.
+
+---
+
+# How to turn right at a junction safely on Indian roads
+
+URL: https://sawari.airacode.online/blog/turning-right-at-junctions.html
+Category: Road skills · Published 2026-12-24 · Updated 2026-12-24
+
+In India we drive on the left, so a right turn means crossing the path of oncoming traffic, which makes it the riskiest turn you make. Get into position early, indicate, wait with your wheels straight, and only go when there is a clear gap and the road you are entering is clear too.
+
+## On the approach
+
+- **Check your mirrors** well before the junction, including for two-wheelers overtaking on your right.
+
+- **Indicate right** a few seconds early, so drivers behind know you are going to slow down.
+
+- **Move to the right of your side of the road**, just left of the centre line or median, or into the right-turn lane if there is one. Never cross into the oncoming side to "get ready".
+
+- **Slow down** steadily. Choose a lower gear in a manual before you reach the junction.
+
+Our guide to indicators and lane discipline (https://sawari.airacode.online/blog/indicators-and-lane-discipline.html) covers choosing your lane early.
+
+## Waiting to turn
+
+- Stop at the point where you will turn, usually around the centre of the junction, not before it.
+
+- **Keep your wheels straight** while you wait. If someone hits you from behind, you will be pushed forward, not into oncoming traffic.
+
+- Keep your foot on the brake so your brake lights show.
+
+- Watch the oncoming traffic and the road you are turning into.
+
+## Judging the gap
+
+A safe gap is one you can cross completely without the oncoming driver having to brake. Oncoming vehicles are often faster than they look, so give yourself more time than you think you need.
+
+- **Look behind the big vehicles**: a scooter or motorbike can be hidden behind a bus or truck coming towards you.
+
+- **Watch for the oncoming right-turner**: when another car is waiting to turn right opposite you, it can block your view of the lane behind it.
+
+- **Check the road you are entering**: pedestrians, a stopped auto or a queue can leave you stuck across the oncoming lane.
+
+If you are not sure, do not go. The worst place to be is halfway across the oncoming lane when you realise there is no room. Waiting for the next gap always costs less.
+
+## Making the turn
+
+When the gap is clear, check your right mirror once more and turn smoothly into the left side of the new road. Do not cut the corner: steering too early takes you across the front of traffic waiting to come out of that road. Cancel your indicator if it does not cancel itself, and pick up speed gently.
+
+## Right turns at signals
+
+Many busy Hyderabad junctions have a separate right-turn phase, shown by a green arrow, or police directing turns. Wait for it. Where there is no arrow, a green light lets you turn only after giving way to oncoming traffic going straight. Never jump a red right-turn arrow because the straight-ahead light is green. On roads with a central median, you may have to go on to a U-turn at a median gap (https://sawari.airacode.online/blog/u-turns-in-hyderabad.html) instead.
+
+## Practise right turns safely
+
+Right turns are much easier once you have done hundreds of them. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, the Junctions and turns (https://sawari.airacode.online/play.html#lessons) chapter has a U-turn at a median gap, rush hour in HITEC City and a left, left, right route into Jubilee Hills, with AI traffic that gives way, and sometimes does not.
+
+## Frequently asked questions
+
+**Where should I wait when turning right?**
+Just left of the centre line, or in the right-turn lane or pocket if there is one, with your wheels pointing straight ahead. If you are hit from behind while waiting, straight wheels keep you from being pushed into oncoming traffic.
+
+**When is it safe to turn right across traffic?**
+When the gap in oncoming traffic is big enough to cross without anyone having to brake, and the road you are turning into is clear of pedestrians and vehicles. If you are unsure, wait for the next gap.
+
+**Can I turn right on a green signal?**
+Only if there is no separate right-turn arrow that is red, and you give way to oncoming traffic going straight. Many Hyderabad junctions have a separate right-turn phase; wait for it.
+
+**Why are right turns dangerous?**
+Because you cross the path of oncoming traffic, which may be faster than it looks, and two-wheelers can be hidden behind larger vehicles. Many junction crashes in India happen during right turns.
+
+---
+
+# How to wash and clean your car at home, inside and out
+
+URL: https://sawari.airacode.online/blog/how-to-wash-and-clean-your-car-at-home.html
+Category: Road skills · Published 2026-12-24 · Updated 2026-12-24
+
+Washing your car at home every week or two keeps the paint, glass and interior in good shape, and it is a good moment to spot a soft tyre or a new dent. All you need is two buckets, car shampoo, a microfibre mitt and some cloths, and the right order: wheels first, then the body from the top down, then the windows and the inside.
+
+## What you need
+
+- Two buckets: one with shampoo water, one with clean water for rinsing the mitt.
+
+- A car shampoo (not dishwashing liquid, which strips wax).
+
+- A microfibre wash mitt or sponge, and several microfibre drying cloths.
+
+- A separate brush or cloth for the wheels.
+
+- Glass cleaner, and a handheld vacuum for the inside.
+
+## Washing the outside
+
+- **Park in the shade**, or wash early in the morning or in the evening. In the sun, water dries into spots before you can wipe it.
+
+- **Rinse off loose dust** with a bucket of water or a gentle spray. Hyderabad dust is gritty, and rubbing it in scratches the paint.
+
+- **Clean the wheels and tyres first** with their own brush, so brake dust does not end up on the paint.
+
+- **Wash from the top down**: roof, windows, bonnet and boot, then the sides, and the dirty lower panels last.
+
+- **Use the two buckets**: dip the mitt in shampoo, wash one panel, rinse the mitt in the clean bucket, then go back to the shampoo. This keeps grit out of your wash water.
+
+- **Rinse** each section before it dries.
+
+- **Dry** with clean microfibre cloths, patting or wiping in straight lines.
+
+Clean bird droppings and tree sap off the same day. In Hyderabad's heat they can etch into the paint within a day or two.
+
+## Windows and mirrors
+
+Clean the glass inside and out with a glass cleaner and a separate cloth. A clean windscreen makes a real difference to glare when you drive into the low sun, and at night; see driving into sun glare (https://sawari.airacode.online/blog/driving-into-sun-glare.html). Top up the washer fluid and check the wiper blades while you are there.
+
+## Cleaning the inside
+
+- **Take out the floor mats**, shake or wash them, and let them dry fully before putting them back.
+
+- **Vacuum** the seats, floor and boot, including under the seats and in the door pockets.
+
+- **Wipe the dashboard**, steering wheel and gear lever with a damp microfibre cloth. Avoid shiny dashboard sprays that make the dash slippery or reflect in the windscreen.
+
+- **Clear out loose items**: a bottle rolling under the brake pedal is dangerous.
+
+- **Air the car** after the monsoon to stop damp smells and mould.
+
+## Protecting the paint
+
+Hyderabad's strong sun fades paint and dries out rubber seals. Park in the shade or under cover when you can, use a windscreen sunshade, and apply a coat of car wax every two to three months to protect the paint. Our summer car care guide (https://sawari.airacode.online/blog/summer-car-care-hyderabad.html) covers the cabin and engine, and the maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html) lists the weekly checks to do while you wash.
+
+A clean car is nicer to drive, too. Take it out for some practice, or warm up first in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads.
+
+## Frequently asked questions
+
+**How often should I wash my car?**
+About every one to two weeks in Hyderabad, and soon after driving through rain, mud or waterlogged roads. Bird droppings and tree sap should be cleaned off the same day.
+
+**Can I wash my car with dishwashing liquid?**
+It is better not to. Dishwashing liquid strips wax and protective coatings from the paint. Use a car shampoo, which cleans without removing that protection.
+
+**Should I wash my car in the sun?**
+No. Water and shampoo dry too quickly in the sun and leave spots and streaks. Wash in the shade, or early in the morning or in the evening.
+
+**How can I wash my car using less water?**
+Use two buckets and a microfibre mitt instead of a running hose, or a waterless wash spray for light dust. A full bucket wash uses far less water than a hose.
+
+---
+
+# Tailgating: why it is dangerous and what to do when someone tailgates you
+
+URL: https://sawari.airacode.online/blog/tailgating-and-being-tailgated.html
+Category: Road skills · Published 2026-12-24 · Updated 2026-12-24
+
+Tailgating means following so close that you could not stop in time if the vehicle ahead braked suddenly. It is behind a large share of rear-end crashes. Keep at least a two-second gap yourself, and when someone tailgates you, do not speed up or brake-check: make more room ahead, stay calm and let them go.
+
+## Why tailgating is so dangerous
+
+When the vehicle ahead brakes, you need time to notice, react and then stop. At 50 km/h your car covers about 14 metres every second, and reaction time alone is usually around one second. If you are only one car length behind, you will hit them before your foot reaches the brake. Our guide to stopping distance (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html) explains the numbers.
+
+Tailgating also hides the road ahead. Behind a bus or a truck you cannot see a pothole, a pedestrian or a sudden queue until it is too late.
+
+## Keeping your own gap
+
+- **Use the two-second rule**: when the vehicle ahead passes a fixed point, such as a lamp post, count "one thousand and one, one thousand and two". If you reach the point before you finish, drop back.
+
+- **Double it** in the rain, at night, on fast roads and flyovers, and behind big vehicles.
+
+- **Accept that people will cut in.** In Hyderabad traffic someone will fill your gap. Drop back again; it costs you a few seconds at most.
+
+- **In stop-go traffic**, leave enough room to see the tyres of the car in front touching the road when you stop.
+
+## When someone tailgates you
+
+- **Stay calm.** Do not take it personally.
+
+- **Do not speed up** to please them; it just makes you both faster and closer.
+
+- **Do not brake-check** or tap your brakes to warn them. It can cause the very crash you are worried about.
+
+- **Increase your gap to the vehicle in front**, so that if you need to stop you can do it gently, giving the tailgater more time.
+
+- **Let them pass**: on a multi-lane road, move left when it is safe and let them go. On a single lane, slow down slightly in a safe place or pull over.
+
+- **Signal early** before turning or slowing, so they have warning.
+
+If a driver keeps tailgating aggressively, flashes lights or follows you, do not engage. Drive to a busy, well-lit place, and call 100 or 112 if you feel threatened. Our guide to road rage (https://sawari.airacode.online/blog/road-rage-how-to-stay-calm.html) has more.
+
+## A dash camera helps
+
+If you are hit from behind or an incident turns ugly, a dash camera recording, ideally front and rear, is clear evidence for the police and your insurer. See what to do after an accident (https://sawari.airacode.online/blog/what-to-do-after-car-accident-hyderabad.html).
+
+## Practise keeping your distance
+
+Holding a steady gap in dense traffic is a habit you can build. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, the Faster roads (https://sawari.airacode.online/play.html#lessons) chapter includes a lesson on keeping your distance in dense traffic, and following too closely shows up in your results.
+
+## Frequently asked questions
+
+**What is a safe following distance?**
+At least two seconds behind the vehicle ahead in good conditions, and three to four seconds or more in rain, at night, on highways or behind trucks and buses.
+
+**Should I brake to warn a tailgater?**
+No. Brake-checking can cause a crash and start a road rage incident. Instead, increase the gap in front of you so you can brake gently, and let the tailgater pass when it is safe.
+
+**Who is at fault in a rear-end collision?**
+Usually the driver behind, because they were expected to keep a safe distance. But blame does not undo the injury, so keep your own gap and avoid sudden, unnecessary braking.
+
+**Why do people tailgate?**
+Often from impatience, habit or not realising how long it takes to stop. In dense city traffic many drivers sit too close to stop others cutting in, which makes the whole queue more dangerous.
+
+---
+
+# Using Google Maps and navigation apps while driving, safely
+
+URL: https://sawari.airacode.online/blog/using-navigation-apps-while-driving.html
+Category: Road skills · Published 2026-12-24 · Updated 2026-12-24
+
+Navigation apps are a big help in a sprawling city like Hyderabad, but a phone in your hand or on your lap is a serious distraction. Set the route before you move, mount the phone where you can glance at it, turn on voice guidance, and leave any changes for when you have stopped.
+
+## Before you set off
+
+- **Enter the destination while parked**, and check the route overview: the roads, any toll plazas, and roughly where you will turn.
+
+- **Turn on voice guidance** and set the volume so you can hear it over the AC and traffic.
+
+- **Choose sensible route options**: avoiding tolls or highways can send you through narrow colony lanes.
+
+- **Charge the phone**, or plug it into a car charger, because navigation drains the battery quickly.
+
+## Mount the phone properly
+
+A phone holder keeps the map in view without holding it. Mount it low on the dashboard, in an air vent or at the edge of the windscreen, where a quick glance is enough and it does not block your view of the road, a mirror or an airbag. Never rest the phone on your lap, the seat or the gear lever.
+
+Holding or using a phone while driving is an offence and a leading cause of distraction crashes. Our guide to phone use and distracted driving (https://sawari.airacode.online/blog/phone-use-and-distracted-driving.html) explains why even a few seconds matters.
+
+## While driving
+
+- **Listen more than you look.** Voice guidance tells you about a turn well in advance.
+
+- **Glance, do not stare**: a second at a time, like checking a mirror.
+
+- **Do not touch the screen** to change the route or search. Pull over or ask a passenger.
+
+- **Trust your eyes over the app.** If it tells you to turn into a one-way street, a closed road or a flooded underpass, do not. Apps do not always know about road works and diversions (https://sawari.airacode.online/blog/road-works-and-diversions-hyderabad.html), police barricades or waterlogging.
+
+- **Missed a turn?** Carry on; the app will find another way. Never stop suddenly or reverse on a main road.
+
+## Hyderabad tips
+
+- Apps often route you through flyovers and underpasses; know which lane you need early. See flyovers and underpasses (https://sawari.airacode.online/blog/hyderabad-flyovers-and-underpasses.html).
+
+- Expect U-turns at median gaps instead of right turns on many main roads; see U-turns in Hyderabad (https://sawari.airacode.online/blog/u-turns-in-hyderabad.html).
+
+- Live traffic colours help you avoid the worst peak-hour hotspots (https://sawari.airacode.online/blog/hyderabad-traffic-hotspots-peak-hours.html), but check the estimated time before you leave, not on the move.
+
+## Offline maps for road trips
+
+Mobile network can drop on highway stretches outside the city. Download the area for offline use before a long drive, so turn-by-turn directions keep working without data. Our road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html) has the other things to sort out before you go.
+
+## Learn the city's roads
+
+The less you rely on the app, the more attention you have for the road. Sawari (https://sawari.airacode.online/play.html) lets you drive five real Hyderabad routes in your browser, from Tank Bund (https://sawari.airacode.online/routes.html#tank-bund) to HITEC City and Jubilee Hills (https://sawari.airacode.online/routes.html#hitec-city), so you know the turns before you get there.
+
+## Frequently asked questions
+
+**Is it legal to use Google Maps while driving in India?**
+Holding or operating a phone while driving is an offence. Using a phone fixed in a holder for navigation, with the route set before you move, is the accepted safe practice. Check the current rules with the Hyderabad Traffic Police.
+
+**Where should I mount my phone for navigation?**
+Low on the dashboard or in an air vent, where you can glance at it without looking away from the road for long, and where it does not block your view or sit in front of an airbag.
+
+**Can I change the destination while driving?**
+Pull over first, or ask a passenger to do it. Typing on a phone while moving takes your eyes off the road for several seconds at a time.
+
+**Do navigation apps work without internet?**
+Google Maps lets you download an area for offline use, which gives turn-by-turn directions without data, though without live traffic. It is useful for highway stretches with poor network.
+
+---
+
+# Who goes first? Right of way rules on Indian roads, explained simply
+
+URL: https://sawari.airacode.online/blog/right-of-way-rules-india.html
+Category: Road skills · Published 2026-12-24 · Updated 2026-12-24
+
+Right of way rules decide who goes first when two road users want the same space. In India the basics are simple: main road before side road, traffic already on a roundabout before traffic joining it, pedestrians on zebra crossings before vehicles, and emergency vehicles before everyone. But the most important rule is this: right of way is something you give, not something you take.
+
+## Junctions
+
+- **Signals and police** come first: follow the lights or the traffic police officer's directions over any other rule.
+
+- **Main road before side road**: if you are coming out of a smaller road, a colony lane or a driveway, wait for a gap in the main road traffic. A "Give Way" or "Stop" sign or a broken white line across your lane confirms it.
+
+- **Similar roads, no signs**: the general rule in India is to give way to traffic approaching from your **right**.
+
+- **Turning right**: wait for oncoming traffic going straight before you turn across it; see our guide to turning right at junctions (https://sawari.airacode.online/blog/turning-right-at-junctions.html).
+
+- **Turning in general**: give way to pedestrians already crossing the road you are turning into.
+
+## Roundabouts
+
+Give way to traffic already on the roundabout, which comes from your right. Join when there is a gap, keep left, and indicate left before your exit. Our roundabouts guide (https://sawari.airacode.online/blog/roundabouts-how-to-drive-india.html) walks through it step by step.
+
+## Pedestrians and emergency vehicles
+
+Pedestrians on a **zebra crossing** have right of way: slow down, stop before the line and never stop on the crossing. Be ready for pedestrians crossing elsewhere too, especially children and older people. See zebra crossings and pedestrians (https://sawari.airacode.online/blog/zebra-crossings-and-pedestrians.html).
+
+Ambulances, fire engines and police vehicles with sirens or flashing lights have right of way over everyone. Move left and slow down or stop when it is safe; see giving way to emergency vehicles (https://sawari.airacode.online/blog/giving-way-to-ambulances-emergency-vehicles.html).
+
+## Narrow roads, hills and merges
+
+- **Narrow roads**: when a parked car or obstruction is on your side, the oncoming traffic usually goes first. The driver with more room to pull aside should do so.
+
+- **Steep, narrow roads**: downhill traffic generally gives way to uphill traffic.
+
+- **Merges and slip roads**: traffic joining a flyover or main road should adjust its speed to fit into gaps, and traffic already on the road should leave room when it can. See merging onto fast roads (https://sawari.airacode.online/blog/merging-onto-fast-roads.html).
+
+- **Overtaking**: a vehicle being overtaken should not speed up.
+
+## When nobody gives way
+
+In real Hyderabad traffic, plenty of drivers ignore these rules. Being right is no comfort in a crash, so:
+
+- Never assume the other driver will stop. Look for signs that they are slowing.
+
+- Make eye contact with drivers and riders where you can.
+
+- If in doubt, give way. Waiting a few seconds costs you nothing.
+
+- Keep calm when someone pushes in; see road rage (https://sawari.airacode.online/blog/road-rage-how-to-stay-calm.html).
+
+Defensive driving means expecting others to make mistakes and leaving yourself room to deal with them. Our defensive driving guide (https://sawari.airacode.online/blog/defensive-driving-tips-india.html) explains how.
+
+## Practise junctions
+
+Reading who will go next at a junction is a skill that comes with practice. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, AI traffic gives way at junctions, and the guided lessons (https://sawari.airacode.online/play.html#lessons) include traffic signals and junction after junction near Inorbit Mall.
+
+## Frequently asked questions
+
+**Who has right of way at a junction with no signals?**
+Traffic on the main road goes first. Where two roads are similar, the general rule in India is to give way to traffic coming from your right. But never insist on it; slow down and make sure the other driver is giving way.
+
+**Who has right of way at a roundabout in India?**
+Vehicles already on the roundabout, which come from your right as you enter. Give way to them and join when there is a safe gap.
+
+**Do pedestrians have right of way at zebra crossings?**
+Yes. You must slow down and stop for pedestrians on or about to step onto a zebra crossing, and not stop your car on the crossing itself.
+
+**Who gives way on a narrow road or a hill?**
+On a narrow road, the driver who has more room to pull aside should do so. On a steep narrow road, vehicles going downhill generally give way to those coming uphill, who have a harder time stopping and starting.
 
 ---
 
@@ -6937,6 +7574,79 @@ Take the turn as wide as the opening safely allows. If it still will not fit, st
 
 ---
 
+# Hyderabad to Warangal by car: route, stops and what to see
+
+URL: https://sawari.airacode.online/blog/hyderabad-to-warangal-drive.html
+Category: Hyderabad roads · Published 2026-12-24 · Updated 2026-12-24
+
+Warangal, the old Kakatiya capital, is one of the easiest road trips from Hyderabad: about 145 to 150 km on National Highway 163, usually three to three and a half hours without long stops. Leave early to beat the city traffic, stop at Bhongir or Yadagirigutta on the way, and give yourself a full day for Warangal's temples and fort.
+
+## The route
+
+From central Hyderabad, head east towards **Uppal** and join **NH 163** (the Warangal Highway) past **Ghatkesar**. If you are coming from the west of the city, the Outer Ring Road (https://sawari.airacode.online/blog/hyderabad-outer-ring-road-guide.html) to the Ghatkesar exit avoids much of the city. From there the highway runs past **Bibinagar** and **Bhongir**, then through **Aler** and **Jangaon**, and on to **Kazipet** and Warangal.
+
+Most of the highway is a divided four-lane road, but it passes through towns and villages where traffic slows, people cross and there are speed breakers. Expect toll plazas, so check your FASTag (https://sawari.airacode.online/blog/fastag-guide-hyderabad.html) balance before you go.
+
+## When to go
+
+- **Leave early**, ideally before 7 am, to get out of Hyderabad before the morning rush around Uppal.
+
+- **October to February** is the most pleasant season; summer afternoons are very hot, and the monsoon can bring heavy rain. See winter fog (https://sawari.airacode.online/blog/driving-in-fog-winter-mornings-hyderabad.html) for early starts in December and January.
+
+- **Weekends and festival days** are busy near the temples.
+
+- Try to drive back in daylight; highway driving at night carries more risk.
+
+## Stops on the way
+
+- **Bhongir Fort**: a fort on a huge single rock beside the highway at Bhongir, with a climb to the top.
+
+- **Yadagirigutta**: the Sri Lakshmi Narasimha Swamy temple, a short detour from the highway near Bhongir, and one of the most visited temples in Telangana.
+
+- **Roadside dhabas and restaurants** along the highway for breakfast and tea. Take a 15-minute break about every two hours; see driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html).
+
+## What to see in Warangal
+
+- **Thousand Pillar Temple** in Hanamkonda, a Kakatiya-era temple with intricate carved pillars.
+
+- **Warangal Fort**, with its famous stone gateways, the Kakatiya Kala Thoranam, that appear on Telangana's emblem.
+
+- **Bhadrakali Temple** on the bank of Bhadrakali Lake.
+
+- **Ramappa Temple** near Palampet in Mulugu district, a UNESCO World Heritage Site, about an hour and a half beyond Warangal. Worth an overnight stay to see it without rushing.
+
+Check opening times before you go, and remember that some temples have dress codes and photography rules.
+
+## Driving tips for the trip
+
+- Do the basic checks on tyres, fluids and lights first; our road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html) has the full list.
+
+- Keep left except to overtake, and leave a long gap behind trucks and buses; see overtaking safely (https://sawari.airacode.online/blog/how-to-overtake-safely-india.html).
+
+- Slow down well before villages, junctions and median gaps, where people and two-wheelers cross.
+
+- Watch for cattle on the road, especially near dusk; see stray animals (https://sawari.airacode.online/blog/stray-animals-on-the-road.html).
+
+- Download offline maps in case the network drops; see using navigation apps (https://sawari.airacode.online/blog/using-navigation-apps-while-driving.html).
+
+Before a long drive, it helps to get your eye in for faster roads. Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, has a Faster roads (https://sawari.airacode.online/play.html#lessons) chapter on keeping your distance and lane discipline. For more trips, see weekend road trips from Hyderabad (https://sawari.airacode.online/blog/weekend-road-trips-from-hyderabad.html).
+
+## Frequently asked questions
+
+**How far is Warangal from Hyderabad by road?**
+About 145 to 150 km, depending on where in Hyderabad you start. Without long stops it usually takes around three to three and a half hours.
+
+**Which highway goes from Hyderabad to Warangal?**
+National Highway 163, which leaves Hyderabad past Uppal and Ghatkesar and runs through Bhongir and Jangaon to Warangal.
+
+**Are there tolls between Hyderabad and Warangal?**
+Yes, there are toll plazas on the highway. Make sure your FASTag is working and has enough balance before you set off.
+
+**Can I visit Ramappa Temple on the same trip?**
+Yes. Ramappa Temple, a UNESCO World Heritage Site near Palampet in Mulugu district, is roughly an hour and a half's drive beyond Warangal, so it works best as part of an overnight trip.
+
+---
+
 # How to protect your car and bike from theft in Hyderabad
 
 URL: https://sawari.airacode.online/blog/car-theft-prevention-hyderabad.html
@@ -9832,6 +10542,10 @@ Every lesson badge is a medal of its own, in bronze, silver or gold. You earn th
 ## Lessons on every device
 
 When you are signed in, your lesson results are saved to your account. Pass a lesson on your phone and it shows as passed on your computer too. Lesson 1 still needs no sign-in, and every other lesson is free with a Google sign-in.
+
+## Ten new driving guides
+
+Added in 1.22.1: ten new articles on the blog: the right driving position (https://sawari.airacode.online/blog/driving-position-seat-and-steering-setup.html), common new-driver mistakes (https://sawari.airacode.online/blog/common-mistakes-new-drivers.html), learner's licence rules (https://sawari.airacode.online/blog/learner-licence-rules-telangana.html), car safety features explained (https://sawari.airacode.online/blog/car-safety-features-explained.html), right of way (https://sawari.airacode.online/blog/right-of-way-rules-india.html), turning right at junctions (https://sawari.airacode.online/blog/turning-right-at-junctions.html), tailgating (https://sawari.airacode.online/blog/tailgating-and-being-tailgated.html), using navigation apps safely (https://sawari.airacode.online/blog/using-navigation-apps-while-driving.html), washing your car at home (https://sawari.airacode.online/blog/how-to-wash-and-clean-your-car-at-home.html) and the drive from Hyderabad to Warangal (https://sawari.airacode.online/blog/hyderabad-to-warangal-drive.html).
 
 ---
 

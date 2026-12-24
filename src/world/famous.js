@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { mergeColored, m4 } from '../util.js';
+import { SCRIPT_FONT } from '../cities.js';
 
-// Hyderabad's famous places, each modelled on the real building's architecture and
-// signed with its real name (English and Telugu). Built in a local frame: x across the
+// Each city's famous places, each modelled on the real building's architecture and
+// signed with its real name (English and the city's language: Telugu, Kannada). Built in a local frame: x across the
 // front, y up, z back from the road; the front (z = -d/2) faces the route.
 // l: { style, n, te, x, y, w, d, a, h, pal }.
 
@@ -21,7 +22,7 @@ function parts() {
   return P;
 }
 
-// a plain sign board: the English name, the Telugu name beneath
+// a plain sign board: the English name, the local-language name beneath
 function board(en, te, w, h, bg = '#1d2b3a', fg = '#ffffff') {
   const cv = document.createElement('canvas');
   cv.width = 1024;
@@ -39,8 +40,8 @@ function board(en, te, w, h, bg = '#1d2b3a', fg = '#ffffff') {
   g.fillText(en, cv.width / 2, two ? cv.height * 0.36 : cv.height / 2);
   if (two) {
     let ts = Math.round(cv.height * 0.3);
-    g.font = `${ts}px "Noto Sans Telugu", "Nirmala UI", "Gautami", sans-serif`;
-    while (g.measureText(te).width > cv.width * 0.92 && ts > 10) g.font = `${(ts -= 2)}px "Noto Sans Telugu", "Nirmala UI", "Gautami", sans-serif`;
+    g.font = `${ts}px ${SCRIPT_FONT}`;
+    while (g.measureText(te).width > cv.width * 0.92 && ts > 10) g.font = `${(ts -= 2)}px ${SCRIPT_FONT}`;
     g.fillText(te, cv.width / 2, cv.height * 0.76);
   }
   const t = new THREE.CanvasTexture(cv);
@@ -367,6 +368,116 @@ S.gateway = (l, P, signs) => {
 };
 
 // ---------- placing them ----------
+// ---------- Bengaluru ----------
+
+// Vidhana Soudha (and Vikasa Soudha): grey granite in the neo-Dravidian style. Four storeys
+// on a plinth, a broad flight of steps up to a portico of twelve columns, a set-back upper
+// storey under the great central dome, and smaller domes on the four corners.
+S.soudha = (l, P, signs) => {
+  const { w, d } = l, stone = '#c9c2b2', dark = '#a79f8f', trim = '#ddd6c6', domeC = '#d3ccbd';
+  const w0 = Math.min(w, 200), d0 = Math.min(d, 110), H = Math.min(l.h || 46, 46);
+  const body = H * 0.42, roof = 2 + body + 1.2;
+  P.box(w0, 2, d0, 0, 1, 0, dark); // plinth
+  P.box(w0, body, d0, 0, 2 + body / 2, 0, stone);
+  P.box(w0 + 1, 1.2, d0 + 1, 0, 2 + body + 0.6, 0, trim); // cornice
+  for (let f = 0; f < 4; f++) for (let x = -w0 / 2 + 4; x < w0 / 2 - 3; x += 5) P.box(1.8, 2.2, 0.3, x, 4.6 + (f * (body - 4)) / 4, -d0 / 2 - 0.1, '#5b5548');
+  // the portico and its steps stay within a few metres of the front (the lawn, not the road)
+  const pw = Math.min(56, w0 * 0.3), pd = 5;
+  for (let k = 0; k < 5; k++) P.box(pw + 10 - k * 2, 0.4, 7 - k * 1.2, 0, 0.2 + k * 0.4, -d0 / 2 - 3.5 + k * 0.6, trim);
+  for (let k = 0; k < 12; k++) P.cyl(0.8, 0.85, body - 1, -pw / 2 + (pw / 11) * k, 2 + (body - 1) / 2, -d0 / 2 - pd + 1, '#e1dacb', 12);
+  P.box(pw + 3, 2.4, pd + 0.6, 0, 2 + body - 0.2, -d0 / 2 - pd / 2 + 0.6, trim);
+  P.box(w0 * 0.42, H * 0.14, d0 * 0.5, 0, roof + H * 0.07, 0, stone); // the upper storey
+  const top = roof + H * 0.14, r = Math.min(w0, d0) * 0.11;
+  P.cyl(r * 1.05, r * 1.05, 4, 0, top + 2, 0, trim, 24); // drum
+  P.dome(r, 0, top + 4, 0, domeC, 1.15, 24);
+  P.cyl(0.25, 0.9, 3, 0, top + 4 + r * 1.15 + 1.5, 0, '#c9a227', 8); // finial
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const cx = sx * (w0 / 2 - 7), cz = sz * (d0 / 2 - 7);
+    P.cyl(4, 4, 3, cx, roof + 1.5, cz, trim, 16);
+    P.dome(4, cx, roof + 3, cz, domeC, 1.1, 16);
+    P.cyl(0.1, 0.5, 1.6, cx, roof + 3 + 4.4 + 0.8, cz, '#c9a227', 8);
+  }
+  const sg = board(l.n, l.te, 26, 4.4, '#f1ece0', '#3d3326');
+  sg.position.set(0, 2.6, -d0 / 2 - 6.4);
+  signs.push(sg);
+};
+
+// Red-brick colonial buildings with white trim: the High Court (Attara Kacheri) and the
+// State Central Library in Cubbon Park. Two storeys of white-framed windows, a portico of
+// white columns and a triangular pediment over the entrance.
+S.colonnade = (l, P, signs) => {
+  const { w, d } = l, red = '#a8432f', white = '#efe9dc';
+  const w0 = Math.min(w, 120), d0 = Math.min(d, 50), h = Math.min(l.h || 16, 20);
+  P.box(w0, 1.2, d0, 0, 0.6, 0, '#cfc6b4');
+  P.box(w0, h, d0, 0, 1.2 + h / 2, 0, red);
+  P.box(w0 + 0.8, 1, d0 + 0.8, 0, 1.2 + h + 0.5, 0, white); // cornice
+  for (const y of [1.2 + h * 0.28, 1.2 + h * 0.68]) for (let x = -w0 / 2 + 3; x < w0 / 2 - 2; x += 4.5) {
+    P.box(2, 2.8, 0.25, x, y, -d0 / 2 - 0.1, white);
+    P.box(1.4, 2.2, 0.3, x, y, -d0 / 2 - 0.15, '#3b2e26');
+  }
+  const pw = Math.min(28, w0 * 0.35), pd = 5;
+  for (let k = 0; k < 8; k++) P.cyl(0.55, 0.6, h - 1, -pw / 2 + (pw / 7) * k, 1.2 + (h - 1) / 2, -d0 / 2 - pd + 0.6, white, 12);
+  P.box(pw + 2, 1.4, pd + 0.4, 0, 1.2 + h - 0.3, -d0 / 2 - pd / 2, white);
+  const tri = new THREE.Shape();
+  tri.moveTo(-pw / 2 - 1, 0);
+  tri.lineTo(0, 4.5);
+  tri.lineTo(pw / 2 + 1, 0);
+  tri.closePath();
+  P.geo(new THREE.ExtrudeGeometry(tri, { depth: 1.2, bevelEnabled: false }), white, m4(0, 1.2 + h + 0.4, -d0 / 2 - pd - 0.1));
+  const sg = board(l.n, l.te, 16, 3, '#f3ead8', '#6b2416');
+  sg.position.set(0, 2.2, -d0 / 2 - pd - 0.8);
+  signs.push(sg);
+};
+
+// A church: the nave with its gable to the road and a pitched tile roof, lower aisles, and
+// either a dome over the crossing (St. Mark's) or a tower and spire at the front.
+S.church = (l, P, signs) => {
+  const { w, d } = l, domed = /mark/i.test(l.n), white = domed ? '#efe8d8' : '#d9cdb5', roofC = '#7b3a2a';
+  const w0 = Math.min(w, 45), d0 = Math.min(d, 30), h = 11, nw = Math.min(w0 * 0.5, 16);
+  P.box(w0 * 0.9, h * 0.6, d0 * 0.8, 0, h * 0.3, d0 * 0.05, white); // aisles
+  P.box(nw, h, d0, 0, h / 2, 0, white); // nave
+  const gable = new THREE.Shape();
+  gable.moveTo(-nw / 2 - 0.6, 0);
+  gable.lineTo(0, 5);
+  gable.lineTo(nw / 2 + 0.6, 0);
+  gable.closePath();
+  P.geo(new THREE.ExtrudeGeometry(gable, { depth: d0 + 1, bevelEnabled: false }), roofC, m4(0, h, -d0 / 2 - 0.5));
+  for (let z = -d0 / 2 + 3; z < d0 / 2 - 2; z += 4) for (const s of [-1, 1]) P.box(0.3, 3, 1, s * (w0 * 0.45 + 0.1), h * 0.32, z, '#4c5a6e'); // windows
+  P.box(3, 4.5, 0.3, 0, 2.25, -d0 / 2 - 0.1, '#4a3526'); // the door
+  if (domed) {
+    P.cyl(5, 5, 4, 0, h + 5, d0 * 0.15, white, 20);
+    P.dome(5, 0, h + 7, d0 * 0.15, '#cfc6b2', 1.2, 20);
+    P.box(0.3, 2.2, 0.3, 0, h + 7 + 6 + 1.1, d0 * 0.15, '#c9a227');
+    P.box(1.2, 0.3, 0.3, 0, h + 7 + 6 + 1.5, d0 * 0.15, '#c9a227');
+  } else {
+    const th = Math.max(18, (l.h || 30) * 0.62);
+    P.box(5.5, th, 5.5, 0, th / 2, -d0 / 2 + 2.75, white);
+    P.box(2, 2, 0.3, 0, th - 3, -d0 / 2 - 0.05, '#f6f2e6'); // the clock
+    P.geo(new THREE.ConeGeometry(3.6, (l.h || 30) - th, 4), '#5d5a55', m4(0, th + ((l.h || 30) - th) / 2, -d0 / 2 + 2.75, 0, Math.PI / 4, 0));
+  }
+  const sg = board(l.n, l.te, 10, 2.2, '#f5f1e6', '#3d2b1f');
+  sg.position.set(0, 1.6, -d0 / 2 - 2.5);
+  signs.push(sg);
+};
+
+// A cricket stadium (M. Chinnaswamy): an oval bowl of stands, a canopy over the upper tier,
+// the green field inside and tall floodlight towers around it.
+S.stadium = (l, P, signs) => {
+  const { w, d } = l, h = Math.min(l.h || 24, 26);
+  const rx = Math.min(w, 200) / 2, rz = Math.min(d, 180) / 2;
+  P.geo(new THREE.LatheGeometry([[0.7, 0], [0.7, 1.5], [0.97, h], [1, h], [1, 0]].map(([r, y]) => new THREE.Vector2(r, y)), 48), '#c3c0b8', m4(0, 0, 0, 0, 0, 0, rx, 1, rz));
+  P.geo(new THREE.LatheGeometry([[0.9, h + 3], [1.02, h + 3.6]].map(([r, y]) => new THREE.Vector2(r, y)), 48), '#f2f2ef', m4(0, 0, 0, 0, 0, 0, rx, 1, rz));
+  P.geo(new THREE.CylinderGeometry(1, 1, 0.3, 40), '#4d8a3a', m4(0, 0.15, 0, 0, 0, 0, rx * 0.69, 1, rz * 0.69));
+  for (let k = 0; k < 6; k++) {
+    const a = (k / 6) * TAU + 0.5, x = Math.cos(a) * rx * 0.98, z = Math.sin(a) * rz * 0.98;
+    P.cyl(0.5, 0.9, h + 24, x, (h + 24) / 2, z, '#9aa1a8', 8);
+    P.box(7, 4, 1, x, h + 25, z, '#e9edf0', -a + Math.PI / 2);
+  }
+  const sg = board(l.n, l.te, 26, 4, '#1d3557', '#ffffff');
+  sg.position.set(0, 3.2, -rz - 0.6);
+  signs.push(sg);
+};
+
 export function buildFamous(list0, group, quality, T, index) {
   for (const l of list0) {
     if (l.type !== 'famous' || !S[l.style]) continue;
@@ -374,20 +485,28 @@ export function buildFamous(list0, group, quality, T, index) {
     const signs = [];
     S[l.style](l, P, signs);
     const g = new THREE.Group();
-    const mesh = new THREE.Mesh(mergeColored(P.list), new THREE.MeshLambertMaterial({ vertexColors: true }));
+    const geom = mergeColored(P.list);
+    const mesh = new THREE.Mesh(geom, new THREE.MeshLambertMaterial({ vertexColors: true }));
     mesh.castShadow = quality.shadows;
     mesh.receiveShadow = true;
     g.add(mesh);
     for (const s of signs) g.add(s);
     // stand level on sloping ground: rest on the highest corner, a stone plinth below
     const fx = Math.sin(l.a), fy = Math.cos(l.a), rx = Math.cos(l.a), ry = -Math.sin(l.a);
-    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [l.x + rx * a * l.w / 2 + fx * b * l.d / 2, l.y + ry * a * l.w / 2 + fy * b * l.d / 2]);
+    // what is drawn, kept within the mapped footprint: a style drawn smaller than its plot (the
+    // Vidhana Soudha stands in lawns) gets no plinth slab or invisible wall out to the plot's edge
+    geom.computeBoundingBox();
+    const bb = geom.boundingBox;
+    const X0 = Math.max(-l.w / 2, bb.min.x), X1 = Math.min(l.w / 2, bb.max.x);
+    const Z0 = Math.max(-l.d / 2, bb.min.z), Z1 = Math.min(l.d / 2, bb.max.z);
+    // local x runs along (rx, ry); local -z is the front, along (fx, fy)
+    const corners = [[X0, Z0], [X1, Z0], [X1, Z1], [X0, Z1]].map(([a, z]) => [l.x + rx * a - fx * z, l.y + ry * a - fy * z]);
     const gs = corners.map(([x, y]) => T.at(x, y)).concat(T.at(l.x, l.y));
     // on a slope it is set into the hill: floor at the average ground, a plinth down to the lowest
     const low = Math.min(...gs), base = gs.reduce((a, v) => a + v, 0) / gs.length, top = base;
     if (base - low > 0.3 && l.style !== 'gateway') {
-      const plinth = new THREE.Mesh(new THREE.BoxGeometry(l.w + 1, base - low + 1, l.d + 1), new THREE.MeshLambertMaterial({ color: '#b9b2a6' }));
-      plinth.position.y = -(base - low + 1) / 2 + 0.2;
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(X1 - X0 + 1, base - low + 1, Z1 - Z0 + 1), new THREE.MeshLambertMaterial({ color: '#b9b2a6' }));
+      plinth.position.set((X0 + X1) / 2, -(base - low + 1) / 2 + 0.2, (Z0 + Z1) / 2);
       g.add(plinth);
     }
     g.position.set(l.x, l.style === 'gateway' ? T.at(l.x, l.y) : base, -l.y);
@@ -397,6 +516,11 @@ export function buildFamous(list0, group, quality, T, index) {
     if (index) {
       if (l.style === 'gateway') {
         for (const s of [-1, 1]) index.ring(l.x + rx * s * l.w / 2, l.y + ry * s * l.w / 2, 0.8, top + 7, 'post');
+      } else if (l.style === 'stadium') {
+        // the oval bowl, not its bounding box (no invisible corners)
+        const ax = Math.min(l.w, 200) / 2, az = Math.min(l.d, 180) / 2, N = 24;
+        const pt = (k) => { const t = (k / N) * TAU; return [l.x + rx * Math.cos(t) * ax + fx * Math.sin(t) * az, l.y + ry * Math.cos(t) * ax + fy * Math.sin(t) * az]; };
+        for (let k = 0; k < N; k++) { const a = pt(k), b = pt(k + 1); index.addWall(a[0], a[1], b[0], b[1], top + l.h, 'building'); }
       } else {
         for (let i = 0; i < 4; i++) {
           const a = corners[i], b = corners[(i + 1) % 4];

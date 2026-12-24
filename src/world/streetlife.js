@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeColored, m4, addTiled } from '../util.js';
 import { buildParkedCatalogue } from '../vehicles.js';
 import { TELUGU_FONT } from './ads.js';
+import { city } from '../cities.js';
 import { KERB, ROAD_TOP } from './roadIndex.js';
 
 // Copies of vertex-coloured geometries, each with its own transform, in one mesh.
@@ -117,8 +118,10 @@ export function buildStreetLife(world, group, quality, T, index, opts = {}) {
     }
   }
   const stallGeos = [0, 1, 2, 3, 4].map(stallGeo);
-  // a small painted board on each stall, Telugu above English
-  const BOARDS = [['పండ్లు', 'Fresh Fruits', '#1e8449'], ['టీ స్టాల్', 'Tea & Snacks', '#2e6da4'], ['కొబ్బరి బొండాలు', 'Coconut Water', '#7d6608'], ['టిఫిన్స్', 'Tiffins & Chaat', '#b03a2e'], ['పూలు', 'Flowers & Pooja', '#c0392b']];
+  // a small painted board on each stall, the city's language above English
+  const BOARDS = city().id === 'bengaluru'
+    ? [['ಹಣ್ಣುಗಳು', 'Fresh Fruits', '#1e8449'], ['ಟೀ ಸ್ಟಾಲ್', 'Tea & Snacks', '#2e6da4'], ['ಎಳನೀರು', 'Tender Coconut', '#7d6608'], ['ಚಾಟ್ಸ್', 'Chaat & Snacks', '#b03a2e'], ['ಹೂವು', 'Flowers & Pooja', '#c0392b']]
+    : [['పండ్లు', 'Fresh Fruits', '#1e8449'], ['టీ స్టాల్', 'Tea & Snacks', '#2e6da4'], ['కొబ్బరి బొండాలు', 'Coconut Water', '#7d6608'], ['టిఫిన్స్', 'Tiffins & Chaat', '#b03a2e'], ['పూలు', 'Flowers & Pooja', '#c0392b']];
   const boardMats = BOARDS.map(([te, en, bg]) => {
     const cv = document.createElement('canvas');
     cv.width = 256;

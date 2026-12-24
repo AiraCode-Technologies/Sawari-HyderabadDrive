@@ -1,9 +1,12 @@
 import * as THREE from 'three';
 import { Geo, UP, c3, P, sampleAlong, polyLen } from './geo.js';
 import { mergeColored, m4, addTiled } from '../util.js';
+import { city } from '../cities.js';
 
-// Hyderabad Metro viaducts on single piers, at-grade railway, and metro stations.
+// Metro viaducts on single piers, at-grade railway, and metro stations (Hyderabad Metro's
+// blue, Namma Metro's purple in Bengaluru).
 export function buildTransit(world, group, quality, T, index) {
+  const METRO = city().id === 'bengaluru' ? '#6a2c91' : '#1d6fb8';
   const deck = new Geo(), track = new Geo();
   const piers = [];
   const cConc = c3('#cdc8be'), cConcDark = c3('#a39e95'), cRail = c3('#3b3d40'), cBallast = c3('#7c7264');
@@ -126,7 +129,7 @@ export function buildTransit(world, group, quality, T, index) {
     s.boardH = Math.min(2, Math.max(1.2, concTop - under) * 0.85);
     const concH = Math.max(1.2, concTop - under);
     at(0, 0, concTop - concH / 2, new THREE.BoxGeometry(24, concH, 120), '#ece9e2');
-    at(0, 0, s.h - 4.2, new THREE.BoxGeometry(24.2, 0.6, 120.2), '#1d6fb8');
+    at(0, 0, s.h - 4.2, new THREE.BoxGeometry(24.2, 0.6, 120.2), METRO);
     at(0, 0, s.h + 0.2, new THREE.BoxGeometry(22, 0.4, 116), '#d9d5cc');
     for (const lat of [-10.5, 10.5]) at(0, lat, s.h + 2.6, new THREE.BoxGeometry(0.4, 4.6, 116), '#bfc6cc');
     const roof = new THREE.CylinderGeometry(12.5, 12.5, 118, 20, 1, true, -Math.PI / 2, Math.PI);
@@ -180,7 +183,7 @@ export function buildTransit(world, group, quality, T, index) {
     cv.width = 512;
     cv.height = 64;
     const g2 = cv.getContext('2d');
-    g2.fillStyle = '#1d6fb8';
+    g2.fillStyle = METRO;
     g2.fillRect(0, 0, 512, 64);
     g2.fillStyle = '#fff';
     g2.font = 'bold 34px sans-serif';

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeByMaterial } from '../util.js';
+import { city } from '../cities.js';
 
 // Car local frame: forward = -Z, right = +X, up = +Y, origin on the ground
 // midway between the axles. Right-hand drive (Indian layout).
@@ -65,8 +66,11 @@ export function canvasTexture(w, h, draw) {
   return t;
 }
 
-// Telangana registration plate.
+// A registration plate. The built-in plates are written as Telangana ones ("TS 09 ..."); in
+// another city they take that state's letters and a local RTO code instead.
 export function plateTexture(text, { bike = false } = {}) {
+  const c = city();
+  if (c.plate.state !== 'TS') text = String(text).replace(/^TS (\d\d)/, (_, n) => `${c.plate.state} ${c.plate.rto[Number(n) % c.plate.rto.length]}`);
   if (bike) return bikePlateTexture(text);
   const t = canvasTexture(512, 128, (g, w, h) => {
     g.fillStyle = '#f7f7f2';
@@ -703,7 +707,7 @@ function createScreen(canvas, tex) {
       g.fillText(st.clock, 20, 56);
       g.font = '18px sans-serif';
       g.fillStyle = '#9fb0c0';
-      g.fillText(`${st.temp}°C · Hyderabad`, 20, 84);
+      g.fillText(`${st.temp}°C · ${city().name}`, 20, 84);
       g.textAlign = 'right';
       g.fillStyle = st.lights ? '#7fd1ff' : '#4a5562';
       g.font = 'bold 16px sans-serif';

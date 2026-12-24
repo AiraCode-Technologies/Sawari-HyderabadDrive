@@ -107,6 +107,9 @@ export function buildExtras(X) {
     const kind = e.tags?.railway;
     if (e.type !== 'way' || !e.geometry || !/^(subway|light_rail|monorail|rail)$/.test(kind || '')) continue;
     if (kind === 'rail' && /yard|siding|spur/.test(e.tags.service || '')) continue;
+    // underground lines (Bengaluru's Purple and Pink lines in the centre) are out of sight:
+    // drawn at street level they would stand on the road as a wall
+    if ((e.tags.tunnel && e.tags.tunnel !== 'no') || (parseInt(e.tags.layer, 10) || 0) < 0 || (parseInt(e.tags.level, 10) || 0) < 0 || /underground/i.test(e.tags.name || '')) continue;
     const pts = geo(e.geometry);
     if (!pts.some((p) => nearRoute(p, KEEP + 200))) continue;
     const metro = kind !== 'rail';
@@ -274,9 +277,11 @@ export function buildExtras(X) {
       if (st) { stations.push(st); seenStation.push([st.x, st.y]); }
       continue;
     }
-    // snap metro stations onto the nearest viaduct
+    // snap metro stations onto the nearest viaduct; an underground station has none near it
+    // and is left out (its entrances are at street level, the station is not)
+    if (e.tags.location === 'underground' || (parseInt(e.tags.layer, 10) || 0) < 0 || (parseInt(e.tags.level, 10) || 0) < 0) continue;
     let best = null;
-    for (const l of metroLines)
+    for (const l of metroLines.filter((m) => m.e))
       for (let i = 1; i < l.p.length; i++) {
         const d = segDist(p, l.p[i - 1], l.p[i]);
         if (d < 150 && (!best || d < best.d)) best = { d, a: l.p[i - 1], b: l.p[i] };
@@ -323,10 +328,12 @@ export function buildExtras(X) {
     const len = polylineLength(r.pts);
     if (len < 50 || r.lh.some((v) => v > 0.3)) continue;
     const add = (s) => {
-      const { p, dir, i } = pointAlong(r.pts, s);
+      const { p, dir, i, t } = pointAlong(r.pts, s);
       if (!nearRoute(p, 450)) return;
-      const t = Math.min(1, Math.max(0, i));
-      bumps.push({ x: r1(p[0]), y: r1(p[1]), h: r1(r.h[Math.min(r.h.length - 1, t)]), dir: r1(dir), w: r1(r.width) });
+      // the road's height at that point (between its points i-1 and i), so a hump on a slope
+      // sits on the road rather than at the height of the road's first point
+      const h0 = r.h[Math.max(0, Math.min(r.h.length - 1, i - 1))], h1 = r.h[Math.max(0, Math.min(r.h.length - 1, i))];
+      bumps.push({ x: r1(p[0]), y: r1(p[1]), h: r1(h0 + (h1 - h0) * t), dir: r1(dir), w: r1(r.width) });
     };
     if (degree(r.keys[0]) > 2 && hash(`${r.osm}a`) < 0.45) add(16);
     if (degree(r.keys.at(-1)) > 2 && hash(`${r.osm}b`) < 0.45) add(len - 16);

@@ -463,3 +463,15 @@ T = {
     'Link copied': ('लिंक कॉपी हो गया', 'لنک کاپی ہو گیا', 'లింక్ కాపీ అయింది'),
     'Caption copied: paste it into your Instagram post or story': ('कैप्शन कॉपी हो गया: इसे अपनी Instagram पोस्ट या स्टोरी में पेस्ट करें', 'کیپشن کاپی ہو گیا: اسے اپنی Instagram پوسٹ یا اسٹوری میں پیسٹ کریں', 'క్యాప్షన్ కాపీ అయింది: మీ Instagram పోస్ట్ లేదా స్టోరీలో పేస్ట్ చేయండి'),
 }
+
+# ---- Kannada (2.0.0): tools/site-translations-kn.py, merged in as the fourth language;
+# phrases added since carry all four in NEW (Hindi, Urdu, Telugu, Kannada)
+import runpy as _rp
+from pathlib import Path as _P
+_d = _P(__file__).resolve().parent
+KN = _rp.run_path(str(_d / 'site-translations-kn.py'))['KN']
+_NEWMOD = _rp.run_path(str(_d / 'site-translations-new.py'))
+NEW = _NEWMOD['NEW']
+T = {k: (v if v is None or len(v) == 4 else (*v, KN[k])) for k, v in T.items()}
+T.update(NEW)
+T.update(_NEWMOD['extra'](T))
