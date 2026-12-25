@@ -53,6 +53,23 @@ function skyDome(t = TIMES.noon) {
   return m;
 }
 
+// The faults of a drive, one row per kind with how many times and when, so a drive with
+// many faults is still a short list. Kinds come in the order they first happened.
+function faultGroups(faults, serious = null) {
+  const kinds = new Map();
+  for (const f of faults) {
+    const k = f.key || f.what;
+    if (!kinds.has(k)) kinds.set(k, { f, times: [] });
+    kinds.get(k).times.push(fmtTime(Math.max(0, f.t - 3)));
+  }
+  const rows = [...kinds.values()].map(({ f, times }) => {
+    const bad = serious?.has(f.key);
+    const at = times.length > 6 ? `${times.slice(0, 6).join(', ')} and ${times.length - 6} more` : times.join(', ');
+    return `<li class="${bad ? 'serious' : ''}"><span class="n" aria-label="${times.length} time${times.length === 1 ? '' : 's'}">×${times.length}</span><div><div class="what">${bad ? '<span class="serious-tag">Serious</span> ' : ''}${f.what}</div><div class="advice">${f.advice}</div><div class="at">At ${at}</div></div></li>`;
+  });
+  return `<ul class="fault-list grouped">${rows.join('')}</ul>`;
+}
+
 export class Game {
   constructor(root, world, settings, onExit) {
     this.root = root;
@@ -239,6 +256,21 @@ export class Game {
     r.domElement.focus();
   }
 
+  // Compile every shader of the new world before the first frame, while the loading screen
+  // is still up. Browsers that can compile in the background (KHR_parallel_shader_compile)
+  // then never stall the page for seconds on the first frame; the loop draws nothing until
+  // this is done.
+  async warmUp() {
+    this.warming = true;
+    try {
+      await this.renderer.compileAsync(this.scene, this.camera);
+    } catch {
+      // older or unusual drivers: the first frame compiles them instead
+    }
+    this.warming = false;
+    this.last = performance.now();
+  }
+
   start() {
     this.audio.start();
   }
@@ -252,6 +284,7 @@ export class Game {
 
   loop(now) {
     this.raf = requestAnimationFrame(this.loop);
+    if (this.warming) return;
     const raw = (now - this.last) / 1000;
     // never negative: a frame's timestamp can be older than the clock read when the world
     // finished building, which would run the countdown backwards
@@ -603,7 +636,7 @@ export class Game {
     this.audio.say(spoken.lessonOver(res.passed));
     const checks = res.checks.map((c) => `<li class="${c.ok ? '' : 'no'}"><span class="mk">${c.ok ? '✓' : '✗'}</span><span>${c.label}${c.key === 'score' ? `: ${score}` : c.ok ? '' : ` (${c.n} time${c.n === 1 ? '' : 's'})`}</span></li>`).join('');
     const list = faults.length
-      ? `<ul class="fault-list">${faults.map((f) => `<li><span class="t">${fmtTime(f.t - 3)}</span><div><div class="what">${f.what}</div><div class="advice">${f.advice}</div></div></li>`).join('')}</ul>`
+      ? `<h3 class="faults-h">${faults.length} fault${faults.length === 1 ? '' : 's'}</h3>${faultGroups(faults)}`
       : '<p class="sub">No faults at all. A clean drive.</p>';
     this.showOverlay(
       `<h2>${res.passed ? 'Lesson passed' : 'Not passed yet'}</h2><p class="sub">Lesson ${n} of ${LESSONS.length}: ${l.title} · ${this.world.name}</p>
@@ -628,11 +661,11 @@ export class Game {
   // ---------- overlays ----------
   // every overlay has a close (×) button in its top-right corner; `onClose` says what closing
   // means for it (resume the drive, go back to driving, leave for the route menu)
-  showOverlay(html, bind, onClose = () => this.closeOverlay()) {
+  showOverlay(html, bind, onClose = () => this.closeOverlay(), size = '') {
     this.closeOverlay();
     const o = document.createElement('div');
     o.className = 'overlay';
-    o.innerHTML = `<div class="dialog"><button type="button" class="dialog-x" aria-label="Close" title="Close">×</button>${html}</div>`;
+    o.innerHTML = `<div class="dialog${size ? ` ${size}` : ''}"><button type="button" class="dialog-x" aria-label="Close" title="Close">×</button>${html}</div>`;
     o.querySelector('.dialog-x').addEventListener('click', onClose);
     this.root.appendChild(o);
     this.overlay = o;
@@ -776,10 +809,9 @@ export class Game {
       ? `<p class="best new">New personal best on this route${best ? ` (was ${best.score} in ${fmtTime(best.time)})` : ''}</p>`
       : `<p class="best">Your best here: ${best.score} in ${fmtTime(best.time)}</p>`;
     const exam = this.test ? this.rules.testResult() : null;
-    const tag = (f) => (exam && SERIOUS.has(f.key) ? '<span class="serious-tag">Serious</span> ' : '');
     const list = faults.length
-      ? `<ul class="fault-list">${faults.map((f) => `<li class="${exam && SERIOUS.has(f.key) ? 'serious' : ''}"><span class="t">${fmtTime(f.t - 3)}</span><div><div class="what">${tag(f)}${f.what}</div><div class="advice">${f.advice}</div></div></li>`).join('')}</ul>`
-      : `<p class="sub">No faults. A clean drive — ${this.test ? 'you are ready for the real thing' : 'try a harder route or turn the traffic up'}.</p>`;
+      ? `<h3 class="faults-h">${faults.length} fault${faults.length === 1 ? '' : 's'}</h3>${faultGroups(faults, exam ? SERIOUS : null)}`
+      : `<p class="clean">No faults. A clean drive: ${this.test ? 'you are ready for the real thing' : 'try a harder route or turn the traffic up'}.</p>`;
     // the test's verdict, the way an examiner would give it
     const examBox = exam
       ? `<div class="exam ${exam.passed ? 'passed' : 'failed'}"><b>${exam.passed ? 'You passed the test' : 'You did not pass this time'}</b>
@@ -805,46 +837,43 @@ export class Game {
       topFault: Object.entries(kinds).sort((a, b) => b[1] - a[1])[0]?.[0],
       mode: this.test ? 'test' : 'practice', passed: exam ? exam.passed : undefined, faultKinds: kinds,
     });
-    let myName = '';
-    try {
-      myName = localStorage.getItem('sawari-name') || '';
-    } catch {
-      /* no storage */
-    }
+    // the card and the challenge carry the player's username from their profile (not typed in)
+    const who = accountsEnabled ? accountHint() : null;
+    const myName = who?.username || '';
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    // (signed out or without a username, the rank line above says how to get one)
+    const nameLine = myName ? `<p class="share-as">Your card shows your username, <b>${esc(myName)}</b></p>` : '';
     this.showOverlay(
       `<h2>${exam ? (exam.passed ? 'Test passed' : 'Test not passed') : 'You made it'}</h2><p class="sub">${exam ? 'Driving test · ' : ''}${this.world.name} · ${this.world.area}</p>
-       ${examBox}
-       <div class="score"><span class="num">${score}</span><span class="stars">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</span></div>
-       ${result ? `<p class="versus ${result.won ? 'won' : ''}">${esc(result.text)}</p>` : ''}
-       ${accountsEnabled ? '<p class="rank-line" data-rank hidden></p>' : ''}
-       ${accountsEnabled ? '<div class="badge-line" data-badges hidden></div>' : ''}
-       ${bestLine}
-       <div class="stat-grid">
-         <div class="stat"><div class="k">Time</div><div class="v">${fmtTime(this.time)}</div></div>
-         <div class="stat"><div class="k">Distance</div><div class="v">${(this.rules.distance / 1000).toFixed(2)} km</div></div>
-         <div class="stat"><div class="k">Average</div><div class="v">${Math.round(avg)} km/h</div></div>
-       </div>
-       <div class="share-drive">
-         <label class="share-name">Your name for the card and challenge <span>(optional)</span><input data-name maxlength="24" autocomplete="nickname" value="${esc(myName)}" placeholder="e.g. Kiran" /></label>
-         <div class="actions"><button class="primary" data-a="card">Share score card</button><button class="secondary" data-a="challenge">Challenge a friend</button></div>
-         <div class="share-panel" hidden></div>
-         <p class="share-msg" role="status" aria-live="polite"></p>
-       </div>
-       ${list}
-       <div class="actions"><button class="primary" data-a="restart">Drive it again</button><button class="secondary" data-a="exit">Choose another route</button></div>
-       <p class="feedback-line">How was it? <button type="button" class="text-link" data-a="feedback">Send feedback</button></p>`,
+       <div class="results">
+         <div class="res-main">
+           ${examBox}
+           <div class="res-head">
+             <div class="score"><span class="num">${score}</span><span class="stars" aria-label="${stars} of 5 stars">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</span></div>
+             <div class="stat-grid">
+               <div class="stat"><div class="k">Time</div><div class="v">${fmtTime(this.time)}</div></div>
+               <div class="stat"><div class="k">Distance</div><div class="v">${(this.rules.distance / 1000).toFixed(2)} km</div></div>
+               <div class="stat"><div class="k">Average</div><div class="v">${Math.round(avg)} km/h</div></div>
+             </div>
+           </div>
+           ${bestLine}
+           ${result ? `<p class="versus ${result.won ? 'won' : ''}">${esc(result.text)}</p>` : ''}
+           ${accountsEnabled ? '<p class="rank-line" data-rank hidden></p>' : ''}
+           ${accountsEnabled ? '<div class="badge-line" data-badges hidden></div>' : ''}
+           <div class="actions"><button class="primary" data-a="restart">Drive it again</button><button class="secondary" data-a="exit">Choose another route</button></div>
+           <div class="share-drive">
+             ${nameLine}
+             <div class="actions"><button class="primary" data-a="card">Share score card</button><button class="secondary" data-a="challenge">Challenge a friend</button></div>
+             <div class="share-panel" hidden></div>
+             <p class="share-msg" role="status" aria-live="polite"></p>
+           </div>
+           <p class="feedback-line">How was it? <button type="button" class="text-link" data-a="feedback">Send feedback</button></p>
+         </div>
+         <div class="res-faults">${list}</div>
+       </div>`,
       (o) => {
-        const msg = o.querySelector('.share-msg'), nameIn = o.querySelector('[data-name]');
-        const name = () => {
-          const n = nameIn.value.replace(/[<>&"]/g, '').trim().slice(0, 24);
-          try {
-            localStorage.setItem('sawari-name', n);
-          } catch {
-            /* no storage */
-          }
-          return n;
-        };
+        const msg = o.querySelector('.share-msg');
+        const name = () => myName.replace(/[<>&"]/g, '').trim().slice(0, 24);
         const link = (n) => challengeLink({ route: this.world.id, time: this.settings.time, traffic: this.settings.traffic, score, secs: this.time, name: n });
         const words = () =>
           result?.won
@@ -871,7 +900,7 @@ export class Game {
             b.disabled = false;
           }
           // "Challenge a friend" opens the share row (like the website footer); it is built
-          // when opened, so it carries the name as it is typed now
+          // when opened
           if (a === 'challenge') {
             const panel = o.querySelector('.share-panel');
             const opening = panel.hidden;
@@ -900,7 +929,6 @@ export class Game {
         // your place on this week's leaderboard for your country, once the drive is saved
         const rankEl = o.querySelector('[data-rank]');
         if (rankEl) {
-          const who = accountHint();
           if (!who) {
             rankEl.innerHTML = '<a href="account.html">Sign in</a> to put scores like this on the leaderboard.';
             rankEl.hidden = false;
@@ -929,6 +957,7 @@ export class Game {
         }
       },
       () => this.onExit('menu'), // closing the results leaves for the route menu
+      'wide',
     );
   }
 

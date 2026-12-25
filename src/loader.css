@@ -2,29 +2,35 @@
    behind it. The small version, for a line of text, is a traffic signal running through
    red, amber and green. Used by every "loading" moment on the site and in the game. */
 .sw-loader { display: grid; justify-items: center; gap: 12px; text-align: center; color: inherit; }
-.sw-loader svg { width: 210px; height: 90px; overflow: visible; }
-.sw-loader .sw-text { font-weight: 600; font-size: 16px; line-height: 1.4; }
-.sw-loader .sw-sub { font-weight: 400; font-size: 13.5px; opacity: 0.72; margin-top: -6px; }
+/* the drawing: layers stacked on one 150 x 64 frame; only whole layers move, with transform
+   and opacity, so the browser can keep them moving while the page's script is busy */
+.sw-art { position: relative; width: 210px; height: 89.6px; }
+.sw-l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sw-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sw-clip { overflow: hidden; }
 .sw-road { stroke: currentColor; stroke-opacity: 0.32; stroke-width: 2; }
-.sw-dash { stroke: currentColor; stroke-opacity: 0.55; stroke-width: 2.4; stroke-dasharray: 10 9; stroke-linecap: round; animation: sw-dash 0.55s linear infinite; }
-.sw-town { fill: currentColor; opacity: 0.16; animation: sw-town 7s linear infinite; }
-.sw-car { animation: sw-bob 0.5s ease-in-out infinite alternate; }
+.sw-dash line { stroke: currentColor; stroke-opacity: 0.55; stroke-width: 2.4; stroke-dasharray: 10 9; stroke-linecap: round; }
+.sw-dash { will-change: transform; animation: sw-dash 0.55s linear infinite; }
+.sw-town { fill: currentColor; opacity: 0.16; will-change: transform; animation: sw-town 7s linear infinite; }
+.sw-car { will-change: transform; animation: sw-bob 0.5s ease-in-out infinite alternate; }
 .sw-body { fill: var(--accent-bg, var(--accent, #f2a93b)); }
 .sw-glass { fill: #1b2a36; opacity: 0.85; }
 .sw-lamp { fill: #fff3c4; }
 .sw-tail { fill: #e5483d; }
 .sw-beam { fill: url(#sw-beam); }
-.sw-wheel { transform-box: fill-box; transform-origin: center; animation: sw-spin 0.45s linear infinite; }
+.sw-wheel { will-change: transform; animation: sw-spin 0.45s linear infinite; }
 .sw-tyre { fill: #1b2530; }
 .sw-rim { fill: none; stroke: #cfd6dd; stroke-width: 1.6; }
-.sw-wind line { stroke: currentColor; stroke-opacity: 0.4; stroke-width: 2; stroke-linecap: round; animation: sw-wind 0.6s linear infinite; }
-.sw-wind line:nth-child(2) { animation-delay: -0.2s; }
-.sw-wind line:nth-child(3) { animation-delay: -0.4s; }
-@keyframes sw-dash { to { stroke-dashoffset: 19; } }
-@keyframes sw-town { from { transform: translateX(150px); } to { transform: translateX(-70px); } }
-@keyframes sw-bob { to { transform: translateY(-1.2px); } }
+.sw-wind line { stroke: currentColor; stroke-opacity: 0.4; stroke-width: 2; stroke-linecap: round; }
+.sw-wind { will-change: transform, opacity; animation: sw-wind 0.6s linear infinite; }
+.sw-w2 { animation-delay: -0.2s; }
+.sw-w3 { animation-delay: -0.4s; }
+/* distances in the drawing's units, as a share of its 150 x 64 frame */
+@keyframes sw-dash { to { transform: translateX(-12.6667%); } }
+@keyframes sw-town { from { transform: translateX(100%); } to { transform: translateX(-46.6667%); } }
+@keyframes sw-bob { to { transform: translateY(-1.875%); } }
 @keyframes sw-spin { to { transform: rotate(360deg); } }
-@keyframes sw-wind { from { transform: translateX(6px); opacity: 1; } to { transform: translateX(-14px); opacity: 0; } }
+@keyframes sw-wind { from { transform: translateX(4%); opacity: 1; } to { transform: translateX(-9.3333%); opacity: 0; } }
 
 /* the small one: a signal's three lamps lighting in turn */
 .sw-dots { display: inline-flex; gap: 4px; vertical-align: middle; margin-right: 8px; padding: 3px 5px; border-radius: 7px; background: #1b2530; }
@@ -36,7 +42,7 @@
 .sw-inline { display: inline-flex; align-items: center; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sw-dash, .sw-town, .sw-car, .sw-wheel, .sw-wind line { animation: none; }
-  .sw-town { transform: translateX(40px); }
+  .sw-dash, .sw-town, .sw-car, .sw-wheel, .sw-wind { animation: none; }
+  .sw-town { transform: translateX(26.6667%); }
   .sw-dots i { animation-duration: 3s; }
 }

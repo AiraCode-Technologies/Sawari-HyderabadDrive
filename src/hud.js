@@ -1,15 +1,17 @@
 import { fmtTime } from './util.js';
 import { TURN_TEXT } from './nav.js';
 
+// Turn arrows drawn the way map apps show them: the stem comes up from the bottom (where
+// the car is now) and the head points the way to go, so a turn always bends at the top.
 const ARROWS = {
-  straight: 'M18 30V8M10 15l8-8 8 8',
-  left: 'M24 30V18a6 6 0 0 0-6-6H8M14 6l-6 6 6 6',
-  right: 'M12 30V18a6 6 0 0 1 6-6h10M22 6l6 6-6 6',
-  'slight-left': 'M22 30V20L12 10M11 18V9h9',
-  'slight-right': 'M14 30V20l10-10M25 18V9h-9',
-  'sharp-left': 'M24 8v12a4 4 0 0 1-4 4H9M14 19l-5 5 5 5',
-  'sharp-right': 'M12 8v12a4 4 0 0 0 4 4h11M22 19l5 5-5 5',
-  uturn: 'M12 30V14a7 7 0 0 1 14 0v6M21 16l5 5 5-5',
+  straight: 'M18 31V7M10 15l8-8 8 8',
+  left: 'M24 31V19a7 7 0 0 0-7-7H8M14 6l-6 6 6 6',
+  right: 'M12 31V19a7 7 0 0 1 7-7h9M22 6l6 6-6 6',
+  'slight-left': 'M22 31V21L12 11M11 19V10h9',
+  'slight-right': 'M14 31V21l10-10M25 19V10h-9',
+  'sharp-left': 'M26 31V13a5 5 0 0 0-8.5-3.5L6.5 20.5M6.5 12v8.5h8.5',
+  'sharp-right': 'M10 31V13a5 5 0 0 1 8.5-3.5l11 11M29.5 12v8.5H21',
+  uturn: 'M12 31V14a6 6 0 0 1 12 0v14M19 23l5 5 5-5',
   arrive: 'M18 31s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15zM18 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
 };
 const icon = (type) =>
