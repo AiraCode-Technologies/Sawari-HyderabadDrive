@@ -49,7 +49,8 @@ export function createRouteBand(nav) {
         float ahead = vAlong - progress;
         float a = smoothstep(-4.0, 6.0, ahead) * (1.0 - smoothstep(220.0, 380.0, ahead));
         float edge = 1.0 - smoothstep(0.32, 0.5, abs(vSide - 0.5));
-        float chevron = fract((vAlong - abs(vSide - 0.5) * 3.0) / 7.0 - time * 0.25);
+        // the V of each chevron points ahead: its middle is further along the road than its arms
+        float chevron = fract((vAlong + abs(vSide - 0.5) * 3.0) / 7.0 - time * 0.25);
         float stripe = smoothstep(0.0, 0.08, chevron) * (1.0 - smoothstep(0.32, 0.4, chevron));
         gl_FragColor = vec4(mix(color, vec3(1.0), stripe * 0.45), a * (0.32 + 0.25 * stripe) * (0.55 + 0.45 * edge));
       }`,

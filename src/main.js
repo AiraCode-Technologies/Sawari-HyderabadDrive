@@ -909,6 +909,9 @@ async function play(id, lesson = null) {
       else if (action === 'next' && next) { menu(); openLesson(next); }
       else menu();
     });
+    const g = game;
+    await g.warmUp();
+    if (game !== g) return; // closed while it was getting ready
     game.start();
     track('route_loaded', { route: id, load_ms: Math.round(performance.now() - t0), device: TOUCH ? 'touch' : 'keyboard' });
     if (lesson) track('lesson_start', { lesson: lesson.id, route: id, vehicle: settings.vehicle, device: TOUCH ? 'touch' : 'keyboard' });

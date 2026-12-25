@@ -164,6 +164,68 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 .fault-list .t { color: var(--muted); width: 48px; flex: none; font-variant-numeric: tabular-nums; }
 .fault-list .what { font-weight: 600; }
 .fault-list .advice { color: var(--muted); font-size: 13px; margin-top: 2px; }
+/* faults grouped by kind: how many times, what to do, and when */
+.fault-list.grouped .n { width: 40px; flex: none; height: 26px; border-radius: 999px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.07); font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+.fault-list.grouped li.serious .n { background: color-mix(in srgb, var(--bad) 25%, transparent); }
+.fault-list .at { color: var(--muted); font-size: 12px; margin-top: 3px; font-variant-numeric: tabular-nums; opacity: 0.85; }
+.faults-h { margin: 0 0 6px; font-size: 15px; }
+.clean { margin: 0; color: var(--good); font-weight: 600; }
+
+/* the results of a drive: score, actions and sharing on one side, the faults on the other
+   (with a scroll of their own), so a drive with many faults never pushes the buttons away */
+.dialog.wide { width: min(940px, 100%); }
+.results { display: grid; gap: 18px; }
+.results .score { margin: 0; }
+.res-head { display: grid; gap: 12px; margin-bottom: 12px; }
+.res-head .stat-grid { margin: 0; }
+.results .best { margin: 0 0 10px; }
+.results .versus { margin: 0 0 10px; }
+.results .res-main > .actions { margin-top: 12px; }
+.results .share-drive { margin: 14px 0 0; padding: 12px 14px; }
+.results .share-msg:empty { display: none; }
+.res-faults { min-width: 0; }
+@media (min-width: 760px) {
+  .results { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .res-head { grid-template-columns: auto 1fr; align-items: center; }
+  .res-faults { max-height: min(62vh, 520px); overflow-y: auto; padding-right: 6px; border-left: 1px solid var(--line); padding-left: 18px; }
+}
+@media (max-width: 759px) {
+  /* one column: the buttons are already above, so the faults simply follow (no inner scroll) */
+  .res-faults { border-top: 1px solid var(--line); padding-top: 12px; }
+}
+.results .stat { padding: 8px 10px; }
+.results .stat .v { font-size: 17px; white-space: nowrap; }
+.dialog, .res-faults { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.22) transparent; }
+/* short screens (phones held sideways): two columns, everything smaller, so the whole
+   result fits on the screen and only the faults scroll */
+@media (max-height: 500px) {
+  .overlay:has(.dialog.wide) { padding: 8px; }
+  .dialog.wide { padding: 14px 16px; }
+  .dialog.wide h2 { font-size: 19px; margin-bottom: 2px; }
+  .dialog.wide > .sub { margin-bottom: 8px; font-size: 13px; }
+  .results { gap: 14px; }
+  .res-head { grid-template-columns: auto 1fr; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .results .score .num { font-size: 34px; }
+  .results .score .stars { font-size: 16px; letter-spacing: 1px; }
+  .results .stat-grid { gap: 6px; }
+  .results .stat { padding: 5px 7px; }
+  .results .stat .k { font-size: 11px; }
+  .results .stat .v { font-size: 14px; }
+  .results .best, .results .versus { margin-bottom: 6px; font-size: 13px; }
+  .results .rank-line { padding: 6px 10px; font-size: 13px; }
+  .results .actions { gap: 8px; margin-top: 8px; }
+  .results .actions button { padding: 7px 12px; font-size: 14px; }
+  .results .share-drive { margin-top: 8px; padding: 8px 10px; }
+  .results .share-drive .actions { margin-top: 6px; }
+  .results .feedback-line { margin-top: 8px; font-size: 13px; }
+  .results .exam { padding: 8px 10px; margin-bottom: 8px; font-size: 12.5px; }
+  .results .exam b { font-size: 15px; }
+}
+@media (max-height: 500px) and (min-width: 560px) {
+  .results { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .res-faults { max-height: calc(100vh - 110px); overflow-y: auto; border-top: 0; padding-top: 0; border-left: 1px solid var(--line); padding-left: 14px; }
+  .res-faults .fault-list li { padding: 6px 0; font-size: 13px; }
+}
 /* test-day mode: the examiner's verdict and serious faults */
 .exam { display: grid; gap: 4px; margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid; font-size: 14px; }
 .exam b { font-size: 17px; }
@@ -336,11 +398,10 @@ kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6
 
 /* ---------- sharing a drive: debrief buttons, name field, challenge result ---------- */
 .share-drive { margin: 4px 0 18px; padding: 14px 16px 6px; border-radius: 12px; background: rgba(242, 169, 59, 0.08); border: 1px solid rgba(242, 169, 59, 0.28); }
-.share-drive .actions { margin-top: 12px; }
-.share-name { display: block; font-size: 13px; color: var(--muted); }
-.share-name span { opacity: 0.8; }
-.share-name input { display: block; width: 100%; margin-top: 6px; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--ink); font: inherit; font-size: 15px; }
-.share-name input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.share-drive .actions { margin-top: 10px; }
+.share-drive .share-as + .actions { margin-top: 10px; }
+.share-as { margin: 0; font-size: 13.5px; color: var(--muted); }
+.share-as b { color: var(--ink, #fff); }
 .share-msg { min-height: 18px; margin: 8px 0 6px; font-size: 13px; color: var(--good); }
 .versus { margin: -6px 0 12px; font-weight: 700; color: var(--accent); }
 .versus.won { color: #6fdc9a; }
