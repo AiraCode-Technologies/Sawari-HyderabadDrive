@@ -12,7 +12,7 @@ Key facts:
 - Cities: chosen in the game's settings. Shop boards are in Telugu in Hyderabad and Kannada in Bengaluru, with KA or TS number plates; in Bengaluru the spoken directions can be in Kannada or English
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu, Telugu and Kannada; blog (136 articles) in English
+- Languages: website in English, Hindi, Urdu, Telugu and Kannada; blog (146 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with any state transport department (RTA or RTO) or the traffic police
 
@@ -581,6 +581,166 @@ Stopping in a running lane is unsafe and can get you fined. If you want to enjoy
 
 **Can I practise Tank Bund Road before driving it?**
 Yes. Sawari has a free Tank Bund Road route in your browser on a phone, tablet, laptop or desktop. It is practice only and does not replace lessons with a licensed instructor.
+
+---
+
+# New car delivery checklist: what to check before you drive it home
+
+URL: https://sawari.airacode.online/blog/new-car-delivery-checklist.html
+Category: Learning to drive · Published 2026-12-26 · Updated 2026-12-26
+
+Taking delivery of a new car is exciting, which is exactly why small problems get missed. Spend 30 minutes checking it in daylight, ideally before final payment: the manufacturing date, the paint and panels, the tyres, every feature you paid for, and the documents. It is much easier to fix things before you drive away.
+
+## Before the day
+
+- Ask for the car's VIN (vehicle identification number) and manufacturing month in advance, if you can.
+
+- Ask to see the car before the final payment, not only at the handover ceremony.
+
+- Bring your booking form and the list of accessories and offers you were promised.
+
+- Choose daylight; showroom lights hide scratches and small dents.
+
+## Manufacturing date and kilometres
+
+Check the **VIN plate** (usually on a door pillar or under the bonnet) and the VIN on the windscreen or chassis, and make sure they match the documents. The manufacturing month and year should be recent. The **odometer** should show only a few kilometres, usually well under 50. If either is surprising, ask for an explanation before you accept.
+
+## Outside
+
+- **Paint**: walk around slowly and look along each panel for scratches, dents, swirl marks and colour differences that may mean repainting.
+
+- **Panel gaps**: even gaps around the doors, bonnet and boot.
+
+- **Glass**: no chips or cracks; the windscreen should carry the maker's markings.
+
+- **Tyres**: same brand on all wheels, no cuts, and a recent date code (four digits such as 3426 mean week 34 of 2026). Check the spare too. See tyre care (https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html).
+
+- **Lights**: headlights, indicators, brake lights, fog lamps and reversing lights all work.
+
+- **Underneath**: no rust, fluid leaks or damage.
+
+## Inside and features
+
+- Seats, trim and roof lining clean and undamaged.
+
+- Every window, mirror adjustment, central locking and the key fobs (you should get two).
+
+- AC cooling, infotainment, speakers, phone connection and charging points.
+
+- Seat belts lock when pulled sharply; the airbag warning light goes off after starting.
+
+- Every variant feature you paid for is there, along with promised accessories. Our safety features guide (https://sawari.airacode.online/blog/car-safety-features-explained.html) explains what the acronyms mean.
+
+## Under the bonnet and a short drive
+
+Check the fluid levels, and look for loose wires or leaks. Then ask for a short drive: listen for rattles, check that the steering is straight and the car does not pull to one side, and that the brakes feel firm and smooth.
+
+## Documents
+
+- Tax invoice with the correct name, address, variant, colour, VIN and engine number.
+
+- Insurance policy in your name with the right details.
+
+- Registration: the dealer usually handles it and fits the high security registration plates; get the temporary or permanent registration papers.
+
+- Warranty booklet, owner's manual and service book.
+
+- Any extended warranty or roadside assistance papers.
+
+Once registered, add the RC to DigiLocker or mParivahan; see which documents to carry (https://sawari.airacode.online/blog/car-documents-to-carry-india.html).
+
+If you find a problem, write it on the delivery note and get the dealer to sign a promise to fix it. Do not rely on a verbal promise.
+
+## The first 1,000 km
+
+Follow the manual's running-in advice, which usually means avoiding very high revs and hard acceleration for the first few hundred kilometres. Get the first free service done on time, and note any rattles or warning lights to report then. If this is your first car, our guide to common new-driver mistakes (https://sawari.airacode.online/blog/common-mistakes-new-drivers.html) is worth a read, and you can practise on real Hyderabad roads in Sawari (https://sawari.airacode.online/play.html) before the first big drive.
+
+## Frequently asked questions
+
+**What is PDI?**
+Pre-delivery inspection: a check of the new car before it is handed to you. The dealer does one, but you can and should do your own, ideally before final payment, in daylight.
+
+**How do I check a new car's manufacturing date?**
+Look at the VIN plate, usually on the door pillar or under the bonnet, and the VIN printed on the windscreen or chassis. The documents also show the month and year of manufacture. A car made many months ago may have been sitting in a stockyard.
+
+**How many kilometres should a new car have at delivery?**
+Usually very few, often under 50 km, covering transport and the dealer's checks. A much higher reading should be explained before you accept the car.
+
+**What documents should I get with a new car?**
+The invoice, insurance policy, registration papers or temporary registration, the warranty booklet and owner's manual, and the service book. In most cases the dealer also handles registration and fitting the high security number plates.
+
+---
+
+# Your first drives alone after getting your licence: how to build confidence
+
+URL: https://sawari.airacode.online/blog/first-solo-drive-tips.html
+Category: Learning to drive · Published 2026-12-26 · Updated 2026-12-26
+
+Passing the test means you are allowed to drive alone; it does not mean you are an experienced driver yet. Your first few weeks are when you build that experience. Start with short, planned drives on roads you know, at quiet times, and add one new challenge at a time: busier roads, then rush hour, then night, then rain.
+
+## Plan your first drives
+
+- **Choose a short, familiar route**, such as to a nearby shop or a friend's house, and drive it a few times.
+
+- **Go at quiet times**: early weekend mornings or mid-morning on weekdays, away from the peak-hour hotspots (https://sawari.airacode.online/blog/hyderabad-traffic-hotspots-peak-hours.html).
+
+- **Check the route first**: where you will turn, which lane you need, where you will park.
+
+- **Set up before you start**: seat, mirrors and navigation; see the right driving position (https://sawari.airacode.online/blog/driving-position-seat-and-steering-setup.html).
+
+- **Leave time**, so you never feel rushed.
+
+## Build up step by step
+
+- Quiet colony roads and empty parking areas.
+
+- Main roads outside rush hour.
+
+- Flyovers and faster roads; see driving on flyovers (https://sawari.airacode.online/blog/driving-on-flyovers-hyderabad.html).
+
+- Busier times and harder junctions.
+
+- Dusk and night, on roads you know well.
+
+- Light rain, then the monsoon; see monsoon driving (https://sawari.airacode.online/blog/monsoon-driving-hyderabad.html).
+
+- Longer drives and highways, ideally with an experienced driver at first.
+
+## When things go wrong
+
+- **Stalled?** Stay calm, hazards on if needed, clutch in, first gear, restart and go. The honking behind you is not a reason to rush.
+
+- **Missed a turn?** Carry on and find a safe place to turn round. Never stop suddenly or reverse on a main road.
+
+- **Lost?** Pull over somewhere safe before looking at the map; see navigation apps (https://sawari.airacode.online/blog/using-navigation-apps-while-driving.html).
+
+- **Feeling overwhelmed?** Pull into a safe spot, park, breathe, and continue when you are ready.
+
+- **Small bump or scrape?** Stop safely, stay calm, exchange details and take photos; see what to do after an accident (https://sawari.airacode.online/blog/what-to-do-after-car-accident-hyderabad.html).
+
+## Keep distractions low
+
+For the first few weeks, drive alone or with one calm adult. Keep the music low, the phone out of reach and the cabin quiet. Our guide to distracted driving (https://sawari.airacode.online/blog/phone-use-and-distracted-driving.html) explains why this matters most for new drivers.
+
+Put an "N" or "New driver" sticker on the back if it helps you feel more relaxed. It is not required, but some drivers find others give them more room.
+
+## Keep learning
+
+Look back after each drive: what went well, and what felt hard? Then practise that. Our list of common new-driver mistakes (https://sawari.airacode.online/blog/common-mistakes-new-drivers.html) is a good checklist. Between real drives, the guided lessons (https://sawari.airacode.online/play.html#lessons) in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, let you practise signals, junctions, faster roads and night driving one at a time, at home.
+
+## Frequently asked questions
+
+**Is it normal to be nervous driving alone for the first time?**
+Yes, almost everyone is. Nerves fade quickly with short, regular drives on roads you know. Starting at quiet times and on easy routes makes a big difference.
+
+**What should I do if I stall in traffic?**
+Stay calm, put on your hazard lights if it takes more than a moment, press the clutch, select first gear, restart and move off normally. Other drivers will wait; a few seconds feels longer to you than it does to them.
+
+**When should I start driving at night or in the rain?**
+Once you are comfortable on the same roads in daylight and dry weather. Try night driving first on a familiar route, ideally with an experienced driver along for the first few times.
+
+**Should I take passengers on my first solo drives?**
+It is better to drive alone or with one calm adult at first. Friends chatting, music and children in the back all add distraction while you are still concentrating on the basics.
 
 ---
 
@@ -3470,6 +3630,298 @@ Rules and office practice on this can change, so check with the Telangana Transp
 
 **Does practising on a driving simulator help with the RTA test?**
 It can help with habits such as indicating, keeping left and stopping at the line, but it cannot teach clutch control or the feel of a real car. Use it alongside lessons with a licensed instructor, not instead of them.
+
+---
+
+# Driving near schools: school zones, school buses and children on the road
+
+URL: https://sawari.airacode.online/blog/school-zones-and-school-buses.html
+Category: Road skills · Published 2026-12-26 · Updated 2026-12-26
+
+Near a school, the road belongs to children. They are small, hard to see between parked cars, and can run out without looking. Slow right down when you see a school sign, expect children to appear suddenly, be patient with school buses and vans, and drop off your own children only where it is safe and legal to stop.
+
+## Know the signs
+
+The **school** warning sign is a red-bordered triangle showing two children walking. It is often paired with a low speed limit, a no-horn sign and painted markings or speed breakers. Our guide to road signs (https://sawari.airacode.online/blog/road-signs-india-learner-licence-test.html) explains the families of signs, and speed breakers and limits (https://sawari.airacode.online/blog/speed-breakers-speed-limits-hyderabad.html) covers speed signs.
+
+## Slow down and look wider
+
+- **Drive well below the limit** at school opening and closing times, often around 8 to 9 am and 3 to 4 pm in Hyderabad.
+
+- **Cover your brake**, ready to stop.
+
+- **Look between and under parked cars** and vans for small feet.
+
+- **Watch older children too**: groups of teenagers on bicycles or chatting on the footpath may step into the road.
+
+- **No horn near schools**: they are usually silence zones. See horn use (https://sawari.airacode.online/blog/horn-use-and-honking-etiquette-india.html).
+
+## School buses, vans and autos
+
+School buses, vans and autos stop often and suddenly, and children get off on both sides. When one is stopped:
+
+- Slow down well before reaching it, and be ready to stop.
+
+- Expect a child to run out from in front of or behind it.
+
+- If you must pass, do so at walking pace with plenty of room. It is safest to wait until it moves off.
+
+- Do not tailgate school vehicles; they brake without warning. See tailgating (https://sawari.airacode.online/blog/tailgating-and-being-tailgated.html).
+
+## Dropping off and picking up
+
+- Use the school's drop-off zone, or park legally a little away and walk the last bit.
+
+- Do not double park or stop in the middle of the road; children then have to walk between moving cars.
+
+- Let children out on the footpath side, never into traffic.
+
+- Do not U-turn or reverse near the gate when children are around; see reversing safely (https://sawari.airacode.online/blog/how-to-reverse-a-car-safely.html).
+
+- Leave a few minutes earlier, so you are not rushing.
+
+Always buckle children in, even for a short trip to school. Our guide to driving with children (https://sawari.airacode.online/blog/driving-with-children-safely.html) covers child seats and seat belts.
+
+## Zebra crossings and crossing guards
+
+Stop for children waiting at or on a zebra crossing, and follow the directions of a school crossing guard, traffic warden or police officer. Never overtake a vehicle that has stopped for a crossing; a child may be hidden in front of it. See zebra crossings and pedestrians (https://sawari.airacode.online/blog/zebra-crossings-and-pedestrians.html).
+
+## Practise scanning for pedestrians
+
+Seeing people early is a skill. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, the streets have people on footpaths and zebra crossings, and the Old City route (https://sawari.airacode.online/routes.html#charminar) is a good place to practise slow, watchful driving.
+
+## Frequently asked questions
+
+**What is the speed limit near schools in India?**
+It is set by local signs, and is often 25 km/h or lower near schools in cities. Where you see a school sign, slow right down whether or not a number is shown.
+
+**What does the school sign look like?**
+A red-bordered triangle with two children walking, a cautionary sign that warns of a school ahead. It is often paired with a speed limit sign and painted markings on the road.
+
+**Should I overtake a stopped school bus?**
+Pass it only very slowly, ready to stop, because children may step out from in front of or behind it. It is safest to wait behind it until it moves off.
+
+**Can I stop on the road to drop my child at school?**
+Only where stopping is allowed and safe. Double parking or stopping in the middle of the road blocks traffic and forces children to walk between cars. Use the school's drop-off area or park properly a little further away.
+
+---
+
+# How to load your car safely: luggage, roof carriers and full cars
+
+URL: https://sawari.airacode.online/blog/loading-your-car-safely.html
+Category: Road skills · Published 2026-12-26 · Updated 2026-12-26
+
+A fully loaded car brakes later, leans more in bends and feels different to steer. Pack heavy things low in the boot, tie down anything on the roof, set the tyres to the loaded pressure, and give yourself more room to stop. Above all, keep loose objects out of the cabin.
+
+## Know your car's limits
+
+The owner's manual gives your car's maximum load and the roof load limit, which is often much less than people expect. Never carry more people than there are seat belts, and never let anyone ride in the boot. Overloaded cars wear out suspension and tyres, and are harder to control.
+
+## Packing the boot
+
+- **Heaviest items first, low and forward**, against the back of the rear seat.
+
+- **Lighter, soft bags on top**, filling the gaps so nothing slides.
+
+- **Keep the load below the top of the rear seats** where you can, so it cannot fly forward and you can still see out of the rear window.
+
+- **Keep the spare wheel, jack and tools reachable**, so you do not have to unpack everything at the roadside.
+
+- **Use a cargo net or straps** in SUVs and hatchbacks with no separate boot.
+
+Loose items in the cabin, such as a water bottle, a laptop or a bag on the parcel shelf, become dangerous projectiles in a crash. A bottle under the brake pedal can also stop you braking. Keep the cabin clear.
+
+## Roof racks and carriers
+
+- Use a proper roof rack or carrier fitted to your car, not luggage tied directly to the roof rails.
+
+- Stay within the roof load limit, including the weight of the rack.
+
+- Put lighter, bulky items up top, and tie everything down tightly with proper straps. Check them after the first few kilometres and at each stop.
+
+- Cover luggage with a waterproof sheet in the monsoon.
+
+- Remember the extra height in basements, parking garages and low bridges.
+
+## Tyres and lights
+
+Set the tyres to the **loaded** pressure on the sticker inside the driver's door frame; under-inflated tyres on a heavy car overheat on the highway. See tyre pressure and tyre care (https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html). A heavy boot also tips the headlights upwards and can dazzle oncoming drivers; if your car has a headlight level adjuster, set it for the load. See headlights (https://sawari.airacode.online/blog/headlights-high-beam-hazard-lights.html).
+
+## Driving a heavy car
+
+- **Brake earlier**: a heavier car needs more distance to stop. Leave a bigger gap; see stopping distance (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html).
+
+- **Take bends more slowly**, especially with a roof load.
+
+- **Allow more time to overtake**, as the car accelerates more slowly; see overtaking safely (https://sawari.airacode.online/blog/how-to-overtake-safely-india.html).
+
+- **Use a lower gear on climbs and descents**; see hill driving (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html).
+
+Heading out on a long drive? Our road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html) covers the rest. You can also try heavier vehicles, such as an SUV or a pickup, on real Hyderabad roads in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator.
+
+## Frequently asked questions
+
+**How much weight can my car carry?**
+Your owner's manual gives the maximum gross vehicle weight and the roof load limit. Seating more people than the car has seat belts for, or piling luggage beyond these limits, is unsafe and can be illegal.
+
+**Should I increase tyre pressure when the car is fully loaded?**
+Yes, if your car's tyre placard gives a higher figure for a full load. Use the loaded pressures on the sticker inside the driver's door frame for road trips with a full car.
+
+**Is it safe to carry luggage on the roof?**
+It can be, with a proper roof rack or carrier within the roof load limit, and the load tied down securely. Roof loads make the car less stable in crosswinds and bends, so drive more gently.
+
+**Why are loose items in the car dangerous?**
+In a sudden stop or crash, a loose bag, bottle or phone keeps moving at the car's speed and can hit people with great force. Heavy items should go in the boot, low and against the back seat.
+
+---
+
+# Two-wheeler maintenance basics: simple checks for your bike or scooter
+
+URL: https://sawari.airacode.online/blog/two-wheeler-maintenance-basics.html
+Category: Road skills · Published 2026-12-26 · Updated 2026-12-26
+
+A two-wheeler has two small patches of rubber and a few simple systems between you and the road, so small problems matter. Five minutes a week checking the tyres, brakes, chain, lights and oil, plus servicing on time, keeps your bike or scooter safe and saves money on bigger repairs.
+
+## Weekly checks
+
+### Tyres
+
+- Check the pressure with the tyres cold, using the figures in your manual; add a little more when you carry a pillion. See riding with a pillion (https://sawari.airacode.online/blog/riding-with-a-pillion-passenger.html).
+
+- Look for cuts, cracks, nails and worn tread. A worn tyre is very dangerous in the rain.
+
+### Brakes
+
+- Squeeze the front lever and press the rear pedal: they should feel firm, without travelling too far.
+
+- For disc brakes, check the fluid level in the small reservoir on the handlebar.
+
+- Squealing or grinding means worn pads or shoes.
+
+### Lights and horn
+
+Headlight (low and high beam), tail light, brake light, indicators and horn. Being seen is half of staying safe on two wheels; see headlights (https://sawari.airacode.online/blog/headlights-high-beam-hazard-lights.html).
+
+## Chain care
+
+On a motorbike with a chain, a dry or loose chain wears out the sprockets and can even come off.
+
+- **Clean and lubricate** it roughly every 500 to 1,000 km, and after rain or dusty rides, with a chain cleaner and chain lube.
+
+- **Check the slack**: the manual gives how much the chain should move up and down; a mechanic can adjust it quickly.
+
+- Scooters and bikes with covered chains or belt drives need less attention, but still get checked at services.
+
+## Engine oil, air filter and battery
+
+- **Engine oil**: check the level using the dipstick or sight window, with the bike upright on level ground. Change it as the manual says.
+
+- **Air filter**: Hyderabad dust clogs it quickly, reducing power and mileage. Have it cleaned or replaced at services.
+
+- **Battery**: a weak horn, dim lights or a slow self-start are early signs. If the bike stands unused for weeks, start it and ride it regularly.
+
+## Before and after the monsoon
+
+- Fit tyres with good tread before the rains.
+
+- Clean and lubricate the chain more often in the wet.
+
+- Avoid riding through deep water, which can enter the engine and air filter.
+
+- Check the brakes after riding through water; they may be less effective until dry.
+
+Our guide to monsoon driving (https://sawari.airacode.online/blog/monsoon-driving-hyderabad.html) has more.
+
+## When to see a mechanic
+
+Service on time at an authorised centre or a trusted mechanic, and go sooner if you notice: a pull to one side, a wobble at speed, unusual noises, oil leaks, a warning light, or brakes that feel different. And always wear an ISI-marked helmet; see our motorbike riding tips (https://sawari.airacode.online/blog/motorbike-riding-tips-hyderabad.html). You can also ride a motorbike on real Hyderabad roads in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator.
+
+## Frequently asked questions
+
+**How often should I service my bike?**
+Follow the interval in your owner's manual, which is usually given in both kilometres and months. Many commuter bikes and scooters need a service every few thousand kilometres or every few months, whichever comes first.
+
+**How often should I clean and oil the chain?**
+Roughly every 500 to 1,000 km, and after riding in rain or on dusty roads. Use a chain cleaner and chain lubricant, not engine oil, which attracts dirt.
+
+**What tyre pressure should my bike have?**
+Use the pressures in your owner's manual or on the sticker on the bike, usually different for front and rear and higher with a pillion. Check them every week or two with the tyres cold.
+
+**How do I know my brakes need attention?**
+If the lever or pedal travels further than usual, feels spongy, squeals or grinds, or the bike takes longer to stop, have the brakes checked straight away.
+
+---
+
+# Using your car's AC well: cool down faster, use less fuel, keep it healthy
+
+URL: https://sawari.airacode.online/blog/using-car-ac-efficiently.html
+Category: Road skills · Published 2026-12-26 · Updated 2026-12-26
+
+In a Hyderabad summer, the AC is not a luxury. Used well, it cools the car faster, costs less fuel and lasts longer. The short version: let the hot air out first, use recirculation to cool down, then go easy on the fan, and keep the filter and condenser clean.
+
+## Cooling a hot car quickly
+
+- **Open the doors or windows** for a few seconds before you get in, to let the hottest air escape.
+
+- **Drive off with the windows down** for the first minute, with the AC on, so moving air pushes the hot air out.
+
+- **Close the windows**, set the AC to **recirculation** and the fan to high.
+
+- **Once it is cool**, lower the fan speed and raise the temperature setting a little.
+
+Parking in the shade and using a windscreen sunshade make the biggest difference of all, because the cabin starts much cooler. Our summer car care guide (https://sawari.airacode.online/blog/summer-car-care-hyderabad.html) has more.
+
+## Recirculation or fresh air?
+
+- **Recirculation** reuses the air already in the cabin, so it cools faster and keeps out dust, exhaust and smells in traffic.
+
+- **Fresh air** brings in outside air. Switch to it every so often on long drives, because air on recirculation becomes stale, which can make you drowsy, and it can fog the windows in the rain.
+
+In the monsoon, use the AC with fresh air to clear a fogged windscreen quickly; see monsoon driving (https://sawari.airacode.online/blog/monsoon-driving-hyderabad.html).
+
+## AC and fuel
+
+The AC compressor is driven by the engine, so it does use fuel, most noticeably in stop-and-go city traffic and in small cars. A few habits keep the cost down:
+
+- Do not set the temperature to the lowest setting with the fan on full for the whole drive. Once cool, ease off.
+
+- In city traffic in mild weather, open windows can be cheaper.
+
+- At highway speeds, open windows add drag, so using the AC with the windows closed costs about the same or less.
+
+- Keep the car's load light and tyres properly inflated; see fuel-saving tips (https://sawari.airacode.online/blog/fuel-saving-driving-tips-india.html).
+
+## Keeping the AC healthy
+
+- **Cabin air filter**: a clogged filter weakens airflow and smells musty. Have it checked at every service and replaced as your service book says, more often in dusty areas.
+
+- **Condenser**: the radiator-like grille at the front of the car. Dust, leaves and insects on it reduce cooling.
+
+- **Run it regularly**, even in winter for a few minutes a week, which keeps the seals lubricated.
+
+- **Weak cooling**: get the refrigerant level and pressures checked. Low gas usually means a leak that needs fixing, not just a top-up.
+
+- **Bad smell**: switch the AC off a minute or two before you arrive, leaving the fan on, to dry the system and reduce mould.
+
+If the AC suddenly blows warm air and the temperature gauge is rising, your car may be cutting the AC to protect an overheating engine. See what to do when your car overheats (https://sawari.airacode.online/blog/car-overheating-what-to-do.html).
+
+## Stay alert in a cool cabin
+
+A warm, stuffy cabin on recirculation can make you sleepy on long drives. Let fresh air in regularly and take breaks; see driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html). And for practice without the heat, try Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads.
+
+## Frequently asked questions
+
+**How do I cool down a hot car quickly?**
+Open the windows for the first minute of driving to push the hot air out, then close them, switch the AC to recirculation and set the fan high. Once the cabin is cool, lower the fan and switch back to fresh air from time to time.
+
+**Does the AC use more fuel?**
+Yes, the AC compressor takes power from the engine, so fuel use goes up, most noticeably in slow city traffic. At highway speeds, open windows add drag, so the difference becomes small.
+
+**Should I always use recirculation mode?**
+Use it to cool down quickly and in dusty or smoky traffic, but switch to fresh air regularly, especially on long drives. With recirculation on for a long time, the air can become stuffy and the windows may fog up.
+
+**Why is my car AC not cooling properly?**
+Common causes are a clogged cabin air filter, low refrigerant from a leak, a dirty condenser in front of the radiator, or a faulty fan or compressor. A service centre can check the pressures and find the cause.
 
 ---
 
@@ -7575,6 +8027,294 @@ Take the turn as wide as the opening safely allows. If it still will not fit, st
 
 ---
 
+# CNG cars in Hyderabad: refuelling, running costs, safety and care
+
+URL: https://sawari.airacode.online/blog/cng-cars-guide-hyderabad.html
+Category: Hyderabad roads · Published 2026-12-26 · Updated 2026-12-26
+
+CNG cars are popular in Hyderabad for one reason: they are cheap to run. In return, you give up some boot space and a little power, and you need to look after the gas system properly. Here is what owning and driving one involves.
+
+## How CNG cars work
+
+A CNG car is a petrol car with an extra fuel system: a high-pressure gas cylinder, usually in the boot, pipes and a regulator, and a switch to choose petrol or CNG. Most cars start on petrol and switch to CNG automatically, and you can switch back to petrol when the gas runs out. Factory-fitted CNG models are designed for this from the start; aftermarket kits must be fitted by an approved fitter and endorsed on the RC.
+
+## Refuelling in Hyderabad
+
+In Hyderabad, CNG is supplied by **Bhagyanagar Gas Limited**, through its own stations and at many fuel stations. There are fewer CNG pumps than petrol pumps, and queues can be long at peak times, so note the stations along your regular routes.
+
+- Switch off the engine and get everyone out of the car while the gas is filled; stations insist on this.
+
+- No smoking, flames or phone use near the dispenser.
+
+- A full cylinder gives a shorter range than a full petrol tank, so plan refills on long trips, where CNG stations can be far apart.
+
+## Costs and trade-offs
+
+- **Running cost**: usually much lower per kilometre than petrol, which is why CNG makes sense if you drive a lot in the city.
+
+- **Buying cost**: CNG variants usually cost more than the petrol version.
+
+- **Boot space**: the cylinder takes a big share of it, unless your car has a newer twin-cylinder or under-floor layout.
+
+- **Power**: a little less on CNG, most noticeable on climbs and overtakes.
+
+Comparing options? See our guide to electric cars in Hyderabad (https://sawari.airacode.online/blog/electric-cars-in-hyderabad.html).
+
+## Safety and care
+
+- **Cylinder testing**: CNG cylinders must be retested periodically, usually every three years, at an authorised centre. Keep the certificate with the car's papers.
+
+- **Service at authorised centres**, including checks of the CNG kit, filters and spark plugs, which work harder on CNG.
+
+- **Never ignore a gas smell**: stop, switch off the engine, get everyone out, do not use switches or flames, and call the service centre.
+
+- **Park in the shade** when you can in summer.
+
+- **PUC** is still needed for a CNG car; see the maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html).
+
+Do not let an unauthorised mechanic fit or repair a CNG kit. A poorly fitted kit is a real fire risk, and it can void your insurance.
+
+## Driving a CNG car well
+
+- Expect slightly slower pickup; leave more room when overtaking or joining fast roads. See merging onto fast roads (https://sawari.airacode.online/blog/merging-onto-fast-roads.html).
+
+- Smooth, steady driving gets the most out of each fill; see fuel-saving tips (https://sawari.airacode.online/blog/fuel-saving-driving-tips-india.html).
+
+- Run the car on petrol for a short while now and then, as many makers recommend, to keep the petrol system healthy.
+
+Whatever your car runs on, smooth driving starts with practice. Try real Hyderabad routes in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator.
+
+## Frequently asked questions
+
+**Are CNG cars safe?**
+Factory-fitted CNG cars are designed and tested for gas, with strong cylinders and safety valves. Keep them safe by using authorised service centres, getting the cylinder tested on schedule and never ignoring a gas smell.
+
+**Why do I have to get out of the car while filling CNG?**
+Because the gas is filled at high pressure, stations ask passengers to step out as a safety precaution. Switch off the engine, and do not smoke or use the phone near the dispenser.
+
+**How often must a CNG cylinder be tested?**
+CNG cylinders must be retested periodically, usually every three years, at an authorised testing centre. Check your cylinder's certificate and the current rules.
+
+**Do CNG cars have less power?**
+Slightly. On CNG, most cars lose a little power and pickup compared with petrol, which you notice most on climbs and when overtaking. Most CNG cars can switch to petrol when needed.
+
+---
+
+# Emergency numbers every driver in Hyderabad should save
+
+URL: https://sawari.airacode.online/blog/emergency-numbers-for-drivers-hyderabad.html
+Category: Hyderabad roads · Published 2026-12-26 · Updated 2026-12-26
+
+In an emergency you will not want to search for a number. Save these before you need them: **112** for any emergency, **100** for police, **108** for an ambulance, **101** for fire, and **1033** on national highways. Then know what to say when you call.
+
+## The numbers to save
+
+| Number | For |
+|---|---|
+| **112** | Any emergency: police, fire or ambulance, across India |
+| **100** | Police |
+| **108** | Emergency ambulance (free) |
+| **101** | Fire |
+| **1033** | NHAI national highway helpline: accidents, breakdowns, emergencies on national highways |
+
+Also save your insurer's claims and roadside assistance numbers, your car maker's roadside assistance, and an "ICE" (in case of emergency) contact in your phone. Many phones let you show emergency contacts and medical information on the lock screen.
+
+## What to say when you call
+
+- **Where you are**: the road name, a nearby landmark (a metro station, flyover, petrol pump or temple), and your direction. On a highway, look for the kilometre stone.
+
+- **What happened**: a crash, a fire, someone collapsed.
+
+- **Who is hurt**: how many people, whether anyone is unconscious, trapped or bleeding heavily.
+
+- **Any dangers**: fuel leaking, fire, traffic still moving past.
+
+- **Stay on the line** and answer their questions; keep your phone free afterwards so they can call back.
+
+Share your live location from your map app with the person you call or with family. It is often more precise than describing where you are.
+
+## At a crash scene
+
+- Make yourself safe first: park well away from traffic, hazards on, and put out a warning triangle.
+
+- Do not move an injured person unless they are in immediate danger, such as from fire.
+
+- If you are trained, give first aid; otherwise keep the person calm and still until help arrives.
+
+- Under the Good Samaritan rules, people who help accident victims in good faith are protected, and you are not required to give your details to the police or hospital if you do not want to.
+
+Our guides to what to do after an accident (https://sawari.airacode.online/blog/what-to-do-after-car-accident-hyderabad.html) and what to do in a breakdown (https://sawari.airacode.online/blog/car-breakdown-what-to-do.html) go through each step.
+
+## Helping emergency vehicles reach people
+
+When you hear a siren, move left and slow down or stop safely to let it through. Those seconds can save a life; see giving way to emergency vehicles (https://sawari.airacode.online/blog/giving-way-to-ambulances-emergency-vehicles.html).
+
+## Prepare before you drive
+
+Keep a first-aid kit and a warning triangle in the car, and your documents in DigiLocker; see which documents to carry (https://sawari.airacode.online/blog/car-documents-to-carry-india.html). And practise calm, defensive driving that makes emergencies less likely, on real Hyderabad roads in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator.
+
+## Frequently asked questions
+
+**What is the single emergency number in India?**
+112. It connects you to police, fire and ambulance services through the Emergency Response Support System, from any phone, and works across states.
+
+**Which number should I call for an ambulance in Telangana?**
+108, the free emergency ambulance service. You can also call 112, which can send an ambulance.
+
+**Is there a helpline for national highways?**
+Yes. The NHAI highway helpline is 1033, for accidents, breakdowns and other emergencies on national highways.
+
+**What should I say when I call an emergency number?**
+Your exact location (road name, landmark, direction of travel or highway kilometre stone), what happened, how many people are hurt, and whether anyone is trapped or bleeding heavily. Stay on the line and follow the instructions.
+
+---
+
+# Hyderabad to Srisailam by car: the route through the Nallamala forest
+
+URL: https://sawari.airacode.online/blog/hyderabad-to-srisailam-drive.html
+Category: Hyderabad roads · Published 2026-12-26 · Updated 2026-12-26
+
+Srisailam, on the Krishna river in the Nallamala hills, is about 210 to 220 km from Hyderabad, usually four and a half to five hours by car. The last stretch runs through the Amrabad Tiger Reserve and down a ghat road, and the forest road is closed at night, so plan to leave early and cross the forest in daylight.
+
+## The route
+
+From Hyderabad, take the Outer Ring Road (https://sawari.airacode.online/blog/hyderabad-outer-ring-road-guide.html) to the Srisailam Highway exit near Tukkuguda, and head south on the Srisailam Highway. It passes **Kadthal**, the **Dindi** reservoir and **Achampet**, and reaches **Mannanur**, where the forest stretch begins. From there the road climbs and winds through the **Amrabad Tiger Reserve** to **Domalapenta**, crosses the Krishna near the **Srisailam Dam** and climbs to the town.
+
+The plains section is mostly a good two-lane or four-lane highway that passes through towns with speed breakers and crossing traffic. Fill up before the forest; there are few fuel stations inside it.
+
+## The forest road and its timings
+
+The road through the tiger reserve is closed to traffic at night, with checkposts at each end. If you reach the checkpost after closing time, you will have to wait until morning. Check the current timings before you leave, and plan to cross well before dusk.
+
+- Drive at or below the posted speed limits inside the reserve; animals cross the road.
+
+- Do not stop, get out, feed animals or play loud music.
+
+- Do not litter. Plastic is often checked at the forest checkposts.
+
+- Mobile network can be weak; download offline maps beforehand. See navigation apps (https://sawari.airacode.online/blog/using-navigation-apps-while-driving.html).
+
+## Driving the ghat road
+
+Near Srisailam the road has sharp bends and long descents. It is not hard, but it needs care:
+
+- **Use a low gear downhill** and let the engine slow the car, instead of riding the brakes, which can overheat them. Our guide to uphill and downhill driving (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html) explains engine braking.
+
+- **Stay in your lane on bends**, and slow down before you enter them, not in the middle.
+
+- **Give a short horn tap** on blind hairpins where oncoming drivers cannot see you; see horn use (https://sawari.airacode.online/blog/horn-use-and-honking-etiquette-india.html).
+
+- **Watch for buses**, which swing wide on bends, and for monkeys near the town.
+
+- **Avoid the ghat at night and in heavy rain**, when visibility drops and the road can be slippery.
+
+## When to go
+
+- October to February is the most comfortable season. Summer is very hot.
+
+- Festival days, especially Maha Shivaratri, and long weekends bring very heavy traffic and long queues near the temple.
+
+- In the monsoon, the dam's gates are sometimes opened when the reservoir is full, which draws big crowds.
+
+## What to see at Srisailam
+
+- **Sri Bhramaramba Mallikarjuna Swamy Temple**, one of the twelve Jyotirlingas and one of the most visited temples in South India.
+
+- **Srisailam Dam** on the Krishna, with viewpoints along the road.
+
+- **Pathala Ganga**, the steps and ropeway down to the river.
+
+- **Viewpoints in the Nallamala hills** on the way in.
+
+Most visitors stay overnight rather than drive back the same day. Book ahead for weekends and festivals.
+
+## Before you go
+
+Check your car properly, especially the brakes and tyres for the ghat; our road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html) has the full list. Carry water and snacks, and take breaks; see driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html). For a warm-up on hills, the climbs of Banjara Hills Road No. 1 (https://sawari.airacode.online/routes.html#banjara-hills) in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator, are a good start. More ideas in weekend road trips from Hyderabad (https://sawari.airacode.online/blog/weekend-road-trips-from-hyderabad.html).
+
+## Frequently asked questions
+
+**How far is Srisailam from Hyderabad by road?**
+About 210 to 220 km, depending on where in Hyderabad you start. It usually takes around four and a half to five hours, including the slower forest and ghat section.
+
+**Is the Srisailam forest road open at night?**
+No. The road through the Amrabad Tiger Reserve is closed to traffic at night, so you must pass the forest checkposts during the day. Check the current timings before you set off and leave enough time.
+
+**Is the Srisailam ghat road difficult?**
+It has sharp bends and steep descents near Srisailam, but it is a paved two-lane road. Drive slowly, stay in your lane on bends, use a low gear downhill and avoid driving it in the dark or heavy rain.
+
+**Can I stop in the forest to see animals?**
+You should not stop, get out or feed animals inside the tiger reserve. Drive at the posted speed limits, keep your windows up near wildlife and do not litter.
+
+---
+
+# Selling your car in Hyderabad: RC transfer, documents and staying safe
+
+URL: https://sawari.airacode.online/blog/selling-your-car-rc-transfer-telangana.html
+Category: Hyderabad roads · Published 2026-12-26 · Updated 2026-12-26
+
+Selling a car is quick; making sure it is no longer yours on paper takes a little more care. Until the RC is transferred, you remain the registered owner, and fines, e-challans or worse can come to you. Use Forms 29 and 30, transfer the insurance, keep a signed delivery note, and follow up until the transfer is complete.
+
+## Before you sell
+
+- **Gather the papers**: RC, insurance, PUC, service records, the original invoice if you have it, and both keys.
+
+- **Clear pending e-challans**: buyers check them, and they stay with the vehicle. See the e-challan guide (https://sawari.airacode.online/blog/hyderabad-e-challan-guide.html).
+
+- **Close any car loan**: get the lender's NOC and Form 35 to remove the hypothecation from the RC.
+
+- **Clean the car and fix small things**: a clean interior, working lights and fresh wipers make a good impression.
+
+## Getting a fair price
+
+Check prices for the same model, year, variant, fuel and kilometres on used-car websites, and get quotes from a couple of dealers or online car-buying services. Selling to a private buyer usually gets more money; selling to a dealer or platform is quicker and they often handle the paperwork. Our guide to buying a used car (https://sawari.airacode.online/blog/buying-a-used-car-hyderabad.html) shows what buyers will look for.
+
+Do not hand over the car or the keys until the full payment has cleared in your bank account. Be careful with test drives: go along, check the buyer's driving licence first, and never let a stranger take the car alone.
+
+## The paperwork
+
+- **Fill in Form 29 and Form 30**, both signed by you and the buyer. Form 29 is the notice of transfer; Form 30 is the application to transfer ownership.
+
+- **Write a delivery note**: the date and time of handover, the car's registration, chassis and engine numbers, the odometer reading, and both your signatures. Keep a copy.
+
+- **Hand over** the RC, insurance, PUC, service book and both keys.
+
+- **Apply for the transfer** through the Telangana Transport Department's online services, then complete any steps at the RTA office. The buyer usually applies at the office for their area. Check the current process and fees on the Telangana Transport Department (https://transport.telangana.gov.in) website.
+
+- **Selling to another state?** You will also need a No Objection Certificate from the RTA.
+
+## Transfer the insurance
+
+The insurance policy must move to the new owner, or the buyer must take a new policy. Inform your insurer with the sale documents. Any no-claim bonus usually stays with you, the seller, and can be used on your next car's policy. See car insurance basics (https://sawari.airacode.online/blog/car-insurance-basics-india.html).
+
+## After the sale
+
+- Follow up until the RC shows the new owner's name; you can check the vehicle's status online on Parivahan.
+
+- Remove your FASTag or have it closed, so tolls are not charged to your account; see the FASTag guide (https://sawari.airacode.online/blog/fastag-guide-hyderabad.html).
+
+- Unlink the car from any connected-car app and remove your saved addresses from the infotainment system.
+
+- Keep the delivery note and the copies of the forms for a few years.
+
+Thinking about your next car? Our guide to choosing a hatchback, sedan or SUV (https://sawari.airacode.online/blog/hatchback-sedan-or-suv-first-car.html) may help, and you can try different vehicles on real Hyderabad roads in Sawari (https://sawari.airacode.online/play.html).
+
+## Frequently asked questions
+
+**Which forms are needed to transfer a car's ownership?**
+Form 29 (notice of transfer of ownership) and Form 30 (application for transfer of ownership), signed by the seller and the buyer, along with the RC, insurance, PUC and identity and address proof. The current list is on the Telangana Transport Department and Parivahan websites.
+
+**Who is responsible for the RC transfer?**
+Both. The seller should report the sale and the buyer should apply for the transfer within the time limits in the rules. Until the transfer is done, the car is still in your name, so make sure it is completed.
+
+**Can I sell a car that still has a loan?**
+Yes, but first the loan must be closed and the lender's hypothecation removed from the RC, using the bank's NOC and Form 35. Some buyers and dealers arrange to pay off the loan as part of the sale.
+
+**What happens if the buyer does not transfer the RC?**
+Fines, e-challans and even police cases involving the car can come to you as the registered owner. Keep a dated delivery note signed by the buyer, and follow up until the RC shows the new owner.
+
+---
+
 # Hyderabad to Warangal by car: route, stops and what to see
 
 URL: https://sawari.airacode.online/blog/hyderabad-to-warangal-drive.html
@@ -10565,6 +11305,10 @@ Added in 2.0.1: the results screen after a drive is laid out again. Your score, 
 ## Spoken warnings for faults
 
 Added in 2.0.2: when you make a fault, the voice now tells you, in English, Hindi, Telugu or Kannada, whichever you chose for directions. It says what went wrong and, where it helps, what to do, such as "You are over the speed limit. Slow down." If several faults happen together, you hear only the latest, and a warning waits for a direction to finish instead of talking over it. In a driving test the examiner still stays silent until the end.
+
+## Ten new driving guides
+
+Added in 2.0.3: ten new articles on the blog: using your car's AC well (https://sawari.airacode.online/blog/using-car-ac-efficiently.html), the drive to Srisailam (https://sawari.airacode.online/blog/hyderabad-to-srisailam-drive.html), selling your car and transferring the RC (https://sawari.airacode.online/blog/selling-your-car-rc-transfer-telangana.html), driving near schools (https://sawari.airacode.online/blog/school-zones-and-school-buses.html), loading your car safely (https://sawari.airacode.online/blog/loading-your-car-safely.html), a new car delivery checklist (https://sawari.airacode.online/blog/new-car-delivery-checklist.html), CNG cars (https://sawari.airacode.online/blog/cng-cars-guide-hyderabad.html), your first drives alone (https://sawari.airacode.online/blog/first-solo-drive-tips.html), emergency numbers to save (https://sawari.airacode.online/blog/emergency-numbers-for-drivers-hyderabad.html) and two-wheeler maintenance (https://sawari.airacode.online/blog/two-wheeler-maintenance-basics.html).
 
 ---
 

@@ -12,7 +12,7 @@ Key facts:
 - Cities: chosen in the game's settings. Shop boards are in Telugu in Hyderabad and Kannada in Bengaluru, with KA or TS number plates; in Bengaluru the spoken directions can be in Kannada or English
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu, Telugu and Kannada; blog (136 articles) in English
+- Languages: website in English, Hindi, Urdu, Telugu and Kannada; blog (146 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with any state transport department (RTA or RTO) or the traffic police
 
@@ -33,6 +33,8 @@ Key facts:
 - [Tank Bund Road driving guide: Hyderabad's lakeside drive along Hussain Sagar](https://sawari.airacode.online/blog/tank-bund-road-driving-guide.html): What driving on Tank Bund Road in Hyderabad is really like: lanes, statues, speed breakers, two-wheelers, busy evenings and how to practise it safely first.
 
 ## Learning to drive
+- [New car delivery checklist: what to check before you drive it home](https://sawari.airacode.online/blog/new-car-delivery-checklist.html): What to check when you take delivery of a new car in India: manufacturing date and VIN, paint, tyres, features, documents, and the first 1,000 km.
+- [Your first drives alone after getting your licence: how to build confidence](https://sawari.airacode.online/blog/first-solo-drive-tips.html): Just got your licence? How to plan your first drives alone in Hyderabad, which roads and times to start with, and what to do if you stall or get lost.
 - [12 common mistakes new drivers make (and how to avoid them)](https://sawari.airacode.online/blog/common-mistakes-new-drivers.html): The mistakes almost every new driver makes in India, from looking too close and late indicators to riding the clutch and tailgating, with a fix for each.
 - [Car safety features explained: ABS, EBD, ESC, airbags, ISOFIX and more](https://sawari.airacode.online/blog/car-safety-features-explained.html): What ABS, EBD, ESC, hill hold, ISOFIX, TPMS and airbags actually do, which safety features matter most in India, and what Bharat NCAP stars mean.
 - [Driving on a learner's licence in Telangana: the rules you must follow](https://sawari.airacode.online/blog/learner-licence-rules-telangana.html): What you can and cannot do with a learner's licence in Hyderabad: the L sign, who must sit beside you, validity, and how to use your six months well.
@@ -63,6 +65,10 @@ Key facts:
 - [Telangana RTA driving test tips: how to prepare and pass in Hyderabad](https://sawari.airacode.online/blog/telangana-rta-driving-test-tips.html): Telangana RTA driving test tips: what examiners in Hyderabad look for, the common reasons people fail, and a four-week practice plan to get ready for test day.
 
 ## Road skills
+- [Driving near schools: school zones, school buses and children on the road](https://sawari.airacode.online/blog/school-zones-and-school-buses.html): How to drive safely near schools in Hyderabad: school zone signs and speed, school buses and vans stopping, drop-off rules, and children who dart into the road.
+- [How to load your car safely: luggage, roof carriers and full cars](https://sawari.airacode.online/blog/loading-your-car-safely.html): How to pack luggage safely, why loose items are dangerous in a crash, roof carrier tips, tyre pressure for a full car, and how a heavy load changes braking.
+- [Two-wheeler maintenance basics: simple checks for your bike or scooter](https://sawari.airacode.online/blog/two-wheeler-maintenance-basics.html): The simple checks that keep your bike or scooter safe in Hyderabad: tyres, brakes, chain care, engine oil, lights, battery, and when to see a mechanic.
+- [Using your car's AC well: cool down faster, use less fuel, keep it healthy](https://sawari.airacode.online/blog/using-car-ac-efficiently.html): How to cool a hot car quickly, when to use recirculation, AC versus open windows for fuel, and simple care that keeps your AC working through Hyderabad summers.
 - [How to turn right at a junction safely on Indian roads](https://sawari.airacode.online/blog/turning-right-at-junctions.html): A step-by-step guide to turning right at junctions in India: lane position, judging gaps in oncoming traffic, where to wait, and turns at signals.
 - [How to wash and clean your car at home, inside and out](https://sawari.airacode.online/blog/how-to-wash-and-clean-your-car-at-home.html): A simple routine to wash your car at home with two buckets, clean the windows and interior, and protect the paint from Hyderabad's sun and dust.
 - [Tailgating: why it is dangerous and what to do when someone tailgates you](https://sawari.airacode.online/blog/tailgating-and-being-tailgated.html): Why following too closely causes so many rear-end crashes, how to keep a safe gap in Hyderabad traffic, and the calm way to deal with a driver tailgating you.
@@ -116,6 +122,10 @@ Key facts:
 - [U-turns in Hyderabad: how to use median openings safely](https://sawari.airacode.online/blog/u-turns-in-hyderabad.html): U-turns in Hyderabad have replaced many right turns. How to choose the opening, position the car, signal, judge the gap and watch for two-wheelers as you turn.
 
 ## Hyderabad roads
+- [CNG cars in Hyderabad: refuelling, running costs, safety and care](https://sawari.airacode.online/blog/cng-cars-guide-hyderabad.html): What to know before you buy or drive a CNG car in Hyderabad: refuelling, running costs, boot space, cylinder testing and safety, and driving a CNG car well.
+- [Emergency numbers every driver in Hyderabad should save](https://sawari.airacode.online/blog/emergency-numbers-for-drivers-hyderabad.html): The emergency numbers to save before you drive in Hyderabad: 112, police, ambulance, fire, the NHAI highway helpline, and what to say when you call.
+- [Hyderabad to Srisailam by car: the route through the Nallamala forest](https://sawari.airacode.online/blog/hyderabad-to-srisailam-drive.html): Driving from Hyderabad to Srisailam: the route via Dindi and the Nallamala forest, night closure of the forest road, ghat tips, and what to see at Srisailam.
+- [Selling your car in Hyderabad: RC transfer, documents and staying safe](https://sawari.airacode.online/blog/selling-your-car-rc-transfer-telangana.html): How to sell your car in Hyderabad without later trouble: Forms 29 and 30, transferring the RC and insurance, closing a car loan, and a signed delivery note.
 - [Hyderabad to Warangal by car: route, stops and what to see](https://sawari.airacode.online/blog/hyderabad-to-warangal-drive.html): Driving from Hyderabad to Warangal on NH 163: the route via Bhongir and Jangaon, driving time, stops like Yadagirigutta, and what to see in Warangal.
 - [How to protect your car and bike from theft in Hyderabad](https://sawari.airacode.online/blog/car-theft-prevention-hyderabad.html): Simple ways to keep your car or two-wheeler safe from theft in Hyderabad: where to park, locks and trackers, what not to leave inside, and what to do if stolen.
 - [FASTag guide: buying, recharging, KYC and driving through toll plazas from Hyderabad](https://sawari.airacode.online/blog/fastag-guide-hyderabad.html): A practical FASTag guide for Hyderabad drivers: where to buy one, KYC, recharging, how tolls on the ORR and highways work, and fixing a tag that will not read.
