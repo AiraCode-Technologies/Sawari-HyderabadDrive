@@ -19,6 +19,13 @@ mkdirSync(outDir, { recursive: true });
 const ATTRIBUTION = '© OpenStreetMap contributors (ODbL)';
 const r1 = (v) => Math.round(v * 10) / 10;
 const r2 = (v) => Math.round(v * 100) / 100; // road heights: centimetres, so gentle grades rise evenly
+// a road's name in Hindi, Telugu and Kannada where the map has it, for the spoken directions
+// (speech.js); null when it has none
+const langNames = (t) => {
+  const out = {};
+  for (const l of ['hi', 'te', 'kn']) if ((t[`name:${l}`] || '').trim()) out[l] = t[`name:${l}`].trim();
+  return Object.keys(out).length ? out : null;
+};
 
 // ---------- small geometry helpers ----------
 function hash(str) {
@@ -213,7 +220,7 @@ function buildRoute(def) {
       keys.push(rawKeys[i]);
     }
     roads.push({
-      osm: e.id, name: t.name || t.ref || '', local: (t[`name:${lang}`] || '').trim(), ...info, keys, pts,
+      osm: e.id, name: t.name || t.ref || '', local: (t[`name:${lang}`] || '').trim(), names: langNames(t), ...info, keys, pts,
       // a way on layer 1 or above is a deck over whatever it crosses, bridge tag or not
       // (parts of the Telugu Talli Flyover are tagged only layer=1)
       bridge: (!!t.bridge && t.bridge !== 'no') || ((parseInt(t.layer, 10) || 0) >= 1 && /flyover|bridge|overpass|elevated|skyway/i.test(t.name || '')), tunnel: !!t.tunnel && t.tunnel !== 'no', round: t.junction === 'roundabout',
@@ -306,18 +313,22 @@ function buildRoute(def) {
     });
   }
   // ...but not where the lowered deck would pass too low over a road beside or under it (a
-  // service road running along the flyover): there the deck keeps its height
+  // service road running along the flyover, a street crossing beneath). There the deck end
+  // slopes more steeply, up to RAMP_MAX, so it still clears that road by CLEAR; only when even
+  // that is not enough does the deck keep its height (better than a wall: the ramp is steep).
+  const RAMP_MAX = 0.1, CLEAR = 5;
+  const capGrade = new Map();
   for (const [k, h] of cap) {
     const i0 = bridgeIdx.find((i) => roads[i].keys[0] === k || roads[i].keys.at(-1) === k);
     const r = roads[i0];
     if (!r) continue;
     const from = r.keys[0] === k ? 0 : r.pts.length - 1;
     const linked = new Set(r.keys);
-    let s = 0, low = false;
+    let s = 0, low = false, g = RAMP_GRADE;
     for (let j = from; j >= 0 && j < r.pts.length && !low; j += from === 0 ? 1 : -1) {
       if (j !== from) s += dist(r.pts[j - (from === 0 ? 1 : -1)], r.pts[j]);
-      const lift = h + RAMP_GRADE * s;
-      if (lift >= r.lift || lift >= 5) break;
+      const lift = h + g * s;
+      if (lift >= r.lift || lift >= CLEAR) break;
       const p = r.pts[j];
       for (const o of roads) {
         if (o.bridge || o.keys.some((x) => linked.has(x)) || o.keys.some((x) => nodeH.has(x))) continue;
@@ -326,8 +337,11 @@ function buildRoute(def) {
         }
         if (low) break;
       }
+      // steepen this end just enough to clear the road here, if that stays within RAMP_MAX
+      if (low && s > 0 && (CLEAR - h) / s <= RAMP_MAX) { g = (CLEAR - h) / s; low = false; }
     }
     if (low) cap.delete(k);
+    else if (g > RAMP_GRADE) capGrade.set(k, g);
   }
   for (const [k, h] of cap) nodeH.set(k, h);
   // decks first: full height, except sloping down to a capped end (see RAMP_GRADE); a road
@@ -336,8 +350,8 @@ function buildRoute(def) {
     if (!r.bridge) continue;
     const s = [0];
     for (let i = 1; i < r.pts.length; i++) s.push(s[i - 1] + dist(r.pts[i - 1], r.pts[i]));
-    const ends = r.keys.map((k, i) => (cap.has(k) ? { i, h: cap.get(k) } : null)).filter(Boolean);
-    r.h = r.pts.map((_, i) => ends.reduce((h, e) => Math.min(h, e.h + RAMP_GRADE * Math.abs(s[i] - s[e.i])), r.lift));
+    const ends = r.keys.map((k, i) => (cap.has(k) ? { i, h: cap.get(k), g: capGrade.get(k) ?? RAMP_GRADE } : null)).filter(Boolean);
+    r.h = r.pts.map((_, i) => ends.reduce((h, e) => Math.min(h, e.h + e.g * Math.abs(s[i] - s[e.i])), r.lift));
     if (ends.length) r.keys.forEach((k, i) => nodeH.set(k, Math.min(nodeH.get(k), r.h[i])));
   }
   for (const r of roads) {
@@ -782,12 +796,14 @@ function buildRoute(def) {
         prev.type = nd > 140 ? (net > 0 ? 'uturn' : 'sharp-left') : nd > 100 ? (net > 0 ? 'sharp-right' : 'sharp-left') : nd > 45 ? (net > 0 ? 'right' : 'left') : nd > 22 ? (net > 0 ? 'slight-right' : 'slight-left') : 'continue';
         prev.street = nextName || prev.street;
         if (nextName && roads[segRoad[i]].local) prev.ls = roads[segRoad[i]].local; else if (nextName) delete prev.ls;
+        if (nextName && roads[segRoad[i]].names) prev.ln = roads[segRoad[i]].names; else if (nextName) delete prev.ln;
       }
       continue;
     }
     // the street's name in the city's language too, for directions spoken in it
     const local = roads[segRoad[i]].local;
-    instructions.push({ at: r1(along[i]), type, street: nextName, ...(local && nextName ? { ls: local } : {}), x: r1(routePts[i][0]), y: r1(routePts[i][1]), din, from: prevName });
+    const ln = roads[segRoad[i]].names;
+    instructions.push({ at: r1(along[i]), type, street: nextName, ...(local && nextName ? { ls: local } : {}), ...(ln && nextName ? { ln } : {}), x: r1(routePts[i][0]), y: r1(routePts[i][1]), din, from: prevName });
   }
   // a merged prompt that nets out to going straight on along the same road is no prompt at all
   // and a jog that stays on the same street just before the real turn is part of that turn

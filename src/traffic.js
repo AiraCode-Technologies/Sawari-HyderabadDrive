@@ -148,6 +148,62 @@ export class Traffic {
       }
     }
     for (const e of this.spawnEdges) e.hot = e.rank >= 4 || routeCells.has(cell(e.mx, e.my));
+    // Junctions: road points where three or more roads meet. Points of one crossing that lie
+    // within each other's box (the two halves of a divided road, a cluster of short links)
+    // make one junction. Each keeps who is going through it (holders) and who is waiting to
+    // (waiting); see boxStop below.
+    const nb = new Map(), wide = new Map(), adj = new Map();
+    let eid = 0;
+    for (const list of this.out.values()) for (const e of list) {
+      e.id = eid++;
+      for (const [k, o] of [[e.fk, e.tk], [e.tk, e.fk]]) {
+        if (!nb.has(k)) nb.set(k, new Set());
+        nb.get(k).add(o);
+        if (!adj.has(k)) adj.set(k, []);
+        adj.get(k).push([o, e.len]);
+        wide.set(k, Math.max(wide.get(k) || 0, e.r.w));
+      }
+    }
+    const node = new Map(); // key -> { k, x, y, R, c (its junction) }
+    for (const [k, s] of nb) {
+      if (s.size < 3) continue;
+      const [x, y] = k.split(',').map(Number);
+      node.set(k, { k, x, y, R: Math.min(10, wide.get(k) / 2 + 2.5) });
+    }
+    const up = new Map([...node.keys()].map((k) => [k, k]));
+    const find = (k) => { while (up.get(k) !== k) { up.set(k, up.get(up.get(k))); k = up.get(k); } return k; };
+    const extent = new Map([...node.values()].map((n) => [n.k, [n.x, n.y, n.x, n.y]]));
+    for (const n of node.values()) {
+      // along the roads from this point, to other junction points whose box overlaps its own
+      const seen = new Map([[n.k, 0]]), queue = [n.k];
+      while (queue.length) {
+        const k = queue.shift(), d0 = seen.get(k);
+        for (const [o, len] of adj.get(k) || []) {
+          const d = d0 + len;
+          if (d > n.R + 9 || (seen.has(o) && seen.get(o) <= d)) continue;
+          seen.set(o, d);
+          const m = node.get(o);
+          if (m && m !== n && d < n.R + m.R - 1) {
+            const ra = find(n.k), rb = find(m.k);
+            if (ra === rb) continue;
+            const A = extent.get(ra), B = extent.get(rb);
+            const box = [Math.min(A[0], B[0]), Math.min(A[1], B[1]), Math.max(A[2], B[2]), Math.max(A[3], B[3])];
+            if (Math.hypot(box[2] - box[0], box[3] - box[1]) > 45) continue; // never one huge box
+            up.set(rb, ra);
+            extent.set(ra, box);
+          } else queue.push(o);
+        }
+      }
+    }
+    this.junctions = new Map(); // junction point key -> its junction
+    const byRoot = new Map();
+    for (const n of node.values()) {
+      const r = find(n.k);
+      if (!byRoot.has(r)) byRoot.set(r, { k: r, nodes: new Map(), holders: new Set(), waiting: new Set() });
+      byRoot.get(r).nodes.set(n.k, n);
+      this.junctions.set(n.k, byRoot.get(r));
+    }
+    this.crossCache = new Map(); // do two ways through a junction cross? "moveA|moveB" -> bool
     this.nearEdges = [];
     this.hotEdges = [];
     this.nearAt = -1e9;
@@ -308,6 +364,7 @@ export class Traffic {
       if (v.stillT > 20 && !this.atRed(v) && (far > 70 || behind)) v.dead = true; // a hopeless jam out of sight
       if (far > this.maxR + 90 || v.dead) {
         v.gone = true;
+        for (const b of [...(v.boxes || [])]) this.dropBox(v, b);
         this.scene.remove(v.mesh);
         this.vehicles.splice(i, 1);
       }
@@ -317,6 +374,11 @@ export class Traffic {
       this.extendPlan(v, 50);
       this.buildPath(v);
       boxPath(v.path);
+    }
+    // a way through a junction is given back once the whole vehicle is out of it
+    for (const v of this.vehicles) {
+      if (!v.boxes?.length) continue;
+      for (const b of [...v.boxes]) if ((b.granted && (v.odo > b.odoOut + b.nOut.R + v.length / 2 + 1 || t - b.tGrant > 40)) || (!b.granted && v.odo > b.odoIn + 2)) this.dropBox(v, b);
     }
     const me = this.playerAgent(player);
     const cars = this.vehicles.concat(me);
@@ -512,6 +574,14 @@ export class Traffic {
         if (vt < target) { target = vt; v.atSignal = true; }
       }
     }
+    // junctions: wait outside until the way through is free (boxStop)
+    if (this.junctions.size) {
+      const stop = this.boxStop(v, t);
+      if (stop) {
+        const vt = stopSpeed(stop.d);
+        if (vt < target) { target = vt; if (!v.blocker && !v.yieldingTo) v.yieldingTo = stop.by; }
+      }
+    }
     // ease over speed breakers
     if (this.index) {
       const ba = this.index.bumpAhead(v.x, v.y, v.h, v.heading, 18);
@@ -599,10 +669,226 @@ export class Traffic {
     return null;
   }
 
+  // ---- junctions: nobody drives into a junction across someone else's way through it ----
+  // A vehicle asks for its way through each junction ahead: from the road it comes in on to
+  // the one it leaves by. It goes in only when nobody in the junction takes a way that crosses
+  // its own, nobody with a better claim is waiting for a crossing way (the bigger road first,
+  // then whoever got there first; a side road that has waited 12 s counts as a main road), and
+  // there is room on the far side for the whole vehicle (the yellow-box rule). So three
+  // vehicles can never turn into each other's way at once, and a junction never locks up.
+  // Signals still decide who may go; this sorts out the turns among those who may.
+  lanePoint(n, e, v) {
+    const o = this.laneOffset(e, v);
+    return { x: n.x - Math.cos(e.dir) * o, y: n.y + Math.sin(e.dir) * o };
+  }
+
+  // the junctions within reach along the vehicle's plan:
+  // [{ J, eIn, eOut, d (to the first point), dOut (to the last), nIn, nOut, kOut, pts, mk }]
+  junctionsAhead(v, reach = 45) {
+    const out = [], plan = v.plan;
+    const at = (k) => (k < 0 ? v.e : plan[k]);
+    // does the plan come back into junction J within a few metres after edge k? (a junction
+    // whose points are joined by short stretches of road is crossed in one go)
+    const backIn = (J, k) => {
+      let d = 0;
+      for (let j = Math.max(0, k + 1); j < plan.length && d < 16; j++) {
+        if (J.nodes.has(plan[j].tk)) return j;
+        d += plan[j].len;
+      }
+      return -1;
+    };
+    let k = -1, d = v.e.len - v.s, cur = null, stay = -2;
+    const J0 = this.junctions.get(v.e.fk);
+    if (J0) cur = { J: J0, eIn: v.e, d: -v.s, dOut: -v.s, nIn: J0.nodes.get(v.e.fk), arr: [], kIn: -1 };
+    for (;;) {
+      const E = at(k), J = this.junctions.get(E.tk);
+      if (cur && (J === cur.J || k <= stay)) {
+        cur.arr.push(E);
+        if (J === cur.J) { cur.dOut = d; cur.nOut = J.nodes.get(E.tk); cur.kLast = k; }
+      } else if (cur && (stay = backIn(cur.J, k - 1)) > k) {
+        cur.arr.push(E);
+      } else {
+        if (cur) {
+          cur.eOut = E;
+          cur.kOut = k;
+          out.push(cur);
+          cur = null;
+        }
+        if (out.length >= 3 || d > reach) break;
+        if (J && !out.some((a) => a.J === J)) cur = { J, eIn: E, d, dOut: d, nIn: J.nodes.get(E.tk), nOut: J.nodes.get(E.tk), arr: [E], kIn: k };
+        else if (J) break; // the same junction again later: one visit at a time
+      }
+      if (k + 1 >= plan.length) break;
+      k++;
+      d += plan[k].len;
+    }
+    if (cur && cur.arr.length) {
+      cur.eOut = cur.arr[cur.arr.length - 1];
+      cur.kOut = k;
+      cur.open = true;
+      out.push(cur);
+    }
+    for (const a of out) {
+      a.nOut ||= a.nIn;
+      // the way through, as a line at lane offset: in from R before the junction, through each
+      // road point inside it, out to R beyond its last point
+      const ins = a.arr.length ? a.arr : [a.eIn];
+      const mid = ins.map((e) => {
+        const [x, y] = e.tk.split(',').map(Number);
+        return this.lanePoint({ x, y }, e, v);
+      });
+      const p0 = this.lanePoint(a.nIn, a.eIn, v), pl = this.lanePoint(a.nOut, a.eOut, v);
+      a.pts = [
+        { x: p0.x - Math.sin(a.eIn.dir) * (a.nIn.R + 2), y: p0.y - Math.cos(a.eIn.dir) * (a.nIn.R + 2) },
+        ...mid,
+        pl,
+        { x: pl.x + Math.sin(a.eOut.dir) * (a.nOut.R + 2), y: pl.y + Math.cos(a.eOut.dir) * (a.nOut.R + 2) },
+      ];
+      a.mk = ins.map((e) => e.id).join('.') + '>' + a.eOut.id + '>' + Math.round(this.laneOffset(a.eIn, v));
+    }
+    return out;
+  }
+
+  movesCross(a, b) {
+    if (a.eIn === b.eIn) return false; // the same approach: one simply follows the other
+    const key = a.mk < b.mk ? `${a.mk}|${b.mk}` : `${b.mk}|${a.mk}`;
+    let c = this.crossCache.get(key);
+    if (c === undefined) {
+      c = false;
+      for (let i = 1; i < a.pts.length && !c; i++) {
+        for (let j = 1; j < b.pts.length && !c; j++) {
+          const p = a.pts[i - 1], q = b.pts[j - 1];
+          if (segClosest(p, a.pts[i].x - p.x, a.pts[i].y - p.y, q, b.pts[j].x - q.x, b.pts[j].y - q.y).d < 3.2) c = true;
+        }
+      }
+      if (this.crossCache.size > 30000) this.crossCache.clear();
+      this.crossCache.set(key, c);
+    }
+    return c;
+  }
+
+  dropBox(v, b) {
+    b.J.holders.delete(b);
+    b.J.waiting.delete(b);
+    const i = v.boxes ? v.boxes.indexOf(b) : -1;
+    if (i >= 0) v.boxes.splice(i, 1);
+  }
+
+  // given the way but not yet in the junction
+  outside(b) { return b.v.odo + b.v.length / 2 < b.odoIn - b.nIn.R - 0.5; }
+
+  // who, if anyone, stops request b from going into its junction now
+  boxBlocker(b, t, holdersOnly = false) {
+    const J = b.J, v = b.v;
+    for (const h of [...J.holders]) {
+      if (h.v.gone || !h.v.boxes?.includes(h)) { J.holders.delete(h); continue; }
+      if (h.v === v) continue;
+      if (this.outside(h)) {
+        // stopped by a red light short of the junction: not in the way
+        if (h.v.atSignal) continue;
+        // held up for long before it even got there: it gives the way back and asks again
+        if (h.v.stillT > 3) { h.granted = false; J.holders.delete(h); J.waiting.add(h); continue; }
+      }
+      if (this.movesCross(h, b)) return h.v;
+    }
+    if (holdersOnly) return null;
+    const prio = (x) => x.rank + (t - x.t > 12 ? 10 : 0);
+    for (const w of J.waiting) {
+      if (w === b) continue;
+      if (w.v.gone || !w.v.boxes?.includes(w)) { J.waiting.delete(w); continue; }
+      if (w.v.atSignal || w.d > 35 || (w.v.v < 0.5 && w.d > w.nIn.R + 12)) continue; // not at the junction yet
+      if (w.v.mode !== 'drive') continue;
+      // only one that could go now has a claim: not one stuck in a queue or with no room beyond
+      if (w.noRoom || (w.v.blocker && Math.abs(w.v.blocker.v) < 1 && !w.v.blocker.player)) continue;
+      if (!this.movesCross(w, b)) continue;
+      const pw = prio(w), pb = prio(b);
+      if (pw > pb || (pw === pb && w.t < b.t)) return w.v;
+    }
+    return null;
+  }
+
+  // the yellow-box rule: room for the whole vehicle beyond the junction on the road it takes
+  exitBlocker(v, b) {
+    if (b.open) return null; // its way on is not planned yet
+    const room = v.length + 4, edges = new Map();
+    let acc = 0, e = b.eOut, k = b.kOut;
+    while (e && acc < room) {
+      edges.set(e, acc);
+      acc += e.len;
+      e = v.plan[++k];
+    }
+    for (const o of this.vehicles) {
+      if (o === v || o.gone || !edges.has(o.e)) continue;
+      if (edges.get(o.e) + o.s - o.length / 2 < room && (Math.abs(o.v) < 3 || o.mode !== 'drive')) return o;
+    }
+    return null;
+  }
+
+  // Asks for the way through the junction(s) ahead. Returns null to drive on, or where to stop
+  // ({ d: metres to the stopping point, by: the vehicle it waits for }).
+  boxStop(v, t) {
+    const ahead = this.junctionsAhead(v);
+    v.boxes ||= [];
+    // a request for a way the vehicle no longer means to take (its plan changed) is dropped
+    for (const b of [...v.boxes]) if (!b.granted && !ahead.some((a) => a.J === b.J && a.mk === b.mk)) this.dropBox(v, b);
+    if (!ahead.length) return null;
+    // junctions close together are crossed as one: nobody waits in the gap between them
+    let n = 1;
+    while (n < ahead.length && ahead[n].d - ahead[n - 1].dOut < ahead[n - 1].nOut.R + ahead[n].nIn.R + v.length + 3) n++;
+    const odo = v.odo || 0;
+    const reqs = ahead.slice(0, n).map((a) => {
+      let b = v.boxes.find((x) => x.J === a.J);
+      if (b && b.granted) return b;
+      if (!b) {
+        b = { v, J: a.J, t, granted: false };
+        v.boxes.push(b);
+        a.J.waiting.add(b);
+      }
+      Object.assign(b, { eIn: a.eIn, eOut: a.eOut, kOut: a.kOut, open: a.open, pts: a.pts, mk: a.mk, nIn: a.nIn, nOut: a.nOut, rank: a.eIn.rank, d: a.d, odoIn: odo + a.d, odoOut: odo + a.dOut });
+      return b;
+    });
+    if (v.atSignal) {
+      // held at a red light: a way given before the light changed is given back, and asked
+      // for again when it turns green
+      for (const b of reqs) if (b.granted && this.outside(b)) { b.granted = false; b.t = t; b.J.holders.delete(b); b.J.waiting.add(b); }
+      return null;
+    }
+    const first = reqs.find((b) => !b.granted);
+    if (!first) return null;
+    const stopD = first.d - first.nIn.R - v.length / 2 - 1;
+    // too close to stop at speed: it goes (the crossing checks still watch). One standing just
+    // past the line still waits for anyone crossing its way, but ahead of those waiting.
+    const committed = v.v > 1 && Math.max(0, v.v) ** 2 / (2 * 6) > stopD + 1;
+    const over = stopD < -0.5;
+    let by = null;
+    first.noRoom = false;
+    if (!committed) {
+      for (const b of reqs) if (!b.granted && (by = this.boxBlocker(b, t, over))) break;
+      if (!by && (by = this.exitBlocker(v, reqs[reqs.length - 1]))) first.noRoom = true;
+    }
+    if (!by) {
+      for (const b of reqs) if (!b.granted) { b.granted = true; b.tGrant = t; b.J.waiting.delete(b); b.J.holders.add(b); }
+      return null;
+    }
+    return { d: Math.max(0, stopD), by };
+  }
+
+  // between a vehicle given the way through a junction and one still waiting for it, the first goes
+  boxRight(v, o) {
+    if (!v.boxes?.length || !o.boxes?.length) return null;
+    for (const b of v.boxes) for (const c of o.boxes) {
+      if (b.J !== c.J || b.granted === c.granted) continue;
+      return b.granted ? v : o;
+    }
+    return null;
+  }
+
   // Who goes first where two paths cross. Both drivers read the same decision, so they never
   // both go (or both wait). The one that can no longer stop goes; otherwise the one that gets
   // there clearly first; otherwise the bigger road; the player wins ties.
   rightOfWay(v, o, c, t) {
+    const jw = this.boxRight(v, o);
+    if (jw) return jw;
     const key = v.id < o.id ? `${v.id}:${o.id}` : `${o.id}:${v.id}`;
     const prev = this.rights.get(key);
     if (prev && t - prev.t < 1 && !prev.w.gone) {
@@ -666,7 +952,9 @@ export class Traffic {
     }
     // go round a parked or crashed vehicle, or the player stopped in the lane
     const parked = o && o.length > 1 && (o.player ? Math.abs(o.v) < 0.3 : o.mode === 'wait' || o.mode === 'crash' || (o.stillT > 6 && !o.atSignal && !o.blocker && !o.yieldingTo));
-    if (parked && v.stillT > (o.player ? 4 : 5) && !v.bypassFor && !this.oncoming(v)) { v.bypassFor = o; v.bypassT = 0; }
+    // never through a junction: pulling out round a vehicle there is how a knock becomes a pile-up
+    const nearBox = v.boxes?.some((b) => b.d < (b.nIn?.R ?? 6) + 12 || !this.outside(b));
+    if (parked && v.stillT > (o.player ? 4 : 5) && !v.bypassFor && !nearBox && !this.oncoming(v)) { v.bypassFor = o; v.bypassT = 0; }
     if (v.bypassFor) {
       const b = v.bypassFor;
       const q = b.gone ? null : local(v, b.x, b.y);
@@ -715,6 +1003,7 @@ export class Traffic {
   // move along (or back along) the planned edges
   advance(v, ds) {
     v.s += ds;
+    v.odo = (v.odo || 0) + ds; // distance driven, for knowing when a junction is behind
     let guard = 0;
     while (v.s > v.e.len && guard++ < 6) {
       v.s -= v.e.len;

@@ -12,7 +12,7 @@ Key facts:
 - Cities: chosen in the game's settings. Shop boards are in Telugu in Hyderabad and Kannada in Bengaluru, with KA or TS number plates; in Bengaluru the spoken directions can be in Kannada or English
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu, Telugu and Kannada; blog (135 articles) in English
+- Languages: website in English, Hindi, Urdu, Telugu and Kannada; blog (136 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with any state transport department (RTA or RTO) or the traffic police
 
@@ -10508,6 +10508,55 @@ Yes. OpenStreetMap data is available under the Open Database Licence, which lets
 
 **Why does the map have gaps in some areas?**
 OpenStreetMap is mapped by volunteers, and coverage varies from street to street. Where buildings or other details are missing, Sawari fills in plausible ones, and the about page lists what is estimated.
+
+---
+
+# Sawari 2.0: Bengaluru, Kannada, and directions in four languages
+
+URL: https://sawari.airacode.online/blog/sawari-2-0-0-release-notes.html
+Category: Release notes · Published 2026-12-25 · Updated 2026-12-25
+
+Sawari 2.0 is our first release with a second city. You can now drive five real Bengaluru routes as well as the five in Hyderabad. Shop boards there are in Kannada, the website can be read in Kannada, and the spoken directions come in English, Hindi, Telugu and Kannada. Traffic is also smarter at junctions, so vehicles no longer turn into each other's way and lock up.
+
+## Five Bengaluru routes
+
+Every Bengaluru route is built from real map data, the same way as the Hyderabad ones:
+
+  - **Vidhana Soudha and Cubbon Park** (easy, 3.3 km): up Ambedkar Veedhi between the Vidhana Soudha and the High Court, then along Cubbon Road beside the park. It is free to drive, with no sign-in.
+
+  - **MG Road and Brigade Road** (medium, 1.9 km): east along MG Road under the metro line, then down busy Brigade Road.
+
+  - **Indiranagar 100 Feet Road** (easy, 2.4 km): north up a tree-lined road with cafes, shops and busy junctions.
+
+  - **Bellary Road and Hebbal Flyover** (medium, 3.3 km): north from Mekhri Circle, over the Ganga Nagar flyover and onto the Hebbal flyover.
+
+  - **Basavanagudi and Gandhi Bazaar** (hard, 1.9 km): through crowded Gandhi Bazaar, then down Bull Temple Road to the Nandi temple.
+
+The other four routes open with a free Google sign-in, like the Hyderabad ones. Bengaluru has its own weekly leaderboards and its own city badges.
+
+## Choose your city in the route list
+
+The route list now starts with a city switch: Hyderabad or Bengaluru. Pick one and you see that city's routes. Shop boards follow the city you choose, in Telugu and English in Hyderabad, and in Kannada and English in Bengaluru. So do the number plates (TS or KA) and the stations on the car radio.
+
+## One practice town for every lesson
+
+The 22 guided lessons have moved to a practice town of their own. It is a made-up town with a lake road, a market, a flyover, signals, U-turns and speed breakers, and it belongs to no city. The same lessons now serve every city, and you can learn the skills before you try them on real roads. Your lesson results and badges are kept.
+
+## Directions in four languages
+
+In Settings, "Directions spoken in" now offers English, Hindi, Telugu and Kannada. The turn-by-turn directions and the lesson coach speak in the language you choose, using local street names where the map has them. Your phone or computer needs a voice for that language: most Android phones and Chrome have one. Without one, you hear the directions in English.
+
+## The website in Kannada
+
+Every page of the website can now be read in Kannada, at sawari.airacode.online/kn/ (https://sawari.airacode.online/kn/), alongside English, Hindi, Urdu and Telugu.
+
+## Smarter traffic at junctions
+
+Before, three vehicles could each turn at once into the road the next one was leaving and block each other. Now every vehicle asks for its way through a junction before it goes in, and it waits while anyone already inside is crossing its path. The bigger road goes first, then whoever got there first. A side road that has waited a long time gets its turn. Vehicles also keep the yellow-box rule: nobody enters a junction unless there is room on the far side for the whole vehicle. Signals still decide who may go, so at a green light only the turns that do not cross each other move together. Vehicles also no longer pull out round a stopped vehicle in the middle of a junction.
+
+## Smoother flyover ramps
+
+The ramps onto flyovers now climb at an even, realistic slope. One ramp onto the Bellary Road flyover was far too steep, and it now rises gently over its full length.
 
 ---
 

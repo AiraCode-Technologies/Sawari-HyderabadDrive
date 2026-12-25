@@ -29,7 +29,7 @@ CATEGORIES = {
     'Behind the build': ('behind-the-build', 'How Sawari turns open map data into a city you can drive.'),
     'Release notes': ('release-notes', 'What changed in each version of Sawari: new places, fixes and improvements, newest first.'),
 }
-IMAGES = {'hero', 'night', 'cockpit', 'junction', 'tank-bund', 'necklace-road', 'charminar', 'hitec-city', 'banjara-hills'}
+IMAGES = {'hero', 'night', 'cockpit', 'junction', 'tank-bund', 'necklace-road', 'charminar', 'hitec-city', 'banjara-hills', 'vidhana-soudha', 'mg-road', 'indiranagar', 'hebbal', 'basavanagudi'}
 META_RE = re.compile(r'^\s*<!--meta\s*(\{.*?\})\s*-->', re.S)
 H2_RE = re.compile(r'<h2([^>]*)>(.*?)</h2>', re.S)
 BLOG = '/blog/'

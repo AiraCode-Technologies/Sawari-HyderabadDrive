@@ -42,9 +42,9 @@ export const LESSONS = [
     ],
     keys: ['keepLeft', 'offRoad', 'collision'],
     cues: [
-      { at: 15, text: 'Pull away gently and settle into the left lane.', kn: 'ನಿಧಾನವಾಗಿ ಹೊರಡಿ ಮತ್ತು ಎಡ ಲೇನ್‌ನಲ್ಲಿ ಇರಿ.' },
-      { at: 330, text: 'Look well ahead, not just at the bonnet. It keeps the car straight.', kn: 'ಬಾನೆಟ್ ಮಾತ್ರ ನೋಡಬೇಡಿ, ದೂರ ಮುಂದೆ ನೋಡಿ. ಆಗ ಕಾರು ನೇರವಾಗಿ ಹೋಗುತ್ತದೆ.' },
-      { at: 780, text: 'Nearly done. Hold your lane to the end.', kn: 'ಬಹುತೇಕ ಮುಗಿಯಿತು. ಕೊನೆಯವರೆಗೂ ನಿಮ್ಮ ಲೇನ್‌ನಲ್ಲೇ ಇರಿ.' },
+      { at: 15, text: 'Pull away gently and settle into the left lane.', kn: 'ನಿಧಾನವಾಗಿ ಹೊರಡಿ ಮತ್ತು ಎಡ ಲೇನ್‌ನಲ್ಲಿ ಇರಿ.', hi: 'धीरे से गाड़ी आगे बढ़ाइए और बाईं लेन में आ जाइए।', te: 'నెమ్మదిగా బయలుదేరి ఎడమ లేన్‌లో కుదురుకోండి.' },
+      { at: 330, text: 'Look well ahead, not just at the bonnet. It keeps the car straight.', kn: 'ಬಾನೆಟ್ ಮಾತ್ರ ನೋಡಬೇಡಿ, ದೂರ ಮುಂದೆ ನೋಡಿ. ಆಗ ಕಾರು ನೇರವಾಗಿ ಹೋಗುತ್ತದೆ.', hi: 'सिर्फ़ बोनट पर नहीं, दूर आगे देखिए। इससे कार सीधी चलती है।', te: 'బానెట్ మాత్రమే కాదు, దూరంగా ముందుకు చూడండి. అప్పుడు కారు నేరుగా వెళ్తుంది.' },
+      { at: 780, text: 'Nearly done. Hold your lane to the end.', kn: 'ಬಹುತೇಕ ಮುಗಿಯಿತು. ಕೊನೆಯವರೆಗೂ ನಿಮ್ಮ ಲೇನ್‌ನಲ್ಲೇ ಇರಿ.', hi: 'लगभग हो गया। आख़िर तक अपनी लेन में रहिए।', te: 'దాదాపు అయిపోయింది. చివరి వరకు మీ లేన్‌లోనే ఉండండి.' },
     ],
     guide: 'indicators-and-lane-discipline',
   },
@@ -62,9 +62,9 @@ export const LESSONS = [
     ],
     keys: ['speeding', 'keepLeft', 'collision'],
     cues: [
-      { at: 15, text: 'The limit here is 50. Build up to about 45 and hold it.', kn: 'ಇಲ್ಲಿ ವೇಗ ಮಿತಿ 50. ಸುಮಾರು 45ಕ್ಕೆ ವೇಗ ಹೆಚ್ಚಿಸಿ, ಅಲ್ಲೇ ಇರಿಸಿ.' },
-      { at: 700, text: 'Glance at your speed. Long straight roads make it creep up.', kn: 'ನಿಮ್ಮ ವೇಗ ನೋಡಿಕೊಳ್ಳಿ. ಉದ್ದವಾದ ನೇರ ರಸ್ತೆಯಲ್ಲಿ ವೇಗ ತಾನಾಗಿ ಹೆಚ್ಚುತ್ತದೆ.' },
-      { at: 1600, text: 'Last stretch. Keep it steady to the end.', kn: 'ಕೊನೆಯ ಭಾಗ. ಕೊನೆಯವರೆಗೂ ಒಂದೇ ವೇಗದಲ್ಲಿ ಇರಿ.' },
+      { at: 15, text: 'The limit here is 50. Build up to about 45 and hold it.', kn: 'ಇಲ್ಲಿ ವೇಗ ಮಿತಿ 50. ಸುಮಾರು 45ಕ್ಕೆ ವೇಗ ಹೆಚ್ಚಿಸಿ, ಅಲ್ಲೇ ಇರಿಸಿ.', hi: 'यहाँ सीमा 50 है। लगभग 45 तक रफ़्तार बढ़ाइए और उसी पर रहिए।', te: 'ఇక్కడ వేగ పరిమితి 50. సుమారు 45 వరకు వేగం పెంచి అలాగే ఉంచండి.' },
+      { at: 700, text: 'Glance at your speed. Long straight roads make it creep up.', kn: 'ನಿಮ್ಮ ವೇಗ ನೋಡಿಕೊಳ್ಳಿ. ಉದ್ದವಾದ ನೇರ ರಸ್ತೆಯಲ್ಲಿ ವೇಗ ತಾನಾಗಿ ಹೆಚ್ಚುತ್ತದೆ.', hi: 'अपनी रफ़्तार देखिए। लंबी सीधी सड़क पर यह अपने आप बढ़ जाती है।', te: 'మీ వేగం చూసుకోండి. పొడవైన నేరు రోడ్డుపై వేగం తనంతట తానే పెరుగుతుంది.' },
+      { at: 1600, text: 'Last stretch. Keep it steady to the end.', kn: 'ಕೊನೆಯ ಭಾಗ. ಕೊನೆಯವರೆಗೂ ಒಂದೇ ವೇಗದಲ್ಲಿ ಇರಿ.', hi: 'आख़िरी हिस्सा। आख़िर तक एक जैसी रफ़्तार रखिए।', te: 'చివరి భాగం. చివరి వరకు ఒకే వేగంతో ఉండండి.' },
     ],
     guide: 'speed-breakers-speed-limits-hyderabad',
   },
@@ -82,8 +82,8 @@ export const LESSONS = [
     ],
     keys: ['collision', 'keepLeft', 'offRoad'],
     cues: [
-      { at: 10, text: 'Busy traffic, and several gaps in the median. Watch for anyone turning across.', kn: 'ಹೆಚ್ಚು ಟ್ರಾಫಿಕ್, ಡಿವೈಡರ್‌ನಲ್ಲಿ ಹಲವು ತೆರಪುಗಳಿವೆ. ಅಡ್ಡ ತಿರುಗುವವರನ್ನು ಗಮನಿಸಿ.' },
-      { at: 1100, text: 'More gaps to come. Same again: ease off and look.', kn: 'ಇನ್ನೂ ತೆರಪುಗಳಿವೆ. ಮತ್ತೆ ಹಾಗೆಯೇ: ವೇಗ ಕಡಿಮೆ ಮಾಡಿ, ಗಮನಿಸಿ.' },
+      { at: 10, text: 'Busy traffic, and several gaps in the median. Watch for anyone turning across.', kn: 'ಹೆಚ್ಚು ಟ್ರಾಫಿಕ್, ಡಿವೈಡರ್‌ನಲ್ಲಿ ಹಲವು ತೆರಪುಗಳಿವೆ. ಅಡ್ಡ ತಿರುಗುವವರನ್ನು ಗಮನಿಸಿ.', hi: 'भारी ट्रैफ़िक, और डिवाइडर में कई कट हैं। बीच से मुड़ने वालों पर नज़र रखिए।', te: 'రద్దీ ట్రాఫిక్, డివైడర్‌లో చాలా ఖాళీలు ఉన్నాయి. అడ్డంగా తిరిగేవారిని గమనించండి.' },
+      { at: 1100, text: 'More gaps to come. Same again: ease off and look.', kn: 'ಇನ್ನೂ ತೆರಪುಗಳಿವೆ. ಮತ್ತೆ ಹಾಗೆಯೇ: ವೇಗ ಕಡಿಮೆ ಮಾಡಿ, ಗಮನಿಸಿ.', hi: 'आगे और कट हैं। फिर वही: रफ़्तार कम कीजिए और देखिए।', te: 'ముందు ఇంకా ఖాళీలు ఉన్నాయి. మళ్లీ అలాగే: వేగం తగ్గించి గమనించండి.' },
     ],
     guide: 'u-turns-in-hyderabad',
   },
@@ -100,7 +100,7 @@ export const LESSONS = [
       'Green: go only if the junction ahead is clear.',
     ],
     keys: ['redLight', 'collision'],
-    cues: [{ at: 15, text: 'Two signals ahead: a crossing, then a junction. Watch the lights early.', kn: 'ಮುಂದೆ ಎರಡು ಸಿಗ್ನಲ್‌ಗಳಿವೆ: ಒಂದು ಕ್ರಾಸಿಂಗ್, ನಂತರ ಜಂಕ್ಷನ್. ದೀಪಗಳನ್ನು ಮೊದಲೇ ಗಮನಿಸಿ.' }],
+    cues: [{ at: 15, text: 'Two signals ahead: a crossing, then a junction. Watch the lights early.', kn: 'ಮುಂದೆ ಎರಡು ಸಿಗ್ನಲ್‌ಗಳಿವೆ: ಒಂದು ಕ್ರಾಸಿಂಗ್, ನಂತರ ಜಂಕ್ಷನ್. ದೀಪಗಳನ್ನು ಮೊದಲೇ ಗಮನಿಸಿ.', hi: 'आगे दो सिग्नल हैं: एक क्रॉसिंग, फिर एक चौराहा। बत्तियों पर पहले से नज़र रखिए।', te: 'ముందు రెండు సిగ్నళ్లు: ఒక క్రాసింగ్, తర్వాత ఒక కూడలి. లైట్లను ముందుగానే గమనించండి.' }],
     guide: 'hyderabad-traffic-rules-guide',
   },
   {
@@ -117,8 +117,8 @@ export const LESSONS = [
     ],
     keys: ['redLight', 'collision', 'keepLeft'],
     cues: [
-      { at: 10, text: 'A long straight to a signal. Keep left, and watch the light from far off.', kn: 'ಸಿಗ್ನಲ್‌ವರೆಗೆ ಉದ್ದವಾದ ನೇರ ರಸ್ತೆ. ಎಡಭಾಗದಲ್ಲಿರಿ, ದೂರದಿಂದಲೇ ದೀಪ ಗಮನಿಸಿ.' },
-      { at: 600, text: 'Can you see the signal? Ask yourself: will it change before I get there?', kn: 'ಸಿಗ್ನಲ್ ಕಾಣುತ್ತಿದೆಯೇ? ನಾನು ತಲುಪುವ ಮೊದಲು ಅದು ಬದಲಾಗಬಹುದೇ ಎಂದು ಯೋಚಿಸಿ.' },
+      { at: 10, text: 'A long straight to a signal. Keep left, and watch the light from far off.', kn: 'ಸಿಗ್ನಲ್‌ವರೆಗೆ ಉದ್ದವಾದ ನೇರ ರಸ್ತೆ. ಎಡಭಾಗದಲ್ಲಿರಿ, ದೂರದಿಂದಲೇ ದೀಪ ಗಮನಿಸಿ.', hi: 'सिग्नल तक लंबी सीधी सड़क। बाईं ओर रहिए, और दूर से ही बत्ती देखिए।', te: 'సిగ్నల్ వరకు పొడవైన నేరు రోడ్డు. ఎడమవైపు ఉండండి, దూరం నుంచే లైట్ గమనించండి.' },
+      { at: 600, text: 'Can you see the signal? Ask yourself: will it change before I get there?', kn: 'ಸಿಗ್ನಲ್ ಕಾಣುತ್ತಿದೆಯೇ? ನಾನು ತಲುಪುವ ಮೊದಲು ಅದು ಬದಲಾಗಬಹುದೇ ಎಂದು ಯೋಚಿಸಿ.', hi: 'सिग्नल दिख रहा है? ख़ुद से पूछिए: क्या मेरे पहुँचने से पहले यह बदलेगा?', te: 'సిగ్నల్ కనిపిస్తోందా? నేను చేరేలోపు అది మారుతుందా అని ఆలోచించండి.' },
     ],
     guide: 'hyderabad-traffic-rules-guide',
   },
@@ -135,7 +135,7 @@ export const LESSONS = [
       'Watch for people stepping out, and autos stopping without warning.',
     ],
     keys: ['indicator', 'collision', 'wrongWay'],
-    cues: [{ at: 8, text: 'Three turns ahead. I will remind you to indicate.', kn: 'ಮುಂದೆ ಮೂರು ತಿರುವುಗಳಿವೆ. ಇಂಡಿಕೇಟರ್ ಹಾಕಲು ನಾನು ನೆನಪಿಸುತ್ತೇನೆ.' }],
+    cues: [{ at: 8, text: 'Three turns ahead. I will remind you to indicate.', kn: 'ಮುಂದೆ ಮೂರು ತಿರುವುಗಳಿವೆ. ಇಂಡಿಕೇಟರ್ ಹಾಕಲು ನಾನು ನೆನಪಿಸುತ್ತೇನೆ.', hi: 'आगे तीन मोड़ हैं। इंडिकेटर देने की याद मैं दिलाऊँगा।', te: 'ముందు మూడు మలుపులు. ఇండికేటర్ వేయమని నేను గుర్తు చేస్తాను.' }],
     guide: 'driving-in-narrow-lanes-blind-corners',
   },
   {
@@ -152,9 +152,9 @@ export const LESSONS = [
     ],
     keys: ['speeding', 'redLight', 'collision'],
     cues: [
-      { at: 10, text: 'The limit drops twice on this stretch: from 50, to 30, then 20.', kn: 'ಈ ಭಾಗದಲ್ಲಿ ವೇಗ ಮಿತಿ ಎರಡು ಬಾರಿ ಇಳಿಯುತ್ತದೆ: 50ರಿಂದ 30, ನಂತರ 20.' },
-      { at: 780, text: 'Coming into the 30 zone by the market. Ease off.', kn: 'ಮಾರುಕಟ್ಟೆ ಬಳಿ 30ರ ವಲಯ ಬರುತ್ತಿದೆ. ವೇಗ ಕಡಿಮೆ ಮಾಡಿ.' },
-      { at: 1700, text: 'Temple Street is 20. Slow right down now.', kn: 'ದೇವಸ್ಥಾನ ಬೀದಿಯಲ್ಲಿ ಮಿತಿ 20. ಈಗಲೇ ತುಂಬಾ ನಿಧಾನವಾಗಿ ಹೋಗಿ.' },
+      { at: 10, text: 'The limit drops twice on this stretch: from 50, to 30, then 20.', kn: 'ಈ ಭಾಗದಲ್ಲಿ ವೇಗ ಮಿತಿ ಎರಡು ಬಾರಿ ಇಳಿಯುತ್ತದೆ: 50ರಿಂದ 30, ನಂತರ 20.', hi: 'इस हिस्से में सीमा दो बार घटती है: 50 से 30, फिर 20।', te: 'ఈ భాగంలో వేగ పరిమితి రెండుసార్లు తగ్గుతుంది: 50 నుంచి 30, తర్వాత 20.' },
+      { at: 780, text: 'Coming into the 30 zone by the market. Ease off.', kn: 'ಮಾರುಕಟ್ಟೆ ಬಳಿ 30ರ ವಲಯ ಬರುತ್ತಿದೆ. ವೇಗ ಕಡಿಮೆ ಮಾಡಿ.', hi: 'बाज़ार के पास 30 वाला क्षेत्र आ रहा है। रफ़्तार कम कीजिए।', te: 'మార్కెట్ దగ్గర 30 జోన్ వస్తోంది. వేగం తగ్గించండి.' },
+      { at: 1700, text: 'Temple Street is 20. Slow right down now.', kn: 'ದೇವಸ್ಥಾನ ಬೀದಿಯಲ್ಲಿ ಮಿತಿ 20. ಈಗಲೇ ತುಂಬಾ ನಿಧಾನವಾಗಿ ಹೋಗಿ.', hi: 'मंदिर गली में सीमा 20 है। अब बहुत धीमे चलिए।', te: 'గుడి వీధిలో పరిమితి 20. ఇప్పుడే బాగా నెమ్మదించండి.' },
     ],
     guide: 'speed-breakers-speed-limits-hyderabad',
   },
@@ -174,7 +174,7 @@ export const LESSONS = [
     // breakers added for the lesson (metres along the whole tour), besides the town's own at
     // about 3583, 3816 and 3956 m
     bumps: [3450, 4150, 4330],
-    cues: [{ at: 2, text: 'Six speed breakers on these streets. The first comes soon: ease off.', kn: 'ಈ ಬೀದಿಗಳಲ್ಲಿ ಆರು ಸ್ಪೀಡ್ ಬ್ರೇಕರ್‌ಗಳಿವೆ. ಮೊದಲನೆಯದು ಬೇಗ ಬರುತ್ತದೆ: ವೇಗ ಕಡಿಮೆ ಮಾಡಿ.' }],
+    cues: [{ at: 2, text: 'Six speed breakers on these streets. The first comes soon: ease off.', kn: 'ಈ ಬೀದಿಗಳಲ್ಲಿ ಆರು ಸ್ಪೀಡ್ ಬ್ರೇಕರ್‌ಗಳಿವೆ. ಮೊದಲನೆಯದು ಬೇಗ ಬರುತ್ತದೆ: ವೇಗ ಕಡಿಮೆ ಮಾಡಿ.', hi: 'इन गलियों में छह स्पीड ब्रेकर हैं। पहला जल्दी आएगा: रफ़्तार कम कीजिए।', te: 'ఈ వీధుల్లో ఆరు స్పీడ్ బ్రేకర్లు ఉన్నాయి. మొదటిది త్వరలో వస్తుంది: వేగం తగ్గించండి.' }],
     guide: 'speed-breakers-speed-limits-hyderabad',
   },
   {
@@ -191,8 +191,8 @@ export const LESSONS = [
     ],
     keys: ['collision', 'speeding', 'speedBreaker'],
     cues: [
-      { at: 10, text: 'A busy market street. Go slowly and keep room in front of you.', kn: 'ಜನನಿಬಿಡ ಮಾರುಕಟ್ಟೆ ಬೀದಿ. ನಿಧಾನವಾಗಿ ಹೋಗಿ, ಮುಂದೆ ಜಾಗ ಬಿಡಿ.' },
-      { at: 600, text: 'Autos pull in and out here. Be ready to stop.', kn: 'ಇಲ್ಲಿ ಆಟೋಗಳು ಎಲ್ಲೆಂದರಲ್ಲಿ ನಿಲ್ಲುತ್ತವೆ. ನಿಲ್ಲಿಸಲು ಸಿದ್ಧರಾಗಿ.' },
+      { at: 10, text: 'A busy market street. Go slowly and keep room in front of you.', kn: 'ಜನನಿಬಿಡ ಮಾರುಕಟ್ಟೆ ಬೀದಿ. ನಿಧಾನವಾಗಿ ಹೋಗಿ, ಮುಂದೆ ಜಾಗ ಬಿಡಿ.', hi: 'भीड़ भरी बाज़ार की सड़क। धीरे चलिए और आगे जगह छोड़िए।', te: 'రద్దీగా ఉండే మార్కెట్ వీధి. నెమ్మదిగా వెళ్లి ముందు ఖాళీ ఉంచండి.' },
+      { at: 600, text: 'Autos pull in and out here. Be ready to stop.', kn: 'ಇಲ್ಲಿ ಆಟೋಗಳು ಎಲ್ಲೆಂದರಲ್ಲಿ ನಿಲ್ಲುತ್ತವೆ. ನಿಲ್ಲಿಸಲು ಸಿದ್ಧರಾಗಿ.', hi: 'यहाँ ऑटो कहीं भी रुकते और निकलते हैं। रुकने के लिए तैयार रहिए।', te: 'ఇక్కడ ఆటోలు ఎక్కడైనా ఆగుతాయి, బయలుదేరుతాయి. ఆపడానికి సిద్ధంగా ఉండండి.' },
     ],
     guide: 'sharing-the-road-autos-buses-two-wheelers',
   },
@@ -210,10 +210,10 @@ export const LESSONS = [
     ],
     keys: ['indicator', 'collision', 'offRoad'],
     cues: [
-      { at: 15, text: 'The gap is about 300 metres ahead, on your right.', kn: 'ಡಿವೈಡರ್‌ನ ತೆರಪು ಸುಮಾರು 300 ಮೀಟರ್ ಮುಂದೆ, ನಿಮ್ಮ ಬಲಭಾಗದಲ್ಲಿದೆ.' },
-      { at: 115, text: 'Indicate right ({right}) and move into the right-hand lane.', kn: 'ಬಲ ಇಂಡಿಕೇಟರ್ ಹಾಕಿ, ಬಲ ಲೇನ್‌ಗೆ ಬನ್ನಿ.' },
-      { at: 225, text: 'Slow right down. Wait for a gap in the oncoming traffic, then turn.', kn: 'ತುಂಬಾ ನಿಧಾನ ಮಾಡಿ. ಎದುರಿನಿಂದ ಬರುವ ಟ್ರಾಫಿಕ್‌ನಲ್ಲಿ ಅವಕಾಶ ಸಿಕ್ಕಾಗ ತಿರುಗಿ.' },
-      { at: 330, text: 'Now keep left on the way back.', kn: 'ಈಗ ಹಿಂತಿರುಗುವಾಗ ಎಡಭಾಗದಲ್ಲೇ ಇರಿ.' },
+      { at: 15, text: 'The gap is about 300 metres ahead, on your right.', kn: 'ಡಿವೈಡರ್‌ನ ತೆರಪು ಸುಮಾರು 300 ಮೀಟರ್ ಮುಂದೆ, ನಿಮ್ಮ ಬಲಭಾಗದಲ್ಲಿದೆ.', hi: 'डिवाइडर का कट लगभग 300 मीटर आगे, आपकी दाईं ओर है।', te: 'డివైడర్ ఖాళీ సుమారు 300 మీటర్ల ముందు, మీ కుడివైపు ఉంది.' },
+      { at: 115, text: 'Indicate right ({right}) and move into the right-hand lane.', kn: 'ಬಲ ಇಂಡಿಕೇಟರ್ ಹಾಕಿ, ಬಲ ಲೇನ್‌ಗೆ ಬನ್ನಿ.', hi: 'दायाँ इंडिकेटर दीजिए और दाईं लेन में आइए।', te: 'కుడి ఇండికేటర్ వేసి కుడి లేన్‌లోకి రండి.' },
+      { at: 225, text: 'Slow right down. Wait for a gap in the oncoming traffic, then turn.', kn: 'ತುಂಬಾ ನಿಧಾನ ಮಾಡಿ. ಎದುರಿನಿಂದ ಬರುವ ಟ್ರಾಫಿಕ್‌ನಲ್ಲಿ ಅವಕಾಶ ಸಿಕ್ಕಾಗ ತಿರುಗಿ.', hi: 'बहुत धीमे हो जाइए। सामने से आते ट्रैफ़िक में जगह का इंतज़ार कीजिए, फिर मुड़िए।', te: 'బాగా నెమ్మదించండి. ఎదురుగా వచ్చే ట్రాఫిక్‌లో ఖాళీ కోసం ఆగి, తర్వాత తిరగండి.' },
+      { at: 330, text: 'Now keep left on the way back.', kn: 'ಈಗ ಹಿಂತಿರುಗುವಾಗ ಎಡಭಾಗದಲ್ಲೇ ಇರಿ.', hi: 'अब वापसी में बाईं ओर रहिए।', te: 'ఇప్పుడు తిరిగి వెళ్లేటప్పుడు ఎడమవైపు ఉండండి.' },
     ],
     guide: 'u-turns-in-hyderabad',
   },
@@ -232,7 +232,7 @@ export const LESSONS = [
     keys: ['redLight', 'speedBreaker', 'collision'],
     // a speed breaker added for the lesson (metres along the whole tour)
     bumps: [4720],
-    cues: [{ at: 10, text: 'Office traffic. A speed breaker, then a signal. Keep your gap.', kn: 'ಕಚೇರಿ ಸಮಯದ ಟ್ರಾಫಿಕ್. ಮೊದಲು ಸ್ಪೀಡ್ ಬ್ರೇಕರ್, ನಂತರ ಸಿಗ್ನಲ್. ಅಂತರ ಕಾಯ್ದುಕೊಳ್ಳಿ.' }],
+    cues: [{ at: 10, text: 'Office traffic. A speed breaker, then a signal. Keep your gap.', kn: 'ಕಚೇರಿ ಸಮಯದ ಟ್ರಾಫಿಕ್. ಮೊದಲು ಸ್ಪೀಡ್ ಬ್ರೇಕರ್, ನಂತರ ಸಿಗ್ನಲ್. ಅಂತರ ಕಾಯ್ದುಕೊಳ್ಳಿ.', hi: 'दफ़्तर का ट्रैफ़िक। एक स्पीड ब्रेकर, फिर सिग्नल। आगे की गाड़ी से दूरी रखिए।', te: 'ఆఫీసు ట్రాఫిక్. ఒక స్పీడ్ బ్రేకర్, తర్వాత సిగ్నల్. ముందు వాహనం నుంచి దూరం ఉంచండి.' }],
     guide: 'driving-in-traffic-jams-tips',
   },
   {
@@ -248,7 +248,7 @@ export const LESSONS = [
       'Do not stop inside a junction: wait behind the line until there is space.',
     ],
     keys: ['redLight', 'indicator', 'collision'],
-    cues: [{ at: 10, text: 'Two signal junctions close together, a left turn and a right turn. Take them one at a time.', kn: 'ಹತ್ತಿರ ಹತ್ತಿರ ಎರಡು ಸಿಗ್ನಲ್ ಜಂಕ್ಷನ್‌ಗಳು, ಒಂದು ಎಡ ಮತ್ತು ಒಂದು ಬಲ ತಿರುವು. ಒಂದೊಂದಾಗಿ ಎದುರಿಸಿ.' }],
+    cues: [{ at: 10, text: 'Two signal junctions close together, a left turn and a right turn. Take them one at a time.', kn: 'ಹತ್ತಿರ ಹತ್ತಿರ ಎರಡು ಸಿಗ್ನಲ್ ಜಂಕ್ಷನ್‌ಗಳು, ಒಂದು ಎಡ ಮತ್ತು ಒಂದು ಬಲ ತಿರುವು. ಒಂದೊಂದಾಗಿ ಎದುರಿಸಿ.', hi: 'पास-पास दो सिग्नल वाले चौराहे, एक बायाँ मोड़ और एक दायाँ मोड़। एक-एक करके लीजिए।', te: 'దగ్గర దగ్గరగా రెండు సిగ్నల్ కూడళ్లు, ఒక ఎడమ మలుపు, ఒక కుడి మలుపు. ఒక్కొక్కటిగా తీసుకోండి.' }],
     guide: 'indicators-and-lane-discipline',
   },
   {
@@ -264,7 +264,7 @@ export const LESSONS = [
       'The limit changes from 60 to 40, then 50: keep an eye on it.',
     ],
     keys: ['indicator', 'redLight', 'speeding'],
-    cues: [{ at: 10, text: 'Two right turns, each at a signal. I will tell you each one.', kn: 'ಎರಡು ಬಲ ತಿರುವುಗಳು, ಪ್ರತಿಯೊಂದೂ ಸಿಗ್ನಲ್‌ನಲ್ಲಿ. ಪ್ರತಿಯೊಂದನ್ನೂ ನಾನು ಹೇಳುತ್ತೇನೆ.' }],
+    cues: [{ at: 10, text: 'Two right turns, each at a signal. I will tell you each one.', kn: 'ಎರಡು ಬಲ ತಿರುವುಗಳು, ಪ್ರತಿಯೊಂದೂ ಸಿಗ್ನಲ್‌ನಲ್ಲಿ. ಪ್ರತಿಯೊಂದನ್ನೂ ನಾನು ಹೇಳುತ್ತೇನೆ.', hi: 'दो दाएँ मोड़, दोनों सिग्नल पर। हर एक मैं बताऊँगा।', te: 'రెండు కుడి మలుపులు, రెండూ సిగ్నల్ దగ్గర. ప్రతిదీ నేను చెబుతాను.' }],
     guide: 'mirrors-and-blind-spots',
   },
   {
@@ -281,8 +281,8 @@ export const LESSONS = [
     ],
     keys: ['collision', 'keepLeft', 'speeding'],
     cues: [
-      { at: 10, text: 'Dense traffic. Keep two seconds behind the car in front.', kn: 'ಹೆಚ್ಚು ಟ್ರಾಫಿಕ್. ಮುಂದಿನ ಕಾರಿನಿಂದ ಎರಡು ಸೆಕೆಂಡುಗಳ ಅಂತರ ಇರಿಸಿ.' },
-      { at: 1250, text: 'Check your gap: is it still two seconds?', kn: 'ನಿಮ್ಮ ಅಂತರ ನೋಡಿಕೊಳ್ಳಿ: ಇನ್ನೂ ಎರಡು ಸೆಕೆಂಡುಗಳಿದೆಯೇ?' },
+      { at: 10, text: 'Dense traffic. Keep two seconds behind the car in front.', kn: 'ಹೆಚ್ಚು ಟ್ರಾಫಿಕ್. ಮುಂದಿನ ಕಾರಿನಿಂದ ಎರಡು ಸೆಕೆಂಡುಗಳ ಅಂತರ ಇರಿಸಿ.', hi: 'घना ट्रैफ़िक। आगे की कार से दो सेकंड पीछे रहिए।', te: 'దట్టమైన ట్రాఫిక్. ముందు కారుకు రెండు సెకన్లు వెనుక ఉండండి.' },
+      { at: 1250, text: 'Check your gap: is it still two seconds?', kn: 'ನಿಮ್ಮ ಅಂತರ ನೋಡಿಕೊಳ್ಳಿ: ಇನ್ನೂ ಎರಡು ಸೆಕೆಂಡುಗಳಿದೆಯೇ?', hi: 'अपनी दूरी देखिए: क्या अब भी दो सेकंड है?', te: 'మీ దూరం చూసుకోండి: ఇంకా రెండు సెకన్లు ఉందా?' },
     ],
     guide: 'stopping-distance-and-following-gap',
   },
@@ -300,11 +300,11 @@ export const LESSONS = [
     ],
     keys: ['speeding', 'collision', 'offRoad'],
     cues: [
-      { at: 10, text: 'The flyover is ahead. Pick the left lane and stay in it.', kn: 'ಮುಂದೆ ಮೇಲ್ಸೇತುವೆ ಇದೆ. ಎಡ ಲೇನ್ ಆಯ್ದು ಅದರಲ್ಲೇ ಇರಿ.' },
-      { at: 290, text: 'Up onto the flyover. Hold your lane on the ramp.', kn: 'ಮೇಲ್ಸೇತುವೆ ಏರುತ್ತಿದ್ದೇವೆ. ಏರಿನಲ್ಲಿ ನಿಮ್ಮ ಲೇನ್‌ನಲ್ಲೇ ಇರಿ.' },
-      { at: 600, text: 'Over the top. No need to change lanes up here.', kn: 'ಮೇಲೆ ಬಂದಿದ್ದೇವೆ. ಇಲ್ಲಿ ಲೇನ್ ಬದಲಿಸುವ ಅಗತ್ಯವಿಲ್ಲ.' },
-      { at: 960, text: 'The ramp down. Ease off now.', kn: 'ಇಳಿಜಾರು ಬರುತ್ತಿದೆ. ಈಗ ವೇಗ ಕಡಿಮೆ ಮಾಡಿ.' },
-      { at: 1110, text: 'Traffic joins from your left at the bottom. Check your mirror.', kn: 'ಕೆಳಗೆ ಎಡಭಾಗದಿಂದ ವಾಹನಗಳು ಸೇರುತ್ತವೆ. ಕನ್ನಡಿ ನೋಡಿ.' },
+      { at: 10, text: 'The flyover is ahead. Pick the left lane and stay in it.', kn: 'ಮುಂದೆ ಮೇಲ್ಸೇತುವೆ ಇದೆ. ಎಡ ಲೇನ್ ಆಯ್ದು ಅದರಲ್ಲೇ ಇರಿ.', hi: 'आगे फ़्लाईओवर है। बाईं लेन चुनिए और उसी में रहिए।', te: 'ముందు ఫ్లైఓవర్ ఉంది. ఎడమ లేన్ ఎంచుకుని అందులోనే ఉండండి.' },
+      { at: 290, text: 'Up onto the flyover. Hold your lane on the ramp.', kn: 'ಮೇಲ್ಸೇತುವೆ ಏರುತ್ತಿದ್ದೇವೆ. ಏರಿನಲ್ಲಿ ನಿಮ್ಮ ಲೇನ್‌ನಲ್ಲೇ ಇರಿ.', hi: 'फ़्लाईओवर पर चढ़िए। रैंप पर अपनी लेन में रहिए।', te: 'ఫ్లైఓవర్ పైకి ఎక్కండి. ర్యాంప్ మీద మీ లేన్‌లోనే ఉండండి.' },
+      { at: 600, text: 'Over the top. No need to change lanes up here.', kn: 'ಮೇಲೆ ಬಂದಿದ್ದೇವೆ. ಇಲ್ಲಿ ಲೇನ್ ಬದಲಿಸುವ ಅಗತ್ಯವಿಲ್ಲ.', hi: 'ऊपर पहुँच गए। यहाँ लेन बदलने की ज़रूरत नहीं।', te: 'పైకి చేరుకున్నారు. ఇక్కడ లేన్ మార్చాల్సిన అవసరం లేదు.' },
+      { at: 960, text: 'The ramp down. Ease off now.', kn: 'ಇಳಿಜಾರು ಬರುತ್ತಿದೆ. ಈಗ ವೇಗ ಕಡಿಮೆ ಮಾಡಿ.', hi: 'उतरने वाला रैंप। अब रफ़्तार कम कीजिए।', te: 'కిందికి దిగే ర్యాంప్. ఇప్పుడు వేగం తగ్గించండి.' },
+      { at: 1110, text: 'Traffic joins from your left at the bottom. Check your mirror.', kn: 'ಕೆಳಗೆ ಎಡಭಾಗದಿಂದ ವಾಹನಗಳು ಸೇರುತ್ತವೆ. ಕನ್ನಡಿ ನೋಡಿ.', hi: 'नीचे बाईं ओर से ट्रैफ़िक जुड़ता है। अपना शीशा देखिए।', te: 'కింద ఎడమవైపు నుంచి ట్రాఫిక్ కలుస్తుంది. మీ అద్దం చూడండి.' },
     ],
     guide: 'driving-on-flyovers-hyderabad',
   },
@@ -322,8 +322,8 @@ export const LESSONS = [
     ],
     keys: ['redLight', 'speeding', 'keepLeft'],
     cues: [
-      { at: 10, text: 'The bridge over the lake is ahead, then a signal.', kn: 'ಮುಂದೆ ಕೆರೆಯ ಮೇಲಿನ ಸೇತುವೆ, ನಂತರ ಸಿಗ್ನಲ್.' },
-      { at: 220, text: 'Onto the bridge. Hold your lane, and keep to 60.', kn: 'ಸೇತುವೆಯ ಮೇಲೆ. ನಿಮ್ಮ ಲೇನ್‌ನಲ್ಲಿರಿ, 60 ಮೀರಬೇಡಿ.' },
+      { at: 10, text: 'The bridge over the lake is ahead, then a signal.', kn: 'ಮುಂದೆ ಕೆರೆಯ ಮೇಲಿನ ಸೇತುವೆ, ನಂತರ ಸಿಗ್ನಲ್.', hi: 'आगे झील पर पुल है, फिर एक सिग्नल।', te: 'ముందు చెరువుపై వంతెన ఉంది, తర్వాత ఒక సిగ్నల్.' },
+      { at: 220, text: 'Onto the bridge. Hold your lane, and keep to 60.', kn: 'ಸೇತುವೆಯ ಮೇಲೆ. ನಿಮ್ಮ ಲೇನ್‌ನಲ್ಲಿರಿ, 60 ಮೀರಬೇಡಿ.', hi: 'पुल पर आ गए। अपनी लेन में रहिए, और 60 तक रखिए।', te: 'వంతెన మీదకు వచ్చారు. మీ లేన్‌లోనే ఉండి, 60 లోపు ఉంచండి.' },
     ],
     guide: 'hyderabad-flyovers-and-underpasses',
   },
@@ -341,8 +341,8 @@ export const LESSONS = [
     ],
     keys: ['keepLeft', 'speeding', 'collision'],
     cues: [
-      { at: 10, text: 'A long, busy road. Pick the left lane and stay in it.', kn: 'ಉದ್ದವಾದ, ಜನನಿಬಿಡ ರಸ್ತೆ. ಎಡ ಲೇನ್ ಆಯ್ದು ಅದರಲ್ಲೇ ಇರಿ.' },
-      { at: 950, text: 'Halfway. No weaving: hold your lane.', kn: 'ಅರ್ಧ ದಾರಿ ಬಂತು. ಅತ್ತಿತ್ತ ನುಗ್ಗಬೇಡಿ: ನಿಮ್ಮ ಲೇನ್‌ನಲ್ಲೇ ಇರಿ.' },
+      { at: 10, text: 'A long, busy road. Pick the left lane and stay in it.', kn: 'ಉದ್ದವಾದ, ಜನನಿಬಿಡ ರಸ್ತೆ. ಎಡ ಲೇನ್ ಆಯ್ದು ಅದರಲ್ಲೇ ಇರಿ.', hi: 'लंबी, व्यस्त सड़क। बाईं लेन चुनिए और उसी में रहिए।', te: 'పొడవైన, రద్దీ రోడ్డు. ఎడమ లేన్ ఎంచుకుని అందులోనే ఉండండి.' },
+      { at: 950, text: 'Halfway. No weaving: hold your lane.', kn: 'ಅರ್ಧ ದಾರಿ ಬಂತು. ಅತ್ತಿತ್ತ ನುಗ್ಗಬೇಡಿ: ನಿಮ್ಮ ಲೇನ್‌ನಲ್ಲೇ ಇರಿ.', hi: 'आधा रास्ता। इधर-उधर मत कीजिए: अपनी लेन में रहिए।', te: 'సగం దూరం. అటూ ఇటూ మారకండి: మీ లేన్‌లోనే ఉండండి.' },
     ],
     guide: 'indicators-and-lane-discipline',
   },
@@ -360,8 +360,8 @@ export const LESSONS = [
     ],
     keys: ['headlights', 'speeding', 'keepLeft'],
     cues: [
-      { at: 3, text: 'The street lights are on. Switch your headlights on too.', kn: 'ಬೀದಿ ದೀಪಗಳು ಹತ್ತಿವೆ. ನಿಮ್ಮ ಹೆಡ್‌ಲೈಟ್‌ಗಳನ್ನೂ ಹಾಕಿ.', unlessLights: true },
-      { at: 700, text: 'Dusk hides people in dark clothes. Look along the footpath.', kn: 'ಮುಸ್ಸಂಜೆಯಲ್ಲಿ ಕಪ್ಪು ಬಟ್ಟೆಯವರು ಸರಿಯಾಗಿ ಕಾಣುವುದಿಲ್ಲ. ಫುಟ್‌ಪಾತ್ ಕಡೆ ಗಮನಿಸಿ.' },
+      { at: 3, text: 'The street lights are on. Switch your headlights on too.', kn: 'ಬೀದಿ ದೀಪಗಳು ಹತ್ತಿವೆ. ನಿಮ್ಮ ಹೆಡ್‌ಲೈಟ್‌ಗಳನ್ನೂ ಹಾಕಿ.', hi: 'सड़क की बत्तियाँ जल गई हैं। अपनी हेडलाइट भी जलाइए।', te: 'వీధి దీపాలు వెలిగాయి. మీ హెడ్‌లైట్లు కూడా వేయండి.', unlessLights: true },
+      { at: 700, text: 'Dusk hides people in dark clothes. Look along the footpath.', kn: 'ಮುಸ್ಸಂಜೆಯಲ್ಲಿ ಕಪ್ಪು ಬಟ್ಟೆಯವರು ಸರಿಯಾಗಿ ಕಾಣುವುದಿಲ್ಲ. ಫುಟ್‌ಪಾತ್ ಕಡೆ ಗಮನಿಸಿ.', hi: 'शाम के धुंधलके में गहरे कपड़ों वाले लोग नहीं दिखते। फ़ुटपाथ पर नज़र रखिए।', te: 'సంధ్య వేళ ముదురు బట్టల్లో ఉన్నవారు కనిపించరు. ఫుట్‌పాత్ వెంట చూడండి.' },
     ],
     guide: 'headlights-high-beam-hazard-lights',
   },
@@ -379,9 +379,9 @@ export const LESSONS = [
     ],
     keys: ['headlights', 'speeding', 'collision'],
     cues: [
-      { at: 3, text: 'It is dark. Switch your headlights on.', kn: 'ಕತ್ತಲಾಗಿದೆ. ಹೆಡ್‌ಲೈಟ್‌ಗಳನ್ನು ಹಾಕಿ.', unlessLights: true },
-      { at: 400, text: 'Keep your speed down. Your lights only reach so far.', kn: 'ವೇಗ ಕಡಿಮೆ ಇರಿಸಿ. ನಿಮ್ಮ ದೀಪಗಳು ಸ್ವಲ್ಪ ದೂರ ಮಾತ್ರ ತಲುಪುತ್ತವೆ.' },
-      { at: 1100, text: 'Watch the footpath on your left for people walking.', kn: 'ಎಡಭಾಗದ ಫುಟ್‌ಪಾತ್‌ನಲ್ಲಿ ನಡೆಯುವವರನ್ನು ಗಮನಿಸಿ.' },
+      { at: 3, text: 'It is dark. Switch your headlights on.', kn: 'ಕತ್ತಲಾಗಿದೆ. ಹೆಡ್‌ಲೈಟ್‌ಗಳನ್ನು ಹಾಕಿ.', hi: 'अँधेरा है। अपनी हेडलाइट जलाइए।', te: 'చీకటిగా ఉంది. మీ హెడ్‌లైట్లు వేయండి.', unlessLights: true },
+      { at: 400, text: 'Keep your speed down. Your lights only reach so far.', kn: 'ವೇಗ ಕಡಿಮೆ ಇರಿಸಿ. ನಿಮ್ಮ ದೀಪಗಳು ಸ್ವಲ್ಪ ದೂರ ಮಾತ್ರ ತಲುಪುತ್ತವೆ.', hi: 'रफ़्तार कम रखिए। आपकी बत्तियाँ एक हद तक ही रोशनी देती हैं।', te: 'వేగం తక్కువగా ఉంచండి. మీ లైట్లు కొంత దూరం వరకే చూపిస్తాయి.' },
+      { at: 1100, text: 'Watch the footpath on your left for people walking.', kn: 'ಎಡಭಾಗದ ಫುಟ್‌ಪಾತ್‌ನಲ್ಲಿ ನಡೆಯುವವರನ್ನು ಗಮನಿಸಿ.', hi: 'बाईं ओर फ़ुटपाथ पर चलते लोगों पर नज़र रखिए।', te: 'మీ ఎడమవైపు ఫుట్‌పాత్‌పై నడిచేవారిని గమనించండి.' },
     ],
     guide: 'night-driving-hyderabad-tips',
   },
@@ -398,7 +398,7 @@ export const LESSONS = [
       'Indicate every turn, and watch for people stepping out.',
     ],
     keys: ['headlights', 'speedBreaker', 'indicator', 'collision'],
-    cues: [{ at: 2, text: 'It is dark in the market. Headlights on.', kn: 'ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಕತ್ತಲಾಗಿದೆ. ಹೆಡ್‌ಲೈಟ್ ಹಾಕಿ.', unlessLights: true }],
+    cues: [{ at: 2, text: 'It is dark in the market. Headlights on.', kn: 'ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಕತ್ತಲಾಗಿದೆ. ಹೆಡ್‌ಲೈಟ್ ಹಾಕಿ.', hi: 'बाज़ार में अँधेरा है। हेडलाइट जलाइए।', te: 'మార్కెట్‌లో చీకటిగా ఉంది. హెడ్‌లైట్లు వేయండి.', unlessLights: true }],
     guide: 'driving-in-narrow-lanes-blind-corners',
   },
   {
@@ -415,8 +415,8 @@ export const LESSONS = [
     ],
     keys: ['headlights', 'redLight', 'collision'],
     cues: [
-      { at: 3, text: 'Evening traffic. Headlights on.', kn: 'ಸಂಜೆಯ ಟ್ರಾಫಿಕ್. ಹೆಡ್‌ಲೈಟ್ ಹಾಕಿ.', unlessLights: true },
-      { at: 30, text: 'Watch the brake lights two or three cars ahead.', kn: 'ಮುಂದಿನ ಎರಡು ಮೂರು ಕಾರುಗಳ ಬ್ರೇಕ್ ದೀಪಗಳನ್ನು ಗಮನಿಸಿ.' },
+      { at: 3, text: 'Evening traffic. Headlights on.', kn: 'ಸಂಜೆಯ ಟ್ರಾಫಿಕ್. ಹೆಡ್‌ಲೈಟ್ ಹಾಕಿ.', hi: 'शाम का ट्रैफ़िक। हेडलाइट जलाइए।', te: 'సాయంత్రం ట్రాఫిక్. హెడ్‌లైట్లు వేయండి.', unlessLights: true },
+      { at: 30, text: 'Watch the brake lights two or three cars ahead.', kn: 'ಮುಂದಿನ ಎರಡು ಮೂರು ಕಾರುಗಳ ಬ್ರೇಕ್ ದೀಪಗಳನ್ನು ಗಮನಿಸಿ.', hi: 'दो-तीन गाड़ियाँ आगे की ब्रेक लाइटों पर नज़र रखिए।', te: 'రెండు మూడు కార్ల ముందున్న బ్రేక్ లైట్లను గమనించండి.' },
     ],
     guide: 'night-driving-hyderabad-tips',
   },
@@ -434,7 +434,7 @@ export const LESSONS = [
     ],
     keys: ['redLight', 'speeding', 'indicator', 'speedBreaker', 'collision', 'wrongWay'],
     bumps: [3450, 4150, 4330],
-    cues: [{ at: 10, text: 'Your final lesson. Everything you have learned, on one drive.', kn: 'ನಿಮ್ಮ ಕೊನೆಯ ಪಾಠ. ನೀವು ಕಲಿತ ಎಲ್ಲವೂ ಒಂದೇ ಚಾಲನೆಯಲ್ಲಿ.' }],
+    cues: [{ at: 10, text: 'Your final lesson. Everything you have learned, on one drive.', kn: 'ನಿಮ್ಮ ಕೊನೆಯ ಪಾಠ. ನೀವು ಕಲಿತ ಎಲ್ಲವೂ ಒಂದೇ ಚಾಲನೆಯಲ್ಲಿ.', hi: 'आपका आख़िरी पाठ। जो कुछ सीखा है, सब एक ड्राइव में।', te: 'మీ చివరి పాఠం. నేర్చుకున్నదంతా ఒకే డ్రైవ్‌లో.' }],
     guide: 'defensive-driving-tips-india',
   },
 ];
@@ -581,11 +581,11 @@ function hazards(world, route) {
 export function lessonCues(lesson, world, route, touch) {
   const key = (side) => (touch ? `tap the ${side} arrow` : side === 'left' ? 'press Q' : 'press E');
   const auto = hazards(world, route).map((h) => {
-    if (h.kind === 'bump') return { at: h.at - 70, text: 'Speed breaker ahead. Slow to about 15 km/h.', kn: 'ಮುಂದೆ ಸ್ಪೀಡ್ ಬ್ರೇಕರ್ ಇದೆ. ಗಂಟೆಗೆ ಸುಮಾರು 15 ಕಿಲೋಮೀಟರ್‌ಗೆ ವೇಗ ಇಳಿಸಿ.' };
-    if (h.kind === 'signal') return { at: h.at - 110, text: 'Traffic signal ahead. Be ready to stop at the line.', kn: 'ಮುಂದೆ ಟ್ರಾಫಿಕ್ ಸಿಗ್ನಲ್ ಇದೆ. ಗೆರೆಯ ಬಳಿ ನಿಲ್ಲಲು ಸಿದ್ಧರಾಗಿ.' };
-    if (h.kind === 'uturn') return { at: h.at - 80, text: 'A gap in the median ahead. Vehicles may turn across: ease off.', kn: 'ಮುಂದೆ ಡಿವೈಡರ್‌ನಲ್ಲಿ ತೆರಪು ಇದೆ. ವಾಹನಗಳು ಅಡ್ಡ ಬರಬಹುದು: ವೇಗ ಕಡಿಮೆ ಮಾಡಿ.' };
+    if (h.kind === 'bump') return { at: h.at - 70, text: 'Speed breaker ahead. Slow to about 15 km/h.', kn: 'ಮುಂದೆ ಸ್ಪೀಡ್ ಬ್ರೇಕರ್ ಇದೆ. ಗಂಟೆಗೆ ಸುಮಾರು 15 ಕಿಲೋಮೀಟರ್‌ಗೆ ವೇಗ ಇಳಿಸಿ.', hi: 'आगे स्पीड ब्रेकर है। रफ़्तार लगभग 15 किलोमीटर प्रति घंटा कर लीजिए।', te: 'ముందు స్పీడ్ బ్రేకర్ ఉంది. వేగాన్ని గంటకు సుమారు 15 కిలోమీటర్లకు తగ్గించండి.' };
+    if (h.kind === 'signal') return { at: h.at - 110, text: 'Traffic signal ahead. Be ready to stop at the line.', kn: 'ಮುಂದೆ ಟ್ರಾಫಿಕ್ ಸಿಗ್ನಲ್ ಇದೆ. ಗೆರೆಯ ಬಳಿ ನಿಲ್ಲಲು ಸಿದ್ಧರಾಗಿ.', hi: 'आगे ट्रैफ़िक सिग्नल है। लाइन पर रुकने के लिए तैयार रहिए।', te: 'ముందు ట్రాఫిక్ సిగ్నల్ ఉంది. గీత దగ్గర ఆగడానికి సిద్ధంగా ఉండండి.' };
+    if (h.kind === 'uturn') return { at: h.at - 80, text: 'A gap in the median ahead. Vehicles may turn across: ease off.', kn: 'ಮುಂದೆ ಡಿವೈಡರ್‌ನಲ್ಲಿ ತೆರಪು ಇದೆ. ವಾಹನಗಳು ಅಡ್ಡ ಬರಬಹುದು: ವೇಗ ಕಡಿಮೆ ಮಾಡಿ.', hi: 'आगे डिवाइडर में कट है। गाड़ियाँ बीच से मुड़ सकती हैं: रफ़्तार कम कीजिए।', te: 'ముందు డివైడర్‌లో ఖాళీ ఉంది. వాహనాలు అడ్డంగా తిరగవచ్చు: వేగం తగ్గించండి.' };
     if (h.turn === 'uturn') return null; // the U-turn lesson's own cues cover it
-    return { at: h.at - 75, text: `${h.side === 'left' ? 'Left' : 'Right'} turn coming. Indicate now: ${key(h.side)}.`, kn: `${h.side === 'left' ? 'ಎಡ' : 'ಬಲ'} ತಿರುವು ಬರುತ್ತಿದೆ. ಈಗ ಇಂಡಿಕೇಟರ್ ಹಾಕಿ.` };
+    return { at: h.at - 75, text: `${h.side === 'left' ? 'Left' : 'Right'} turn coming. Indicate now: ${key(h.side)}.`, kn: `${h.side === 'left' ? 'ಎಡ' : 'ಬಲ'} ತಿರುವು ಬರುತ್ತಿದೆ. ಈಗ ಇಂಡಿಕೇಟರ್ ಹಾಕಿ.`, hi: `${h.side === 'left' ? 'बायाँ' : 'दायाँ'} मोड़ आ रहा है। अभी इंडिकेटर दीजिए।`, te: `${h.side === 'left' ? 'ఎడమ' : 'కుడి'} మలుపు వస్తోంది. ఇప్పుడే ఇండికేటర్ వేయండి.` };
   }).filter(Boolean);
   const own = lesson.cues.map((c) => ({ ...c, text: c.text.replace('{right}', key('right')).replace('{left}', key('left')) }));
   const all = [...own, ...auto].filter((c) => c.at > 0).sort((a, b) => a.at - b.at);

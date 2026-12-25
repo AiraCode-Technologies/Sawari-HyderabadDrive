@@ -391,27 +391,29 @@ export class Audio {
     return (this.guideVoice = bestVoice(voices, 'en'));
   }
 
-  // a Kannada voice, if this device has one (Google's on Android and Chrome, Microsoft's
-  // online voices in Edge); null when there is none, and the English one speaks instead
-  pickLocalVoice() {
-    if (this.localVoice !== undefined) return this.localVoice;
+  // a Hindi, Telugu or Kannada voice, if this device has one (Google's on Android and Chrome,
+  // Microsoft's online voices in Edge); null when there is none, and the English one speaks
+  pickLocalVoice(lang) {
+    this.localVoices ||= {};
+    if (this.localVoices[lang] !== undefined) return this.localVoices[lang];
     const voices = speechSynthesis.getVoices();
     if (!voices.length) return null;
-    return (this.localVoice = bestVoice(voices, 'kn'));
+    return (this.localVoices[lang] = bestVoice(voices, lang));
   }
 
-  // `text` is a string, or { en, kn } for a phrase written in both languages (speech.js)
+  // `text` is a string, or { en, hi, te, kn } for a phrase written in each language (speech.js)
   say(text) {
     if (!this.voiceOn || this.muted || !('speechSynthesis' in window)) return;
     if (!this.voicesHooked) {
       // voices load in the background: choose again once the full list arrives
       this.voicesHooked = true;
-      speechSynthesis.addEventListener?.('voiceschanged', () => { this.guideVoice = undefined; this.localVoice = undefined; });
+      speechSynthesis.addEventListener?.('voiceschanged', () => { this.guideVoice = undefined; this.localVoices = {}; });
     }
     let words = typeof text === 'string' ? text : text.en, v = null;
-    if (typeof text !== 'string' && text.kn && this.voiceLang === 'kn') {
-      v = this.pickLocalVoice();
-      if (v) words = text.kn;
+    const lang = this.voiceLang;
+    if (typeof text !== 'string' && lang !== 'en' && text[lang]) {
+      v = this.pickLocalVoice(lang);
+      if (v) words = text[lang];
     }
     v ||= this.pickVoice();
     const u = new SpeechSynthesisUtterance(words);
