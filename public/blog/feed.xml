@@ -6,7 +6,15 @@
     <atom:link href="https://sawari.airacode.online/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Route guides, licence help and road skills for driving in Hyderabad.</description>
     <language>en-in</language>
-    <lastBuildDate>Thu, 24 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <item>
+      <title>Sawari 2.0: Bengaluru, Kannada, and directions in four languages</title>
+      <link>https://sawari.airacode.online/blog/sawari-2-0-0-release-notes.html</link>
+      <guid isPermaLink="true">https://sawari.airacode.online/blog/sawari-2-0-0-release-notes.html</guid>
+      <pubDate>Fri, 25 Dec 2026 03:30:00 +0000</pubDate>
+      <category>Release notes</category>
+      <description>Sawari 2.0 adds five real Bengaluru routes, Kannada shop boards and a Kannada website, spoken directions in four languages, and smarter traffic at junctions.</description>
+    </item>
     <item>
       <title>12 common mistakes new drivers make (and how to avoid them)</title>
       <link>https://sawari.airacode.online/blog/common-mistakes-new-drivers.html</link>

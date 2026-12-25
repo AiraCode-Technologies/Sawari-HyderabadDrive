@@ -12,7 +12,7 @@ Key facts:
 - Cities: chosen in the game's settings. Shop boards are in Telugu in Hyderabad and Kannada in Bengaluru, with KA or TS number plates; in Bengaluru the spoken directions can be in Kannada or English
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu, Telugu and Kannada; blog (135 articles) in English
+- Languages: website in English, Hindi, Urdu, Telugu and Kannada; blog (136 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with any state transport department (RTA or RTO) or the traffic police
 
@@ -148,6 +148,7 @@ Key facts:
 - [How we built Hyderabad in 3D from OpenStreetMap](https://sawari.airacode.online/blog/how-we-built-hyderabad-in-3d.html): How Sawari builds 3D Hyderabad: OpenStreetMap data via Overpass, flyovers, terrain from open elevation tiles, low-poly Three.js rendering and traffic AI.
 
 ## Release notes
+- [Sawari 2.0: Bengaluru, Kannada, and directions in four languages](https://sawari.airacode.online/blog/sawari-2-0-0-release-notes.html): Sawari 2.0 adds five real Bengaluru routes, Kannada shop boards and a Kannada website, spoken directions in four languages, and smarter traffic at junctions.
 - [Sawari 1.22.0: 22 guided lessons in six chapters, and lesson badges](https://sawari.airacode.online/blog/sawari-1-22-0-release-notes.html): Sawari 1.22.0 adds 15 guided lessons on real Hyderabad roads, grouped into six chapters, plus 12 lesson badges that follow you to every device.
 - [Sawari 1.21.0: U-turn and flyover lessons, all lessons free](https://sawari.airacode.online/blog/sawari-1-21-0-release-notes.html): Sawari 1.21.0 adds two guided lessons: a U-turn through a median gap on Banjara Hills Road No. 1, and the Masab Tank flyover. Every lesson is now free.
 - [Sawari 1.19.0: an LLR mock test in four languages](https://sawari.airacode.online/blog/sawari-1-19-0-release-notes.html): Sawari 1.19.0 adds a free LLR mock test in the format of the Telangana learner's licence test, in English, Hindi, Telugu and Urdu, with every answer explained.

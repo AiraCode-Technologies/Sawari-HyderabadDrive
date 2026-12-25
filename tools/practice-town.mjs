@@ -30,6 +30,17 @@ export function elevation(lat, lon) {
 const DUAL_LAKE = 5, DUAL_RING = 7;
 const R = [];
 const road = (name, kn, highway, pts, tags = {}) => R.push({ name, kn, highway, pts, tags });
+// each street's name in Hindi and Telugu too, for the spoken directions (Kannada is given above)
+const NAMES = {
+  'Bazaar Lane': ['बाज़ार गली', 'బజార్ సందు'], 'Canal Street': ['नहर गली', 'కాలువ వీధి'], 'College Road': ['कॉलेज रोड', 'కాలేజీ రోడ్'],
+  'Cross Road': ['क्रॉस रोड', 'క్రాస్ రోడ్'], 'East Road': ['पूर्वी रोड', 'తూర్పు రోడ్'], 'Garden Cross': ['गार्डन क्रॉस रोड', 'తోట అడ్డ రోడ్'],
+  'Garden Road': ['गार्डन रोड', 'తోట రోడ్'], 'Hill Cross': ['पहाड़ी क्रॉस रोड', 'కొండ అడ్డ రోడ్'], 'Hill Road': ['पहाड़ी रोड', 'కొండ రోడ్'],
+  'Lake Road': ['झील रोड', 'చెరువు రోడ్'], 'Lake View Street': ['झील व्यू गली', 'చెరువు వ్యూ వీధి'], 'Market Lane': ['मार्केट लेन', 'మార్కెట్ సందు'],
+  'Market Street': ['बाज़ार सड़क', 'మార్కెట్ వీధి'], 'North Street': ['उत्तरी गली', 'ఉత్తర వీధి'], 'Park Road': ['पार्क रोड', 'పార్క్ రోడ్'],
+  'Pond Street': ['तालाब गली', 'కుంట వీధి'], 'Ring Cross': ['रिंग क्रॉस रोड', 'రింగ్ అడ్డ రోడ్'], 'Ring Road': ['रिंग रोड', 'రింగ్ రోడ్'],
+  'School Lane': ['स्कूल गली', 'స్కూల్ సందు'], 'South Street': ['दक्षिणी गली', 'దక్షిణ వీధి'], 'Station Road': ['स्टेशन रोड', 'స్టేషన్ రోడ్'],
+  'Temple Street': ['मंदिर गली', 'గుడి వీధి'], 'Top Road': ['ऊपरी रोड', 'పై రోడ్'], 'West Road': ['पश्चिमी रोड', 'పడమర రోడ్'],
+};
 
 // Lake Road: the lakeside boulevard, two lanes each way, 50 km/h; a pedestrian signal at 1000
 road('Lake Road', 'ಕೆರೆ ರಸ್ತೆ', 'primary', [[0, DUAL_LAKE], [4400, DUAL_LAKE]], { oneway: 'yes', lanes: '2', maxspeed: '50' });
@@ -242,7 +253,7 @@ const ll = (p) => { const [lat, lon] = toLatLon(p[0], p[1]); return { lat: Numbe
 const way = (tags, pts) => ({ type: 'way', id: nextId++, tags, geometry: pts.map(ll) });
 const node = (tags, p) => ({ type: 'node', id: nextId++, ...ll(p), tags });
 const elements = [];
-for (const r of R) elements.push(way({ highway: r.highway, name: r.name, 'name:kn': r.kn, ...r.tags }, r.full));
+for (const r of R) elements.push(way({ highway: r.highway, name: r.name, 'name:kn': r.kn, ...(NAMES[r.name] ? { 'name:hi': NAMES[r.name][0], 'name:te': NAMES[r.name][1] } : {}), ...r.tags }, r.full));
 for (const s of SIGNALS) elements.push(node({ highway: 'traffic_signals', ...(s[0] === 1000 ? { crossing: 'traffic_signals' } : {}) }, s));
 for (const w of WATER) elements.push(way({ natural: 'water', name: w.name }, [...w.ring, w.ring[0]]));
 for (const p of PARKS) elements.push(way({ leisure: 'park', name: p.name }, [...p.ring, p.ring[0]]));

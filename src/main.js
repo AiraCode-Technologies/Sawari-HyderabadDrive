@@ -28,7 +28,7 @@ const VEHICLE_CARDS = [
   ['bike', 'Motorbike', 'Light and quick, leans into bends'],
 ];
 const vehiclePic = (v, color) => `img/vehicles/${v}-${String(color).replace('#', '')}.webp`;
-const DEFAULTS = { v: SETTINGS_VERSION, city: DEFAULT_CITY, voiceLang: 'kn', route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car', horn: 'twin', plate: '', engine: 'petrol4', graphics: 'detailed', mode: 'practice' };
+const DEFAULTS = { v: SETTINGS_VERSION, city: DEFAULT_CITY, speechLang: 'en', route: 'tank-bund', color: COLORS[0], traffic: 'dense', guides: 'on', voice: 'on', quality: 'high', camera: 'chase', time: 'noon', wheel: 'left', vehicle: 'car', horn: 'twin', plate: '', engine: 'petrol4', graphics: 'detailed', mode: 'practice' };
 
 function loadSettings() {
   try {
@@ -38,7 +38,12 @@ function loadSettings() {
       delete saved.traffic;
       saved.v = SETTINGS_VERSION;
     }
-    return { ...DEFAULTS, ...saved };
+    const out = { ...DEFAULTS, ...saved };
+    // 2.0: directions in English, Hindi, Telugu or Kannada in any city (before, English or
+    // Kannada and only in Bengaluru): a Bengaluru player who had Kannada keeps it
+    if (!saved.speechLang) out.speechLang = saved.city === 'bengaluru' && saved.voiceLang !== 'en' ? 'kn' : 'en';
+    delete out.voiceLang;
+    return out;
   } catch {
     return { ...DEFAULTS };
   }
@@ -175,8 +180,6 @@ function chooseCity(id) {
   settings.city = CITIES[id] ? id : DEFAULT_CITY;
   const here = cityRoutes();
   if (!here.some((r) => r.id === settings.route)) settings.route = (here.find((r) => r.id === freeRoute()) || here[0])?.id || settings.route;
-  const voice = document.querySelector('[data-voice-lang]');
-  if (voice) voice.hidden = settings.city !== 'bengaluru';
 }
 
 // a symbol for each route: its best-known landmark, drawn as a line icon
@@ -272,7 +275,8 @@ function menu() {
       ${signinBanner()}
       ${menuTabs()}
       <section class="tab-panel" id="tab-drive" role="tabpanel" aria-labelledby="tab-btn-drive" data-panel="drive">
-        <div class="section-title">Choose a route in ${esc(cityById(settings.city).name)} <button type="button" class="city-switch" data-city-change>${CITY_IDS.length > 1 ? 'Change city' : ''}</button> <a class="board-link" href="leaderboard.html">See this week's leaderboard →</a></div>
+        <div class="section-title">Choose a route <a class="board-link" href="leaderboard.html">See this week's leaderboard →</a></div>
+        ${CITY_IDS.length > 1 ? `<div class="seg city-pick" data-set="city" role="group" aria-label="City">${CITY_IDS.map((id) => `<button type="button" data-v="${id}" class="${settings.city === id ? 'on' : ''}" aria-pressed="${settings.city === id}">${esc(CITIES[id].name)} <span lang="${CITIES[id].lang}">${CITIES[id].local}</span></button>`).join('')}</div>` : ''}
         <div class="routes">
           ${cityRoutes().map((r) => `
             <button class="route-card ${settings.route === r.id ? 'selected' : ''} ${allowed('route', r.id) ? '' : 'locked'}" data-route="${r.id}">
@@ -313,10 +317,9 @@ function menu() {
       </section>
       <section class="tab-panel" id="tab-settings" role="tabpanel" aria-labelledby="tab-btn-settings" data-panel="settings" hidden>
         <div class="options settings-grid">
-          <div class="option city-option"><label>City</label><div class="seg" data-set="city">${CITY_IDS.map((id) => `<button data-v="${id}" class="${settings.city === id ? 'on' : ''}">${esc(CITIES[id].name)} <span lang="${CITIES[id].lang}">${CITIES[id].local}</span></button>`).join('')}</div><small>The Drive tab shows this city's routes. Shop boards and hoardings are in its language.</small></div>
-          <div class="option" data-voice-lang ${settings.city === 'bengaluru' ? '' : 'hidden'}><label>Directions spoken in</label><div class="seg" data-set="voiceLang"><button data-v="kn" class="${settings.voiceLang !== 'en' ? 'on' : ''}"><span lang="kn">ಕನ್ನಡ</span> Kannada</button><button data-v="en" class="${settings.voiceLang === 'en' ? 'on' : ''}">English</button></div><small>Kannada needs a Kannada voice on your device (most Android phones and Chrome have one). Without it, directions are in English.</small></div>
-          <div class="option"><label>Route band and steering guide</label>${seg('guides', [['on', 'Show'], ['off', 'Hide']])}<small>The blue band on the road and the guide lines for the front wheels.</small></div>
           <div class="option"><label>Spoken directions</label>${seg('voice', [['on', 'On'], ['off', 'Off']])}</div>
+          <div class="option wide"><label>Directions spoken in</label><div class="seg" data-set="speechLang">${[['en', 'English', ''], ['hi', 'हिन्दी', 'Hindi'], ['te', 'తెలుగు', 'Telugu'], ['kn', 'ಕನ್ನಡ', 'Kannada']].map(([v, n, en]) => `<button data-v="${v}" class="${settings.speechLang === v ? 'on' : ''}">${v === 'en' ? n : `<span lang="${v}">${n}</span> ${en}`}</button>`).join('')}</div><small>Hindi, Telugu and Kannada need that language's voice on your device (most Android phones and Chrome have them). Without it, directions are in English.</small></div>
+          <div class="option"><label>Route band and steering guide</label>${seg('guides', [['on', 'Show'], ['off', 'Hide']])}<small>The blue band on the road and the guide lines for the front wheels.</small></div>
           <div class="option"><label>Graphics</label>${seg('quality', [['high', 'High (shadows)'], ['low', 'Fast']])}<small>Pick Fast if the game stutters.</small></div>
           <div class="option"><label>Start in</label>${seg('camera', [['chase', 'Chase view'], ['cockpit', 'Driver’s seat']])}</div>
           ${TOUCH ? `<div class="option"><label>Steering wheel on</label>${seg('wheel', [['left', 'Left (pedals right)'], ['right', 'Right (pedals left)']])}</div>` : ''}
@@ -340,19 +343,21 @@ function menu() {
   el.addEventListener('click', (e) => {
     const tabBtn = e.target.closest('[data-tab]');
     if (tabBtn) return showTab(el, tabBtn.dataset.tab);
-    if (e.target.closest('[data-city-change]')) {
-      showTab(el, 'settings');
-      el.querySelector('.city-option button.on')?.focus();
-      return;
-    }
     const cityBtn = e.target.closest('.seg[data-set="city"] button');
     if (cityBtn) {
       if (cityBtn.dataset.v !== settings.city) {
         chooseCity(cityBtn.dataset.v);
         saveSettings(settings);
-        // the page again, for the new city's routes (the Settings tab stays open)
+        // the page again, for the new city's routes, where it was scrolled to, with the
+        // switch still under the keyboard
+        const top = el.scrollTop;
         el.remove();
         menu();
+        const again = document.querySelector('.menu');
+        if (again) {
+          again.scrollTop = top;
+          again.querySelector(`.city-pick button[data-v="${settings.city}"]`)?.focus({ preventScroll: true });
+        }
       }
       return;
     }
@@ -933,7 +938,7 @@ async function boot() {
     const res = await fetch('data/routes.json');
     index = await res.json();
     // a link to a route opens its city; otherwise the city chosen last time
-    const linked = index.routes.find((r) => r.id === (wanted || settings.route));
+    const linked = wanted && index.routes.find((r) => r.id === wanted);
     if (linked && !linked.hidden) settings.city = cityOf(linked);
     chooseCity(settings.city);
     menu();

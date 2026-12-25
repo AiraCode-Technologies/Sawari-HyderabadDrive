@@ -148,7 +148,10 @@ export function placeZebras(world, index, paths) {
         if (s < 5 || s > p.len - 5) break;
         if (!on(p, 1, s)) continue;
         const q = along(p, s), seg = q.i;
-        if (!(p.r.m && (p.r.m[seg - 1] > 0 || p.r.m[seg] > 0))) break; // no median here
+        // a divided road (its median usually stops short of the junction mouth, where the
+        // crossing is: then people cross both carriageways in one go, with no refuge)
+        if (!p.r.m || !p.r.m.some((v) => v > 0)) break;
+        const refuge = p.r.m[seg - 1] > 0 || p.r.m[seg] > 0;
         const e = edge(p, seg, q.t, 1, -1); // a metre out on the median side
         const nx = e.x - q.x, ny = e.y - q.y, nl = Math.hypot(nx, ny) || 1;
         // the twin: running the other way, its centre line a few metres across the median
@@ -182,7 +185,7 @@ export function placeZebras(world, index, paths) {
           }
         }
         if (!clear) break;
-        Object.assign(z, { x: q.x, y: q.y, h: q.h, dir: sense > 0 ? q.dir : q.dir + Math.PI, w: p.r.w, back: 7 + back, p, s, a: { p, s, side: 1 }, b: { p: p2, s: s2, side: 1 }, median: true });
+        Object.assign(z, { x: q.x, y: q.y, h: q.h, dir: sense > 0 ? q.dir : q.dir + Math.PI, w: p.r.w, back: 7 + back, p, s, a: { p, s, side: 1 }, b: { p: p2, s: s2, side: 1 }, median: refuge });
         // paint only (traffic on the twin leaves the junction: no stop line for it)
         (sig.paintOnly ||= []).push({ x: q2.x, y: q2.y, h: q2.h, dir: q2.dir, w: p2.r.w });
         break;

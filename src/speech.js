@@ -1,68 +1,120 @@
-// What the voice says, in English and in Kannada (the spoken language of Bengaluru). Each
-// phrase is built in both; the audio speaks the Kannada one when the player chose Kannada and
-// the device has a Kannada voice, and the English one otherwise.
+// What the voice says, in English, Hindi, Telugu and Kannada. Each phrase is built in all four;
+// the audio speaks the player's chosen language when the device has a voice for it, and the
+// English one otherwise (audio.js).
 import { TURN_TEXT } from './nav.js';
+import { city } from './cities.js';
 
-const KN_COMPASS = { north: 'ಉತ್ತರ', 'north-east': 'ಈಶಾನ್ಯ', east: 'ಪೂರ್ವ', 'south-east': 'ಆಗ್ನೇಯ', south: 'ದಕ್ಷಿಣ', 'south-west': 'ನೈಋತ್ಯ', west: 'ಪಶ್ಚಿಮ', 'north-west': 'ವಾಯವ್ಯ' };
-const KN_TURN = {
-  left: 'ಎಡಕ್ಕೆ ತಿರುಗಿ',
-  right: 'ಬಲಕ್ಕೆ ತಿರುಗಿ',
-  'slight-left': 'ಸ್ವಲ್ಪ ಎಡಕ್ಕೆ ಹೋಗಿ',
-  'slight-right': 'ಸ್ವಲ್ಪ ಬಲಕ್ಕೆ ಹೋಗಿ',
-  'sharp-left': 'ತೀಕ್ಷ್ಣವಾಗಿ ಎಡಕ್ಕೆ ತಿರುಗಿ',
-  'sharp-right': 'ತೀಕ್ಷ್ಣವಾಗಿ ಬಲಕ್ಕೆ ತಿರುಗಿ',
-  uturn: 'ಯು-ಟರ್ನ್ ತೆಗೆದುಕೊಳ್ಳಿ',
-  continue: 'ನೇರವಾಗಿ ಮುಂದುವರಿಯಿರಿ',
-  arrive: 'ತಲುಪಿ',
+const LANGS = ['hi', 'te', 'kn'];
+const COMPASS = {
+  hi: { north: 'उत्तर', 'north-east': 'उत्तर-पूर्व', east: 'पूर्व', 'south-east': 'दक्षिण-पूर्व', south: 'दक्षिण', 'south-west': 'दक्षिण-पश्चिम', west: 'पश्चिम', 'north-west': 'उत्तर-पश्चिम' },
+  te: { north: 'ఉత్తరం', 'north-east': 'ఈశాన్యం', east: 'తూర్పు', 'south-east': 'ఆగ్నేయం', south: 'దక్షిణం', 'south-west': 'నైరుతి', west: 'పడమర', 'north-west': 'వాయవ్యం' },
+  kn: { north: 'ಉತ್ತರ', 'north-east': 'ಈಶಾನ್ಯ', east: 'ಪೂರ್ವ', 'south-east': 'ಆಗ್ನೇಯ', south: 'ದಕ್ಷಿಣ', 'south-west': 'ನೈಋತ್ಯ', west: 'ಪಶ್ಚಿಮ', 'north-west': 'ವಾಯವ್ಯ' },
 };
+// the turn on its own ("turn right")
+const TURN = {
+  hi: { left: 'बाएँ मुड़िए', right: 'दाएँ मुड़िए', 'slight-left': 'हल्का बाएँ चलिए', 'slight-right': 'हल्का दाएँ चलिए', 'sharp-left': 'पूरा बाएँ मुड़िए', 'sharp-right': 'पूरा दाएँ मुड़िए', uturn: 'यू-टर्न लीजिए', continue: 'सीधे चलते रहिए', arrive: 'पहुँचिए' },
+  te: { left: 'ఎడమవైపు తిరగండి', right: 'కుడివైపు తిరగండి', 'slight-left': 'కొంచెం ఎడమవైపు వెళ్లండి', 'slight-right': 'కొంచెం కుడివైపు వెళ్లండి', 'sharp-left': 'పూర్తిగా ఎడమవైపు తిరగండి', 'sharp-right': 'పూర్తిగా కుడివైపు తిరగండి', uturn: 'యు-టర్న్ తీసుకోండి', continue: 'నేరుగా వెళ్తూ ఉండండి', arrive: 'చేరుకోండి' },
+  kn: { left: 'ಎಡಕ್ಕೆ ತಿರುಗಿ', right: 'ಬಲಕ್ಕೆ ತಿರುಗಿ', 'slight-left': 'ಸ್ವಲ್ಪ ಎಡಕ್ಕೆ ಹೋಗಿ', 'slight-right': 'ಸ್ವಲ್ಪ ಬಲಕ್ಕೆ ಹೋಗಿ', 'sharp-left': 'ತೀಕ್ಷ್ಣವಾಗಿ ಎಡಕ್ಕೆ ತಿರುಗಿ', 'sharp-right': 'ತೀಕ್ಷ್ಣವಾಗಿ ಬಲಕ್ಕೆ ತಿರುಗಿ', uturn: 'ಯು-ಟರ್ನ್ ತೆಗೆದುಕೊಳ್ಳಿ', continue: 'ನೇರವಾಗಿ ಮುಂದುವರಿಯಿರಿ', arrive: 'ತಲುಪಿ' },
+};
+// Telugu joins a turn to the street as "having turned right, go into X"
+const TE_PART = { left: 'ఎడమవైపు తిరిగి', right: 'కుడివైపు తిరిగి', 'slight-left': 'కొంచెం ఎడమవైపుకు వెళ్లి', 'slight-right': 'కొంచెం కుడివైపుకు వెళ్లి', 'sharp-left': 'పూర్తిగా ఎడమవైపు తిరిగి', 'sharp-right': 'పూర్తిగా కుడివైపు తిరిగి', uturn: 'యు-టర్న్ తీసుకుని' };
 
-// a distance as spoken: "200 metres", "1.5 kilometres"
+// a distance as spoken: "200 metres", "1.5 kilometres" (Telugu in the form that takes
+// "after" and "for")
 function distance(m) {
   if (m >= 950) {
     const km = Math.round(m / 100) / 10;
-    return { en: km === 1 ? '1 kilometre' : `${km} kilometres`, kn: `${km} ಕಿಲೋಮೀಟರ್` };
+    return { en: km === 1 ? '1 kilometre' : `${km} kilometres`, hi: `${km} किलोमीटर`, te: `${km} కిలోమీటర్ల`, kn: `${km} ಕಿಲೋಮೀಟರ್` };
   }
   const n = m >= 300 ? Math.round(m / 100) * 100 : Math.max(50, Math.round(m / 50) * 50);
-  return { en: `${n} metres`, kn: `${n} ಮೀಟರ್` };
+  return { en: `${n} metres`, hi: `${n} मीटर`, te: `${n} మీటర్ల`, kn: `${n} ಮೀಟರ್` };
 }
-// the street's name for each language: its Kannada name when the map has one
-const street = (s) => ({ en: s.street, kn: s.ls || s.street });
+// The street's name in each language: the map's name in that script when it has one (s.ln,
+// or s.ls in the city's own script); otherwise the English name, which the voice reads as it is.
+function street(s) {
+  const out = { en: s.street };
+  for (const l of LANGS) out[l] = s.ln?.[l] || (l === city().lang && s.ls) || s.street;
+  return out;
+}
 
-/** A turn: "turn right onto Cubbon Road" / "ಬಲಕ್ಕೆ ತಿರುಗಿ ಮತ್ತು ಕಬ್ಬನ್ ರಸ್ತೆ ಪ್ರವೇಶಿಸಿ". */
+/** A turn: "turn right onto Cubbon Road", in each language. */
 function turn(s, { lower = false } = {}) {
   const en0 = TURN_TEXT[s.type];
-  const en = `${lower ? en0.toLowerCase() : en0}${s.street ? ` onto ${s.street}` : ''}`;
+  const out = { en: `${lower ? en0.toLowerCase() : en0}${s.street ? ` onto ${s.street}` : ''}` };
+  if (!s.street) {
+    for (const l of LANGS) out[l] = TURN[l][s.type];
+    return out;
+  }
   const st = street(s);
-  const kn = !s.street ? KN_TURN[s.type] : s.type === 'continue' ? `${st.kn} ನಲ್ಲಿ ${KN_TURN.continue}` : `${KN_TURN[s.type]} ಮತ್ತು ${st.kn} ಪ್ರವೇಶಿಸಿ`;
-  return { en, kn };
+  if (s.type === 'continue') {
+    out.hi = `${st.hi} पर सीधे चलते रहिए`;
+    out.te = `${st.te} లో నేరుగా వెళ్తూ ఉండండి`;
+    out.kn = `${st.kn} ನಲ್ಲಿ ${TURN.kn.continue}`;
+  } else {
+    out.hi = `${TURN.hi[s.type]}, ${st.hi} पर`;
+    out.te = TE_PART[s.type] ? `${TE_PART[s.type]} ${st.te} లోకి వెళ్లండి` : TURN.te[s.type];
+    out.kn = `${TURN.kn[s.type]} ಮತ್ತು ${st.kn} ಪ್ರವೇಶಿಸಿ`;
+  }
+  return out;
 }
 
 export const spoken = {
   start(compass, { test = false, lesson = null, lessonNo = 0 } = {}) {
-    const c = KN_COMPASS[compass] || compass;
-    if (test) return { en: `Your driving test starts now. Head ${compass}, and keep left.`, kn: `ನಿಮ್ಮ ಚಾಲನಾ ಪರೀಕ್ಷೆ ಈಗ ಆರಂಭವಾಗುತ್ತದೆ. ${c} ದಿಕ್ಕಿಗೆ ಹೋಗಿ, ಎಡಭಾಗದಲ್ಲೇ ಇರಿ.` };
-    if (lesson) return { en: `${lesson.title}. Head ${compass}, and follow the blue line.`, kn: `ಪಾಠ ${lessonNo}. ${c} ದಿಕ್ಕಿಗೆ ಹೋಗಿ, ನೀಲಿ ಗೆರೆಯನ್ನು ಅನುಸರಿಸಿ.` };
-    return { en: `Head ${compass}. Keep left and follow the blue line.`, kn: `${c} ದಿಕ್ಕಿಗೆ ಹೋಗಿ. ಎಡಭಾಗದಲ್ಲೇ ಇರಿ ಮತ್ತು ನೀಲಿ ಗೆರೆಯನ್ನು ಅನುಸರಿಸಿ.` };
+    const c = (l) => COMPASS[l][compass] || compass;
+    if (test) return {
+      en: `Your driving test starts now. Head ${compass}, and keep left.`,
+      hi: `आपका ड्राइविंग टेस्ट अब शुरू होता है। ${c('hi')} की ओर चलिए, और बाईं ओर रहिए।`,
+      te: `మీ డ్రైవింగ్ పరీక్ష ఇప్పుడు మొదలవుతుంది. ${c('te')} వైపు వెళ్లండి, ఎడమవైపునే ఉండండి.`,
+      kn: `ನಿಮ್ಮ ಚಾಲನಾ ಪರೀಕ್ಷೆ ಈಗ ಆರಂಭವಾಗುತ್ತದೆ. ${c('kn')} ದಿಕ್ಕಿಗೆ ಹೋಗಿ, ಎಡಭಾಗದಲ್ಲೇ ಇರಿ.`,
+    };
+    if (lesson) return {
+      en: `${lesson.title}. Head ${compass}, and follow the blue line.`,
+      hi: `पाठ ${lessonNo}। ${c('hi')} की ओर चलिए, और नीली लाइन के साथ चलिए।`,
+      te: `పాఠం ${lessonNo}. ${c('te')} వైపు వెళ్లండి, నీలి గీతను అనుసరించండి.`,
+      kn: `ಪಾಠ ${lessonNo}. ${c('kn')} ದಿಕ್ಕಿಗೆ ಹೋಗಿ, ನೀಲಿ ಗೆರೆಯನ್ನು ಅನುಸರಿಸಿ.`,
+    };
+    return {
+      en: `Head ${compass}. Keep left and follow the blue line.`,
+      hi: `${c('hi')} की ओर चलिए। बाईं ओर रहिए और नीली लाइन के साथ चलिए।`,
+      te: `${c('te')} వైపు వెళ్లండి. ఎడమవైపునే ఉండి నీలి గీతను అనుసరించండి.`,
+      kn: `${c('kn')} ದಿಕ್ಕಿಗೆ ಹೋಗಿ. ಎಡಭಾಗದಲ್ಲೇ ಇರಿ ಮತ್ತು ನೀಲಿ ಗೆರೆಯನ್ನು ಅನುಸರಿಸಿ.`,
+    };
   },
   nearDestination(m) {
     const d = distance(m);
-    return { en: `In ${d.en}, you will reach your destination.`, kn: `${d.kn} ನಂತರ, ನೀವು ನಿಮ್ಮ ಗಮ್ಯಸ್ಥಾನವನ್ನು ತಲುಪುತ್ತೀರಿ.` };
+    return {
+      en: `In ${d.en}, you will reach your destination.`,
+      hi: `${d.hi} बाद, आप अपनी मंज़िल पर पहुँच जाएँगे।`,
+      te: `${d.te} తర్వాత, మీరు మీ గమ్యస్థానానికి చేరుకుంటారు.`,
+      kn: `${d.kn} ನಂತರ, ನೀವು ನಿಮ್ಮ ಗಮ್ಯಸ್ಥಾನವನ್ನು ತಲುಪುತ್ತೀರಿ.`,
+    };
   },
   continueFor(prev, m) {
     const d = distance(m), st = street(prev);
-    return { en: `Continue on ${st.en} for ${d.en}.`, kn: `${st.kn} ನಲ್ಲಿ ${d.kn} ನೇರವಾಗಿ ಮುಂದುವರಿಯಿರಿ.` };
+    return {
+      en: `Continue on ${st.en} for ${d.en}.`,
+      hi: `${st.hi} पर ${d.hi} तक सीधे चलते रहिए।`,
+      te: `${st.te} లో ${d.te} వరకు నేరుగా వెళ్తూ ఉండండి.`,
+      kn: `${st.kn} ನಲ್ಲಿ ${d.kn} ನೇರವಾಗಿ ಮುಂದುವರಿಯಿರಿ.`,
+    };
   },
   turnIn(s, m) {
     const d = distance(m), t = turn(s, { lower: true });
-    return { en: `In ${d.en}, ${t.en}.`, kn: `${d.kn} ನಂತರ, ${t.kn}.` };
+    return { en: `In ${d.en}, ${t.en}.`, hi: `${d.hi} बाद, ${t.hi}।`, te: `${d.te} తర్వాత, ${t.te}.`, kn: `${d.kn} ನಂತರ, ${t.kn}.` };
   },
   // the last call at the turn itself, with a second turn close behind: "..., then turn left"
   turnNow(s, after) {
     const t = turn(s);
-    const thenEn = after ? `, then ${TURN_TEXT[after.type].toLowerCase()}` : '';
-    const thenKn = after ? `, ನಂತರ ${KN_TURN[after.type]}` : '';
-    return { en: `${t.en}${thenEn}.`, kn: `${t.kn}${thenKn}.` };
+    if (!after) return { en: `${t.en}.`, hi: `${t.hi}।`, te: `${t.te}.`, kn: `${t.kn}.` };
+    return {
+      en: `${t.en}, then ${TURN_TEXT[after.type].toLowerCase()}.`,
+      hi: `${t.hi}, फिर ${TURN.hi[after.type]}।`,
+      te: `${t.te}, తర్వాత ${TURN.te[after.type]}.`,
+      kn: `${t.kn}, ನಂತರ ${TURN.kn[after.type]}.`,
+    };
   },
-  arrived: () => ({ en: 'You have arrived at your destination.', kn: 'ನೀವು ನಿಮ್ಮ ಗಮ್ಯಸ್ಥಾನವನ್ನು ತಲುಪಿದ್ದೀರಿ.' }),
-  lessonOver: (passed) => (passed ? { en: 'Lesson passed. Well done.', kn: 'ಪಾಠ ಉತ್ತೀರ್ಣವಾಗಿದೆ. ಶಾಭಾಷ್!' } : { en: 'Lesson over. Have another go.', kn: 'ಪಾಠ ಮುಗಿಯಿತು. ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.' }),
+  arrived: () => ({ en: 'You have arrived at your destination.', hi: 'आप अपनी मंज़िल पर पहुँच गए हैं।', te: 'మీరు మీ గమ్యస్థానానికి చేరుకున్నారు.', kn: 'ನೀವು ನಿಮ್ಮ ಗಮ್ಯಸ್ಥಾನವನ್ನು ತಲುಪಿದ್ದೀರಿ.' }),
+  lessonOver: (passed) => (passed
+    ? { en: 'Lesson passed. Well done.', hi: 'पाठ पास हो गया। शाबाश!', te: 'పాఠం పాసయ్యారు. శభాష్!', kn: 'ಪಾಠ ಉತ್ತೀರ್ಣವಾಗಿದೆ. ಶಾಭಾಷ್!' }
+    : { en: 'Lesson over. Have another go.', hi: 'पाठ ख़त्म हुआ। एक बार और कोशिश कीजिए।', te: 'పాఠం ముగిసింది. మళ్లీ ప్రయత్నించండి.', kn: 'ಪಾಠ ಮುಗಿಯಿತು. ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.' }),
 };
