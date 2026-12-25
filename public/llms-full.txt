@@ -10562,6 +10562,10 @@ The ramps onto flyovers now climb at an even, realistic slope. One ramp onto the
 
 Added in 2.0.1: the results screen after a drive is laid out again. Your score, time and buttons sit on one side and your faults on the other, and a fault that happened several times is one line with its count and the times it happened, so a long list no longer pushes the buttons out of reach. The score card and the challenge link now use the username from your profile, so there is nothing to type. The turn arrow at the top of the screen is drawn the way map apps draw it, with the bend at the top, and the arrows on the blue route band now point the way you drive. The loading animation also keeps moving while a route is being built.
 
+## Spoken warnings for faults
+
+Added in 2.0.2: when you make a fault, the voice now tells you, in English, Hindi, Telugu or Kannada, whichever you chose for directions. It says what went wrong and, where it helps, what to do, such as "You are over the speed limit. Slow down." If several faults happen together, you hear only the latest, and a warning waits for a direction to finish instead of talking over it. In a driving test the examiner still stays silent until the end.
+
 ---
 
 # Sawari 1.22.0: 22 guided lessons in six chapters, and lesson badges

@@ -401,8 +401,15 @@ export class Audio {
     return (this.localVoices[lang] = bestVoice(voices, lang));
   }
 
-  // `text` is a string, or { en, hi, te, kn } for a phrase written in each language (speech.js)
-  say(text) {
+  // Is the voice saying something other than `kind` right now? (A fault warning waits for
+  // directions to finish, but a newer warning replaces an older one.)
+  busy(kind) {
+    return 'speechSynthesis' in window && speechSynthesis.speaking && this.speaking !== kind;
+  }
+
+  // `text` is a string, or { en, hi, te, kn } for a phrase written in each language (speech.js);
+  // `kind` says what it is ('fault' for a warning), and saying anything stops what was being said
+  say(text, kind = 'guide') {
     if (!this.voiceOn || this.muted || !('speechSynthesis' in window)) return;
     if (!this.voicesHooked) {
       // voices load in the background: choose again once the full list arrives
@@ -426,8 +433,13 @@ export class Audio {
       this.master.gain.setTargetAtTime(on ? 0.22 : 0.5, this.ctx.currentTime, on ? 0.08 : 0.35);
     };
     u.onstart = () => duck(true);
-    u.onend = u.onerror = () => duck(false);
+    u.onend = u.onerror = () => {
+      duck(false);
+      if (this.current === u) { this.current = null; this.speaking = null; }
+    };
     speechSynthesis.cancel();
+    this.current = u;
+    this.speaking = kind;
     speechSynthesis.speak(u);
   }
 

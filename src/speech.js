@@ -58,6 +58,19 @@ function turn(s, { lower = false } = {}) {
   return out;
 }
 
+// What the voice says when a fault is recorded: what happened, and what to do now.
+const FAULT_WORDS = {
+  speeding: { en: 'You are over the speed limit. Slow down.', hi: 'आप गति सीमा से तेज़ चल रहे हैं। धीमे चलिए।', te: 'మీరు వేగ పరిమితిని దాటారు. వేగం తగ్గించండి.', kn: 'ನೀವು ವೇಗದ ಮಿತಿಯನ್ನು ಮೀರಿದ್ದೀರಿ. ನಿಧಾನಿಸಿ.' },
+  keepLeft: { en: 'Keep left. You are on the wrong side of the road.', hi: 'बाईं ओर रहिए। आप सड़क की गलत तरफ़ हैं।', te: 'ఎడమవైపు ఉండండి. మీరు రోడ్డుకు తప్పు వైపున ఉన్నారు.', kn: 'ಎಡಕ್ಕೆ ಇರಿ. ನೀವು ರಸ್ತೆಯ ತಪ್ಪು ಬದಿಯಲ್ಲಿದ್ದೀರಿ.' },
+  wrongWay: { en: 'Wrong way. This is a one-way road.', hi: 'गलत दिशा। यह वन-वे सड़क है।', te: 'తప్పు దిశ. ఇది వన్-వే రోడ్డు.', kn: 'ತಪ್ಪು ದಿಕ್ಕು. ಇದು ಏಕಮುಖ ರಸ್ತೆ.' },
+  offRoad: { en: 'You have left the road. Steer back on.', hi: 'आप सड़क से बाहर चले गए हैं। वापस सड़क पर आइए।', te: 'మీరు రోడ్డు దాటి వెళ్లారు. తిరిగి రోడ్డు మీదకు రండి.', kn: 'ನೀವು ರಸ್ತೆಯಿಂದ ಹೊರಗೆ ಹೋಗಿದ್ದೀರಿ. ಮತ್ತೆ ರಸ್ತೆಗೆ ಬನ್ನಿ.' },
+  redLight: { en: 'You ran a red light.', hi: 'आपने लाल बत्ती पार कर दी।', te: 'మీరు రెడ్ లైట్ దాటారు.', kn: 'ನೀವು ಕೆಂಪು ದೀಪವನ್ನು ದಾಟಿದ್ದೀರಿ.' },
+  collision: { en: 'Collision. Leave a bigger gap.', hi: 'टक्कर हो गई। ज़्यादा दूरी रखिए।', te: 'ఢీకొట్టారు. ఎక్కువ దూరం ఉంచండి.', kn: 'ಡಿಕ್ಕಿ ಆಯಿತು. ಹೆಚ್ಚು ಅಂತರ ಇಡಿ.' },
+  speedBreaker: { en: 'Too fast over the speed breaker.', hi: 'स्पीड ब्रेकर पर बहुत तेज़ चले।', te: 'స్పీడ్ బ్రేకర్ మీద చాలా వేగంగా వెళ్లారు.', kn: 'ಸ್ಪೀಡ್ ಬ್ರೇಕರ್ ಮೇಲೆ ತುಂಬಾ ವೇಗವಾಗಿ ಹೋದಿರಿ.' },
+  indicator: { en: 'You turned without an indicator.', hi: 'आपने इंडिकेटर दिए बिना मोड़ लिया।', te: 'మీరు ఇండికేటర్ వేయకుండా తిరిగారు.', kn: 'ನೀವು ಇಂಡಿಕೇಟರ್ ಹಾಕದೆ ತಿರುಗಿದಿರಿ.' },
+  headlights: { en: 'Switch your headlights on.', hi: 'हेडलाइट जलाइए।', te: 'హెడ్‌లైట్లు వేయండి.', kn: 'ಹೆಡ್‌ಲೈಟ್ ಹಾಕಿ.' },
+};
+
 export const spoken = {
   start(compass, { test = false, lesson = null, lessonNo = 0 } = {}) {
     const c = (l) => COMPASS[l][compass] || compass;
@@ -113,6 +126,8 @@ export const spoken = {
       kn: `${t.kn}, ನಂತರ ${TURN.kn[after.type]}.`,
     };
   },
+  /** A short spoken warning when a fault is recorded (faults.js keys). */
+  fault: (key) => FAULT_WORDS[key] || null,
   arrived: () => ({ en: 'You have arrived at your destination.', hi: 'आप अपनी मंज़िल पर पहुँच गए हैं।', te: 'మీరు మీ గమ్యస్థానానికి చేరుకున్నారు.', kn: 'ನೀವು ನಿಮ್ಮ ಗಮ್ಯಸ್ಥಾನವನ್ನು ತಲುಪಿದ್ದೀರಿ.' }),
   lessonOver: (passed) => (passed
     ? { en: 'Lesson passed. Well done.', hi: 'पाठ पास हो गया। शाबाश!', te: 'పాఠం పాసయ్యారు. శభాష్!', kn: 'ಪಾಠ ಉತ್ತೀರ್ಣವಾಗಿದೆ. ಶಾಭಾಷ್!' }

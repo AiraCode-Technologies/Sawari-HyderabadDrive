@@ -398,6 +398,7 @@ export class Game {
         }
         this.voice();
         if (this.lesson) this.coachStep(dt);
+        this.faultVoice(dt);
         // city traffic is never quiet: an occasional honk somewhere nearby
         this.honkTimer -= dt;
         if (this.honkTimer <= 0) {
@@ -581,6 +582,29 @@ export class Game {
   }
 
   toast(text, kind = 'bad', ms) { this.hud.toast(text, kind, ms); }
+
+  // Each new fault is also spoken, in the player's language. Warnings never queue up: faults
+  // that come together, or while a warning is being said, give way to the newest one. A
+  // warning waits (a few seconds at most) for directions or the coach to finish; a test
+  // stays silent until the end, as an examiner would.
+  faultVoice(dt) {
+    const fs = this.rules.faults;
+    if (fs.length > (this.faultsHeard || 0)) {
+      const f = fs[fs.length - 1];
+      this.faultsHeard = fs.length;
+      const words = !this.test && spoken.fault(f.key);
+      if (words) this.faultSpeech = { words, settle: 0.35, wait: 4 };
+    }
+    const p = this.faultSpeech;
+    if (!p) return;
+    p.settle -= dt;
+    p.wait -= dt;
+    if (p.settle > 0) return; // a moment for any fault arriving with it
+    if (p.wait <= 0) { this.faultSpeech = null; return; } // too late to still be useful
+    if (this.audio.busy('fault')) return;
+    this.audio.say(p.words, 'fault');
+    this.faultSpeech = null;
+  }
 
   // ---------- guided lessons ----------
   // The coach's cues as the car reaches them, on screen and spoken. Spoken directions come
