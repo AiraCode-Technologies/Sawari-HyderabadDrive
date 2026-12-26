@@ -12047,6 +12047,10 @@ Added in 3.0.1: the blog and the articles on it now talk about all three cities,
 
 Added in 3.0.2: when you share a Sawari link on WhatsApp, LinkedIn or X, the preview picture now shows all three cities instead of only Hyderabad, and the game page and leaderboard get proper previews of their own. A challenge link names the city of its route, and the score card picture says "Drive Mumbai" or "Drive Bengaluru" to match where you drove. Badge cards name all three cities. Our road-skill and learner articles are now written for drivers anywhere in India, not only in Hyderabad.
 
+## The right city on challenge cards
+
+Added in 3.0.3: the picture on a challenge link now says "Drive Mumbai", "Drive Bengaluru" or "Drive Hyderabad" under the Sawari name, to match the route, and the confirmation email you get after sending feedback names all three cities.
+
 ---
 
 # Sawari 2.0: Bengaluru, Kannada, and directions in four languages

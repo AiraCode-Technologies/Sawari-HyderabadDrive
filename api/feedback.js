@@ -111,7 +111,7 @@ export default async function handler(request) {
   const first = esc(name.split(/\s+/)[0] || 'there');
   const userHtml = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; padding: 28px; background: #faf8f5; border-radius: 16px; border: 1px solid #ede9e0; color: #1e2530;">
-      ${brand('DRIVE HYDERABAD')}
+      ${brand('HYDERABAD · BENGALURU · MUMBAI')}
       <p style="font-size: 15px; line-height: 1.6; margin: 0 0 12px 0;">Hi ${first},</p>
       <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px 0; color: #374151;">Thanks for your feedback on Sawari. It has reached the team, and we read every message.</p>
       <div style="background: #ffffff; border: 1px solid #ede9e0; border-radius: 12px; padding: 16px 18px; margin-bottom: 20px;">
