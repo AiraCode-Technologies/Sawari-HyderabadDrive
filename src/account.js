@@ -36,7 +36,7 @@ function signedOutView() {
   box.innerHTML = `<div class="acct-card signin-card">
       <h2>Sign in to drive every route</h2>
       <p>Signing in is free with your Google account. It opens every route in both cities and every vehicle, and keeps all your drives and your best score on each route, on any device.</p>
-      <p class="muted">Tank Bund Road in Hyderabad and Vidhana Soudha in Bengaluru are open in the car without signing in.</p>
+      <p class="muted">Tank Bund Road in Hyderabad, Vidhana Soudha in Bengaluru and Marine Drive in Mumbai are open in the car without signing in.</p>
       <div class="btn-row"><button class="btn primary" type="button" data-signin>Sign in with Google</button><a class="btn ghost" href="/play.html?route=tank-bund">Drive Tank Bund Road</a><a class="btn ghost" href="/play.html?route=vidhana-soudha">Drive Vidhana Soudha</a></div>
     </div>`;
   box.querySelector('[data-signin]').onclick = (e) => {

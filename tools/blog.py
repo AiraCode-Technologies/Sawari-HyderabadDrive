@@ -36,6 +36,24 @@ H2_RE = re.compile(r'<h2([^>]*)>(.*?)</h2>', re.S)
 BLOG = '/blog/'
 
 
+PLACES = [  # (words in the slug or category, schema.org place); the first match wins
+    (('bengaluru', 'bangalore'), {'@type': 'City', 'name': 'Bengaluru', 'containedInPlace': {'@type': 'State', 'name': 'Karnataka'}}),
+    (('mumbai',), {'@type': 'City', 'name': 'Mumbai', 'containedInPlace': {'@type': 'State', 'name': 'Maharashtra'}}),
+    (('delhi',), {'@type': 'City', 'name': 'Delhi'}),
+    (('hyderabad', 'telangana', 'tank-bund', 'charminar', 'necklace', 'banjara', 'hitec', 'hussain', 'Hyderabad roads'),
+     {'@type': 'City', 'name': 'Hyderabad', 'containedInPlace': {'@type': 'State', 'name': 'Telangana'}}),
+]
+
+
+def place(p):
+    """Where a post is about: its city when the slug or category names one, otherwise India."""
+    key = p['slug'] + ' ' + p['category']
+    for words, where in PLACES:
+        if any(w in key for w in words):
+            return where
+    return {'@type': 'Country', 'name': 'India'}
+
+
 def strip_tags(s):
     return html.unescape(re.sub(r'<[^>]+>', '', s))
 
@@ -311,14 +329,14 @@ def card(p, heading='h3'):
 
 def home_section(posts, by_slug):
     """'From the blog' block for the English home page."""
-    pick = [by_slug[s] for s in ('driving-in-hyderabad-for-beginners', 'how-to-get-driving-licence-hyderabad', 'hyderabad-traffic-rules-guide') if s in by_slug]
+    pick = [by_slug[s] for s in ('driving-in-hyderabad-for-beginners', 'driving-in-bengaluru-guide', 'driving-in-mumbai-guide') if s in by_slug]
     pick = (pick + [p for p in posts if p not in pick])[:3]
     return f"""      <section class="section alt">
         <div class="wrap">
           <div class="section-head">
             <span class="eyebrow">From the blog</span>
-            <h2>Hyderabad driving guides and tips</h2>
-            <p>Route guides, help with your licence and the road skills Hyderabad traffic asks of you.</p>
+            <h2>Driving guides and tips for India</h2>
+            <p>Guides to Hyderabad, Bengaluru and Mumbai, help with your licence and the road skills Indian traffic asks of you.</p>
           </div>
           <div class="grid g3">
 {chr(10).join(card(p) for p in pick)}
@@ -352,7 +370,7 @@ def post_page(p, by_slug, posts, head, header, footer, cta, cfg=None):
     if p.get('route'):
         drive = f"""
             <div class="drive-box">
-              <div><strong>Practise this route in Sawari</strong><p>Free in your browser on a phone, tablet, laptop or desktop. No download; Tank Bund Road needs no sign-up.</p></div>
+              <div><strong>Practise this route in Sawari</strong><p>Free in your browser on a phone, tablet, laptop or desktop. No download; one route in each city needs no sign-up.</p></div>
               <div class="btn-row"><a class="btn primary small" href="/play.html?route={p['route']}">Drive it now</a><a class="btn ghost small" href="/routes.html#{p['route']}">Route details</a></div>
             </div>"""
     related = [by_slug[s] for s in p['related']]
@@ -370,7 +388,7 @@ def post_page(p, by_slug, posts, head, header, footer, cta, cfg=None):
          'articleSection': p['category'], 'keywords': ', '.join(p['keywords']), 'wordCount': p['words'], 'timeRequired': f'PT{p["minutes"]}M',
          'inLanguage': 'en-IN', 'isPartOf': {'@type': 'Blog', '@id': seo.SITE_URL + BLOG + '#blog', 'name': 'Sawari blog'},
          'about': [{'@type': 'Thing', 'name': k} for k in p['keywords'][:5]],
-         'contentLocation': {'@type': 'City', 'name': 'Hyderabad', 'containedInPlace': {'@type': 'State', 'name': 'Telangana'}}},
+         'contentLocation': place(p)},
         {**crumbs_ld([('Home', seo.SITE_URL + '/'), ('Blog', seo.SITE_URL + BLOG), (p['title'], url)]), '@id': url + '#crumbs'},
     ]
     if p['faq']:
@@ -415,15 +433,15 @@ def post_page(p, by_slug, posts, head, header, footer, cta, cfg=None):
         </div>
       </section>
 
-{cta('Try it on real Hyderabad roads', 'Five routes, real traffic and a debrief after every drive. Free in your browser.', '/')}""" + footer('/').replace('  </body>', ad_loader(cfg) + '\n  </body>', 1)
+{cta('Try it on real city roads', 'Fifteen routes in Hyderabad, Bengaluru and Mumbai, real traffic and a debrief after every drive. Free in your browser.', '/')}""" + footer('/').replace('  </body>', ad_loader(cfg) + '\n  </body>', 1)
     head_html = head_block(p['seoTitle'], p['description'], url, p['image'], p['imageAlt'], ld, article=p)
     return body.replace('<!--SEO-->', head_html)
 
 
 def index_page(posts, head, header, footer, cta, page_hero):
     url = seo.SITE_URL + BLOG
-    title = 'Hyderabad Driving Blog: Guides, Tips and Rules | Sawari'
-    desc = 'Hyderabad driving guides: Tank Bund, Charminar and HITEC City routes, getting a licence in Telangana, the RTA test, traffic rules and road skills.'
+    title = 'Driving Blog for India: City Guides, Tips and Rules | Sawari'
+    desc = 'Driving guides for Hyderabad, Bengaluru, Mumbai and the rest of India: route guides, getting your licence, the RTO test, traffic rules and road skills.'
     chips = ''.join(f'<a class="chip" href="#{s}">{esc(c)}</a>' for c, (s, _) in CATEGORIES.items() if any(p['category'] == c for p in posts))
     sections = []
     for i, (c, (s, blurb)) in enumerate(CATEGORIES.items()):
@@ -450,7 +468,7 @@ def index_page(posts, head, header, footer, cta, page_hero):
                        'image': f'{seo.SITE_URL}/img/{p["image"]}.jpg', 'author': {'@id': seo.MAKER['@id']}} for p in posts]},
         crumbs_ld([('Home', seo.SITE_URL + '/'), ('Blog', url)]),
     ]
-    hero = page_hero('Blog', 'Hyderabad driving guides and tips', f'{len(posts)} articles on driving in Hyderabad: route guides, getting your licence in Telangana, the RTA test and the road skills that keep you safe.')
+    hero = page_hero('Blog', 'Driving guides and tips for India', f'{len(posts)} articles on driving in India: guides to Hyderabad, Bengaluru and Mumbai, getting your licence, the driving test and the road skills that keep you safe.')
     hero = hero.replace('<a href="./">Home</a>', '<a href="/">Home</a>')
     hero = hero.replace('        </div>\n      </section>', f'          <div class="chips cat-nav">{chips}</div>\n        </div>\n      </section>', 1)
     body = head('blog') + header('/blog/', '/') + hero + '\n'.join(sections) + '\n' + cta('Read it, then drive it', 'Every route guide has a matching drive in Sawari. Free in your browser; sign in free with Google to drive them all.', '/') + footer('/')
@@ -471,10 +489,10 @@ def rss(posts):
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Sawari blog: Hyderabad driving guides and tips</title>
+    <title>Sawari blog: driving guides and tips for India</title>
     <link>{seo.SITE_URL}{BLOG}</link>
     <atom:link href="{seo.SITE_URL}{BLOG}feed.xml" rel="self" type="application/rss+xml" />
-    <description>Route guides, licence help and road skills for driving in Hyderabad.</description>
+    <description>City guides, licence help and road skills for driving in India.</description>
     <language>en-in</language>
     <lastBuildDate>{rfc(max(p['updated'] for p in posts))}</lastBuildDate>
 {items}
