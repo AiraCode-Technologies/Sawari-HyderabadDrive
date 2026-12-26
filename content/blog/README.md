@@ -38,7 +38,7 @@ Field rules:
 - `title`: the on-page H1, natural wording, may be longer than 60 characters.
 - `seoTitle`: the `<title>`, **at most 60 characters** including ` | Sawari`, main phrase first.
 - `description`: meta description, **140 to 160 characters**, includes the main phrase.
-- `category`: one of `Route guides`, `Learning to drive`, `Road skills`, `Hyderabad roads`,
+- `category`: one of `Route guides`, `Learning to drive`, `Road skills`, `Hyderabad roads`, `India roads`,
   `Behind the build`, `Release notes`.
 - `image`: one of `hero`, `night`, `cockpit`, `junction`, `tank-bund`, `necklace-road`,
   `charminar`, `hitec-city`, `banjara-hills` (screenshots from the simulator in `public/img/`).

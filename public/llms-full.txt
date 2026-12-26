@@ -12,7 +12,7 @@ Key facts:
 - Cities: chosen in the game's settings. Shop boards are in Telugu in Hyderabad and Kannada in Bengaluru, with KA or TS number plates; in Bengaluru the spoken directions can be in Kannada or English
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu, Telugu and Kannada; blog (146 articles) in English
+- Languages: website in English, Hindi, Urdu, Telugu and Kannada; blog (156 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with any state transport department (RTA or RTO) or the traffic police
 
@@ -581,6 +581,144 @@ Stopping in a running lane is unsafe and can get you fined. If you want to enjoy
 
 **Can I practise Tank Bund Road before driving it?**
 Yes. Sawari has a free Tank Bund Road route in your browser on a phone, tablet, laptop or desktop. It is practice only and does not replace lessons with a licensed instructor.
+
+---
+
+# Driving in India as a foreign visitor: licence, IDP, rules and road reality
+
+URL: https://sawari.airacode.online/blog/driving-in-india-as-a-foreigner.html
+Category: Learning to drive · Published 2026-12-26 · Updated 2026-12-26
+
+Visitors can drive in India with their home licence and an International Driving Permit. But Indian traffic is unlike most countries': mixed with two-wheelers, autos, buses, pedestrians and animals, with its own unwritten rules. Many visitors find that hiring a car with a driver is the better choice; if you drive yourself, start slowly and outside the big-city rush.
+
+## What you need to drive
+
+- **Your valid driving licence** from your home country.
+
+- **An International Driving Permit (IDP)**, issued in your home country before you travel. It is generally valid for up to a year.
+
+- **Your passport and visa**, and the vehicle's papers, including insurance.
+
+If you are moving to India for a long period, you will need an Indian licence; see how to get a driving licence in India (https://sawari.airacode.online/blog/how-to-get-driving-licence-india.html). Overseas Indians visiting home can read our guide for NRIs and visitors (https://sawari.airacode.online/blog/driving-in-hyderabad-for-nris-and-visitors.html).
+
+## Driver or self-drive?
+
+Hiring a car **with a driver** is common, affordable and removes most of the stress: the driver knows the roads, signs, tolls and parking. **Self-drive rentals** are available in big cities and some tourist areas, usually needing a licence, IDP, ID and a deposit. Check the insurance cover, the car's condition and its papers before you leave. Our guide to self-drive car rental (https://sawari.airacode.online/blog/self-drive-car-rental-hyderabad.html) covers what to check.
+
+## The key rules
+
+- **Drive on the left**; overtake on the right; roundabouts go clockwise.
+
+- **Seat belts** for everyone, front and back, and helmets on two-wheelers.
+
+- **No phone** in your hand while driving.
+
+- **No drinking and driving**; the legal limit is 30 mg per 100 ml of blood, and checks are common at night. See drink driving (https://sawari.airacode.online/blog/drink-driving-hyderabad.html).
+
+- **Speed limits** are signposted and enforced by cameras on many roads.
+
+- **Tolls** on highways are paid with FASTag, which rental cars usually have.
+
+## What traffic is really like
+
+- **Mixed traffic**: scooters, autos, buses, trucks, cycles and pedestrians share every road. See sharing the road (https://sawari.airacode.online/blog/sharing-the-road-autos-buses-two-wheelers.html).
+
+- **The horn** is used to say "I am here", more than in many countries; see horn use (https://sawari.airacode.online/blog/horn-use-and-honking-etiquette-india.html).
+
+- **Lanes** are loosely followed in cities; expect vehicles to fill any gap.
+
+- **Animals** such as cows and dogs on the road; see stray animals (https://sawari.airacode.online/blog/stray-animals-on-the-road.html).
+
+- **Night driving** on highways brings unlit vehicles and high beams; avoid it at first.
+
+Start with a quiet early-morning drive or a Sunday, not a weekday rush hour in a big city.
+
+## Get a feel for it first
+
+You can try driving on real Indian city roads, with Indian traffic, before you arrive. Sawari (https://sawari.airacode.online/play.html) is a free browser driving simulator with real routes in Hyderabad and Bengaluru, left-hand traffic, autos and two-wheelers, and spoken directions in English. Our guides to driving in Mumbai (https://sawari.airacode.online/blog/driving-in-mumbai-guide.html), Delhi (https://sawari.airacode.online/blog/driving-in-delhi-guide.html) and Bengaluru (https://sawari.airacode.online/blog/driving-in-bengaluru-guide.html) cover the big cities.
+
+## Frequently asked questions
+
+**Can I drive in India with a foreign licence?**
+Yes, for a short stay, with your valid home licence together with an International Driving Permit (IDP) issued in your home country before you travel. Carry both, along with your passport and visa.
+
+**How long is an International Driving Permit valid in India?**
+An IDP is generally valid for up to one year from issue. If you live in India longer, you are expected to get an Indian driving licence.
+
+**Which side of the road do people drive on in India?**
+The left. Cars are right-hand drive, and you overtake on the right. Roundabouts are taken clockwise.
+
+**Is it better to hire a car with a driver in India?**
+For many visitors, yes. Hiring a car with a driver is common and affordable, and it removes the stress of unfamiliar traffic, signs and parking. Self-drive rentals are available in big cities if you want to drive yourself.
+
+---
+
+# How to get a driving licence in India: learner's licence to permanent licence
+
+URL: https://sawari.airacode.online/blog/how-to-get-driving-licence-india.html
+Category: Learning to drive · Published 2026-12-26 · Updated 2026-12-26
+
+Getting a driving licence in India follows the same basic path in every state: apply online on Parivahan Sarathi, pass the learner's licence test on rules and road signs, practise for at least 30 days, then pass a practical driving test. The details, fees and slots vary by state, so always check your state's transport department as well.
+
+## Who can apply
+
+- **18 years or older** for a car (light motor vehicle) or a geared motorcycle.
+
+- **16 years or older** for a gearless two-wheeler up to 50 cc, with a parent's or guardian's consent.
+
+- Able to read and understand traffic signs, and physically fit to drive. Some applicants need a medical certificate.
+
+## Step 1: apply for a learner's licence
+
+- Go to Parivahan Sarathi (https://sarathi.parivahan.gov.in) and choose your state.
+
+- Choose the learner's licence application and the vehicle classes you want (for example, car and motorcycle with gear).
+
+- Fill in your details and upload proof of age and address, a photo and signature. Aadhaar-based applications can fill much of this automatically.
+
+- Pay the fee online, and book a slot if your state needs one.
+
+## Step 2: the learner's licence test
+
+A short computer-based test on traffic rules, road signs and safe driving. Many states let you take it online from home with Aadhaar-based identity checks; others hold it at the RTO. Spend most of your preparation on signs: see road signs for the learner's licence test (https://sawari.airacode.online/blog/road-signs-india-learner-licence-test.html). Once you pass, you can download your learner's licence. It is valid for **six months**.
+
+## Step 3: practise for at least 30 days
+
+With a learner's licence you can drive with an "L" sign on the vehicle and, in a car, a licensed driver beside you. Use the time well: quiet roads first, then traffic, then the test manoeuvres. Our guide to learner's licence rules (https://sawari.airacode.online/blog/learner-licence-rules-telangana.html) covers what you can and cannot do; the rules are similar across states.
+
+## Step 4: the driving test
+
+- Apply for the permanent licence on Sarathi at least 30 days after your learner's licence was issued, pay the fee and book a test slot.
+
+- Bring your learner's licence, documents and a roadworthy vehicle of the right class with valid papers, if your RTO asks you to.
+
+- The test usually checks control, mirrors, signals, observation and manoeuvres such as reversing, parking and, for bikes, a figure of eight. Some states use automated test tracks.
+
+People who finish a course at an accredited driver training centre may be exempted from the RTO driving test under newer rules; ask your state's transport department. For tips that apply everywhere, see our driving test tips (https://sawari.airacode.online/blog/telangana-rta-driving-test-tips.html).
+
+## After you pass
+
+Your licence is sent to you as a card, and you can add it to DigiLocker or mParivahan straight away; see which documents to carry (https://sawari.airacode.online/blog/car-documents-to-carry-india.html). The first weeks of driving alone are when you build real experience; our first solo drive tips (https://sawari.airacode.online/blog/first-solo-drive-tips.html) and common new-driver mistakes (https://sawari.airacode.online/blog/common-mistakes-new-drivers.html) will help.
+
+Fees, slot rules and document lists change and differ by state. The Sarathi portal and your state's transport department website are the only reliable sources.
+
+## Practise before your test
+
+Sawari (https://sawari.airacode.online/play.html) is a free browser driving simulator on real Indian city roads, with guided lessons (https://sawari.airacode.online/play.html#lessons) on keeping left, signals, junctions, U-turns and night driving. It does not replace lessons, but it is a good way to practise the rules between drives.
+
+## Frequently asked questions
+
+**What is the minimum age for a driving licence in India?**
+18 for a car or a geared motorcycle. At 16, you can get a licence for a gearless two-wheeler with an engine of up to 50 cc, with a parent's or guardian's consent.
+
+**Can I apply for a learner's licence online?**
+Yes, on the Parivahan Sarathi website, choosing your state. Many states now offer the learner's licence test online with Aadhaar-based verification, so you may not need to visit the RTO for it.
+
+**How long after the learner's licence can I take the driving test?**
+At least 30 days after it is issued, and before it expires six months from that date.
+
+**Do I have to take the test at the RTO?**
+Usually yes, at the RTO or a designated test track. People who complete a course at an accredited driver training centre may be exempted from the RTO driving test under the newer rules; check what applies in your state.
 
 ---
 
@@ -3772,6 +3910,87 @@ It can be, with a proper roof rack or carrier within the roof load limit, and th
 
 **Why are loose items in the car dangerous?**
 In a sudden stop or crash, a loose bag, bottle or phone keeps moving at the car's speed and can hit people with great force. Heavy items should go in the boot, low and against the back seat.
+
+---
+
+# Mountain driving in India: hairpins, ghats and Himalayan roads
+
+URL: https://sawari.airacode.online/blog/mountain-driving-tips-india.html
+Category: Road skills · Published 2026-12-26 · Updated 2026-12-26
+
+India's hill roads, from the ghats of the Western Ghats and the Nilgiris to the Himalayas, are some of the most beautiful drives anywhere, and some of the most demanding. Go slowly, use your gears rather than your brakes downhill, give way to uphill traffic, stay on your side on bends, and plan to arrive before dark.
+
+## Prepare the car and yourself
+
+- **Brakes, tyres and coolant** checked before you go; mountain roads work them hard. See our road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html).
+
+- **Fuel**: fill up whenever you can in the high mountains, where stations can be hours apart.
+
+- **Spare tyre, tools, warning triangle, first-aid kit**, and some food and water.
+
+- **Offline maps**, since mobile network drops for long stretches.
+
+- **Permits**: some border and protected areas need permits; check before you go.
+
+## Driving uphill
+
+- Choose a low gear before a steep section, not halfway up.
+
+- Keep a steady speed and do not stop on steep bends if you can avoid it.
+
+- Practise hill starts with the handbrake or hill hold; see hill starts (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html).
+
+- Uphill traffic generally has right of way on narrow roads.
+
+## Driving downhill
+
+Use **engine braking**: stay in a low gear, roughly the one you would use to climb that slope, and brake gently and in short bursts. Riding the brakes on a long descent overheats them, and hot brakes fade. In an automatic, use the low or manual mode. If you smell hot brakes, stop somewhere safe and let them cool.
+
+## Hairpins and blind bends
+
+- **Slow down before the bend**, not in it.
+
+- **Stay on your side**, even when the inside line looks tempting.
+
+- **A short horn tap** on blind bends warns oncoming drivers; see horn use (https://sawari.airacode.online/blog/horn-use-and-honking-etiquette-india.html).
+
+- **Buses and trucks** swing wide on hairpins and may need your side; wait for them.
+
+- **Do not overtake** on bends or near crests; wait for a long, clear straight.
+
+Narrow roads need extra care; see narrow lanes and blind corners (https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html).
+
+## Weather, landslides and altitude
+
+- **Landslides** are common in the monsoon. Check road status and weather before you set off, and do not cross a slipping section.
+
+- **Snow and ice** in winter: some high passes close; ice forms in shaded bends. Go slowly and avoid sudden braking or steering.
+
+- **Water crossings** on high roads rise during the day as snow melts; cross early in the morning, slowly, and only if you can see the depth.
+
+- **Altitude**: above about 3,000 m, climb gradually, rest on arrival, drink water, and do not drive with a headache, dizziness or breathlessness.
+
+- **Daylight**: start early and plan to arrive before dark.
+
+Do not stop for photos on a bend or a narrow stretch. Pull into a proper viewpoint or a wide, straight section where other vehicles can see you.
+
+## Practise climbs and descents
+
+Hill driving rewards smooth throttle and brake control. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator, the climb of Banjara Hills Road No. 1 (https://sawari.airacode.online/routes.html#banjara-hills) is a good place to practise gentle control on a slope. For the long drive to the hills, see our expressways guide (https://sawari.airacode.online/blog/expressways-in-india-guide.html).
+
+## Frequently asked questions
+
+**Who has right of way on a narrow mountain road?**
+Vehicles going uphill generally have right of way, because stopping and restarting on a steep climb is harder. The downhill driver should pull into a wider spot and wait, where it is safe to do so.
+
+**Should I use the brakes or the gears going downhill?**
+Mostly the gears. Use the same or one lower gear than you would need to climb that slope, and let the engine slow the car. Riding the brakes on a long descent can overheat them until they stop working well.
+
+**Is it safe to drive in the Himalayas at night?**
+It is best avoided. Narrow roads, sheer drops, landslides, animals and very few lights make night driving much riskier. Plan to reach your stop before dark.
+
+**What is altitude sickness and how does it affect driving?**
+At high altitude, such as in Ladakh or Spiti, lower oxygen can cause headaches, dizziness, breathlessness and poor judgement. Climb gradually, rest on arrival, drink water and do not drive if you feel unwell.
 
 ---
 
@@ -10962,6 +11181,486 @@ Only overtake where you can see a long, clear stretch of road ahead, never on a 
 
 ---
 
+# BH series number plates explained: who can get one and how it works
+
+URL: https://sawari.airacode.online/blog/bh-series-number-plate-explained.html
+Category: India roads · Published 2026-12-26 · Updated 2026-12-26
+
+The BH, or Bharat, series is a number plate that is not tied to any one state. It is meant for people who move between states for work, so they do not have to re-register their vehicle each time. Instead of paying lifetime road tax upfront, BH owners pay it in two-year blocks.
+
+## Why BH series exists
+
+A normal Indian registration belongs to a state, such as TG for Telangana or KA for Karnataka. If you move to another state for more than a year, you are expected to re-register the vehicle there and sort out road tax; see moving your car to another state (https://sawari.airacode.online/blog/moving-your-car-to-another-state.html). The BH series, introduced by the central government in 2021, removes that step for people whose jobs move them around the country.
+
+## Who is eligible
+
+- Defence personnel.
+
+- Employees of the central government and state governments.
+
+- Employees of central and state public sector undertakings.
+
+- Employees of private companies with offices in at least **four** states or union territories, usually with a working certificate from the employer.
+
+BH registration is voluntary. Check the current eligibility and documents on Parivahan (https://parivahan.gov.in) before you buy.
+
+## How road tax works
+
+With a normal registration, you usually pay road tax for the vehicle's life (often 15 years) when you buy it. With BH series, road tax is paid for **two years at a time**, or in multiples of two years, and after the 14th year it is paid annually. The rate depends on the vehicle's price and fuel type, and is set by the central rules rather than each state's.
+
+## Reading a BH number
+
+A BH plate looks like **26 BH 1234 AA**:
+
+- **26**: the year of first registration (2026).
+
+- **BH**: the Bharat series.
+
+- **1234**: a four-digit number.
+
+- **AA**: letters that run from AA to ZZ.
+
+Compare this with state plates in our guide to Telangana TG number plates (https://sawari.airacode.online/blog/telangana-tg-number-plates-explained.html).
+
+## How to apply
+
+Usually the dealer applies for BH registration when you buy a new vehicle, through the Vahan system, with your eligibility proof (such as an employer's certificate or service ID). The plate is a high security registration plate like any other. Use our new car delivery checklist (https://sawari.airacode.online/blog/new-car-delivery-checklist.html) to check the registration and papers when you collect the car.
+
+## Is it worth it?
+
+- **Yes**, if you are likely to move states for work every few years: no re-registration, no claiming road tax refunds, and smaller tax payments spread out.
+
+- **Maybe not**, if you expect to stay in one state for many years, when a normal registration is simpler.
+
+- Remember to **renew the road tax** on time every two years, or the vehicle will be driving without valid tax.
+
+Wherever your car is registered, the driving is the same. Practise on real Indian city roads in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator.
+
+## Frequently asked questions
+
+**Who can get a BH series number plate?**
+Defence personnel, employees of the central and state governments and public sector undertakings, and employees of private companies that have offices in at least four states or union territories, on a voluntary basis.
+
+**How is road tax paid for a BH series vehicle?**
+In two-year blocks, or multiples of two years, instead of the full lifetime road tax upfront. After 14 years, it is paid every year.
+
+**How do I read a BH number plate?**
+A plate like 26 BH 1234 AA shows the year of first registration (26), the BH series, a four-digit number and letters. Unlike state plates, it does not show a state code.
+
+**Can I convert my existing car to BH series?**
+The scheme is mainly for new registrations. Rules on converting existing vehicles have been discussed and may vary, so check with the transport department and Parivahan for the current position.
+
+---
+
+# Driving in Bengaluru: traffic, flyovers, one-ways and how to get around
+
+URL: https://sawari.airacode.online/blog/driving-in-bengaluru-guide.html
+Category: India roads · Published 2026-12-26 · Updated 2026-12-26
+
+Bengaluru's traffic is famous for a reason: a fast-growing city, a few big corridors and lots of road and metro works. Driving here goes better if you know the main roads and the worst junctions, time your trips around the peaks, follow the one-way signs in the centre, and keep calm in the crawl.
+
+## The main roads
+
+- **Outer Ring Road (ORR)**: the arc through the IT parks, from Hebbal round through Marathahalli to Silk Board. The busiest commuting road in the city.
+
+- **Bellary Road**: north towards Hebbal and the airport, with the Hebbal flyover; see Bellary Road and Hebbal flyover (https://sawari.airacode.online/routes.html#hebbal) in Sawari.
+
+- **Hosur Road** and the **Electronic City elevated tollway** to the south.
+
+- **Old Airport Road** and **Whitefield** roads to the east.
+
+- **MG Road, Brigade Road** and the central business district, with its one-way streets; see MG Road and Brigade Road (https://sawari.airacode.online/routes.html#mg-road).
+
+## Junctions and peak hours
+
+Expect the worst at Silk Board, Marathahalli, KR Puram, Hebbal and around Electronic City and Whitefield, on weekday mornings and evenings. Leave earlier or later where you can, and check live traffic before you set off, not while you drive; see navigation apps (https://sawari.airacode.online/blog/using-navigation-apps-while-driving.html). Our comparison of Hyderabad and Bengaluru traffic (https://sawari.airacode.online/blog/hyderabad-vs-bengaluru-traffic.html) explains how the two cities differ.
+
+## One-ways and flyovers
+
+- The centre has many **one-way streets**, and some change direction by time of day. Read the signs.
+
+- **Flyovers** and underpasses come with fast merges and sudden lane drops; pick your lane early. See driving on flyovers (https://sawari.airacode.online/blog/driving-on-flyovers-hyderabad.html).
+
+- **Two-wheelers** fill every gap; check mirrors and blind spots before moving sideways.
+
+## Rain and road works
+
+Heavy showers, especially in the pre-monsoon and in September and October, flood underpasses and low roads quickly. Slow down, avoid water you cannot see through, and give extra room. Metro and road works mean diversions in many areas; follow the signs and the Bengaluru Traffic Police (https://btp.karnataka.gov.in). See road works and diversions (https://sawari.airacode.online/blog/road-works-and-diversions-hyderabad.html) for general advice.
+
+## Parking and alternatives
+
+Parking is hard in Indiranagar, Koramangala, Jayanagar and the centre; use paid lots and malls, and do not double park. The Namma Metro is often faster across the city at peak hours.
+
+## Drive Bengaluru in Sawari
+
+Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator, has five real Bengaluru routes built from map data: Vidhana Soudha and Cubbon Park (https://sawari.airacode.online/routes.html#vidhana-soudha), MG Road and Brigade Road (https://sawari.airacode.online/routes.html#mg-road), Indiranagar 100 Feet Road (https://sawari.airacode.online/routes.html#indiranagar), Bellary Road and Hebbal flyover (https://sawari.airacode.online/routes.html#hebbal), and Basavanagudi and Gandhi Bazaar (https://sawari.airacode.online/routes.html#basavanagudi), with shop boards in Kannada and spoken directions in Kannada, English, Hindi or Telugu. It is a good way to learn the roads before your first real drive.
+
+## Frequently asked questions
+
+**Why is Bengaluru traffic so bad?**
+The city grew very fast around IT corridors, with many people commuting by car and two-wheeler along a few main roads such as the Outer Ring Road. Metro and road works, narrow old streets and rain add to it.
+
+**When is traffic worst in Bengaluru?**
+Weekday mornings roughly 8:30 to 11 am and evenings from about 5 to 9 pm, especially on the Outer Ring Road, around Silk Board, Marathahalli, Hebbal and the routes to Electronic City and Whitefield.
+
+**Are there many one-way streets in Bengaluru?**
+Yes, especially in the central business district around MG Road, Brigade Road and Residency Road, and around Gandhi Nagar. Follow the signs carefully; navigation apps help, but signs come first.
+
+**Can I practise Bengaluru roads before driving there?**
+Yes. Sawari, a free browser driving simulator, has five real Bengaluru routes built from map data, including MG Road and Brigade Road, Indiranagar 100 Feet Road and the Hebbal flyover.
+
+---
+
+# Driving in Delhi: roads, rules, winter smog and fog, and how to cope
+
+URL: https://sawari.airacode.online/blog/driving-in-delhi-guide.html
+Category: India roads · Published 2026-12-26 · Updated 2026-12-26
+
+Delhi has some of India's widest roads and some of its worst traffic. Driving here means knowing the big corridors, planning around peak hours and border crossings, and keeping up with rules that tighten in winter, when smog and fog arrive. Here is what to expect.
+
+## The main roads
+
+- **Ring Road** and **Outer Ring Road**: two big loops that link most of the city, busy for much of the day.
+
+- **Radial roads** such as Mathura Road, the Delhi–Gurugram Expressway (NH 48) and the roads to Noida lead out of the city.
+
+- **Flyovers and underpasses** make many corridors signal-free, which means fast merges and lane changes; see merging onto fast roads (https://sawari.airacode.online/blog/merging-onto-fast-roads.html).
+
+- **Expressways** to Meerut, Agra and beyond; see our guide to India's expressways (https://sawari.airacode.online/blog/expressways-in-india-guide.html).
+
+## Traffic and peak hours
+
+Expect the worst traffic on weekday mornings and evenings, at the borders with Gurugram, Noida and Ghaziabad, and around central and south Delhi. Wedding season and festival evenings bring sudden jams near banquet halls and markets. E-rickshaws, cycle rickshaws and buses stop often, so keep a gap and watch the left lane. Check the Delhi Traffic Police (https://traffic.delhipolice.gov.in) for advisories.
+
+## Rules that matter in Delhi
+
+- **Vehicle age limits**: diesel vehicles older than 10 years and petrol vehicles older than 15 years are not allowed on Delhi's roads.
+
+- **GRAP**: as air quality worsens in winter, the Graded Response Action Plan tightens restrictions in stages, which can include bans on older BS-III petrol and BS-IV diesel cars, limits on some commercial vehicles and on construction. Check the current stage before you plan a drive.
+
+- **PUC** is checked strictly. Keep it valid; see which documents to carry (https://sawari.airacode.online/blog/car-documents-to-carry-india.html).
+
+- **Cameras** enforce speed limits, red lights and lane rules on many roads, with e-challans sent to the owner.
+
+## Winter smog and fog
+
+From November to February, smog and dense fog can cut visibility to a few metres, especially early in the morning and late at night, on the expressways and around the Yamuna. Slow right down, use low beam and fog lamps rather than high beam, keep a long gap, and avoid overtaking. If visibility is very poor, delay your trip. Our guide to driving in fog (https://sawari.airacode.online/blog/driving-in-fog-winter-mornings-hyderabad.html) has the full routine.
+
+On fog-bound highways, multi-vehicle pile-ups happen when one car stops suddenly and others are too close. Never stop in a lane; if you must stop, get fully off the road and switch on your hazard lights.
+
+## Parking and the NCR
+
+Parking is tight in markets and older areas; use official parking lots and metro station parking, and do not park on main roads. Crossing into Gurugram (Haryana) or Noida and Ghaziabad (Uttar Pradesh) means another state's traffic police and rules, so keep your papers in order. The Delhi Metro is often quicker than driving for central Delhi.
+
+## Practise for busy roads
+
+Fast merges, flyovers and dense traffic are skills you can practise. Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator on real Indian city roads, has flyovers in both Hyderabad and Bengaluru, including the Hebbal flyover (https://sawari.airacode.online/routes.html#hebbal), and guided lessons (https://sawari.airacode.online/play.html#lessons) on faster roads and night driving.
+
+## Frequently asked questions
+
+**What is GRAP in Delhi?**
+The Graded Response Action Plan, a set of measures that come into force in Delhi-NCR as air pollution gets worse. At higher stages they can include restrictions on older petrol and diesel vehicles, some commercial vehicles and construction. Check the current stage before you drive.
+
+**Can I drive an old car in Delhi?**
+Delhi has long enforced age limits: diesel vehicles older than 10 years and petrol vehicles older than 15 years are not allowed on its roads. Check the current rules with the transport department, as they can change.
+
+**When is traffic worst in Delhi?**
+Weekday mornings around 8:30 to 11 am and evenings around 5:30 to 9 pm, especially on Ring Road, at border crossings with Noida and Gurugram, and around central Delhi. Weddings and festival nights also cause big jams.
+
+**Do I need a PUC certificate in Delhi?**
+Yes, like everywhere in India, and Delhi enforces it strictly, especially in winter. Some fuel stations and checks ask for a valid PUC, so keep it current and in DigiLocker.
+
+---
+
+# Driving in Mumbai: a practical guide to the city's roads, traffic and monsoon
+
+URL: https://sawari.airacode.online/blog/driving-in-mumbai-guide.html
+Category: India roads · Published 2026-12-26 · Updated 2026-12-26
+
+Driving in Mumbai is mostly about patience. Traffic moves slowly for much of the day, the city is long and narrow so most journeys run north to south on a few big roads, and the monsoon can stop everything. Plan around the peaks, know your main roads, and never drive into flooded streets.
+
+## How Mumbai's roads are laid out
+
+Mumbai is a long peninsula, so most driving runs north–south:
+
+- **Western Express Highway**: the main road through the western suburbs, from Dahisar down to Bandra.
+
+- **Eastern Express Highway**: the eastern spine, from Thane towards Sion and South Mumbai.
+
+- **Bandra-Worli Sea Link**: a toll bridge over the sea that skips the slow roads through Mahim and Worli.
+
+- **Coastal Road**: a newer road along the western shore between South Mumbai and Worli, linking to the Sea Link.
+
+- **Atal Setu** (Mumbai Trans Harbour Link): a long sea bridge from Sewri to Navi Mumbai.
+
+- **Link roads** such as the Jogeshwari–Vikhroli and Santacruz–Chembur link roads cross between east and west.
+
+The sea bridges are tolled, and two-wheelers and autos are not allowed on them. Keep a working FASTag (https://sawari.airacode.online/blog/fastag-guide-hyderabad.html).
+
+## Traffic and peak hours
+
+Weekday peaks are roughly 8 to 11 am and 5:30 to 9 pm, worst on the express highways and roads into South Mumbai. Sundays and early mornings are far quieter. Metro construction and road works add diversions in many areas; follow signs and the traffic police. Our tips for driving in traffic jams (https://sawari.airacode.online/blog/driving-in-traffic-jams-tips.html) help with the long crawls.
+
+## The monsoon
+
+From June to September, heavy rain can flood low-lying roads and underpasses within an hour, especially during high tide. The Mumbai Traffic Police (https://trafficpolicemumbai.maharashtra.gov.in) post closures and diversions.
+
+- Check rain and traffic alerts before you leave, and delay the trip if a heavy-rain warning is out.
+
+- Never drive into water when you cannot see the road; it can hide open drains and deep potholes.
+
+- If water rises around the car, switch off the engine and get out to higher ground if it is safe.
+
+More in our guide to monsoon driving (https://sawari.airacode.online/blog/monsoon-driving-hyderabad.html); the advice applies just as much in Mumbai.
+
+## Street driving tips
+
+- **One-way streets** are common in South Mumbai and older areas. Follow signs, not just the app.
+
+- **Pedestrians** are everywhere, especially near railway stations; slow down and expect people to cross.
+
+- **Taxis, autos and BEST buses** stop suddenly to pick up passengers. Keep a gap; see sharing the road (https://sawari.airacode.online/blog/sharing-the-road-autos-buses-two-wheelers.html).
+
+- **Lane discipline** on the express highways and the Sea Link matters, and lane cutting is fined.
+
+- **Honking** near hospitals and schools is not allowed; see horn use (https://sawari.airacode.online/blog/horn-use-and-honking-etiquette-india.html).
+
+## Parking
+
+Parking is scarce and roadside parking is often restricted, with towing in many areas. Use paid parking lots, malls and building parking, and avoid stopping on main roads. Our parking guide (https://sawari.airacode.online/blog/hyderabad-parking-guide.html) has general advice that applies in any big city.
+
+Often the fastest way across Mumbai is not by car. For trips into South Mumbai at peak hours, consider the local train or metro and leave the car at home.
+
+## Practise city driving
+
+Dense, slow city traffic is a skill you can practise. Sawari (https://sawari.airacode.online/play.html) is a free browser driving simulator on real Indian city roads, with routes in Hyderabad and Bengaluru, including MG Road and Brigade Road (https://sawari.airacode.online/routes.html#mg-road). Heading to Pune? Read our Mumbai–Pune Expressway guide (https://sawari.airacode.online/blog/mumbai-pune-expressway-driving-guide.html).
+
+## Frequently asked questions
+
+**Is it hard to drive in Mumbai?**
+It is slow and crowded rather than fast and aggressive. Long jams, narrow streets, heavy pedestrian traffic and the monsoon are the main challenges. With patience, good lane discipline and a navigation app, most drivers manage well.
+
+**Can two-wheelers use the Bandra-Worli Sea Link and Atal Setu?**
+No. Two-wheelers, autos and some slow vehicles are not allowed on the Bandra-Worli Sea Link or on Atal Setu. Check the current rules and toll charges before you use them.
+
+**When is the worst time to drive in Mumbai?**
+Weekday mornings roughly from 8 to 11 am and evenings from about 5:30 to 9 pm, especially on the Western and Eastern Express Highways and roads into South Mumbai. Heavy rain makes every peak worse.
+
+**Should I drive in Mumbai during heavy rain?**
+Avoid it if you can. Low-lying roads and underpasses flood quickly, and traffic can stand still for hours. Check traffic and weather alerts before leaving, and never drive into water when you cannot see the road.
+
+---
+
+# India's expressways: the main routes and how to drive them safely
+
+URL: https://sawari.airacode.online/blog/expressways-in-india-guide.html
+Category: India roads · Published 2026-12-26 · Updated 2026-12-26
+
+India's expressway network is growing fast, cutting hours off journeys between big cities. Expressways are access controlled, with few entries and exits and higher speeds, which makes them safer per kilometre but makes every mistake more serious. Here are the main routes and the habits that keep expressway driving safe.
+
+## Major expressways
+
+| Expressway | Connects |
+|---|---|
+| Mumbai–Pune Expressway | Navi Mumbai and Pune, through the Sahyadri ghats |
+| Yamuna Expressway | Greater Noida and Agra |
+| Agra–Lucknow Expressway | Agra and Lucknow |
+| Delhi–Meerut Expressway | Delhi and Meerut |
+| Delhi–Mumbai Expressway | Delhi and Mumbai, opening in stages |
+| Samruddhi Mahamarg | Mumbai and Nagpur, across Maharashtra |
+| Purvanchal Expressway | Lucknow and eastern Uttar Pradesh |
+| Bengaluru–Mysuru Expressway | Bengaluru and Mysuru |
+
+New expressways and stretches open often, so check the current status and any toll before you plan a trip. For the busiest one, read our Mumbai–Pune Expressway guide (https://sawari.airacode.online/blog/mumbai-pune-expressway-driving-guide.html).
+
+## The basic rules
+
+- **Check who is allowed**: most expressways ban two-wheelers, autos and tractors; the signs at the entry say so.
+
+- **Keep left except to overtake**, and overtake only on the right.
+
+- **Follow the signposted speed limits**; cameras enforce them and lower limits apply near toll plazas and interchanges.
+
+- **Never stop or reverse** in a lane, even after missing an exit. Go to the next one.
+
+- **Join and leave smoothly**, matching speed on slip roads; see merging onto fast roads (https://sawari.airacode.online/blog/merging-onto-fast-roads.html).
+
+## Prepare the car
+
+Expressway speeds are hard on tyres. Set the pressure for the load before you go, and check the tyres for cuts, bulges and age; a tyre burst is one of the most common causes of serious expressway crashes. See tyre pressure and tyre care (https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html) and our road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html). Fill fuel before joining, as fuel stations can be far apart on newer expressways.
+
+## Beat fatigue and highway hypnosis
+
+Long, straight, smooth roads make drivers drowsy, a state sometimes called highway hypnosis. Take a break of at least 15 minutes every two hours, share the driving, and stop at once if you yawn repeatedly, drift in your lane or miss signs. See driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html).
+
+## Gaps, weather and night
+
+- Keep at least a three-second gap, more behind trucks and in rain.
+
+- Fog in north India's winter and rain in the monsoon call for much lower speeds; see driving in fog (https://sawari.airacode.online/blog/driving-in-fog-winter-mornings-hyderabad.html).
+
+- At night, watch for unlit vehicles, animals and people crossing near villages, despite fencing.
+
+If you break down, get fully onto the shoulder, switch on hazards, place a warning triangle well behind, and wait behind the crash barrier with everyone out of the car. Call the helpline on the signs, 1033, or 112. See our emergency numbers (https://sawari.airacode.online/blog/emergency-numbers-for-drivers-hyderabad.html) guide.
+
+## Practise faster roads
+
+Lane discipline and safe gaps at speed can be practised. The Faster roads (https://sawari.airacode.online/play.html#lessons) chapter in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator on real Indian city roads, covers keeping your distance, flyovers and lane discipline on a fast, busy road.
+
+## Frequently asked questions
+
+**Are two-wheelers allowed on expressways in India?**
+On most access-controlled expressways, no. Two-wheelers, three-wheelers and tractors are usually not allowed. Signs at the entry say what is permitted, so check before you join.
+
+**What is the speed limit on Indian expressways?**
+It depends on the expressway and is signposted. Cars are allowed some of the highest limits in India on expressways, but lower limits apply at toll plazas, curves and some stretches, and cameras enforce them.
+
+**Why are expressway crashes so serious?**
+Because of the speeds. Common causes are tiredness, tyre bursts, overtaking from the wrong side, and hitting vehicles stopped in a lane. Rest breaks, correct tyre pressure and a big following gap prevent most of them.
+
+**What should I do if my car breaks down on an expressway?**
+Move fully onto the shoulder, switch on hazard lights, place a warning triangle well behind, get everyone out on the side away from traffic and behind the barrier, and call the helpline shown on the signs or 1033.
+
+---
+
+# Moving your car to another state in India: NOC, re-registration and road tax
+
+URL: https://sawari.airacode.online/blog/moving-your-car-to-another-state.html
+Category: India roads · Published 2026-12-26 · Updated 2026-12-26
+
+If you move to another state with your car or bike and stay more than 12 months, the vehicle is expected to be registered in the new state. That means an NOC from your old RTO, paying road tax in the new state, getting a new number, and often claiming a road tax refund from the old one. Here is how it works.
+
+## When re-registration is needed
+
+- **Short stays**: a vehicle registered in one state can be used in another for up to 12 months with its original registration and valid papers.
+
+- **More than 12 months**: you are expected to register it in the new state.
+
+- **BH series** vehicles do not need re-registration at all; see BH series number plates (https://sawari.airacode.online/blog/bh-series-number-plate-explained.html).
+
+Some states also check other-state vehicles for road tax sooner. Check the rules of the state you are moving to.
+
+## Step 1: get an NOC from your old RTO
+
+- Clear any pending e-challans, taxes and dues on the vehicle.
+
+- If there is a car loan, get the lender's NOC; the hypothecation must be dealt with.
+
+- Apply for a No Objection Certificate using **Form 28**, online through Parivahan (https://parivahan.gov.in) where your state offers it, or at the RTO.
+
+- Collect the NOC, which is usually valid for a limited period, so move quickly.
+
+## Step 2: re-register in the new state
+
+- Apply at the RTO for your new address with the NOC, RC, insurance, PUC, proof of new address and ID.
+
+- Pay the road tax for the new state, usually for the remaining life of the vehicle, based on its age and value.
+
+- The vehicle may be inspected.
+
+- You get a new registration number and new high security plates.
+
+## Step 3: claim the road tax refund
+
+Many states refund part of the lifetime road tax you paid for the years you will no longer use the vehicle there. Apply to your old state's transport department with proof of the new registration and your bank details. Processes and timelines vary a lot by state, so keep copies of everything.
+
+## Don't forget
+
+- **Insurance**: update the registration number and address with your insurer.
+
+- **FASTag**: update the vehicle number linked to it; see the FASTag guide (https://sawari.airacode.online/blog/fastag-guide-hyderabad.html).
+
+- **DigiLocker**: add the new RC; see which documents to carry (https://sawari.airacode.online/blog/car-documents-to-carry-india.html).
+
+- **Driving licence**: update the address on your licence too.
+
+## Getting the car there
+
+You can drive the car yourself, which is a road trip in its own right (see our road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html) and expressways guide (https://sawari.airacode.online/blog/expressways-in-india-guide.html)), or use a car carrier or railway parcel service. If you use a carrier, note the car's condition with photos before it is loaded, and keep the RC copy and insurance with you.
+
+If selling is easier than moving, see our guide to selling your car and transferring the RC (https://sawari.airacode.online/blog/selling-your-car-rc-transfer-telangana.html).
+
+New city, new roads: get a feel for driving in another Indian city in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator with real routes in Hyderabad and Bengaluru.
+
+## Frequently asked questions
+
+**Do I have to re-register my car if I move to another state?**
+If you keep the vehicle in another state for more than 12 months, you are expected to register it there. For short stays you can keep the original registration, with valid papers.
+
+**What is the NOC for vehicle transfer?**
+A No Objection Certificate from the RTO where the vehicle is registered, applied for using Form 28. It confirms there are no pending dues, challans or cases against the vehicle, so another state's RTO can register it.
+
+**Can I get a refund of road tax from my old state?**
+Many states refund part of the lifetime road tax for the unused years when the vehicle is re-registered elsewhere. The process and amount depend on the state, and you usually need proof of re-registration.
+
+**Is BH series a way to avoid re-registration?**
+Yes, if you are eligible. A BH series vehicle does not need re-registration when you move between states. It is available to defence and government staff, PSU employees and employees of companies with offices in four or more states.
+
+---
+
+# Mumbai–Pune Expressway driving guide: lanes, ghats, speed and safety
+
+URL: https://sawari.airacode.online/blog/mumbai-pune-expressway-driving-guide.html
+Category: India roads · Published 2026-12-26 · Updated 2026-12-26
+
+The Mumbai–Pune Expressway is India's first access-controlled expressway and one of its busiest. It is fast, well built and well policed, but its ghat section near Khandala and Lonavala, heavy trucks, lane cutting and monsoon fog catch drivers out. Keep left except to overtake, follow the speed signs, and take the ghats gently.
+
+## The route at a glance
+
+The expressway runs a little under 100 km from Kalamboli near Navi Mumbai to Kiwale near Pune, climbing through the Sahyadri ghats around Khandala and Lonavala. It is access controlled: no two-wheelers, autos or tractors, and few entry and exit points. Toll plazas take FASTag; see the FASTag guide (https://sawari.airacode.online/blog/fastag-guide-hyderabad.html).
+
+## Lanes and overtaking
+
+- **Keep left** or in the middle for normal driving. The right lane is for overtaking.
+
+- **Heavy vehicles** should stay in the left lane, but expect slow trucks in other lanes on climbs.
+
+- **Overtake on the right only**, after checking mirrors and blind spots; see overtaking safely (https://sawari.airacode.online/blog/how-to-overtake-safely-india.html).
+
+- **Lane cutting** and weaving are fined, and cameras watch for them.
+
+- Never stop on the carriageway, and never reverse after a missed exit.
+
+## Speed and cameras
+
+Speed limits are signposted, with lower limits in the ghat section, and speed cameras run along the route. Speeding e-challans arrive later by message. The limit is a maximum: in rain, fog or heavy traffic, drive slower. Keep at least a three-second gap at expressway speeds; see stopping distance (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html).
+
+## The ghat section
+
+- **Downhill towards Mumbai**: use a lower gear and engine braking rather than riding the brakes. See uphill and downhill driving (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html).
+
+- **Uphill towards Pune**: loaded trucks crawl; pass them patiently and only when clear.
+
+- **Curves and tunnels**: slow down before bends, switch on headlights in tunnels, and do not change lanes inside them.
+
+- Watch for broken-down vehicles on the shoulder on climbs.
+
+## Monsoon, fog and fatigue
+
+In the monsoon the ghats get heavy rain, fog and sometimes rock falls. Slow down a lot, use low beam, and leave very large gaps. On early winter mornings, fog can also sit in the ghats. Long, straight stretches can make you drowsy; stop at the food plazas and rest areas, and see driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html).
+
+If you break down, get the car as far left as possible onto the shoulder, switch on hazards, place a warning triangle well behind, and wait behind the crash barrier, not in the car. Call the expressway helpline shown on the signs, or 112.
+
+## Before you go
+
+Check tyres, coolant and brakes, especially for the ghats, and carry water; our road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html) has the full list. For other fast roads, read our guide to India's expressways (https://sawari.airacode.online/blog/expressways-in-india-guide.html). And to practise lane discipline at speed, try the Faster roads (https://sawari.airacode.online/play.html#lessons) lessons in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator.
+
+## Frequently asked questions
+
+**What is the speed limit on the Mumbai–Pune Expressway?**
+Limits are signposted and lower in the ghat section; cars are allowed higher speeds on the open stretches than in the ghats. Speed is enforced by cameras along the route, so follow the signs.
+
+**Can two-wheelers use the Mumbai–Pune Expressway?**
+No. Two-wheelers, three-wheelers and tractors are not allowed on the expressway.
+
+**How long does it take to drive from Mumbai to Pune?**
+The expressway itself is a little under 100 km. Door to door, the trip usually takes about three to four hours, depending on traffic getting out of Mumbai and into Pune.
+
+**Which lane should I use on the expressway?**
+Keep to the left and middle lanes for normal driving, and use the right lane only to overtake. Heavy vehicles are expected to stay in the left lane, and lane cutting is fined.
+
+---
+
 # What is Sawari? The free Hyderabad driving simulator, in key facts
 
 URL: https://sawari.airacode.online/blog/what-is-sawari.html
@@ -11309,6 +12008,8 @@ Added in 2.0.2: when you make a fault, the voice now tells you, in English, Hind
 ## Ten new driving guides
 
 Added in 2.0.3: ten new articles on the blog: using your car's AC well (https://sawari.airacode.online/blog/using-car-ac-efficiently.html), the drive to Srisailam (https://sawari.airacode.online/blog/hyderabad-to-srisailam-drive.html), selling your car and transferring the RC (https://sawari.airacode.online/blog/selling-your-car-rc-transfer-telangana.html), driving near schools (https://sawari.airacode.online/blog/school-zones-and-school-buses.html), loading your car safely (https://sawari.airacode.online/blog/loading-your-car-safely.html), a new car delivery checklist (https://sawari.airacode.online/blog/new-car-delivery-checklist.html), CNG cars (https://sawari.airacode.online/blog/cng-cars-guide-hyderabad.html), your first drives alone (https://sawari.airacode.online/blog/first-solo-drive-tips.html), emergency numbers to save (https://sawari.airacode.online/blog/emergency-numbers-for-drivers-hyderabad.html) and two-wheeler maintenance (https://sawari.airacode.online/blog/two-wheeler-maintenance-basics.html).
+
+Added in 2.0.4: the blog now covers driving across India, with a new **India roads** section and ten new articles: driving in Mumbai (https://sawari.airacode.online/blog/driving-in-mumbai-guide.html), Delhi (https://sawari.airacode.online/blog/driving-in-delhi-guide.html), Bengaluru (https://sawari.airacode.online/blog/driving-in-bengaluru-guide.html), the Mumbai–Pune Expressway (https://sawari.airacode.online/blog/mumbai-pune-expressway-driving-guide.html), India's expressways (https://sawari.airacode.online/blog/expressways-in-india-guide.html), mountain roads (https://sawari.airacode.online/blog/mountain-driving-tips-india.html), getting a driving licence anywhere in India (https://sawari.airacode.online/blog/how-to-get-driving-licence-india.html), driving in India as a visitor (https://sawari.airacode.online/blog/driving-in-india-as-a-foreigner.html), BH series number plates (https://sawari.airacode.online/blog/bh-series-number-plate-explained.html) and moving your car to another state (https://sawari.airacode.online/blog/moving-your-car-to-another-state.html).
 
 ---
 
