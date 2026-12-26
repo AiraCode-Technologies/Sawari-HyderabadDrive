@@ -12,7 +12,7 @@ Key facts:
 - Cities: chosen in the game's route list. Shop boards are in Telugu in Hyderabad, Kannada in Bengaluru and Marathi in Mumbai, with TS, KA or MH number plates; in any city the spoken directions can be in English, Hindi, Telugu, Kannada or Marathi
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu, Telugu, Kannada and Marathi; blog (147 articles) in English
+- Languages: website in English, Hindi, Urdu, Telugu, Kannada and Marathi; blog (157 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with any state transport department (RTA or RTO) or the traffic police
 
@@ -33,6 +33,8 @@ Key facts:
 - [Tank Bund Road driving guide: Hyderabad's lakeside drive along Hussain Sagar](https://sawari.airacode.online/blog/tank-bund-road-driving-guide.html): What driving on Tank Bund Road in Hyderabad is really like: lanes, statues, speed breakers, two-wheelers, busy evenings and how to practise it safely first.
 
 ## Learning to drive
+- [Driving in India as a foreign visitor: licence, IDP, rules and road reality](https://sawari.airacode.online/blog/driving-in-india-as-a-foreigner.html): Can foreigners drive in India? What you need (your licence plus an International Driving Permit), renting a car, the key road rules, and what traffic is like.
+- [How to get a driving licence in India: learner's licence to permanent licence](https://sawari.airacode.online/blog/how-to-get-driving-licence-india.html): The steps to get a car or bike licence anywhere in India: applying on Parivahan Sarathi, the learner's licence test, the 30-day wait and the driving test.
 - [New car delivery checklist: what to check before you drive it home](https://sawari.airacode.online/blog/new-car-delivery-checklist.html): What to check when you take delivery of a new car in India: manufacturing date and VIN, paint, tyres, features, documents, and the first 1,000 km.
 - [Your first drives alone after getting your licence: how to build confidence](https://sawari.airacode.online/blog/first-solo-drive-tips.html): Just got your licence? How to plan your first drives alone in Hyderabad, which roads and times to start with, and what to do if you stall or get lost.
 - [12 common mistakes new drivers make (and how to avoid them)](https://sawari.airacode.online/blog/common-mistakes-new-drivers.html): The mistakes almost every new driver makes in India, from looking too close and late indicators to riding the clutch and tailgating, with a fix for each.
@@ -67,6 +69,7 @@ Key facts:
 ## Road skills
 - [Driving near schools: school zones, school buses and children on the road](https://sawari.airacode.online/blog/school-zones-and-school-buses.html): How to drive safely near schools in Hyderabad: school zone signs and speed, school buses and vans stopping, drop-off rules, and children who dart into the road.
 - [How to load your car safely: luggage, roof carriers and full cars](https://sawari.airacode.online/blog/loading-your-car-safely.html): How to pack luggage safely, why loose items are dangerous in a crash, roof carrier tips, tyre pressure for a full car, and how a heavy load changes braking.
+- [Mountain driving in India: hairpins, ghats and Himalayan roads](https://sawari.airacode.online/blog/mountain-driving-tips-india.html): How to drive safely on India's hill roads, from the ghats to the Himalayas: hairpins, uphill right of way, engine braking, landslides, altitude and weather.
 - [Two-wheeler maintenance basics: simple checks for your bike or scooter](https://sawari.airacode.online/blog/two-wheeler-maintenance-basics.html): The simple checks that keep your bike or scooter safe in Hyderabad: tyres, brakes, chain care, engine oil, lights, battery, and when to see a mechanic.
 - [Using your car's AC well: cool down faster, use less fuel, keep it healthy](https://sawari.airacode.online/blog/using-car-ac-efficiently.html): How to cool a hot car quickly, when to use recirculation, AC versus open windows for fuel, and simple care that keeps your AC working through Hyderabad summers.
 - [How to turn right at a junction safely on Indian roads](https://sawari.airacode.online/blog/turning-right-at-junctions.html): A step-by-step guide to turning right at junctions in India: lane position, judging gaps in oncoming traffic, where to wait, and turns at signals.
@@ -151,6 +154,15 @@ Key facts:
 - [Hyderabad traffic hotspots and peak hours: where it jams, when, and how to plan around it](https://sawari.airacode.online/blog/hyderabad-traffic-hotspots-peak-hours.html): Hyderabad traffic peak hours and hotspots: the IT corridor, Kukatpally, Ameerpet, Panjagutta, Mehdipatnam, LB Nagar, Secunderabad and how to plan.
 - [Telangana TG number plates explained: codes, HSRP, BH series and plate colours](https://sawari.airacode.online/blog/telangana-tg-number-plates-explained.html): TG number plates in Telangana explained: the TS to TG change, Hyderabad RTA codes TG 07 to TG 13, HSRP rules, the BH series and what each plate colour means.
 - [Weekend road trips from Hyderabad: where to drive and how to handle the highway](https://sawari.airacode.online/blog/weekend-road-trips-from-hyderabad.html): Weekend road trips from Hyderabad by car: Ananthagiri Hills, Srisailam, Warangal, Nagarjuna Sagar, Bidar and more, with rough distances and highway tips.
+
+## India roads
+- [BH series number plates explained: who can get one and how it works](https://sawari.airacode.online/blog/bh-series-number-plate-explained.html): What the Bharat (BH) series number plate is, who is eligible, how road tax is paid, how to read a BH number, and whether it is worth it if you move states.
+- [Driving in Bengaluru: traffic, flyovers, one-ways and how to get around](https://sawari.airacode.online/blog/driving-in-bengaluru-guide.html): A practical guide to driving in Bengaluru: Outer Ring Road and the worst junctions, peak hours, one-way streets, flyovers, rain, and practising its real roads.
+- [Driving in Delhi: roads, rules, winter smog and fog, and how to cope](https://sawari.airacode.online/blog/driving-in-delhi-guide.html): A practical guide to driving in Delhi: Ring Road and main corridors, peak hours, vehicle age rules, GRAP limits in winter smog, fog, parking and NCR tips.
+- [Driving in Mumbai: a practical guide to the city's roads, traffic and monsoon](https://sawari.airacode.online/blog/driving-in-mumbai-guide.html): What driving in Mumbai is really like: the main highways and sea bridges, peak hours, monsoon flooding, one-way streets, parking and tolls, and staying calm.
+- [India's expressways: the main routes and how to drive them safely](https://sawari.airacode.online/blog/expressways-in-india-guide.html): A guide to India's major expressways, from Mumbai–Pune and Yamuna to Samruddhi and Bengaluru–Mysuru, with rules, tyre, fatigue and breakdown safety tips.
+- [Moving your car to another state in India: NOC, re-registration and road tax](https://sawari.airacode.online/blog/moving-your-car-to-another-state.html): How to move your car or bike to another Indian state: when re-registration is needed, the NOC from your old RTO, road tax in the new state, and refunds.
+- [Mumbai–Pune Expressway driving guide: lanes, ghats, speed and safety](https://sawari.airacode.online/blog/mumbai-pune-expressway-driving-guide.html): How to drive the Mumbai–Pune Expressway safely: lane rules, speed limits and cameras, the ghats near Khandala and Lonavala, tolls, breaks, fog and monsoon.
 
 ## Behind the build
 - [What is Sawari? The free Hyderabad driving simulator, in key facts](https://sawari.airacode.online/blog/what-is-sawari.html): What Sawari is, in key facts: a free browser driving simulator on five real Hyderabad routes, on phones, tablets and PCs, built from OpenStreetMap data.
