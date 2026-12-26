@@ -22,10 +22,11 @@ def esc(s, quote=True):
     return html.escape(s, quote=quote)
 
 CATEGORIES = {
-    'Route guides': ('route-guides', 'Street-by-street guides to the five Hyderabad routes in Sawari, and to driving them for real.'),
-    'Learning to drive': ('learning-to-drive', 'Licences, the RTA test, road signs and how to build up from your first drive.'),
-    'Road skills': ('road-skills', 'The habits that keep you safe in Hyderabad traffic, one skill at a time.'),
+    'Route guides': ('route-guides', 'Street-by-street guides to the city routes in Sawari, and to driving them for real.'),
+    'Learning to drive': ('learning-to-drive', 'Licences, the RTO driving test, road signs and how to build up from your first drive, anywhere in India.'),
+    'Road skills': ('road-skills', 'The habits that keep you safe in Indian traffic, one skill at a time.'),
     'Hyderabad roads': ('hyderabad-roads', 'The city\'s ring roads, flyovers, metro and new expansions, and what they mean for the way Hyderabad drives.'),
+    'India roads': ('india-roads', 'Driving in India\'s cities, on its expressways and in the hills, plus the rules that apply in every state.'),
     'Behind the build': ('behind-the-build', 'How Sawari turns open map data into a city you can drive.'),
     'Release notes': ('release-notes', 'What changed in each version of Sawari: new places, fixes and improvements, newest first.'),
 }

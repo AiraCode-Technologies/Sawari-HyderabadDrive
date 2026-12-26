@@ -231,6 +231,48 @@
       "rider-helmet",
       "riding-gloves",
       "tyre-inflator"
+    ],
+    "driving-in-mumbai-guide": [
+      "dash-cam",
+      "wiper-blades"
+    ],
+    "driving-in-delhi-guide": [
+      "dash-cam",
+      "car-care"
+    ],
+    "driving-in-bengaluru-guide": [
+      "dash-cam",
+      "phone-mount",
+      "game-controller"
+    ],
+    "mumbai-pune-expressway-driving-guide": [
+      "tyre-inflator",
+      "warning-triangle"
+    ],
+    "expressways-in-india-guide": [
+      "tyre-inflator",
+      "warning-triangle",
+      "first-aid"
+    ],
+    "mountain-driving-tips-india": [
+      "first-aid",
+      "warning-triangle",
+      "mmt-hotels"
+    ],
+    "how-to-get-driving-licence-india": [
+      "phone-mount",
+      "game-controller"
+    ],
+    "driving-in-india-as-a-foreigner": [
+      "phone-mount",
+      "cleartrip"
+    ],
+    "bh-series-number-plate-explained": [
+      "dash-cam"
+    ],
+    "moving-your-car-to-another-state": [
+      "dash-cam",
+      "car-care"
     ]
   },
   "cuelinksVerification": "VERIFY-CL-FNLQOKDY",
@@ -721,6 +763,9 @@
     ],
     "Release notes": [
       "game-controller"
+    ],
+    "India roads": [
+      "dash-cam"
     ]
   },
   "cuelinksId": "340833",
