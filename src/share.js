@@ -103,7 +103,7 @@ export async function scoreCard({ shot, route, area, score, stars, secs, km, fau
   g.font = `600 26px ${FONT}`;
   if (g.letterSpacing !== undefined) g.letterSpacing = '5px';
   g.fillStyle = MUTED;
-  g.fillText('DRIVE HYDERABAD', 186, 158);
+  g.fillText(`DRIVE ${city().name.toUpperCase()}`, 186, 158);
   if (g.letterSpacing !== undefined) g.letterSpacing = '0px';
 
   // route

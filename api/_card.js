@@ -40,9 +40,13 @@ const star = (on, size) =>
     fill: on ? ACCENT : 'none', stroke: ACCENT, strokeWidth: 2.4,
   }), { viewBox: '0 0 40 40' });
 
+// the route data's city ids, as people write them
+export const CITY_NAMES = { hyderabad: 'Hyderabad', bengaluru: 'Bengaluru', mumbai: 'Mumbai' };
+
 export function card({ origin, ch, route }) {
   const name = route ? route.name : 'Sawari';
-  const area = route ? route.area : 'Drive Hyderabad';
+  const city = route && CITY_NAMES[route.city];
+  const area = route ? (city && route.area !== city ? `${route.area} · ${city}` : route.area) : 'Hyderabad · Bengaluru · Mumbai';
   const photo = `${origin}/img/${route ? ch.route : 'hero'}.jpg`;
   const who = ch.name || 'A friend';
   const stars = starsFor(ch.score);
