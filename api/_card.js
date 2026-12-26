@@ -63,7 +63,7 @@ export function card({ origin, ch, route }) {
         h('img', { width: z(64), height: z(64), borderRadius: z(14) }, null, { src: `${origin}/icons/icon-192.png`, width: z(64), height: z(64) }),
         h('div', { display: 'flex', flexDirection: 'column', marginLeft: z(16) }, [
           text('SAWARI', { fontSize: z(36), fontWeight: 800, letterSpacing: z(6) }),
-          text('DRIVE HYDERABAD', { fontSize: z(16), fontWeight: 700, letterSpacing: z(4), color: MUTED }),
+          text(city ? `DRIVE ${city.toUpperCase()}` : 'DRIVE INDIAN CITIES', { fontSize: z(16), fontWeight: 700, letterSpacing: z(4), color: MUTED }),
         ]),
       ]),
     ]),
