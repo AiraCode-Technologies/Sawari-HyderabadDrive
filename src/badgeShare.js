@@ -56,7 +56,7 @@ export async function badgeCard({ badge, username, at }) {
   g.fillText('S A W A R I', W / 2, 120);
   g.fillStyle = MUTED;
   g.font = `600 30px ${FONT}`;
-  g.fillText('DRIVE HYDERABAD', W / 2, 165);
+  g.fillText('HYDERABAD · BENGALURU · MUMBAI', W / 2, 165);
   // the medal: a gold ring, a dark face, the badge's emblem
   const cx = W / 2, cy = 520, R = 230;
   const ring = g.createLinearGradient(cx - R, cy - R, cx + R, cy + R);

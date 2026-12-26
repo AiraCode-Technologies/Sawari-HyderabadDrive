@@ -806,7 +806,20 @@ board = head('leaderboard') + header('/leaderboard.html') + page_hero('Leaderboa
       <script type="application/json" id="routes-data">{routes_json}</script>
       <script type="module" src="/src/leaderboard.js"></script>
 """ + footer()
-board = board.replace('<!--SEO-->', '    <title>Leaderboard: the best Sawari drivers on every route | Sawari</title>' + chr(10) + '    <meta name="description" content="The top Sawari drivers on every Hyderabad, Bengaluru and Mumbai route, by country and worldwide, this week and of all time." />' + chr(10) + f'    <link rel="canonical" href="{seo.SITE_URL}/leaderboard.html" />' + chr(10) + '    <link rel="icon" href="/logo.svg" type="image/svg+xml" />')
+def og_tags(title, desc, path):
+    """Open Graph and X card tags for a page that is not built by seo.head (shared links get a preview)."""
+    t, d = htmllib.escape(title), htmllib.escape(desc)
+    return chr(10).join([
+        '    <meta property="og:type" content="website" />', '    <meta property="og:site_name" content="Sawari" />',
+        f'    <meta property="og:title" content="{t}" />', f'    <meta property="og:description" content="{d}" />',
+        f'    <meta property="og:url" content="{seo.SITE_URL}/{path}" />', f'    <meta property="og:image" content="{seo.SITE_URL}/og-image.jpg" />',
+        '    <meta property="og:image:width" content="1200" />', '    <meta property="og:image:height" content="630" />',
+        f'    <meta property="og:image:alt" content="{htmllib.escape(seo.OG_ALT["en"])}" />', '    <meta property="og:locale" content="en_IN" />',
+        '    <meta name="twitter:card" content="summary_large_image" />', f'    <meta name="twitter:title" content="{t}" />',
+        f'    <meta name="twitter:description" content="{d}" />', f'    <meta name="twitter:image" content="{seo.SITE_URL}/og-image.jpg" />'])
+
+
+board = board.replace('<!--SEO-->', '    <title>Leaderboard: the best Sawari drivers on every route | Sawari</title>' + chr(10) + '    <meta name="description" content="The top Sawari drivers on every Hyderabad, Bengaluru and Mumbai route, by country and worldwide, this week and of all time." />' + chr(10) + og_tags('Leaderboard: the best Sawari drivers on every route', 'The top Sawari drivers on every Hyderabad, Bengaluru and Mumbai route, by country and worldwide, this week and of all time.', 'leaderboard.html') + chr(10) + f'    <link rel="canonical" href="{seo.SITE_URL}/leaderboard.html" />' + chr(10) + '    <link rel="icon" href="/logo.svg" type="image/svg+xml" />')
 (ROOT / 'leaderboard.html').write_text(seo.share_fill(blog_out(board), 'en', 'index'), encoding='utf-8')
 print('wrote leaderboard.html')
 
