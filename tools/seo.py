@@ -20,27 +20,29 @@ MAKER = {
     # its official profiles (from airacode.online): the same organisation elsewhere on the web
     'sameAs': ['https://www.instagram.com/airacode_technologies/', 'https://github.com/AiraCode-Technologies'],
 }
-LANGS = ['en', 'hi', 'ur', 'te', 'kn']
-DIR = {'en': 'ltr', 'hi': 'ltr', 'ur': 'rtl', 'te': 'ltr', 'kn': 'ltr'}
-LOCALE = {'en': 'en_IN', 'hi': 'hi_IN', 'ur': 'ur_IN', 'te': 'te_IN', 'kn': 'kn_IN'}
-NATIVE = {'en': ('English', 'English'), 'hi': ('हिन्दी', 'Hindi'), 'ur': ('اردو', 'Urdu'), 'te': ('తెలుగు', 'Telugu'), 'kn': ('ಕನ್ನಡ', 'Kannada')}
+LANGS = ['en', 'hi', 'ur', 'te', 'kn', 'mr']
+DIR = {'en': 'ltr', 'hi': 'ltr', 'ur': 'rtl', 'te': 'ltr', 'kn': 'ltr', 'mr': 'ltr'}
+LOCALE = {'en': 'en_IN', 'hi': 'hi_IN', 'ur': 'ur_IN', 'te': 'te_IN', 'kn': 'kn_IN', 'mr': 'mr_IN'}
+NATIVE = {'en': ('English', 'English'), 'hi': ('हिन्दी', 'Hindi'), 'ur': ('اردو', 'Urdu'), 'te': ('తెలుగు', 'Telugu'), 'kn': ('ಕನ್ನಡ', 'Kannada'), 'mr': ('मराठी', 'Marathi')}
 SLUGS = ['index', 'routes', 'features', 'about']
 
 # Page titles (under 60 characters, the main search phrase first) per language.
 TITLE = {
     'index': {
-        'en': 'Sawari: Driving Simulator on Real Hyderabad & Bengaluru Roads',
-        'hi': 'Sawari: हैदराबाद और बेंगलुरु की असली सड़कों पर ड्राइविंग सिम्युलेटर',
-        'ur': 'Sawari: حیدرآباد اور بنگلورو کی اصل سڑکوں پر ڈرائیونگ سمیولیٹر',
-        'te': 'Sawari: హైదరాబాద్, బెంగళూరు రోడ్లపై డ్రైవింగ్ సిమ్యులేటర్',
-        'kn': 'Sawari: ಹೈದರಾಬಾದ್, ಬೆಂಗಳೂರು ರಸ್ತೆಗಳಲ್ಲಿ ಡ್ರೈವಿಂಗ್ ಸಿಮ್ಯುಲೇಟರ್',
+        'en': 'Sawari: Driving Simulator for Hyderabad, Bengaluru, Mumbai',
+        'hi': 'Sawari: हैदराबाद, बेंगलुरु, मुंबई की सड़कों पर ड्राइविंग सिम्युलेटर',
+        'ur': 'Sawari: حیدرآباد، بنگلورو، ممبئی کی سڑکوں پر ڈرائیونگ سمیولیٹر',
+        'te': 'Sawari: హైదరాబాద్, బెంగళూరు, ముంబై రోడ్లపై డ్రైవింగ్ సిమ్యులేటర్',
+        'kn': 'Sawari: ಹೈದರಾಬಾದ್, ಬೆಂಗಳೂರು, ಮುಂಬೈ ರಸ್ತೆಗಳಲ್ಲಿ ಡ್ರೈವಿಂಗ್ ಸಿಮ್ಯುಲೇಟರ್',
+        'mr': 'Sawari: हैदराबाद, बेंगळुरू, मुंबईच्या रस्त्यांवर ड्रायव्हिंग सिम्युलेटर',
     },
     'routes': {
-        'en': 'Driving Routes: Hyderabad and Bengaluru | Sawari',
-        'hi': 'ड्राइविंग रूट: हैदराबाद और बेंगलुरु | Sawari',
-        'ur': 'ڈرائیونگ روٹس: حیدرآباد اور بنگلورو | Sawari',
-        'te': 'డ్రైవింగ్ రూట్లు: హైదరాబాద్, బెంగళూరు | Sawari',
-        'kn': 'ಡ್ರೈವಿಂಗ್ ರೂಟ್‌ಗಳು: ಹೈದರಾಬಾದ್, ಬೆಂಗಳೂರು | Sawari',
+        'en': 'Driving Routes: Hyderabad, Bengaluru and Mumbai | Sawari',
+        'hi': 'ड्राइविंग रूट: हैदराबाद, बेंगलुरु और मुंबई | Sawari',
+        'ur': 'ڈرائیونگ روٹس: حیدرآباد، بنگلورو اور ممبئی | Sawari',
+        'te': 'డ్రైవింగ్ రూట్లు: హైదరాబాద్, బెంగళూరు, ముంబై | Sawari',
+        'kn': 'ಡ್ರೈವಿಂಗ್ ರೂಟ್\u200cಗಳು: ಹೈದರಾಬಾದ್, ಬೆಂಗಳೂರು, ಮುಂಬೈ | Sawari',
+        'mr': 'ड्रायव्हिंग रूट्स: हैदराबाद, बेंगळुरू आणि मुंबई | Sawari',
     },
     'features': {
         'en': 'Driving Simulator Features: Traffic, Physics, Night | Sawari',
@@ -48,6 +50,7 @@ TITLE = {
         'ur': 'ڈرائیونگ سمیولیٹر کی خصوصیات: ٹریفک، فزکس، رات | Sawari',
         'te': 'సిమ్యులేటర్ ఫీచర్లు: ట్రాఫిక్, ఫిజిక్స్, రాత్రి | Sawari',
         'kn': 'ಸಿಮ್ಯುಲೇಟರ್ ವೈಶಿಷ್ಟ್ಯಗಳು: ಟ್ರಾಫಿಕ್, ಫಿಸಿಕ್ಸ್, ರಾತ್ರಿ | Sawari',
+        'mr': 'सिम्युलेटरची वैशिष्ट्ये: वाहतूक, फिजिक्स, रात्र | Sawari',
     },
     'about': {
         'en': 'About Sawari and FAQ: Driving Practice in Indian Cities',
@@ -55,38 +58,43 @@ TITLE = {
         'ur': 'Sawari کا تعارف اور سوالات: بھارتی شہروں میں ڈرائیونگ کی مشق',
         'te': 'Sawari పరిచయం, ప్రశ్నలు: భారత నగరాల్లో డ్రైవింగ్ సాధన',
         'kn': 'Sawari ಪರಿಚಯ, ಪ್ರಶ್ನೆಗಳು: ಭಾರತದ ನಗರಗಳಲ್ಲಿ ಡ್ರೈವಿಂಗ್ ಅಭ್ಯಾಸ',
+        'mr': 'Sawari ची ओळख आणि प्रश्न: भारतीय शहरांत ड्रायव्हिंगचा सराव',
     },
 }
 
 # Meta descriptions (about 140-160 characters) per language.
 DESC = {
     'index': {
-        'en': 'Practise driving on real Hyderabad and Bengaluru roads in your browser. A free 3D driving simulator with ten routes, local traffic, road rules and guided lessons.',
-        'hi': 'अपने ब्राउज़र में हैदराबाद और बेंगलुरु की असली सड़कों पर ड्राइविंग का अभ्यास करें। दस रूट, स्थानीय ट्रैफ़िक और पाठों वाला मुफ़्त 3D ड्राइविंग सिम्युलेटर।',
-        'ur': 'اپنے براؤزر میں حیدرآباد اور بنگلورو کی اصل سڑکوں پر ڈرائیونگ کی مشق کریں۔ دس روٹس، مقامی ٹریفک اور اسباق والا مفت 3D ڈرائیونگ سمیولیٹر۔',
-        'te': 'మీ బ్రౌజర్‌లోనే అసలు హైదరాబాద్, బెంగళూరు రోడ్లపై డ్రైవింగ్ సాధన చేయండి. పది రూట్లు, స్థానిక ట్రాఫిక్, పాఠాలతో ఉచిత 3D డ్రైవింగ్ సిమ్యులేటర్.',
-        'kn': 'ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಹೈದರಾಬಾದ್ ಮತ್ತು ಬೆಂಗಳೂರಿನ ನಿಜವಾದ ರಸ್ತೆಗಳಲ್ಲಿ ಡ್ರೈವಿಂಗ್ ಅಭ್ಯಾಸ ಮಾಡಿ. ಹತ್ತು ರೂಟ್‌ಗಳು, ಸ್ಥಳೀಯ ಟ್ರಾಫಿಕ್ ಮತ್ತು ಪಾಠಗಳಿರುವ ಉಚಿತ 3D ಸಿಮ್ಯುಲೇಟರ್.',
+        'en': 'Practise driving on real Hyderabad, Bengaluru and Mumbai roads in your browser. A free 3D simulator with fifteen routes, local traffic and guided lessons.',
+        'hi': 'अपने ब्राउज़र में हैदराबाद, बेंगलुरु और मुंबई की असली सड़कों पर ड्राइविंग का अभ्यास करें। पंद्रह रूट, स्थानीय ट्रैफ़िक और पाठों वाला मुफ़्त 3D ड्राइविंग सिम्युलेटर।',
+        'ur': 'اپنے براؤزر میں حیدرآباد، بنگلورو اور ممبئی کی اصل سڑکوں پر ڈرائیونگ کی مشق کریں۔ پندرہ روٹس، مقامی ٹریفک اور اسباق والا مفت 3D ڈرائیونگ سمیولیٹر۔',
+        'te': 'మీ బ్రౌజర్\u200cలోనే అసలు హైదరాబాద్, బెంగళూరు, ముంబై రోడ్లపై డ్రైవింగ్ సాధన చేయండి. పదిహేను రూట్లు, స్థానిక ట్రాఫిక్, పాఠాలతో ఉచిత 3D డ్రైవింగ్ సిమ్యులేటర్.',
+        'kn': 'ನಿಮ್ಮ ಬ್ರೌಸರ್\u200cನಲ್ಲೇ ಹೈದರಾಬಾದ್, ಬೆಂಗಳೂರು ಮತ್ತು ಮುಂಬೈನ ನಿಜವಾದ ರಸ್ತೆಗಳಲ್ಲಿ ಡ್ರೈವಿಂಗ್ ಅಭ್ಯಾಸ ಮಾಡಿ. ಹದಿನೈದು ರೂಟ್\u200cಗಳು, ಸ್ಥಳೀಯ ಟ್ರಾಫಿಕ್ ಮತ್ತು ಪಾಠಗಳಿರುವ ಉಚಿತ 3D ಸಿಮ್ಯುಲೇಟರ್.',
+        'mr': 'तुमच्या ब्राउझरमध्येच हैदराबाद, बेंगळुरू आणि मुंबईच्या खऱ्या रस्त्यांवर ड्रायव्हिंगचा सराव करा. पंधरा रूट्स, स्थानिक वाहतूक आणि धडे असलेला मोफत 3D ड्रायव्हिंग सिम्युलेटर.',
     },
     'routes': {
-        'en': 'Ten driving routes to practise: Tank Bund, Charminar and HITEC City in Hyderabad; Vidhana Soudha, MG Road and the Hebbal flyover in Bengaluru.',
-        'hi': 'अभ्यास के लिए दस ड्राइविंग रूट: हैदराबाद में टैंक बंड, चारमीनार और हाईटेक सिटी; बेंगलुरु में विधान सौधा, एमजी रोड और हेब्बाल फ़्लाईओवर।',
-        'ur': 'مشق کے لیے دس ڈرائیونگ روٹس: حیدرآباد میں ٹینک بنڈ، چارمینار اور ہائی ٹیک سٹی؛ بنگلورو میں ودھان سودھا، ایم جی روڈ اور ہیبّال فلائی اوور۔',
-        'te': 'సాధన కోసం పది డ్రైవింగ్ రూట్లు: హైదరాబాద్‌లో ట్యాంక్ బండ్, చార్మినార్, హైటెక్ సిటీ; బెంగళూరులో విధాన సౌధ, ఎంజీ రోడ్, హెబ్బాళ్ ఫ్లైఓవర్.',
-        'kn': 'ಅಭ್ಯಾಸಕ್ಕೆ ಹತ್ತು ಡ್ರೈವಿಂಗ್ ರೂಟ್‌ಗಳು: ಹೈದರಾಬಾದ್‌ನಲ್ಲಿ ಟ್ಯಾಂಕ್ ಬಂಡ್, ಚಾರ್ಮಿನಾರ್, ಹೈಟೆಕ್ ಸಿಟಿ; ಬೆಂಗಳೂರಿನಲ್ಲಿ ವಿಧಾನ ಸೌಧ, ಎಂ.ಜಿ. ರಸ್ತೆ ಮತ್ತು ಹೆಬ್ಬಾಳ ಮೇಲ್ಸೇತುವೆ.',
+        'en': 'Fifteen driving routes to practise: Tank Bund, Charminar and HITEC City in Hyderabad; MG Road and the Hebbal flyover in Bengaluru; Marine Drive and the Sea Link in Mumbai.',
+        'hi': 'अभ्यास के लिए पंद्रह ड्राइविंग रूट: हैदराबाद में टैंक बंड, चारमीनार और हाईटेक सिटी; बेंगलुरु में एमजी रोड और हेब्बाल फ़्लाईओवर; मुंबई में मरीन ड्राइव और सी लिंक।',
+        'ur': 'مشق کے لیے پندرہ ڈرائیونگ روٹس: حیدرآباد میں ٹینک بنڈ، چارمینار اور ہائی ٹیک سٹی؛ بنگلورو میں ایم جی روڈ اور ہیبّال فلائی اوور؛ ممبئی میں میرین ڈرائیو اور سی لنک۔',
+        'te': 'సాధన కోసం పదిహేను డ్రైవింగ్ రూట్లు: హైదరాబాద్\u200cలో ట్యాంక్ బండ్, చార్మినార్, హైటెక్ సిటీ; బెంగళూరులో ఎంజీ రోడ్, హెబ్బాళ్ ఫ్లైఓవర్; ముంబైలో మెరైన్ డ్రైవ్, సీ లింక్.',
+        'kn': 'ಅಭ್ಯಾಸಕ್ಕೆ ಹದಿನೈದು ಡ್ರೈವಿಂಗ್ ರೂಟ್\u200cಗಳು: ಹೈದರಾಬಾದ್\u200cನಲ್ಲಿ ಟ್ಯಾಂಕ್ ಬಂಡ್, ಚಾರ್ಮಿನಾರ್, ಹೈಟೆಕ್ ಸಿಟಿ; ಬೆಂಗಳೂರಿನಲ್ಲಿ ಎಂ.ಜಿ. ರಸ್ತೆ ಮತ್ತು ಹೆಬ್ಬಾಳ ಮೇಲ್ಸೇತುವೆ; ಮುಂಬೈನಲ್ಲಿ ಮರೀನ್ ಡ್ರೈವ್ ಮತ್ತು ಸೀ ಲಿಂಕ್.',
+        'mr': 'सरावासाठी पंधरा ड्रायव्हिंग रूट्स: हैदराबादमध्ये टँक बंड, चारमिनार आणि हायटेक सिटी; बेंगळुरूमध्ये एमजी रोड आणि हेब्बाळ उड्डाणपूल; मुंबईत मरीन ड्राइव्ह आणि सी लिंक.',
     },
     'features': {
-        'en': 'Realistic car physics, local traffic with autos and bikes, Telugu and Kannada signboards, a full dashboard and morning-to-night lighting. Free in your browser.',
-        'hi': 'असली जैसी कार फ़िज़िक्स, ऑटो और बाइकों वाला स्थानीय ट्रैफ़िक, तेलुगु और कन्नड़ बोर्ड, पूरा डैशबोर्ड और सुबह से रात तक की रोशनी। ब्राउज़र में मुफ़्त।',
-        'ur': 'اصل جیسی کار فزکس، آٹو اور بائیکوں والا مقامی ٹریفک، تیلگو اور کنڑ بورڈ، پورا ڈیش بورڈ اور صبح سے رات تک کی روشنی۔ براؤزر میں مفت۔',
-        'te': 'నిజమైన కారు ఫిజిక్స్, ఆటోలు, బైకులతో స్థానిక ట్రాఫిక్, తెలుగు, కన్నడ బోర్డులు, పూర్తి డాష్‌బోర్డ్, ఉదయం నుండి రాత్రి వరకు వెలుతురు. బ్రౌజర్‌లో ఉచితం.',
-        'kn': 'ನೈಜ ಕಾರ್ ಫಿಸಿಕ್ಸ್, ಆಟೋ ಮತ್ತು ಬೈಕ್‌ಗಳಿರುವ ಸ್ಥಳೀಯ ಟ್ರಾಫಿಕ್, ತೆಲುಗು ಮತ್ತು ಕನ್ನಡ ಬೋರ್ಡ್‌ಗಳು, ಪೂರ್ಣ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್, ಬೆಳಗಿನಿಂದ ರಾತ್ರಿವರೆಗಿನ ಬೆಳಕು. ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಚಿತ.',
+        'en': 'Realistic car physics, local traffic with autos and bikes, Telugu, Kannada and Marathi signboards, a full dashboard and morning-to-night lighting. Free in your browser.',
+        'hi': 'असली जैसी कार फ़िज़िक्स, ऑटो और बाइकों वाला स्थानीय ट्रैफ़िक, तेलुगु, कन्नड़ और मराठी बोर्ड, पूरा डैशबोर्ड और सुबह से रात तक की रोशनी। ब्राउज़र में मुफ़्त।',
+        'ur': 'اصل جیسی کار فزکس، آٹو اور بائیکوں والا مقامی ٹریفک، تیلگو، کنڑ اور مراٹھی بورڈ، پورا ڈیش بورڈ اور صبح سے رات تک کی روشنی۔ براؤزر میں مفت۔',
+        'te': 'నిజమైన కారు ఫిజిక్స్, ఆటోలు, బైకులతో స్థానిక ట్రాఫిక్, తెలుగు, కన్నడ, మరాఠీ బోర్డులు, పూర్తి డాష్\u200cబోర్డ్, ఉదయం నుండి రాత్రి వరకు వెలుతురు. బ్రౌజర్\u200cలో ఉచితం.',
+        'kn': 'ನೈಜ ಕಾರ್ ಫಿಸಿಕ್ಸ್, ಆಟೋ ಮತ್ತು ಬೈಕ್\u200cಗಳಿರುವ ಸ್ಥಳೀಯ ಟ್ರಾಫಿಕ್, ತೆಲುಗು, ಕನ್ನಡ ಮತ್ತು ಮರಾಠಿ ಬೋರ್ಡ್\u200cಗಳು, ಪೂರ್ಣ ಡ್ಯಾಶ್\u200cಬೋರ್ಡ್, ಬೆಳಗಿನಿಂದ ರಾತ್ರಿವರೆಗಿನ ಬೆಳಕು. ಬ್ರೌಸರ್\u200cನಲ್ಲಿ ಉಚಿತ.',
+        'mr': 'खऱ्यासारखी कार फिजिक्स, रिक्षा आणि बाइकसह स्थानिक वाहतूक, तेलुगू, कन्नड आणि मराठी पाट्या, पूर्ण डॅशबोर्ड आणि सकाळपासून रात्रीपर्यंतचा प्रकाश. ब्राउझरमध्ये मोफत.',
     },
     'about': {
-        'en': 'How Sawari builds Hyderabad and Bengaluru from OpenStreetMap data, who it is for, and answers to common questions about this free driving practice simulator.',
-        'hi': 'Sawari OpenStreetMap डेटा से हैदराबाद और बेंगलुरु कैसे बनाता है, यह किसके लिए है, और इस मुफ़्त ड्राइविंग अभ्यास सिम्युलेटर के बारे में आम सवालों के जवाब।',
-        'ur': 'Sawari OpenStreetMap ڈیٹا سے حیدرآباد اور بنگلورو کیسے بناتا ہے، یہ کس کے لیے ہے، اور اس مفت ڈرائیونگ مشق سمیولیٹر کے بارے میں عام سوالات کے جواب۔',
-        'te': 'Sawari OpenStreetMap డేటాతో హైదరాబాద్, బెంగళూరును ఎలా నిర్మిస్తుంది, ఇది ఎవరి కోసం, ఈ ఉచిత డ్రైవింగ్ సాధన సిమ్యులేటర్ గురించి సాధారణ ప్రశ్నలకు సమాధానాలు.',
-        'kn': 'Sawari OpenStreetMap ಡೇಟಾದಿಂದ ಹೈದರಾಬಾದ್ ಮತ್ತು ಬೆಂಗಳೂರನ್ನು ಹೇಗೆ ನಿರ್ಮಿಸುತ್ತದೆ, ಇದು ಯಾರಿಗಾಗಿ, ಮತ್ತು ಈ ಉಚಿತ ಡ್ರೈವಿಂಗ್ ಅಭ್ಯಾಸ ಸಿಮ್ಯುಲೇಟರ್ ಕುರಿತ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಗಳು.',
+        'en': 'How Sawari builds Hyderabad, Bengaluru and Mumbai from OpenStreetMap data, who it is for, and answers to common questions about this free driving practice simulator.',
+        'hi': 'Sawari OpenStreetMap डेटा से हैदराबाद, बेंगलुरु और मुंबई कैसे बनाता है, यह किसके लिए है, और इस मुफ़्त ड्राइविंग अभ्यास सिम्युलेटर के बारे में आम सवालों के जवाब।',
+        'ur': 'Sawari OpenStreetMap ڈیٹا سے حیدرآباد، بنگلورو اور ممبئی کیسے بناتا ہے، یہ کس کے لیے ہے، اور اس مفت ڈرائیونگ مشق سمیولیٹر کے بارے میں عام سوالات کے جواب۔',
+        'te': 'Sawari OpenStreetMap డేటాతో హైదరాబాద్, బెంగళూరు, ముంబైను ఎలా నిర్మిస్తుంది, ఇది ఎవరి కోసం, ఈ ఉచిత డ్రైవింగ్ సాధన సిమ్యులేటర్ గురించి సాధారణ ప్రశ్నలకు సమాధానాలు.',
+        'kn': 'Sawari OpenStreetMap ಡೇಟಾದಿಂದ ಹೈದರಾಬಾದ್, ಬೆಂಗಳೂರು ಮತ್ತು ಮುಂಬೈ ಅನ್ನು ಹೇಗೆ ನಿರ್ಮಿಸುತ್ತದೆ, ಇದು ಯಾರಿಗಾಗಿ, ಮತ್ತು ಈ ಉಚಿತ ಡ್ರೈವಿಂಗ್ ಅಭ್ಯಾಸ ಸಿಮ್ಯುಲೇಟರ್ ಕುರಿತ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಗಳು.',
+        'mr': 'Sawari OpenStreetMap डेटावरून हैदराबाद, बेंगळुरू आणि मुंबई कसे बनवते, हे कोणासाठी आहे आणि या मोफत ड्रायव्हिंग सराव सिम्युलेटरबद्दल नेहमीच्या प्रश्नांची उत्तरे.',
     },
 }
 OG_ALT = {
@@ -95,6 +103,7 @@ OG_ALT = {
     'ur': 'Sawari ڈرائیونگ سمیولیٹر: شام کو حیدرآباد کے پرانے شہر کی سڑک پر ایک کار',
     'te': 'Sawari డ్రైవింగ్ సిమ్యులేటర్: సాయంత్రం హైదరాబాద్ పాతబస్తీ వీధిలో ఒక కారు',
     'kn': 'Sawari ಡ್ರೈವಿಂಗ್ ಸಿಮ್ಯುಲೇಟರ್: ಸಂಜೆ ಹೈದರಾಬಾದ್‌ನ ಹಳೆಯ ನಗರದ ಬೀದಿಯಲ್ಲಿ ಒಂದು ಕಾರು',
+    'mr': 'Sawari ड्रायव्हिंग सिम्युलेटर: संध्याकाळी हैदराबादच्या जुन्या शहरातील रस्त्यावर एक कार',
 }
 
 
@@ -118,7 +127,7 @@ def head_block(slug, lang, extra_ld, preload=''):
     graph = [
         {'@type': 'Organization', '@id': SITE_URL + '/#org', 'name': 'Sawari', 'url': SITE_URL + '/', 'logo': SITE_URL + '/icons/icon-512.png', 'parentOrganization': {'@id': MAKER['@id']}},
         MAKER,
-        {'@type': 'WebSite', '@id': SITE_URL + '/#website', 'name': 'Sawari', 'alternateName': 'Sawari · Drive Hyderabad and Bengaluru', 'url': SITE_URL + '/',
+        {'@type': 'WebSite', '@id': SITE_URL + '/#website', 'name': 'Sawari', 'alternateName': 'Sawari · Drive Hyderabad, Bengaluru and Mumbai', 'url': SITE_URL + '/',
          'publisher': {'@id': SITE_URL + '/#org'}, 'inLanguage': LANGS},
         {'@type': 'WebPage', '@id': url(lang, slug) + '#page', 'url': url(lang, slug), 'name': title, 'description': desc, 'inLanguage': lang,
          'isPartOf': {'@id': SITE_URL + '/#website'}, 'primaryImageOfPage': SITE_URL + '/og-image.jpg'},
@@ -167,7 +176,7 @@ def lang_menu(slug, lang):
         for l in LANGS)
     globe = '<svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>'
     chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
-    return (f'<div class="lang"><button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Language / भाषा / زبان / భాష / ಭಾಷೆ">'
+    return (f'<div class="lang"><button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Language / भाषा / زبان / భాష / ಭಾಷೆ / भाषा">'
             f'{globe}<span class="lang-current">{NATIVE[lang][0]}</span>{chev}</button>'
             f'<ul class="lang-menu" id="lang-menu" hidden>{items}</ul></div>')
 
@@ -184,7 +193,9 @@ def localize(page_html, slug, lang, T, idx):
             tr = val[idx]
             out = out.replace(f'>{key}<', f'>{tr}<')
             for attr in ('alt', 'aria-label', 'title', 'data-label-dark', 'data-label-light', 'data-copied', 'data-ig'):
-                out = out.replace(f'{attr}="{esc(key)}"', f'{attr}="{esc(tr)}"')
+                # an apostrophe is written as itself in an attribute, so try the raw key too
+                for k in {esc(key), key.replace('"', '&quot;')}:
+                    out = out.replace(f'{attr}="{k}"', f'{attr}="{esc(tr)}"')
         out = out.replace('<span data-year=""></span>', '<span data-year>2026</span>')
     out = out.replace('<html lang="en">', f'<html lang="{lang}" dir="{DIR[lang]}">')
     out = out.replace('<!--LANG-MENU-->', lang_menu(slug, lang))
@@ -217,7 +228,7 @@ def robots():
 
 def manifest():
     return json.dumps({
-        'name': 'Sawari · Drive Hyderabad and Bengaluru', 'short_name': 'Sawari',
+        'name': 'Sawari · Drive Hyderabad, Bengaluru and Mumbai', 'short_name': 'Sawari',
         'description': DESC['index']['en'], 'lang': 'en', 'start_url': '/', 'display': 'standalone',
         'background_color': '#0b1117', 'theme_color': '#0b1117',
         'icons': [
@@ -241,34 +252,40 @@ def img_tag(name, alt, sizes='(max-width: 880px) 100vw, 50vw', eager=False, cls=
 # so those posts stay short. Facebook takes no text: it shows the page's Open Graph card.
 SHARE = {
     'en': {
-        'linkedin': "I've been trying Sawari, a free 3D driving simulator built on real Hyderabad and Bengaluru roads: Tank Bund, the Charminar, MG Road and the Hebbal flyover, with left-hand traffic, signals and a debrief after every drive. A handy way for new drivers to practise before getting on the road.\n\n{url}\n\n#Hyderabad #Bengaluru #DrivingPractice #RoadSafety",
-        'whatsapp': 'Try Sawari: practise driving on real Hyderabad and Bengaluru roads, free in your browser. Tank Bund, Charminar, MG Road, the Hebbal flyover and proper local traffic!\n{url}',
-        'x': 'Practise driving on real Hyderabad and Bengaluru roads, free in your browser 🚗 Tank Bund, Charminar, MG Road, Hebbal flyover. #DrivingPractice',
-        'instagram': 'Practising on real city roads 🚗✨ Tank Bund at sunset, the Charminar roundabout, MG Road and the Hebbal flyover, all in a free browser driving simulator.\n\nTry Sawari: {url}\n\n#Sawari #Hyderabad #Bengaluru #DrivingPractice #RoadSafety',
+        'linkedin': "I've been trying Sawari, a free 3D driving simulator built on real Hyderabad, Bengaluru and Mumbai roads: Tank Bund, the Charminar, MG Road, the Hebbal flyover and Marine Drive, with left-hand traffic, signals and a debrief after every drive. A handy way for new drivers to practise before getting on the road.\n\n{url}\n\n#Hyderabad #Bengaluru #Mumbai #DrivingPractice #RoadSafety",
+        'whatsapp': 'Try Sawari: practise driving on real Hyderabad, Bengaluru and Mumbai roads, free in your browser. Tank Bund, Charminar, MG Road, Marine Drive and proper local traffic!\n{url}',
+        'x': 'Practise driving on real Hyderabad, Bengaluru and Mumbai roads, free in your browser 🚗 Tank Bund, MG Road, Marine Drive. #DrivingPractice',
+        'instagram': 'Practising on real city roads 🚗✨ Tank Bund at sunset, the Charminar roundabout, MG Road, the Hebbal flyover and Marine Drive, all in a free browser driving simulator.\n\nTry Sawari: {url}\n\n#Sawari #Hyderabad #Bengaluru #Mumbai #DrivingPractice #RoadSafety',
     },
     'hi': {
-        'linkedin': 'Sawari देखिए: हैदराबाद और बेंगलुरु की असली सड़कों पर बना मुफ़्त 3D ड्राइविंग सिम्युलेटर। टैंक बंड, चारमीनार, एमजी रोड और हेब्बाल फ़्लाईओवर, बाईं ओर चलने वाला ट्रैफ़िक, सिग्नल और हर ड्राइव के बाद समीक्षा। नए ड्राइवरों के लिए अभ्यास का आसान तरीका।\n\n{url}\n\n#Hyderabad #Bengaluru #DrivingPractice #RoadSafety',
-        'whatsapp': 'Sawari आज़माइए: हैदराबाद और बेंगलुरु की असली सड़कों पर ड्राइविंग का अभ्यास, ब्राउज़र में मुफ़्त। टैंक बंड, चारमीनार, एमजी रोड, हेब्बाल फ़्लाईओवर!\n{url}',
-        'x': 'हैदराबाद और बेंगलुरु की असली सड़कों पर ड्राइविंग का अभ्यास, मुफ़्त 🚗 #DrivingPractice',
-        'instagram': 'असली सड़कों पर ड्राइविंग का अभ्यास 🚗✨ टैंक बंड, चारमीनार, एमजी रोड और हेब्बाल फ़्लाईओवर, सब एक मुफ़्त ब्राउज़र सिम्युलेटर में।\n\nSawari आज़माइए: {url}\n\n#Sawari #Hyderabad #Bengaluru #DrivingPractice',
+        'linkedin': 'Sawari देखिए: हैदराबाद, बेंगलुरु और मुंबई की असली सड़कों पर बना मुफ़्त 3D ड्राइविंग सिम्युलेटर। टैंक बंड, चारमीनार, एमजी रोड, हेब्बाल फ़्लाईओवर और मरीन ड्राइव, बाईं ओर चलने वाला ट्रैफ़िक, सिग्नल और हर ड्राइव के बाद समीक्षा। नए ड्राइवरों के लिए अभ्यास का आसान तरीका।\n\n{url}\n\n#Hyderabad #Bengaluru #Mumbai #DrivingPractice #RoadSafety',
+        'whatsapp': 'Sawari आज़माइए: हैदराबाद, बेंगलुरु और मुंबई की असली सड़कों पर ड्राइविंग का अभ्यास, ब्राउज़र में मुफ़्त। टैंक बंड, चारमीनार, एमजी रोड, मरीन ड्राइव!\n{url}',
+        'x': 'हैदराबाद, बेंगलुरु और मुंबई की असली सड़कों पर ड्राइविंग का अभ्यास, मुफ़्त 🚗 #DrivingPractice',
+        'instagram': 'असली सड़कों पर ड्राइविंग का अभ्यास 🚗✨ टैंक बंड, चारमीनार, एमजी रोड, हेब्बाल फ़्लाईओवर और मरीन ड्राइव, सब एक मुफ़्त ब्राउज़र सिम्युलेटर में।\n\nSawari आज़माइए: {url}\n\n#Sawari #Hyderabad #Bengaluru #Mumbai #DrivingPractice',
     },
     'ur': {
-        'linkedin': 'Sawari دیکھیے: حیدرآباد اور بنگلورو کی اصل سڑکوں پر بنا مفت 3D ڈرائیونگ سمیولیٹر۔ ٹینک بنڈ، چارمینار، ایم جی روڈ اور ہیبّال فلائی اوور، بائیں طرف کا ٹریفک، سگنل اور ہر ڈرائیو کے بعد جائزہ۔\n\n{url}\n\n#Hyderabad #Bengaluru #DrivingPractice #RoadSafety',
-        'whatsapp': 'Sawari آزمائیے: حیدرآباد اور بنگلورو کی اصل سڑکوں پر ڈرائیونگ کی مشق، براؤزر میں مفت۔ ٹینک بنڈ، چارمینار، ایم جی روڈ، ہیبّال فلائی اوور!\n{url}',
-        'x': 'حیدرآباد اور بنگلورو کی اصل سڑکوں پر ڈرائیونگ کی مشق، مفت 🚗 #DrivingPractice',
-        'instagram': 'اصل سڑکوں پر ڈرائیونگ کی مشق 🚗✨ ٹینک بنڈ، چارمینار، ایم جی روڈ اور ہیبّال فلائی اوور، سب ایک مفت براؤزر سمیولیٹر میں۔\n\nSawari آزمائیے: {url}\n\n#Sawari #Hyderabad #Bengaluru #DrivingPractice',
+        'linkedin': 'Sawari دیکھیے: حیدرآباد، بنگلورو اور ممبئی کی اصل سڑکوں پر بنا مفت 3D ڈرائیونگ سمیولیٹر۔ ٹینک بنڈ، چارمینار، ایم جی روڈ، ہیبّال فلائی اوور اور میرین ڈرائیو، بائیں طرف کا ٹریفک، سگنل اور ہر ڈرائیو کے بعد جائزہ۔\n\n{url}\n\n#Hyderabad #Bengaluru #Mumbai #DrivingPractice #RoadSafety',
+        'whatsapp': 'Sawari آزمائیے: حیدرآباد، بنگلورو اور ممبئی کی اصل سڑکوں پر ڈرائیونگ کی مشق، براؤزر میں مفت۔ ٹینک بنڈ، چارمینار، ایم جی روڈ، میرین ڈرائیو!\n{url}',
+        'x': 'حیدرآباد، بنگلورو اور ممبئی کی اصل سڑکوں پر ڈرائیونگ کی مشق، مفت 🚗 #DrivingPractice',
+        'instagram': 'اصل سڑکوں پر ڈرائیونگ کی مشق 🚗✨ ٹینک بنڈ، چارمینار، ایم جی روڈ، ہیبّال فلائی اوور اور میرین ڈرائیو، سب ایک مفت براؤزر سمیولیٹر میں۔\n\nSawari آزمائیے: {url}\n\n#Sawari #Hyderabad #Bengaluru #Mumbai #DrivingPractice',
     },
     'te': {
-        'linkedin': 'Sawari చూడండి: అసలు హైదరాబాద్, బెంగళూరు రోడ్లపై నిర్మించిన ఉచిత 3D డ్రైవింగ్ సిమ్యులేటర్. ట్యాంక్ బండ్, చార్మినార్, ఎంజీ రోడ్, హెబ్బాళ్ ఫ్లైఓవర్, ఎడమవైపు ట్రాఫిక్, సిగ్నళ్లు, ప్రతి డ్రైవ్ తర్వాత సమీక్ష.\n\n{url}\n\n#Hyderabad #Bengaluru #DrivingPractice #RoadSafety',
-        'whatsapp': 'Sawari ప్రయత్నించండి: అసలు హైదరాబాద్, బెంగళూరు రోడ్లపై డ్రైవింగ్ సాధన, బ్రౌజర్‌లో ఉచితం. ట్యాంక్ బండ్, చార్మినార్, ఎంజీ రోడ్, హెబ్బాళ్ ఫ్లైఓవర్!\n{url}',
-        'x': 'అసలు హైదరాబాద్, బెంగళూరు రోడ్లపై డ్రైవింగ్ సాధన, ఉచితం 🚗 #DrivingPractice',
-        'instagram': 'అసలు రోడ్లపై డ్రైవింగ్ సాధన 🚗✨ ట్యాంక్ బండ్, చార్మినార్, ఎంజీ రోడ్, హెబ్బాళ్ ఫ్లైఓవర్, అన్నీ ఉచిత బ్రౌజర్ సిమ్యులేటర్‌లో.\n\nSawari ప్రయత్నించండి: {url}\n\n#Sawari #Hyderabad #Bengaluru #DrivingPractice',
+        'linkedin': 'Sawari చూడండి: అసలు హైదరాబాద్, బెంగళూరు, ముంబై రోడ్లపై నిర్మించిన ఉచిత 3D డ్రైవింగ్ సిమ్యులేటర్. ట్యాంక్ బండ్, చార్మినార్, ఎంజీ రోడ్, హెబ్బాళ్ ఫ్లైఓవర్, మెరైన్ డ్రైవ్, ఎడమవైపు ట్రాఫిక్, సిగ్నళ్లు, ప్రతి డ్రైవ్ తర్వాత సమీక్ష.\n\n{url}\n\n#Hyderabad #Bengaluru #Mumbai #DrivingPractice #RoadSafety',
+        'whatsapp': 'Sawari ప్రయత్నించండి: అసలు హైదరాబాద్, బెంగళూరు, ముంబై రోడ్లపై డ్రైవింగ్ సాధన, బ్రౌజర్\u200cలో ఉచితం. ట్యాంక్ బండ్, చార్మినార్, ఎంజీ రోడ్, మెరైన్ డ్రైవ్!\n{url}',
+        'x': 'అసలు హైదరాబాద్, బెంగళూరు, ముంబై రోడ్లపై డ్రైవింగ్ సాధన, ఉచితం 🚗 #DrivingPractice',
+        'instagram': 'అసలు రోడ్లపై డ్రైవింగ్ సాధన 🚗✨ ట్యాంక్ బండ్, చార్మినార్, ఎంజీ రోడ్, హెబ్బాళ్ ఫ్లైఓవర్, మెరైన్ డ్రైవ్, అన్నీ ఉచిత బ్రౌజర్ సిమ్యులేటర్\u200cలో.\n\nSawari ప్రయత్నించండి: {url}\n\n#Sawari #Hyderabad #Bengaluru #Mumbai #DrivingPractice',
     },
     'kn': {
-        'linkedin': 'Sawari ನೋಡಿ: ಹೈದರಾಬಾದ್ ಮತ್ತು ಬೆಂಗಳೂರಿನ ನಿಜವಾದ ರಸ್ತೆಗಳ ಮೇಲೆ ನಿರ್ಮಿಸಿದ ಉಚಿತ 3D ಡ್ರೈವಿಂಗ್ ಸಿಮ್ಯುಲೇಟರ್. ಟ್ಯಾಂಕ್ ಬಂಡ್, ಚಾರ್ಮಿನಾರ್, ಎಂ.ಜಿ. ರಸ್ತೆ ಮತ್ತು ಹೆಬ್ಬಾಳ ಮೇಲ್ಸೇತುವೆ, ಎಡಬದಿಯ ಟ್ರಾಫಿಕ್, ಸಿಗ್ನಲ್‌ಗಳು ಮತ್ತು ಪ್ರತಿ ಡ್ರೈವ್ ನಂತರ ವಿಮರ್ಶೆ.\n\n{url}\n\n#Bengaluru #Hyderabad #DrivingPractice #RoadSafety',
-        'whatsapp': 'Sawari ಪ್ರಯತ್ನಿಸಿ: ಹೈದರಾಬಾದ್ ಮತ್ತು ಬೆಂಗಳೂರಿನ ನಿಜವಾದ ರಸ್ತೆಗಳಲ್ಲಿ ಡ್ರೈವಿಂಗ್ ಅಭ್ಯಾಸ, ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಚಿತ. ವಿಧಾನ ಸೌಧ, ಎಂ.ಜಿ. ರಸ್ತೆ, ಹೆಬ್ಬಾಳ ಮೇಲ್ಸೇತುವೆ, ಗಾಂಧಿ ಬಜಾರ್!\n{url}',
-        'x': 'ಬೆಂಗಳೂರು ಮತ್ತು ಹೈದರಾಬಾದ್ ರಸ್ತೆಗಳಲ್ಲಿ ಡ್ರೈವಿಂಗ್ ಅಭ್ಯಾಸ, ಉಚಿತ 🚗 #DrivingPractice',
-        'instagram': 'ನಿಜವಾದ ರಸ್ತೆಗಳಲ್ಲಿ ಡ್ರೈವಿಂಗ್ ಅಭ್ಯಾಸ 🚗✨ ವಿಧಾನ ಸೌಧ, ಎಂ.ಜಿ. ರಸ್ತೆ, ಹೆಬ್ಬಾಳ ಮೇಲ್ಸೇತುವೆ ಮತ್ತು ಚಾರ್ಮಿನಾರ್, ಎಲ್ಲವೂ ಉಚಿತ ಬ್ರೌಸರ್ ಸಿಮ್ಯುಲೇಟರ್‌ನಲ್ಲಿ.\n\nSawari ಪ್ರಯತ್ನಿಸಿ: {url}\n\n#Sawari #Bengaluru #Hyderabad #DrivingPractice',
+        'linkedin': 'Sawari ನೋಡಿ: ಹೈದರಾಬಾದ್, ಬೆಂಗಳೂರು ಮತ್ತು ಮುಂಬೈನ ನಿಜವಾದ ರಸ್ತೆಗಳ ಮೇಲೆ ನಿರ್ಮಿಸಿದ ಉಚಿತ 3D ಡ್ರೈವಿಂಗ್ ಸಿಮ್ಯುಲೇಟರ್. ಟ್ಯಾಂಕ್ ಬಂಡ್, ಚಾರ್ಮಿನಾರ್, ಎಂ.ಜಿ. ರಸ್ತೆ, ಹೆಬ್ಬಾಳ ಮೇಲ್ಸೇತುವೆ ಮತ್ತು ಮರೀನ್ ಡ್ರೈವ್, ಎಡಬದಿಯ ಟ್ರಾಫಿಕ್, ಸಿಗ್ನಲ್\u200cಗಳು ಮತ್ತು ಪ್ರತಿ ಡ್ರೈವ್ ನಂತರ ವಿಮರ್ಶೆ.\n\n{url}\n\n#Bengaluru #Hyderabad #Mumbai #DrivingPractice #RoadSafety',
+        'whatsapp': 'Sawari ಪ್ರಯತ್ನಿಸಿ: ಹೈದರಾಬಾದ್, ಬೆಂಗಳೂರು ಮತ್ತು ಮುಂಬೈನ ನಿಜವಾದ ರಸ್ತೆಗಳಲ್ಲಿ ಡ್ರೈವಿಂಗ್ ಅಭ್ಯಾಸ, ಬ್ರೌಸರ್\u200cನಲ್ಲಿ ಉಚಿತ. ವಿಧಾನ ಸೌಧ, ಎಂ.ಜಿ. ರಸ್ತೆ, ಹೆಬ್ಬಾಳ ಮೇಲ್ಸೇತುವೆ, ಮರೀನ್ ಡ್ರೈವ್!\n{url}',
+        'x': 'ಬೆಂಗಳೂರು, ಹೈದರಾಬಾದ್ ಮತ್ತು ಮುಂಬೈ ರಸ್ತೆಗಳಲ್ಲಿ ಡ್ರೈವಿಂಗ್ ಅಭ್ಯಾಸ, ಉಚಿತ 🚗 #DrivingPractice',
+        'instagram': 'ನಿಜವಾದ ರಸ್ತೆಗಳಲ್ಲಿ ಡ್ರೈವಿಂಗ್ ಅಭ್ಯಾಸ 🚗✨ ವಿಧಾನ ಸೌಧ, ಎಂ.ಜಿ. ರಸ್ತೆ, ಹೆಬ್ಬಾಳ ಮೇಲ್ಸೇತುವೆ, ಚಾರ್ಮಿನಾರ್ ಮತ್ತು ಮರೀನ್ ಡ್ರೈವ್, ಎಲ್ಲವೂ ಉಚಿತ ಬ್ರೌಸರ್ ಸಿಮ್ಯುಲೇಟರ್\u200cನಲ್ಲಿ.\n\nSawari ಪ್ರಯತ್ನಿಸಿ: {url}\n\n#Sawari #Bengaluru #Hyderabad #Mumbai #DrivingPractice',
+    },
+    'mr': {
+        'linkedin': 'Sawari पाहा: हैदराबाद, बेंगळुरू आणि मुंबईच्या खऱ्या रस्त्यांवर बनवलेला मोफत 3D ड्रायव्हिंग सिम्युलेटर. टँक बंड, चारमिनार, एमजी रोड, हेब्बाळ उड्डाणपूल आणि मरीन ड्राइव्ह, डावीकडची वाहतूक, सिग्नल आणि प्रत्येक ड्राइव्हनंतर आढावा. नवीन ड्रायव्हर्ससाठी सरावाचा सोपा मार्ग.\n\n{url}\n\n#Hyderabad #Bengaluru #Mumbai #DrivingPractice #RoadSafety',
+        'whatsapp': 'Sawari वापरून पाहा: हैदराबाद, बेंगळुरू आणि मुंबईच्या खऱ्या रस्त्यांवर ड्रायव्हिंगचा सराव, ब्राउझरमध्ये मोफत. टँक बंड, चारमिनार, एमजी रोड, मरीन ड्राइव्ह!\n{url}',
+        'x': 'हैदराबाद, बेंगळुरू आणि मुंबईच्या खऱ्या रस्त्यांवर ड्रायव्हिंगचा सराव, मोफत 🚗 #DrivingPractice',
+        'instagram': 'खऱ्या रस्त्यांवर ड्रायव्हिंगचा सराव 🚗✨ टँक बंड, चारमिनार, एमजी रोड, हेब्बाळ उड्डाणपूल आणि मरीन ड्राइव्ह, सगळं एका मोफत ब्राउझर सिम्युलेटरमध्ये.\n\nSawari वापरून पाहा: {url}\n\n#Sawari #Hyderabad #Bengaluru #Mumbai #DrivingPractice',
     },
 }
 

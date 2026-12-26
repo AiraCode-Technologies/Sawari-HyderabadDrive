@@ -5,7 +5,7 @@
 
 // one font stack for every Indian script we draw on boards: the browser picks, per glyph,
 // the first font that has it (Nirmala UI on Windows, Noto on Android and Linux)
-export const SCRIPT_FONT = '"Nirmala UI", "Noto Sans Telugu", "Noto Sans Kannada", "Gautami", "Tunga", "Vani", sans-serif';
+export const SCRIPT_FONT = '"Nirmala UI", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Devanagari", "Mangal", "Gautami", "Tunga", "Vani", sans-serif';
 
 export const CITIES = {
   hyderabad: {
@@ -32,6 +32,18 @@ export const CITIES = {
     plate: { state: 'KA', rto: ['01', '03', '05', '02', '04', '51', '53'] },
     radio: [['91.1', 'Kannada film songs'], ['93.5', 'Traffic update · Bengaluru'], ['98.3', 'Evening request show'], ['104.0', 'Classic Hindi hits']],
     tagline: 'Practise famous Bengaluru roads in your browser: real streets, left-hand traffic, signals and turn-by-turn guidance.',
+  },
+  mumbai: {
+    id: 'mumbai',
+    name: 'Mumbai',
+    local: 'मुंबई',
+    lang: 'mr',
+    langName: 'Marathi',
+    speech: 'mr-IN',
+    free: 'marine-drive',
+    plate: { state: 'MH', rto: ['01', '02', '03', '04', '47', '48'] },
+    radio: [['93.5', 'Marathi film songs'], ['98.3', 'Traffic update · Mumbai'], ['94.3', 'Evening request show'], ['104.8', 'Classic Hindi hits']],
+    tagline: 'Practise famous Mumbai roads in your browser: real streets, left-hand traffic, signals and turn-by-turn guidance.',
   },
 };
 export const CITY_IDS = Object.keys(CITIES);

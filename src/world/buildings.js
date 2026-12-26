@@ -45,6 +45,14 @@ GENERIC_BY_CITY.bengaluru = [
   'Pan Shop|ಪಾನ್ ಶಾಪ್', 'Juice Centre|ಜ್ಯೂಸ್ ಸೆಂಟರ್', 'Silk Sarees|ರೇಷ್ಮೆ ಸೀರೆಗಳು',
 ];
 
+GENERIC_BY_CITY.mumbai = [
+  'Vada Pav Centre|वडापाव सेंटर', 'Tiffin Centre|टिफिन सेंटर', 'Kirana General Store|किराणा जनरल स्टोअर्स',
+  'Medical & General|मेडिकल & जनरल', 'Mobiles & Accessories|मोबाईल्स', 'Misal House|मिसळ हाऊस',
+  'Sweets & Farsan|मिठाई & फरसाण', 'Xerox & Stationery|झेरॉक्स & स्टेशनरी', 'Hardware & Paints|हार्डवेअर & पेंट्स',
+  'Ladies Tailors|लेडीज टेलर्स', 'Fancy Store|फॅन्सी स्टोअर', 'Optical Centre|ऑप्टिकल्स',
+  'Fruits & Vegetables|फळे & भाजीपाला', 'Hair Salon|हेअर सलून', 'Electricals|इलेक्ट्रिकल्स',
+  'Pan Shop|पान शॉप', 'Juice Centre|ज्यूस सेंटर', 'Irani Cafe|इराणी कॅफे',
+];
 
 // Local-style shop names for boards with no mapped name: a common Hyderabad
 // prefix (a deity, a blessing, a place) and a trade, written in Telugu and English.
@@ -65,7 +73,20 @@ PREFIX_BY_CITY.bengaluru = {
   old: [['Sri Basaveshwara', 'ಶ್ರೀ ಬಸವೇಶ್ವರ'], ['Sri Manjunatha', 'ಶ್ರೀ ಮಂಜುನಾಥ'], ['Gavi Gangadhareshwara', 'ಗವಿ ಗಂಗಾಧರೇಶ್ವರ'], ['Sri Lakshmi', 'ಶ್ರೀ ಲಕ್ಷ್ಮಿ'],
     ['Vidyarthi', 'ವಿದ್ಯಾರ್ಥಿ'], ['Kaveri', 'ಕಾವೇರಿ'], ['Mysore', 'ಮೈಸೂರು'], ['Annapoorna', 'ಅನ್ನಪೂರ್ಣ'], ['Namma', 'ನಮ್ಮ']],
 };
+PREFIX_BY_CITY.mumbai = {
+  common: [['Shree Ganesh', 'श्री गणेश'], ['Siddhivinayak', 'सिद्धिविनायक'], ['Sai Krupa', 'साई कृपा'], ['Mahalaxmi', 'महालक्ष्मी'],
+    ['Jai Maharashtra', 'जय महाराष्ट्र'], ['Mumbadevi', 'मुंबादेवी'], ['Shivneri', 'शिवनेरी'], ['Vitthal', 'विठ्ठल'], ['Annapurna', 'अन्नपूर्णा'],
+    ['Navratna', 'नवरत्न'], ['Vijay', 'विजय'], ['Konkan', 'कोकण'], ['Bombay', 'बॉम्बे'], ['Aai Ekvira', 'आई एकवीरा'],
+    ['New Mumbai', 'न्यू मुंबई'], ['Sahyadri', 'सह्याद्री']],
+  old: [['Shree Ganesh', 'श्री गणेश'], ['Mumbadevi', 'मुंबादेवी'], ['Bombay', 'बॉम्बे'], ['Kohinoor', 'कोहिनूर'],
+    ['Mahalaxmi', 'महालक्ष्मी'], ['Sai Krupa', 'साई कृपा'], ['Navratna', 'नवरत्न'], ['Konkan', 'कोकण'], ['Jai Hind', 'जय हिंद']],
+};
 const TRADE_BY_CITY = {};
+TRADE_BY_CITY.mumbai = [['General Stores', 'जनरल स्टोअर्स'], ['Tiffins', 'टिफिन्स'], ['Kirana', 'किराणा'], ['Medicals', 'मेडिकल्स'],
+  ['Mobiles', 'मोबाईल्स'], ['Sweets', 'मिठाई'], ['Bakery', 'बेकरी'], ['Hotel', 'हॉटेल'], ['Tailors', 'टेलर्स'],
+  ['Electricals', 'इलेक्ट्रिकल्स'], ['Hardware', 'हार्डवेअर'], ['Fancy Store', 'फॅन्सी स्टोअर'], ['Jewellers', 'ज्वेलर्स'],
+  ['Textiles', 'टेक्सटाईल्स'], ['Opticals', 'ऑप्टिकल्स'], ['Xerox', 'झेरॉक्स'], ['Hair Saloon', 'हेअर सलून'],
+  ['Vada Pav', 'वडापाव'], ['Farsan', 'फरसाण'], ['Flower Stall', 'फुलांचे दुकान']];
 TRADE_BY_CITY.bengaluru = [['General Stores', 'ಜನರಲ್ ಸ್ಟೋರ್ಸ್'], ['Tiffins', 'ಟಿಫಿನ್ಸ್'], ['Kirana', 'ಕಿರಾಣಿ'], ['Medicals', 'ಮೆಡಿಕಲ್ಸ್'],
   ['Mobiles', 'ಮೊಬೈಲ್ಸ್'], ['Sweets', 'ಸ್ವೀಟ್ಸ್'], ['Bakery', 'ಬೇಕರಿ'], ['Hotel', 'ಹೋಟೆಲ್'], ['Tailors', 'ಟೈಲರ್ಸ್'],
   ['Electricals', 'ಎಲೆಕ್ಟ್ರಿಕಲ್ಸ್'], ['Hardware', 'ಹಾರ್ಡ್‌ವೇರ್'], ['Fancy Store', 'ಫ್ಯಾನ್ಸಿ ಸ್ಟೋರ್'], ['Jewellers', 'ಜ್ಯುವೆಲ್ಲರ್ಸ್'],

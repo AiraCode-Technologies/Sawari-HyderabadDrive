@@ -18,7 +18,7 @@ T = runpy.run_path(str(ROOT / 'tools/site-translations.py'))['T']
 routes = [r for r in json.loads((ROOT / 'public/data/routes.json').read_text(encoding='utf-8'))['routes'] if not r.get('hidden')]
 for r in routes:
     r['city'] = r.get('city') or 'hyderabad'
-CITY_NAMES = {'hyderabad': 'Hyderabad', 'bengaluru': 'Bengaluru'}
+CITY_NAMES = {'hyderabad': 'Hyderabad', 'bengaluru': 'Bengaluru', 'mumbai': 'Mumbai'}
 by_city = {c: [r for r in routes if r['city'] == c] for c in CITY_NAMES}
 total_km = sum(r['length'] for r in routes) / 1000
 import blog  # noqa: E402
@@ -75,6 +75,11 @@ WATCH = {
     'indiranagar': ['Cars pulling out of side streets and cafes', 'Speed breakers on the side roads', 'Two-wheelers filtering past in slow traffic'],
     'hebbal': ['Fast traffic on a 60 km/h trunk road', 'Holding your lane on the long flyover decks', 'Traffic joining from the left on the ramps'],
     'basavanagudi': ['Crowds and stalls in Gandhi Bazaar', 'A sharp left onto Bull Temple Road', 'Autos stopping anywhere'],
+    'marine-drive': ['Fast traffic on a wide seafront road', 'Signals at every junction with the side streets', 'Taxis pulling in by the promenade'],
+    'fort-csmt': ['Buses, taxis and crowds outside the station', 'Signals close together on D N Road', 'Shoppers and office crowds crossing anywhere'],
+    'sea-link': ['Holding your lane on a long bridge at 80 km/h', 'Keeping your gap: there is nowhere to pull over', 'Merging traffic at the Bandra end'],
+    'linking-road': ['Shoppers stepping off the footpath to the street stalls', 'Autos stopping without warning', 'Two-wheelers filtering past in slow traffic'],
+    'juhu': ['Beach crowds crossing in the evening', 'Autos and taxis dropping people at the hotels', 'Speed breakers by the side streets'],
 }
 
 # Google Tag Manager and Microsoft Clarity on every page (live site only); see src/analytics.js
@@ -129,7 +134,7 @@ def header(current, base=''):
     return f"""    <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="logo" href="{link('./', base)}" aria-label="Sawari home"><span class="logo-mark">{LOGO}</span><span class="logo-text"><span class="logo-name">Sawari</span><span class="logo-tag">Hyderabad &amp; Bengaluru</span></span></a>
+        <a class="logo" href="{link('./', base)}" aria-label="Sawari home"><span class="logo-mark">{LOGO}</span><span class="logo-text"><span class="logo-name">Sawari</span><span class="logo-tag">Hyderabad · Bengaluru · Mumbai</span></span></a>
         <nav class="nav" id="site-nav" aria-label="Main">
 {links}
         </nav>
@@ -150,8 +155,8 @@ def footer(base=''):
       <div class="wrap">
         <div class="footer-grid">
           <div class="about">
-            <a class="logo" href="{link('./', base)}" aria-label="Sawari home"><span class="logo-mark">{LOGO}</span><span class="logo-text"><span class="logo-name">Sawari</span><span class="logo-tag">Hyderabad &amp; Bengaluru</span></span></a>
-            <p>A browser driving simulator on real Hyderabad and Bengaluru roads: left-hand traffic, signals, turn-by-turn guidance and a debrief at the end of every drive.</p>
+            <a class="logo" href="{link('./', base)}" aria-label="Sawari home"><span class="logo-mark">{LOGO}</span><span class="logo-text"><span class="logo-name">Sawari</span><span class="logo-tag">Hyderabad · Bengaluru · Mumbai</span></span></a>
+            <p>A browser driving simulator on real Hyderabad, Bengaluru and Mumbai roads: left-hand traffic, signals, turn-by-turn guidance and a debrief at the end of every drive.</p>
             <div class="share" data-copied="Link copied" data-ig="Caption copied: paste it into your Instagram post or story">
               <h4>Share Sawari</h4>
               <p>Tell your friends who are learning to drive.</p>
@@ -256,9 +261,9 @@ def write(name, html):
 home = head('index') + header('./') + f"""      <section class="hero">
         <div class="hero-bg">{img_tag('hero', 'A car on an Old City street in Hyderabad at dusk, in the Sawari driving simulator', '100vw', eager=True)}</div>
         <div class="wrap">
-          <div class="te"><span lang="te">హైదరాబాద్ రోడ్లపై డ్రైవింగ్ సాధన</span> · <span lang="kn">ಬೆಂಗಳೂರು ರಸ್ತೆಗಳಲ್ಲಿ ಚಾಲನಾ ಅಭ್ಯಾಸ</span></div>
-          <h1>Practise driving on real <em>Hyderabad and Bengaluru</em> roads.</h1>
-          <p class="lede">Ten famous routes in two cities, from Tank Bund and the Charminar to MG Road and the Hebbal flyover, rebuilt from open map data. Left-hand traffic, signals, autos and two-wheelers, with turn-by-turn guidance. It runs in your browser.</p>
+          <div class="te"><span lang="te">హైదరాబాద్ రోడ్లపై డ్రైవింగ్ సాధన</span> · <span lang="kn">ಬೆಂಗಳೂರು ರಸ್ತೆಗಳಲ್ಲಿ ಚಾಲನಾ ಅಭ್ಯಾಸ</span> · <span lang="mr">मुंबईच्या रस्त्यांवर ड्रायव्हिंगचा सराव</span></div>
+          <h1>Practise driving on real <em>Hyderabad, Bengaluru and Mumbai</em> roads.</h1>
+          <p class="lede">Fifteen famous routes in three cities, from Tank Bund and the Charminar to MG Road and Marine Drive, rebuilt from open map data. Left-hand traffic, signals, autos and two-wheelers, with turn-by-turn guidance. It runs in your browser.</p>
           <div class="btn-row">
             <a class="btn primary" href="/play.html">Start driving</a>
             <a class="btn ghost" href="routes.html">Explore the routes</a>
@@ -269,7 +274,7 @@ home = head('index') + header('./') + f"""      <section class="hero">
       <section class="section" aria-label="At a glance">
         <div class="wrap">
           <div class="stats">
-            <div class="stat"><div class="num">{len(routes)}</div><div class="label">famous routes in two cities</div></div>
+            <div class="stat"><div class="num">{len(routes)}</div><div class="label">famous routes in three cities</div></div>
             <div class="stat"><div class="num">{total_km:.1f} km</div><div class="label">of real streets to drive</div></div>
             <div class="stat"><div class="num">23</div><div class="label">kinds of vehicle in traffic</div></div>
             <div class="stat"><div class="num">4</div><div class="label">times of day, morning to night</div></div>
@@ -314,8 +319,8 @@ home = head('index') + header('./') + f"""      <section class="hero">
         <div class="wrap">
           <div class="section-head">
             <span class="eyebrow">The routes</span>
-            <h2>Ten drives in two cities, easy to hard</h2>
-            <p>In Hyderabad, start on the open lakeside roads, then take on the HITEC City flyovers and Old City lanes. In Bengaluru, drive past the Vidhana Soudha, then over the Hebbal flyover and through Gandhi Bazaar.</p>
+            <h2>Fifteen drives in three cities, easy to hard</h2>
+            <p>In Hyderabad, start on the open lakeside roads, then take on the HITEC City flyovers and Old City lanes. In Bengaluru, drive past the Vidhana Soudha, then over the Hebbal flyover and through Gandhi Bazaar. In Mumbai, cruise along Marine Drive, then cross the Sea Link and edge down busy Linking Road.</p>
           </div>
           <h3 class="city-head">Hyderabad</h3>
           <div class="grid g3">
@@ -329,6 +334,13 @@ home = head('index') + header('./') + f"""      <section class="hero">
 {chr(10).join(route_card(r) for r in by_city['bengaluru'])}
             <a class="route-card" href="play.html?route=vidhana-soudha" style="justify-content:center;align-items:center;padding:28px;text-align:center">
               <div class="body" style="justify-content:center;align-items:center">{icon('building')}<h3>Start in Bengaluru</h3><p>Vidhana Soudha and Cubbon Park is free to drive, with no sign-in.</p></div>
+            </a>
+          </div>
+          <h3 class="city-head">Mumbai</h3>
+          <div class="grid g3">
+{chr(10).join(route_card(r) for r in by_city['mumbai'])}
+            <a class="route-card" href="play.html?route=marine-drive" style="justify-content:center;align-items:center;padding:28px;text-align:center">
+              <div class="body" style="justify-content:center;align-items:center">{icon('pin')}<h3>Start in Mumbai</h3><p>Marine Drive is free to drive, with no sign-in.</p></div>
             </a>
           </div>
         </div>
@@ -357,7 +369,7 @@ home = head('index') + header('./') + f"""      <section class="hero">
             <p>At night, street lamps light the road, windows light up across the city and every vehicle shows its head and tail lamps. Switch on your headlights with <kbd>L</kbd> and take a slower lap.</p>
             <ul class="ticks">
               <li>Morning, midday, evening and night lighting</li>
-              <li>Shop signs in Telugu or Kannada, and English</li>
+              <li>Shop signs in Telugu, Kannada or Marathi, and English</li>
               <li>Temples, mosques and churches along the way</li>
             </ul>
           </div>
@@ -395,7 +407,7 @@ for r in routes:
             </div>
           </article>""")
 levels = ''.join(f'<div class="card"><span class="chip {k.lower()}">{k}</span><h3>{ {"Easy": "Getting comfortable", "Medium": "Junctions and flyovers", "Hard": "Crowded old streets"}[k] }</h3><p>{v}</p><p style="margin-top:10px">Routes: {", ".join(x["name"] for x in routes if x["difficulty"] == k)}.</p></div>' for k, v in DIFF_NOTE.items())
-routes_page = head('routes') + header('routes.html') + page_hero('Routes', 'Ten drives in Hyderabad and Bengaluru', f'{total_km:.1f} km of real streets in all. Each route has its own traffic, its own landmarks and its own way of catching you out.') + f"""
+routes_page = head('routes') + header('routes.html') + page_hero('Routes', 'Fifteen drives in Hyderabad, Bengaluru and Mumbai', f'{total_km:.1f} km of real streets in all. Each route has its own traffic, its own landmarks and its own way of catching you out.') + f"""
       <section class="section" id="hyderabad">
         <div class="wrap">
           <div class="section-head">
@@ -411,9 +423,20 @@ routes_page = head('routes') + header('routes.html') + page_hero('Routes', 'Ten 
           <div class="section-head">
             <span class="eyebrow">Bengaluru</span>
             <h2>Five Bengaluru drives, from Cubbon Park to Gandhi Bazaar</h2>
-            <p>Shop boards and hoardings are in Kannada, and the directions can be spoken in Kannada too: choose Bengaluru in the game's settings.</p>
+            <p>Shop boards and hoardings are in Kannada, and the directions can be spoken in Kannada too: pick Bengaluru in the game's route list.</p>
           </div>
 {chr(10).join(details['bengaluru'])}
+        </div>
+      </section>
+
+      <section class="section" id="mumbai">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Mumbai</span>
+            <h2>Five Mumbai drives, from Marine Drive to Juhu</h2>
+            <p>Shop boards and hoardings are in Marathi, and the directions can be spoken in Marathi too: pick Mumbai in the game's route list.</p>
+          </div>
+{chr(10).join(details['mumbai'])}
         </div>
       </section>
 
@@ -445,7 +468,7 @@ routes_page = head('routes') + header('routes.html') + page_hero('Routes', 'Ten 
         </div>
       </section>
 
-{cta('Pick a route and go', 'Start with Tank Bund Road in Hyderabad or Vidhana Soudha in Bengaluru if this is your first drive.')}""" + footer()
+{cta('Pick a route and go', 'Start with Tank Bund Road in Hyderabad, Vidhana Soudha in Bengaluru or Marine Drive in Mumbai if this is your first drive.')}""" + footer()
 write('routes.html', routes_page)
 
 # ======================= FEATURES =======================
@@ -477,9 +500,9 @@ features_page = head('features') + header('features.html') + page_hero('Features
           <div class="grid g3">
             <div class="card">{icon('people')}<h3>Traffic</h3><p>23 kinds of vehicle: hatchbacks, sedans, SUVs, scooters, autos, buses and lorries. Bikes filter through gaps, buses stop and traffic obeys the signals.</p></div>
             <div class="card">{icon('building')}<h3>Buildings by area</h3><p>Arched Old City facades, HITEC City glass towers, Banjara Hills villas and the Vidhana Soudha, plus temples, mosques and churches from the map.</p></div>
-            <div class="card">{icon('chat')}<h3>In the city's language</h3><p>Shop boards in Telugu in Hyderabad and Kannada in Bengaluru, with real shop names where the map has them, roadside stalls, hoardings and parked two-wheelers.</p></div>
+            <div class="card">{icon('chat')}<h3>In the city's language</h3><p>Shop boards in Telugu in Hyderabad, Kannada in Bengaluru and Marathi in Mumbai, with real shop names where the map has them, roadside stalls, hoardings and parked two-wheelers.</p></div>
             <div class="card">{icon('road')}<h3>Proper roads</h3><p>Textured asphalt with worn lane lines, raised kerbs, tiled footpaths, medians with U-turn openings, flyovers and metro viaducts.</p></div>
-            <div class="card">{icon('pin')}<h3>Guidance</h3><p>A blue band for your lane, turn-by-turn directions with an optional voice (in Kannada or English in Bengaluru), and a steering guide that warns you before you leave the road.</p></div>
+            <div class="card">{icon('pin')}<h3>Guidance</h3><p>A blue band for your lane, turn-by-turn directions with an optional voice (in English, Hindi, Telugu, Kannada or Marathi), and a steering guide that warns you before you leave the road.</p></div>
             <div class="card">{icon('shield')}<h3>Road rules</h3><p>Red lights, speeding, missed indicators, collisions and speed breakers are logged and explained in your debrief.</p></div>
           </div>
         </div>
@@ -524,8 +547,8 @@ write('features.html', features_page)
 # ======================= ABOUT =======================
 faqs = [
     ('Is it free? Do I need to install anything?', 'Yes, it is free, and there is nothing to install. It runs in a modern browser on a phone, tablet, laptop or desktop. Phones and tablets have on-screen controls (hold them sideways); on a computer, a keyboard or a gamepad works best.'),
-    ('Which cities can I drive in?', 'Hyderabad and Bengaluru, with five routes in each. Choose the city in the game\'s settings: the shop boards follow its language, and in Bengaluru the directions can be spoken in Kannada. More cities are on the way.'),
-    ('Are these the official driving test routes?', 'No. They are famous, busy roads in Hyderabad and Bengaluru, chosen for practice. They are not RTO test routes.'),
+    ('Which cities can I drive in?', 'Hyderabad, Bengaluru and Mumbai, with five routes in each. Pick the city in the game\'s route list: the shop boards follow its language, and the directions can be spoken in English, Hindi, Telugu, Kannada or Marathi. More cities are on the way.'),
+    ('Are these the official driving test routes?', 'No. They are famous, busy roads in Hyderabad, Bengaluru and Mumbai, chosen for practice. They are not RTO test routes.'),
     ('Where are the guided lessons driven?', 'In a practice town made for them, with a lakeside road, a market, a flyover and a lake bridge. It is the same in every city, so your lessons carry over whichever city you choose.'),
     ('Are the buildings exact copies of the real ones?', 'No. Building outlines, heights where mapped, shop names and places of worship come from OpenStreetMap. Facades, stalls, hoardings, most street lamps and some filler buildings are generated to look typical of each area, so treat them as realistic rather than exact.'),
     ('Why left-hand traffic and a right-hand-drive car?', 'Because that is how India drives. You sit on the right and keep to the left of the road.'),
@@ -539,7 +562,7 @@ about_page = head('about') + header('about.html') + page_hero('About &amp; FAQ',
           <div>
             <span class="eyebrow">Why it exists</span>
             <h2>Learn the road before you're on it</h2>
-            <p>Most driving games are set in imaginary cities. Sawari, the Urdu word for a ride and for a royal procession through the old city, puts you on Tank Bund, the Old City and the HITEC City flyovers in Hyderabad, and on MG Road and the Hebbal flyover in Bengaluru, where the traffic, the junctions and the speed breakers are what you will really meet.</p>
+            <p>Most driving games are set in imaginary cities. Sawari, the Urdu word for a ride and for a royal procession through the old city, puts you on Tank Bund, the Old City and the HITEC City flyovers in Hyderabad, on MG Road and the Hebbal flyover in Bengaluru, and on Marine Drive and the Sea Link in Mumbai, where the traffic, the junctions and the speed breakers are what you will really meet.</p>
             <p>It is a place to practise lane discipline, signalling and signals without risk. The debrief points out exactly what to work on next.</p>
           </div>
           <div class="shot"><img src="img/banjara-hills.jpg" alt="Banjara Hills Road No. 1 in the morning" loading="lazy" width="1600" height="900" /></div>
@@ -636,14 +659,14 @@ def extra_ld(slug, lang):
             'image': seo.SITE_URL + '/og-image.jpg',
             'screenshot': [f'{seo.SITE_URL}/img/{n}.webp' for n in ['hero', 'night', 'cockpit', 'charminar', 'hitec-city']],
             'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock'},
-            'contentLocation': [{'@type': 'City', 'name': 'Hyderabad', 'containedInPlace': {'@type': 'State', 'name': 'Telangana'}}, {'@type': 'City', 'name': 'Bengaluru', 'containedInPlace': {'@type': 'State', 'name': 'Karnataka'}}],
+            'contentLocation': [{'@type': 'City', 'name': 'Hyderabad', 'containedInPlace': {'@type': 'State', 'name': 'Telangana'}}, {'@type': 'City', 'name': 'Bengaluru', 'containedInPlace': {'@type': 'State', 'name': 'Karnataka'}}, {'@type': 'City', 'name': 'Mumbai', 'containedInPlace': {'@type': 'State', 'name': 'Maharashtra'}}],
         }]
     crumb = {'routes': 'Routes', 'features': 'Features', 'about': 'About &amp; FAQ'}[slug]
     ld = [{'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': tr('Home', lang), 'item': home},
         {'@type': 'ListItem', 'position': 2, 'name': tr(crumb, lang), 'item': page}]}]
     if slug == 'routes':
-        ld.append({'@type': 'ItemList', 'name': tr('Ten drives in Hyderabad and Bengaluru', lang), 'itemListElement': [
+        ld.append({'@type': 'ItemList', 'name': tr('Fifteen drives in Hyderabad, Bengaluru and Mumbai', lang), 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': tr(r['name'], lang), 'url': f'{page}#{r["id"]}', 'description': tr(r['blurb'], lang)}
             for i, r in enumerate(routes)]})
     if slug == 'about':
@@ -783,7 +806,7 @@ board = head('leaderboard') + header('/leaderboard.html') + page_hero('Leaderboa
       <script type="application/json" id="routes-data">{routes_json}</script>
       <script type="module" src="/src/leaderboard.js"></script>
 """ + footer()
-board = board.replace('<!--SEO-->', '    <title>Leaderboard: the best Sawari drivers on every route | Sawari</title>' + chr(10) + '    <meta name="description" content="The top Sawari drivers on every Hyderabad and Bengaluru route, by country and worldwide, this week and of all time." />' + chr(10) + f'    <link rel="canonical" href="{seo.SITE_URL}/leaderboard.html" />' + chr(10) + '    <link rel="icon" href="/logo.svg" type="image/svg+xml" />')
+board = board.replace('<!--SEO-->', '    <title>Leaderboard: the best Sawari drivers on every route | Sawari</title>' + chr(10) + '    <meta name="description" content="The top Sawari drivers on every Hyderabad, Bengaluru and Mumbai route, by country and worldwide, this week and of all time." />' + chr(10) + f'    <link rel="canonical" href="{seo.SITE_URL}/leaderboard.html" />' + chr(10) + '    <link rel="icon" href="/logo.svg" type="image/svg+xml" />')
 (ROOT / 'leaderboard.html').write_text(seo.share_fill(blog_out(board), 'en', 'index'), encoding='utf-8')
 print('wrote leaderboard.html')
 

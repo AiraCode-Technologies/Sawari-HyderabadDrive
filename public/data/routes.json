@@ -102,6 +102,56 @@
       "turns": 2
     },
     {
+      "id": "marine-drive",
+      "city": "mumbai",
+      "name": "Marine Drive",
+      "area": "South Mumbai",
+      "blurb": "North along the Queen's Necklace from Nariman Point to Girgaon Chowpatty, with the Arabian Sea beside you.",
+      "difficulty": "Easy",
+      "length": 3167.6,
+      "turns": 0
+    },
+    {
+      "id": "fort-csmt",
+      "city": "mumbai",
+      "name": "Fort and CSMT",
+      "area": "Fort",
+      "blurb": "Up D N Road from Hutatma Chowk past the old Fort buildings to the Chhatrapati Shivaji Maharaj Terminus.",
+      "difficulty": "Medium",
+      "length": 1250.7,
+      "turns": 1
+    },
+    {
+      "id": "sea-link",
+      "city": "mumbai",
+      "name": "Bandra–Worli Sea Link",
+      "area": "Worli and Bandra",
+      "blurb": "Across the cable-stayed Sea Link over Mahim Bay, from Worli to Bandra.",
+      "difficulty": "Medium",
+      "length": 3596,
+      "turns": 0
+    },
+    {
+      "id": "linking-road",
+      "city": "mumbai",
+      "name": "Linking Road, Bandra",
+      "area": "Bandra and Khar",
+      "blurb": "North up busy Linking Road from Bandra to Khar, past its famous street shops.",
+      "difficulty": "Medium",
+      "length": 1831.1,
+      "turns": 0
+    },
+    {
+      "id": "juhu",
+      "city": "mumbai",
+      "name": "Juhu Tara Road",
+      "area": "Juhu",
+      "blurb": "South along Juhu Tara Road beside Juhu Beach, from Juhu towards Santacruz.",
+      "difficulty": "Easy",
+      "length": 2553.8,
+      "turns": 0
+    },
+    {
       "id": "practice-town",
       "city": "none",
       "hidden": true,

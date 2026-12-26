@@ -119,7 +119,9 @@ export function buildStreetLife(world, group, quality, T, index, opts = {}) {
   }
   const stallGeos = [0, 1, 2, 3, 4].map(stallGeo);
   // a small painted board on each stall, the city's language above English
-  const BOARDS = city().id === 'bengaluru'
+  const BOARDS = city().id === 'mumbai'
+    ? [['फळे', 'Fresh Fruits', '#1e8449'], ['चहा', 'Cutting Chai', '#2e6da4'], ['शहाळे', 'Tender Coconut', '#7d6608'], ['वडापाव', 'Vada Pav & Snacks', '#b03a2e'], ['फुले', 'Flowers & Pooja', '#c0392b']]
+    : city().id === 'bengaluru'
     ? [['ಹಣ್ಣುಗಳು', 'Fresh Fruits', '#1e8449'], ['ಟೀ ಸ್ಟಾಲ್', 'Tea & Snacks', '#2e6da4'], ['ಎಳನೀರು', 'Tender Coconut', '#7d6608'], ['ಚಾಟ್ಸ್', 'Chaat & Snacks', '#b03a2e'], ['ಹೂವು', 'Flowers & Pooja', '#c0392b']]
     : [['పండ్లు', 'Fresh Fruits', '#1e8449'], ['టీ స్టాల్', 'Tea & Snacks', '#2e6da4'], ['కొబ్బరి బొండాలు', 'Coconut Water', '#7d6608'], ['టిఫిన్స్', 'Tiffins & Chaat', '#b03a2e'], ['పూలు', 'Flowers & Pooja', '#c0392b']];
   const boardMats = BOARDS.map(([te, en, bg]) => {

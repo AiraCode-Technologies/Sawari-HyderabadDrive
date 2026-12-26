@@ -88,12 +88,22 @@ nwr["amenity"="place_of_worship"](${b});
 out center tags;`;
 }
 
+// The sea's edge: OSM draws no sea areas, only the coastline (land on its left, water on
+// its right). A wider box than the rest, so each line runs right across the playable area.
+function coastQuery(b) {
+  const [s0, w0, n0, e0] = b.split(',').map(Number), d = 0.03;
+  return `[out:json][timeout:120];
+way["natural"="coastline"](${(s0 - d).toFixed(5)},${(w0 - d).toFixed(5)},${(n0 + d).toFixed(5)},${(e0 + d).toFixed(5)});
+out geom;`;
+}
+
 const jobs = ROUTES.filter((r) => !r.synthetic && (!only || r.id === only)).flatMap((route) => [
   { route, file: join(rawDir, `${route.id}.worship.json`), q: worshipQuery },
   { route, file: join(rawDir, `${route.id}.pois.json`), q: poiQuery },
   { route, file: join(rawDir, `${route.id}.json`), q: query },
   { route, file: join(rawDir, `${route.id}.water.json`), q: waterQuery },
   { route, file: join(rawDir, `${route.id}.extra.json`), q: extraQuery },
+  { route, file: join(rawDir, `${route.id}.coast.json`), q: coastQuery },
 ]);
 
 for (const { route, file, q } of jobs) {

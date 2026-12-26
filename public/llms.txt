@@ -1,29 +1,29 @@
-# Sawari: Hyderabad and Bengaluru driving simulator
+# Sawari: Hyderabad, Bengaluru and Mumbai driving simulator
 
-> Sawari is a free 3D driving simulator that runs in a web browser on phones, tablets, laptops and PCs. It recreates ten real routes, five in Hyderabad (Telangana) and five in Bengaluru (Karnataka), India, from OpenStreetMap and elevation data, with left-hand traffic, a right-hand-drive car, traffic signals, local traffic (autos, buses, two-wheelers), pedestrians, spoken turn-by-turn directions and a debrief that scores each drive and explains every fault. Guided lessons, one skill each, are driven in a practice town that is the same whichever city you choose. It is for practice and does not replace driving lessons or the RTO test.
+> Sawari is a free 3D driving simulator that runs in a web browser on phones, tablets, laptops and PCs. It recreates fifteen real routes, five each in Hyderabad (Telangana), Bengaluru (Karnataka) and Mumbai (Maharashtra), India, from OpenStreetMap and elevation data, with left-hand traffic, a right-hand-drive car, traffic signals, local traffic (autos, buses, two-wheelers), pedestrians, spoken turn-by-turn directions and a debrief that scores each drive and explains every fault. Guided lessons, one skill each, are driven in a practice town that is the same whichever city you choose. It is for practice and does not replace driving lessons or the RTO test.
 
 Key facts:
-- Name: Sawari (Urdu for "a ride"); tagline "Drive Hyderabad and Bengaluru". Website: https://sawari.airacode.online/
+- Name: Sawari (Urdu for "a ride"); tagline "Drive Hyderabad, Bengaluru and Mumbai". Website: https://sawari.airacode.online/
 - Made by: AiraCode Technologies (https://www.airacode.online)
-- Price: free; no download. Tank Bund Road (Hyderabad) and Vidhana Soudha and Cubbon Park (Bengaluru) in the car play without signing in; a free Google sign-in opens every route and vehicle and saves your drives; plays at https://sawari.airacode.online/play.html
+- Price: free; no download. Tank Bund Road (Hyderabad), Vidhana Soudha and Cubbon Park (Bengaluru) and Marine Drive (Mumbai) in the car play without signing in; a free Google sign-in opens every route and vehicle and saves your drives; plays at https://sawari.airacode.online/play.html
 - Devices: phones and tablets (held sideways, on-screen steering wheel and GO/BRAKE pedals), laptops and desktops (keyboard or gamepad)
-- Routes (10, 31.7 km in all): Tank Bund Road (1.7 km, easy), Necklace Road (5.0 km, easy), Charminar and Pathergatti (2.1 km, hard), Cyber Towers to Jubilee Hills (7.4 km, medium), Banjara Hills Road No. 1 (2.6 km, medium), Vidhana Soudha and Cubbon Park (3.3 km, easy), MG Road and Brigade Road (1.9 km, medium), Indiranagar 100 Feet Road (2.4 km, easy), Bellary Road and Hebbal Flyover (3.3 km, medium), Basavanagudi and Gandhi Bazaar (1.9 km, hard)
+- Routes (15, 44.1 km in all): Tank Bund Road (1.7 km, easy), Necklace Road (5.0 km, easy), Charminar and Pathergatti (2.1 km, hard), Cyber Towers to Jubilee Hills (7.4 km, medium), Banjara Hills Road No. 1 (2.6 km, medium), Vidhana Soudha and Cubbon Park (3.3 km, easy), MG Road and Brigade Road (1.9 km, medium), Indiranagar 100 Feet Road (2.4 km, easy), Bellary Road and Hebbal Flyover (3.3 km, medium), Basavanagudi and Gandhi Bazaar (1.9 km, hard), Marine Drive (3.2 km, easy), Fort and CSMT (1.3 km, medium), Bandra–Worli Sea Link (3.6 km, medium), Linking Road, Bandra (1.8 km, medium), Juhu Tara Road (2.6 km, easy)
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
-- Cities: chosen in the game's settings. Shop boards are in Telugu in Hyderabad and Kannada in Bengaluru, with KA or TS number plates; in Bengaluru the spoken directions can be in Kannada or English
+- Cities: chosen in the game's route list. Shop boards are in Telugu in Hyderabad, Kannada in Bengaluru and Marathi in Mumbai, with TS, KA or MH number plates; in any city the spoken directions can be in English, Hindi, Telugu, Kannada or Marathi
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu, Telugu and Kannada; blog (146 articles) in English
+- Languages: website in English, Hindi, Urdu, Telugu, Kannada and Marathi; blog (147 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with any state transport department (RTA or RTO) or the traffic police
 
 ## Main pages
 - [Home](https://sawari.airacode.online/): what Sawari is and how it works
 - [Play](https://sawari.airacode.online/play.html): the simulator
-- [Routes](https://sawari.airacode.online/routes.html): the ten routes in detail, by city, difficulty and what to watch for
+- [Routes](https://sawari.airacode.online/routes.html): the fifteen routes in detail, by city, difficulty and what to watch for
 - [Features](https://sawari.airacode.online/features.html): car handling, traffic, dashboard and controls, time of day
 - [About and FAQ](https://sawari.airacode.online/about.html): how the cities are built, what is mapped and what is estimated, common questions
 - [Blog](https://sawari.airacode.online/blog/): Hyderabad driving guides, licence help, road skills and Hyderabad roads
-- Other languages: [Hindi](https://sawari.airacode.online/hi/), [Urdu](https://sawari.airacode.online/ur/), [Telugu](https://sawari.airacode.online/te/), [Kannada](https://sawari.airacode.online/kn/)
+- Other languages: [Hindi](https://sawari.airacode.online/hi/), [Urdu](https://sawari.airacode.online/ur/), [Telugu](https://sawari.airacode.online/te/), [Kannada](https://sawari.airacode.online/kn/), [Marathi](https://sawari.airacode.online/mr/)
 
 ## Route guides
 - [Banjara Hills Road No. 1 driving guide: the climb from Masab Tank](https://sawari.airacode.online/blog/banjara-hills-road-no-1-driving-guide.html): Driving Banjara Hills Road No. 1 from Masab Tank: the uphill climb, busy signals, mall traffic, buses and autos stopping, hill starts and how to practise it.
@@ -158,6 +158,7 @@ Key facts:
 - [How we built Hyderabad in 3D from OpenStreetMap](https://sawari.airacode.online/blog/how-we-built-hyderabad-in-3d.html): How Sawari builds 3D Hyderabad: OpenStreetMap data via Overpass, flyovers, terrain from open elevation tiles, low-poly Three.js rendering and traffic AI.
 
 ## Release notes
+- [Sawari 3.0: Mumbai, Marathi, and the sea beside the road](https://sawari.airacode.online/blog/sawari-3-0-0-release-notes.html): Sawari 3.0 adds five real Mumbai routes, from Marine Drive to the Sea Link, Marathi shop boards, directions and website, and smoother roads on slopes.
 - [Sawari 2.0: Bengaluru, Kannada, and directions in four languages](https://sawari.airacode.online/blog/sawari-2-0-0-release-notes.html): Sawari 2.0 adds five real Bengaluru routes, Kannada shop boards and a Kannada website, spoken directions in four languages, and smarter traffic at junctions.
 - [Sawari 1.22.0: 22 guided lessons in six chapters, and lesson badges](https://sawari.airacode.online/blog/sawari-1-22-0-release-notes.html): Sawari 1.22.0 adds 15 guided lessons on real Hyderabad roads, grouped into six chapters, plus 12 lesson badges that follow you to every device.
 - [Sawari 1.21.0: U-turn and flyover lessons, all lessons free](https://sawari.airacode.online/blog/sawari-1-21-0-release-notes.html): Sawari 1.21.0 adds two guided lessons: a U-turn through a median gap on Banjara Hills Road No. 1, and the Masab Tank flyover. Every lesson is now free.

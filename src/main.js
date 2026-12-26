@@ -318,7 +318,7 @@ function menu() {
       <section class="tab-panel" id="tab-settings" role="tabpanel" aria-labelledby="tab-btn-settings" data-panel="settings" hidden>
         <div class="options settings-grid">
           <div class="option"><label>Spoken directions</label>${seg('voice', [['on', 'On'], ['off', 'Off']])}</div>
-          <div class="option wide"><label>Directions spoken in</label><div class="seg" data-set="speechLang">${[['en', 'English', ''], ['hi', 'हिन्दी', 'Hindi'], ['te', 'తెలుగు', 'Telugu'], ['kn', 'ಕನ್ನಡ', 'Kannada']].map(([v, n, en]) => `<button data-v="${v}" class="${settings.speechLang === v ? 'on' : ''}">${v === 'en' ? n : `<span lang="${v}">${n}</span> ${en}`}</button>`).join('')}</div><small>Hindi, Telugu and Kannada need that language's voice on your device (most Android phones and Chrome have them). Without it, directions are in English.</small></div>
+          <div class="option wide"><label>Directions spoken in</label><div class="seg" data-set="speechLang">${[['en', 'English', ''], ['hi', 'हिन्दी', 'Hindi'], ['te', 'తెలుగు', 'Telugu'], ['kn', 'ಕನ್ನಡ', 'Kannada'], ['mr', 'मराठी', 'Marathi']].map(([v, n, en]) => `<button data-v="${v}" class="${settings.speechLang === v ? 'on' : ''}">${v === 'en' ? n : `<span lang="${v}">${n}</span> ${en}`}</button>`).join('')}</div><small>Hindi, Telugu, Kannada and Marathi need that language's voice on your device (most Android phones and Chrome have them). Without it, directions are in English.</small></div>
           <div class="option"><label>Route band and steering guide</label>${seg('guides', [['on', 'Show'], ['off', 'Hide']])}<small>The blue band on the road and the guide lines for the front wheels.</small></div>
           <div class="option"><label>Graphics</label>${seg('quality', [['high', 'High (shadows)'], ['low', 'Fast']])}<small>Pick Fast if the game stutters.</small></div>
           <div class="option"><label>Start in</label>${seg('camera', [['chase', 'Chase view'], ['cockpit', 'Driver’s seat']])}</div>
@@ -490,7 +490,7 @@ function askSignIn(want) {
     <button type="button" class="dialog-x" aria-label="Close" title="Close" data-close>×</button>
     <h2 id="si-title">${what ? `Sign in to ${want?.vehicle === 'bike' && !(want.route && !FREE_ROUTES.has(want.route)) ? 'ride' : 'drive'} ${esc(what)}` : 'Sign in to Sawari'}</h2>
     <p class="sub">Signing in is free with your Google account. It opens every route and vehicle, and saves all your drives and your best score on each route.</p>
-    <ul class="si-list"><li>All ${index.routes.filter((r) => !r.hidden).length} routes, in ${CITY_IDS.map((c) => CITIES[c].name).join(' and ')}</li><li>Car, SUV, pickup and motorbike</li><li>Every guided lesson, with a coach</li><li>Your drives and best scores, on any device</li></ul>
+    <ul class="si-list"><li>All ${index.routes.filter((r) => !r.hidden).length} routes, in ${new Intl.ListFormat('en', { type: 'conjunction' }).format(CITY_IDS.map((c) => CITIES[c].name))}</li><li>Car, SUV, pickup and motorbike</li><li>Every guided lesson, with a coach</li><li>Your drives and best scores, on any device</li></ul>
     <p class="sub">${esc(routeName(freeRoute()))} in the car is open without signing in.</p>
     <div class="actions"><button type="button" class="primary" data-go>Sign in with Google</button><button type="button" class="secondary" data-close>Not now</button></div>
   </div>`;

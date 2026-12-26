@@ -115,10 +115,19 @@ export class RoadIndex {
     for (const s of this.grid.query(x, y, 0)) {
       const q = segDist(x, y, s.ax, s.ay, s.bx, s.by);
       if (q.d > s.w / 2 + extra) continue;
-      const sh = s.ah + (s.bh - s.ah) * q.t;
+      // How far past the segment's ends (x, y) lies. On a wide road made of short segments a
+      // point near the edge is inside the round end caps of the next and previous segments
+      // too. With clamped (flat) cap heights the nearest-height rule kept picking the previous
+      // segment's end until its cap ran out, so slopes came out as staircases (0.24 m steps
+      // every 4 m on the Sea Link toll approach and the Durgam Cheruvu bridge). So a cap
+      // carries the segment's slope on for up to 3 m, and loses to a segment the point is on.
+      const along = s.len ? ((x - s.ax) * (s.bx - s.ax) + (y - s.ay) * (s.by - s.ay)) / s.len : 0;
+      const over = Math.max(0, -along, along - s.len);
+      const te = s.len ? Math.max(-3 / s.len, Math.min(1 + 3 / s.len, along / s.len)) : q.t;
+      const sh = s.ah + (s.bh - s.ah) * te;
       const dh = Math.abs(sh - h);
       if (dh > maxDh) continue;
-      const score = dh * 4 + q.d / s.w;
+      const score = dh * 4 + q.d / s.w + over * 0.5;
       if (score < bestScore) {
         bestScore = score;
         // signed lateral offset: positive = right of segment direction

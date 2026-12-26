@@ -26,6 +26,16 @@ ADS_BY_CITY.bengaluru = [
   { bg: ['#e65100', '#fb8c00'], te: 'ಹೆಲ್ಮೆಟ್ ಧರಿಸಿ', en: 'Wear a helmet. Arrive safe.', sub: 'Road safety message', fg: '#ffffff' },
   { bg: ['#4a148c', '#7b1fa2'], te: 'ಮೆಟ್ರೋ ಕಾರ್ಡ್', en: 'One card for metro and bus', sub: 'Recharge at any station', fg: '#ffffff' },
 ];
+ADS_BY_CITY.mumbai = [
+  { bg: ['#7a0f2b', '#b3123c'], te: 'महालक्ष्मी सिल्क्स', en: 'Wedding Silk Collection', sub: 'Dadar · Thane · Borivali', fg: '#ffd56a' },
+  { bg: ['#0f4c75', '#3282b8'], te: 'सागर होम्स', en: '1 & 2 BHK Apartments', sub: 'Ready to move · Near the station', fg: '#ffffff' },
+  { bg: ['#3d2c00', '#a87b00'], te: 'मुंबादेवी ज्वेलर्स', en: 'Gold · Diamonds · Silver', sub: 'Since 1958', fg: '#fff3c4' },
+  { bg: ['#1b5e20', '#43a047'], te: 'स्वच्छ मुंबई', en: 'Keep our city clean', sub: 'Use the dustbin', fg: '#ffffff' },
+  { bg: ['#bf360c', '#f4511e'], te: 'गरमागरम वडापाव', en: 'Vada pav and cutting chai', sub: 'Open from 6 am', fg: '#fff8e1' },
+  { bg: ['#212121', '#4a148c'], te: 'प्रेमकथा', en: 'In cinemas this Friday', sub: 'A new Marathi film', fg: '#ffd54f' },
+  { bg: ['#e65100', '#fb8c00'], te: 'हेल्मेट वापरा', en: 'Wear a helmet. Arrive safe.', sub: 'Road safety message', fg: '#ffffff' },
+  { bg: ['#004d40', '#00897b'], te: 'मेट्रो कार्ड', en: 'One card for metro and bus', sub: 'Recharge at any station', fg: '#ffffff' },
+];
 const adsHere = () => ADS_BY_CITY[city().id] || ADS_BY_CITY.hyderabad;
 
 const cache = new Map();

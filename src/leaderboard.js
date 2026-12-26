@@ -7,9 +7,12 @@ import { countryName } from './profileForm.js';
 
 const box = document.querySelector('[data-leaderboard]');
 const ROUTES = JSON.parse(document.getElementById('routes-data')?.textContent || '[]');
-// the route tabs, grouped by city in the order the cities first appear
-const CITY_NAMES = { hyderabad: 'Hyderabad', bengaluru: 'Bengaluru' };
-const ROUTE_CITIES = [...new Set(ROUTES.map((r) => r.city || 'hyderabad'))].map((c) => [c, ROUTES.filter((r) => (r.city || 'hyderabad') === c)]);
+// the routes, grouped by city in the order the cities first appear: a city switch, then
+// that city's routes (a new city in routes.json gets its own button with no change here)
+const CITY_NAMES = { hyderabad: 'Hyderabad', bengaluru: 'Bengaluru', mumbai: 'Mumbai' };
+const cityOf = (r) => r?.city || 'hyderabad';
+const cityName = (c) => CITY_NAMES[c] || c.charAt(0).toUpperCase() + c.slice(1);
+const ROUTE_CITIES = [...new Set(ROUTES.map(cityOf))].map((c) => [c, ROUTES.filter((r) => cityOf(r) === c)]);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const time = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 const VEHICLES = { car: 'Car', suv: 'SUV', pickup: 'Pickup', bike: 'Motorbike' };
@@ -24,14 +27,17 @@ const state = {
   city: q.has('city') ? q.get('city') : me?.city && (!q.has('country') || q.get('country') === me?.country) ? me.city : '',
 };
 let cities = []; // the cities on the current country's board
+const routeCity = () => cityOf(ROUTES.find((r) => r.id === state.route));
+const lastRoute = {}; // the route last shown in each city, to come back to
 
 function controls() {
   const countries = [...new Set([state.country, me?.country, ...CODES].filter(Boolean))].map((c) => [c, countryName(c)]).sort((a, b) => a[1].localeCompare(b[1]));
   return `<div class="lb-controls">
-    <div class="lb-routes" role="tablist" aria-label="Route">${ROUTE_CITIES.map(([city, list]) => `<span class="lb-city" aria-hidden="true">${esc(CITY_NAMES[city] || city)}</span>${list.map((r) => `<button type="button" role="tab" aria-selected="${r.id === state.route}" class="${r.id === state.route ? 'on' : ''}" data-route="${esc(r.id)}">${esc(r.name)}</button>`).join('')}`).join('')}</div>
+    ${ROUTE_CITIES.length > 1 ? `<div class="lb-cities" role="tablist" aria-label="City">${ROUTE_CITIES.map(([c, list]) => `<button type="button" role="tab" aria-selected="${c === routeCity()}" class="${c === routeCity() ? 'on' : ''}" data-route-city="${esc(c)}">${esc(cityName(c))}<span class="n">${list.length} routes</span></button>`).join('')}</div>` : ''}
+    <div class="lb-routes" role="tablist" aria-label="Route in ${esc(cityName(routeCity()))}">${(ROUTE_CITIES.find(([c]) => c === routeCity())?.[1] || []).map((r) => `<button type="button" role="tab" aria-selected="${r.id === state.route}" class="${r.id === state.route ? 'on' : ''}" data-route="${esc(r.id)}">${esc(r.name)}</button>`).join('')}</div>
     <div class="lb-filters">
-      <div class="lb-where"><label>Where <select data-country><option value="" ${state.country ? '' : 'selected'}>Whole world</option>${countries.map(([c, n]) => `<option value="${c}" ${state.country === c ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
-      ${state.country ? `<label>City <select data-city><option value="">All cities</option>${[...new Set([state.city, ...cities.map((c) => c.name)].filter(Boolean))].map((c) => `<option ${state.city === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>` : ''}</div>
+      <div class="lb-where"><label>Drivers from <select data-country><option value="" ${state.country ? '' : 'selected'}>Whole world</option>${countries.map(([c, n]) => `<option value="${c}" ${state.country === c ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      ${state.country ? `<label><select data-city aria-label="Drivers' city"><option value="">All cities</option>${[...new Set([state.city, ...cities.map((c) => c.name)].filter(Boolean))].map((c) => `<option ${state.city === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>` : ''}</div>
       <div class="lb-seg" role="group" aria-label="Period"><button type="button" data-period="week" class="${state.period === 'week' ? 'on' : ''}">This week</button><button type="button" data-period="all" class="${state.period === 'all' ? 'on' : ''}">All time</button></div>
     </div>
   </div>`;
@@ -76,6 +82,13 @@ async function draw() {
 }
 
 box.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-route-city]');
+  if (c && c.dataset.routeCity !== routeCity()) {
+    lastRoute[routeCity()] = state.route;
+    const list = ROUTE_CITIES.find(([k]) => k === c.dataset.routeCity)?.[1] || [];
+    state.route = lastRoute[c.dataset.routeCity] || list[0]?.id || state.route;
+    draw();
+  }
   const r = e.target.closest('[data-route]');
   if (r) { state.route = r.dataset.route; draw(); }
   const p = e.target.closest('[data-period]');

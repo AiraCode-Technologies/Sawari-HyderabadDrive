@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://sawari.airacode.online/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/" />
@@ -10,11 +10,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/hi/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/" />
@@ -22,11 +23,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/ur/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/" />
@@ -34,11 +36,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/te/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/" />
@@ -46,11 +49,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/kn/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/" />
@@ -58,11 +62,25 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/" />
+  </url>
+  <url>
+    <loc>https://sawari.airacode.online/mr/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://sawari.airacode.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/" />
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/routes.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/routes.html" />
@@ -70,11 +88,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/routes.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/routes.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/routes.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/routes.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/routes.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/hi/routes.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/routes.html" />
@@ -82,11 +101,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/routes.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/routes.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/routes.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/routes.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/routes.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/ur/routes.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/routes.html" />
@@ -94,11 +114,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/routes.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/routes.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/routes.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/routes.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/routes.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/te/routes.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/routes.html" />
@@ -106,11 +127,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/routes.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/routes.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/routes.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/routes.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/routes.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/kn/routes.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/routes.html" />
@@ -118,11 +140,25 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/routes.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/routes.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/routes.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/routes.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/routes.html" />
+  </url>
+  <url>
+    <loc>https://sawari.airacode.online/mr/routes.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/routes.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://sawari.airacode.online/hi/routes.html" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/routes.html" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/routes.html" />
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/routes.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/routes.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/routes.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/features.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/features.html" />
@@ -130,11 +166,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/features.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/features.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/features.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/features.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/features.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/hi/features.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/features.html" />
@@ -142,11 +179,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/features.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/features.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/features.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/features.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/features.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/ur/features.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/features.html" />
@@ -154,11 +192,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/features.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/features.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/features.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/features.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/features.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/te/features.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/features.html" />
@@ -166,11 +205,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/features.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/features.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/features.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/features.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/features.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/kn/features.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/features.html" />
@@ -178,11 +218,25 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/features.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/features.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/features.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/features.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/features.html" />
+  </url>
+  <url>
+    <loc>https://sawari.airacode.online/mr/features.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/features.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://sawari.airacode.online/hi/features.html" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/features.html" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/features.html" />
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/features.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/features.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/features.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/about.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/about.html" />
@@ -190,11 +244,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/about.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/about.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/about.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/about.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/about.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/hi/about.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/about.html" />
@@ -202,11 +257,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/about.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/about.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/about.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/about.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/about.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/ur/about.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/about.html" />
@@ -214,11 +270,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/about.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/about.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/about.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/about.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/about.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/te/about.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/about.html" />
@@ -226,11 +283,12 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/about.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/about.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/about.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/about.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/about.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/kn/about.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/about.html" />
@@ -238,11 +296,25 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/about.html" />
     <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/about.html" />
     <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/about.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/about.html" />
+  </url>
+  <url>
+    <loc>https://sawari.airacode.online/mr/about.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sawari.airacode.online/about.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://sawari.airacode.online/hi/about.html" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://sawari.airacode.online/ur/about.html" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://sawari.airacode.online/te/about.html" />
+    <xhtml:link rel="alternate" hreflang="kn" href="https://sawari.airacode.online/kn/about.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://sawari.airacode.online/mr/about.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sawari.airacode.online/about.html" />
   </url>
   <url>
     <loc>https://sawari.airacode.online/llr.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -308,6 +380,12 @@
   </url>
   <url>
     <loc>https://sawari.airacode.online/blog/selling-your-car-rc-transfer-telangana.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sawari.airacode.online/blog/sawari-3-0-0-release-notes.html</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
