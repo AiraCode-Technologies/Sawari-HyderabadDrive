@@ -22,7 +22,7 @@ Key facts:
 - [Routes](https://sawari.airacode.online/routes.html): the fifteen routes in detail, by city, difficulty and what to watch for
 - [Features](https://sawari.airacode.online/features.html): car handling, traffic, dashboard and controls, time of day
 - [About and FAQ](https://sawari.airacode.online/about.html): how the cities are built, what is mapped and what is estimated, common questions
-- [Blog](https://sawari.airacode.online/blog/): Hyderabad driving guides, licence help, road skills and Hyderabad roads
+- [Blog](https://sawari.airacode.online/blog/): driving guides for Hyderabad, Bengaluru, Mumbai and the rest of India, licence help and road skills
 - Other languages: [Hindi](https://sawari.airacode.online/hi/), [Urdu](https://sawari.airacode.online/ur/), [Telugu](https://sawari.airacode.online/te/), [Kannada](https://sawari.airacode.online/kn/), [Marathi](https://sawari.airacode.online/mr/)
 
 ---
@@ -211,7 +211,7 @@ Old City streets have many speed breakers, and not all are painted. Watch for ve
 
 ## Practise the Charminar route in Sawari
 
-Sawari's Charminar and Pathergatti route (https://sawari.airacode.online/routes.html#charminar) is a 2.1 km drive up Charminar Road from the south, round the Charminar itself, then north to Pathergatti Road. It is the hardest of the five routes: nine turns in two kilometres, including a short loop through side lanes because of the way the one-way streets are mapped.
+Sawari's Charminar and Pathergatti route (https://sawari.airacode.online/routes.html#charminar) is a 2.1 km drive up Charminar Road from the south, round the Charminar itself, then north to Pathergatti Road. It is the hardest of the five Hyderabad routes: nine turns in two kilometres, including a short loop through side lanes because of the way the one-way streets are mapped.
 
 - **Drive it with no traffic first.** Set traffic to None and learn the turns. Follow the blue route band, which always shows the legal direction on one-way streets, and listen for the spoken directions.
 
@@ -247,7 +247,7 @@ Space close to the monument is very limited and is often taken early, especially
 Early morning, before the shops open, is usually the calmest. Late mornings, evenings, weekends, festival days and Ramzan nights are much busier, with heavy crowds on foot around the Charminar.
 
 **Is the Charminar route hard for beginners?**
-It is the hardest of Sawari's five routes: narrow one-way streets, a circle round the monument and nine turns in about two kilometres. Practise the easier lakeside routes first, and drive the real streets with an experienced driver beside you.
+It is the hardest of Sawari's five Hyderabad routes: narrow one-way streets, a circle round the monument and nine turns in about two kilometres. Practise the easier lakeside routes first, and drive the real streets with an experienced driver beside you.
 
 ---
 
@@ -258,7 +258,7 @@ Category: Route guides · Published 2026-11-17 · Updated 2026-11-17
 
 The drive from HITEC City to Jubilee Hills takes you from the Cyber Towers office district, past Inorbit Mall, across the Durgam Cheruvu cable bridge and along Road No. 45 and Road No. 36 to Jubilee Hills Checkpost. It is only about seven kilometres, but it packs in wide IT-corridor roads, lane choices before the bridge, and busy signals at the Jubilee Hills end.
 
-This guide walks through the route section by section, explains when it is busiest and what to watch for, and shows how to rehearse it in Sawari, the free browser driving simulator on real Hyderabad roads.
+This guide walks through the route section by section, explains when it is busiest and what to watch for, and shows how to rehearse it in Sawari, the free browser driving simulator on real Hyderabad, Bengaluru and Mumbai roads.
 
 ## The route, section by section
 
@@ -478,7 +478,7 @@ Category: Route guides · Published 2026-11-17 · Updated 2026-11-17
 
 Tank Bund Road is one of the easiest main roads in Hyderabad to learn on: wide, divided and nearly straight, with Hussain Sagar on one side the whole way. What makes driving on Tank Bund Road tricky is not the layout but the people on it: two-wheelers on both sides of you, buses pulling in, and walkers crossing to the lake in the evening.
 
-This guide covers what the road is like, when it gets busy, what to look out for and how to rehearse the drive first in Sawari, the free browser driving simulator built on real Hyderabad streets.
+This guide covers what the road is like, when it gets busy, what to look out for and how to rehearse the drive first in Sawari, the free browser driving simulator built on real Hyderabad, Bengaluru and Mumbai streets.
 
 ## What Tank Bund Road is like
 
@@ -791,7 +791,7 @@ If you find a problem, write it on the delivery note and get the dealer to sign 
 
 ## The first 1,000 km
 
-Follow the manual's running-in advice, which usually means avoiding very high revs and hard acceleration for the first few hundred kilometres. Get the first free service done on time, and note any rattles or warning lights to report then. If this is your first car, our guide to common new-driver mistakes (https://sawari.airacode.online/blog/common-mistakes-new-drivers.html) is worth a read, and you can practise on real Hyderabad roads in Sawari (https://sawari.airacode.online/play.html) before the first big drive.
+Follow the manual's running-in advice, which usually means avoiding very high revs and hard acceleration for the first few hundred kilometres. Get the first free service done on time, and note any rattles or warning lights to report then. If this is your first car, our guide to common new-driver mistakes (https://sawari.airacode.online/blog/common-mistakes-new-drivers.html) is worth a read, and you can practise on real roads in Hyderabad, Bengaluru and Mumbai in Sawari (https://sawari.airacode.online/play.html) before the first big drive.
 
 ## Frequently asked questions
 
@@ -864,7 +864,7 @@ Put an "N" or "New driver" sticker on the back if it helps you feel more relaxed
 
 ## Keep learning
 
-Look back after each drive: what went well, and what felt hard? Then practise that. Our list of common new-driver mistakes (https://sawari.airacode.online/blog/common-mistakes-new-drivers.html) is a good checklist. Between real drives, the guided lessons (https://sawari.airacode.online/play.html#lessons) in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, let you practise signals, junctions, faster roads and night driving one at a time, at home.
+Look back after each drive: what went well, and what felt hard? Then practise that. Our list of common new-driver mistakes (https://sawari.airacode.online/blog/common-mistakes-new-drivers.html) is a good checklist. Between real drives, the guided lessons (https://sawari.airacode.online/play.html#lessons) in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads, let you practise signals, junctions, faster roads and night driving one at a time, at home.
 
 ## Frequently asked questions
 
@@ -949,7 +949,7 @@ A horn behind you does not make it safe to pull out. Go at your own pace, and if
 
 ## Practise the basics
 
-Most of these mistakes fade with practice on quiet roads before busy ones. The guided lessons (https://sawari.airacode.online/play.html#lessons) in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, take one skill at a time, from keeping left and traffic signals to keeping your distance in dense traffic, and a coach tells you what you did wrong. For more on real roads, read our beginner's guide to driving in Hyderabad (https://sawari.airacode.online/blog/driving-in-hyderabad-for-beginners.html).
+Most of these mistakes fade with practice on quiet roads before busy ones. The guided lessons (https://sawari.airacode.online/play.html#lessons) in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads, take one skill at a time, from keeping left and traffic signals to keeping your distance in dense traffic, and a coach tells you what you did wrong. For more on real roads, read our beginner's guide to driving in Hyderabad (https://sawari.airacode.online/blog/driving-in-hyderabad-for-beginners.html).
 
 ## Frequently asked questions
 
@@ -1024,7 +1024,7 @@ Metal anchor points in the rear seats that a compatible child seat clips into di
 
 No feature beats a good driver. ABS and ESC cannot overcome the laws of physics, so keep a safe gap and a sensible speed.
 
-To build those habits, practise in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads.
+To build those habits, practise in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads.
 
 ## Frequently asked questions
 
@@ -1091,7 +1091,7 @@ Many learners in Hyderabad take a course at a licensed motor driving school, who
 
 ## Extra practice at home
 
-Between drives, you can keep the rules and the road fresh in your head. Sawari (https://sawari.airacode.online/play.html) is a free browser driving simulator on real Hyderabad roads, and its guided lessons (https://sawari.airacode.online/play.html#lessons) take you from keeping left on Tank Bund to a final drive round the Old City, one skill at a time. It is practice, not a replacement for real lessons.
+Between drives, you can keep the rules and the road fresh in your head. Sawari (https://sawari.airacode.online/play.html) is a free browser driving simulator on real Hyderabad, Bengaluru and Mumbai roads, and its guided lessons (https://sawari.airacode.online/play.html#lessons) take you from keeping left on Tank Bund to a final drive round the Old City, one skill at a time. It is practice, not a replacement for real lessons.
 
 ## Frequently asked questions
 
@@ -1154,7 +1154,7 @@ Our guide to mirrors and blind spots (https://sawari.airacode.online/blog/mirror
 
 Every driver needs their own setting. Check the seat, wheel, headrest and mirrors every time you get in after someone else has driven. Some cars have seat memory buttons that save it for you. A quick check is especially important for learners; see our guide to learning to drive as an adult (https://sawari.airacode.online/blog/learning-to-drive-as-an-adult.html).
 
-With a comfortable position, practice is easier too. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, the guided lessons (https://sawari.airacode.online/play.html#lessons) start with keeping left on Tank Bund and build up from there.
+With a comfortable position, practice is easier too. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads, the guided lessons (https://sawari.airacode.online/play.html#lessons) start with keeping left on Tank Bund and build up from there.
 
 ## Frequently asked questions
 
@@ -1227,7 +1227,7 @@ Reversing out of a space into a road or a busy car park is the riskiest everyday
 
 Practise reversing in an empty ground or a quiet lane with a patient helper, using a couple of water bottles or cones as markers. Start with straight lines, then corners, then parking.
 
-To build your feel for steering, speed and road position before you get in a real car, try Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads. The narrow streets of the Old City route (https://sawari.airacode.online/routes.html#charminar) are good for slow, careful control.
+To build your feel for steering, speed and road position before you get in a real car, try Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads. The narrow streets of the Old City route (https://sawari.airacode.online/routes.html#charminar) are good for slow, careful control.
 
 ## Frequently asked questions
 
@@ -1299,7 +1299,7 @@ The documents belong to the vehicle, so the car's owner should keep the RC, insu
 
 Stay calm, park safely, and show the documents when asked. Our guide to being stopped by the traffic police (https://sawari.airacode.online/blog/stopped-by-traffic-police-what-to-do.html) covers your rights and what to expect, and the e-challan guide (https://sawari.airacode.online/blog/hyderabad-e-challan-guide.html) explains how to check and pay fines online. For the current rules and penalties, check the Parivahan (https://parivahan.gov.in) website.
 
-Once your papers are sorted, the next step is confidence on the road. Sawari (https://sawari.airacode.online/play.html) lets you practise on real Hyderabad routes in your browser before you take the car out.
+Once your papers are sorted, the next step is confidence on the road. Sawari (https://sawari.airacode.online/play.html) lets you practise on real routes in Hyderabad, Bengaluru and Mumbai in your browser before you take the car out.
 
 ## Frequently asked questions
 
@@ -1386,7 +1386,7 @@ Green and blue lights are not warnings. Green arrows are your indicators; a blue
 
 ## Learn the dashboard before you need it
 
-New drivers often feel overloaded by the instrument panel. Practising the basics until steering, speed and indicators are automatic leaves you more attention for the gauges. Sawari (https://sawari.airacode.online/play.html) gives you a full dashboard on real Hyderabad roads, free in your browser, so the habit of glancing down and back up becomes second nature.
+New drivers often feel overloaded by the instrument panel. Practising the basics until steering, speed and indicators are automatic leaves you more attention for the gauges. Sawari (https://sawari.airacode.online/play.html) gives you a full dashboard on real roads in Hyderabad, Bengaluru and Mumbai, free in your browser, so the habit of glancing down and back up becomes second nature.
 
 ## Frequently asked questions
 
@@ -1552,7 +1552,7 @@ Agree the price, then complete the paperwork before or as you pay in full. Owner
 
 ## Choosing the right car for you
 
-Size matters as much as condition. A big SUV is harder to park in the Old City than a hatchback; our guide to choosing between a hatchback, sedan or SUV (https://sawari.airacode.online/blog/hatchback-sedan-or-suv-first-car.html) helps you decide. To feel the difference before you buy, try the car and the SUV in Sawari (https://sawari.airacode.online/play.html), the free Hyderabad driving simulator, on the same route.
+Size matters as much as condition. A big SUV is harder to park in the Old City than a hatchback; our guide to choosing between a hatchback, sedan or SUV (https://sawari.airacode.online/blog/hatchback-sedan-or-suv-first-car.html) helps you decide. To feel the difference before you buy, try the car and the SUV in Sawari (https://sawari.airacode.online/play.html), the free driving simulator on real Hyderabad, Bengaluru and Mumbai roads, on the same route.
 
 ## Frequently asked questions
 
@@ -1623,7 +1623,7 @@ Slopes are where clutch control matters most, because the car rolls back if you 
 
 ## Practise the road, not just the pedals
 
-The pedals are learned in a real car, but knowing the road ahead makes clutch work much calmer, because you change gear early instead of in a rush. Sawari (https://sawari.airacode.online/play.html) lets you drive real Hyderabad routes in your browser. Its car has an automatic gearbox, so it will not teach you the clutch, but it does let you learn where the junctions, humps and climbs come before you drive them for real. If the clutch still feels like too much, read driving an automatic in India (https://sawari.airacode.online/blog/how-to-drive-automatic-car-india.html): many adult learners choose one.
+The pedals are learned in a real car, but knowing the road ahead makes clutch work much calmer, because you change gear early instead of in a rush. Sawari (https://sawari.airacode.online/play.html) lets you drive real routes in Hyderabad, Bengaluru and Mumbai in your browser. Its car has an automatic gearbox, so it will not teach you the clutch, but it does let you learn where the junctions, humps and climbs come before you drive them for real. If the clutch still feels like too much, read driving an automatic in India (https://sawari.airacode.online/blog/how-to-drive-automatic-car-india.html): many adult learners choose one.
 
 ## Frequently asked questions
 
@@ -1743,7 +1743,7 @@ Our guide for beginners in Hyderabad (https://sawari.airacode.online/blog/drivin
 
 ## Practise without pressure in Sawari
 
-Sawari (https://sawari.airacode.online/play.html) lets you drive real Hyderabad routes in your browser, with traffic you can turn up from None to Dense. Start with Tank Bund Road (https://sawari.airacode.online/routes.html#tank-bund) and no traffic, then add more as you grow confident. It does not replace lessons, but it makes the roads familiar before you drive them for real. Read more in why a free driving simulator helps (https://sawari.airacode.online/blog/free-online-driving-simulator-india.html).
+Sawari (https://sawari.airacode.online/play.html) lets you drive real routes in Hyderabad, Bengaluru and Mumbai in your browser, with traffic you can turn up from None to Dense. Start with Tank Bund Road (https://sawari.airacode.online/routes.html#tank-bund) and no traffic, then add more as you grow confident. It does not replace lessons, but it makes the roads familiar before you drive them for real. Read more in why a free driving simulator helps (https://sawari.airacode.online/blog/free-online-driving-simulator-india.html).
 
 ## Frequently asked questions
 
@@ -1863,7 +1863,7 @@ An SUV soaks up bad roads and speed breakers and gives a commanding view. It is 
 
 ## Feel the difference before you buy
 
-In Sawari (https://sawari.airacode.online/play.html) you can drive a car, an SUV and a pickup truck on the same Hyderabad routes and feel how size changes turns, gaps and braking. Drive the Charminar route (https://sawari.airacode.online/routes.html#charminar) in each and you will quickly see why small cars are popular in the Old City. Then test-drive the real car you are considering.
+In Sawari (https://sawari.airacode.online/play.html) you can drive a car, an SUV and a pickup truck on the same routes and feel how size changes turns, gaps and braking. Drive the Charminar route (https://sawari.airacode.online/routes.html#charminar) in each and you will quickly see why small cars are popular in the Old City. Then test-drive the real car you are considering.
 
 ## Frequently asked questions
 
@@ -1877,7 +1877,7 @@ Not automatically. Safety depends on the car's crash rating and features like ai
 Usually a little: slightly higher fuel use, insurance and tyre costs. The difference is smaller than the jump to an SUV.
 
 **Can I try the different sizes before buying?**
-In Sawari you can drive a car, an SUV and a pickup on real Hyderabad routes to feel how size changes turns, parking gaps and braking. Test-drive the real car too.
+In Sawari you can drive a car, an SUV and a pickup on real routes in Hyderabad, Bengaluru and Mumbai to feel how size changes turns, parking gaps and braking. Test-drive the real car too.
 
 ---
 
@@ -1986,7 +1986,7 @@ Our Hyderabad traffic rules guide (https://sawari.airacode.online/blog/hyderabad
 
 Yes, in the most practical way: fewer claims mean you keep your no claim bonus and avoid the paperwork. Most small city claims come from scrapes in tight lanes, misjudged gaps, parking knocks and rear-end bumps in slow traffic.
 
-Sawari, a free browser driving simulator on five real Hyderabad routes, lets new drivers practise those situations on a phone, tablet, laptop or PC without risking a real car. The debrief lists every fault, from following too closely to drifting out of lane. It is practice only and has nothing to do with insurance cover, but calm habits built there carry over to the road.
+Sawari, a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, lets new drivers practise those situations on a phone, tablet, laptop or PC without risking a real car. The debrief lists every fault, from following too closely to drifting out of lane. It is practice only and has nothing to do with insurance cover, but calm habits built there carry over to the road.
 
 ## Frequently asked questions
 
@@ -2108,7 +2108,7 @@ Driving without a valid certificate can lead to a fine, often issued as a camera
 
 ## Does Sawari help with car care?
 
-No. Sawari is a free browser driving simulator on five real Hyderabad routes, with an automatic car. It runs on a phone with an on-screen steering wheel, a tablet, a laptop or a PC, and it checks your driving, such as keep-left, indicators, signals and speed breakers. It does not model tyre wear, breakdowns or weather, so it cannot replace looking after a real car. Use it to practise the roads; use this checklist for the car. You can start on Necklace Road (https://sawari.airacode.online/play.html?route=necklace-road).
+No. Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, with an automatic car. It runs on a phone with an on-screen steering wheel, a tablet, a laptop or a PC, and it checks your driving, such as keep-left, indicators, signals and speed breakers. It does not model tyre wear, breakdowns or weather, so it cannot replace looking after a real car. Use it to practise the roads; use this checklist for the car. You can start on Necklace Road (https://sawari.airacode.online/play.html?route=necklace-road).
 
 ## Frequently asked questions
 
@@ -2225,7 +2225,7 @@ Start with a quiet weekend morning on a wide road, such as Tank Bund or Necklace
 
 ## Practise left-hand traffic in Sawari first
 
-If you are used to driving on the right, a few practice runs before you arrive can take the edge off. Sawari is a free browser driving simulator on five real Hyderabad routes: Tank Bund, Necklace Road, Charminar and Pathergatti, Cyber Towers to Jubilee Hills over the Durgam Cheruvu cable bridge, and Banjara Hills Road No. 1. It keeps traffic to the left, includes two-wheelers, autos and buses, and gives you a debrief that lists every fault at the end of the drive.
+If you are used to driving on the right, a few practice runs before you arrive can take the edge off. Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai. The five in Hyderabad are Tank Bund, Necklace Road, Charminar and Pathergatti, Cyber Towers to Jubilee Hills over the Durgam Cheruvu cable bridge, and Banjara Hills Road No. 1. Sawari keeps traffic to the left, includes two-wheelers, autos and buses, and gives you a debrief that lists every fault at the end of the drive.
 
 It runs on a phone held sideways with an on-screen steering wheel, on a tablet, laptop or PC, so you can try it on the flight or at the hotel. Start with the Tank Bund route (https://sawari.airacode.online/routes.html#tank-bund), and once you feel settled, challenge a friend or family member to beat your score.
 
@@ -2356,7 +2356,7 @@ Apply to the Telangana RTA through Sarathi using Form 4A, if you hold a valid In
 
 A renewal does not normally need a new test, but if your licence has been expired for more than a year, or you have not driven in a long time, it helps to refresh your road sense first. Our Telangana RTA driving test tips (https://sawari.airacode.online/blog/telangana-rta-driving-test-tips.html) list what examiners watch for.
 
-Sawari, a free browser driving simulator on five real Hyderabad routes, is a low-pressure way to get back into city habits on a phone, tablet, laptop or PC: indicating, lane discipline, U-turn openings and signals, with a debrief that lists every fault. It is practice only and does not replace lessons, a real car or the RTA test.
+Sawari, a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, is a low-pressure way to get back into city habits on a phone, tablet, laptop or PC: indicating, lane discipline, U-turn openings and signals, with a debrief that lists every fault. It is practice only and does not replace lessons, a real car or the RTA test.
 
 ## Frequently asked questions
 
@@ -2462,7 +2462,7 @@ Habits to unlearn, in one line: filtering, sudden moves, stopping over the line,
 
 ## Practising the switch with Sawari
 
-Sawari is a free browser driving simulator on five real Hyderabad routes, and it treats you as a car driver: you stay in your lane, signal, stop at the line and keep your distance from traffic. The car is an automatic. It runs on a phone held sideways with an on-screen steering wheel, a tablet, a laptop or a PC.
+Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, and it treats you as a car driver: you stay in your lane, signal, stop at the line and keep your distance from traffic. The car is an automatic. It runs on a phone held sideways with an on-screen steering wheel, a tablet, a laptop or a PC.
 
 The debrief at the end lists every fault, such as no indicator before a turn, drifting right of the centre line, red lights and collisions, so you can see which rider habits are still with you. You can also send a friend a challenge to beat your score. It is practice only, and it cannot teach width judgement the way a real car and cones can. Try Banjara Hills Road No. 1 (https://sawari.airacode.online/play.html?route=banjara-hills) with busy traffic to practise patience at junctions.
 
@@ -2586,7 +2586,7 @@ Whether you can take the test in an automatic is less clear-cut. The central tra
 
 ## Practising automatic driving in Sawari
 
-Sawari's car is an automatic, so you practise exactly what this guide describes: accelerator and brake, no clutch. To reverse, stop and hold the brake. It is a free browser simulator on five real Hyderabad routes, played on a phone held sideways with an on-screen steering wheel, on a tablet, or on a laptop or PC. The debrief at the end lists faults such as missed indicators, red lights and speeding.
+Sawari's car is an automatic, so you practise exactly what this guide describes: accelerator and brake, no clutch. To reverse, stop and hold the brake. It is a free browser simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, played on a phone held sideways with an on-screen steering wheel, on a tablet, or on a laptop or PC. The debrief at the end lists faults such as missed indicators, red lights and speeding.
 
 It cannot teach the feel of real pedals or a real gearbox, and it is no substitute for lessons. But it is a calm place to build the habit of planning ahead in traffic. Start with Necklace Road (https://sawari.airacode.online/play.html?route=necklace-road).
 
@@ -2727,7 +2727,7 @@ Some Telangana RTA offices use test tracks with markers, and manoeuvres such as 
 
 ## Can you practise parking in Sawari?
 
-No. Sawari, a free browser driving simulator on five real Hyderabad routes, does not simulate parking manoeuvres, parking bays or reversing into spaces, and it has no mirrors. It is built for driving the roads: keep-left, indicators, signals and speed breakers, with a debrief of your faults at the end. It runs on a phone with an on-screen steering wheel, a tablet, a laptop or a PC, and the car is an automatic.
+No. Sawari, a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, does not simulate parking manoeuvres, parking bays or reversing into spaces, and it has no mirrors. It is built for driving the roads: keep-left, indicators, signals and speed breakers, with a debrief of your faults at the end. It runs on a phone with an on-screen steering wheel, a tablet, a laptop or a PC, and the car is an automatic.
 
 Learn parking in a real car with cones in an empty space. Use Sawari for the drive to get there, for example Banjara Hills Road No. 1 (https://sawari.airacode.online/play.html?route=banjara-hills). It is practice only.
 
@@ -2946,7 +2946,7 @@ Stop safely, switch on the hazard lights, check for injuries and call 112 for em
 
 ### What is Sawari?
 
-Sawari is a free browser 3D driving simulator on real Hyderabad roads, built from OpenStreetMap. Traffic keeps left, the car is a right-hand-drive automatic and the drive ends with a debrief listing every fault.
+Sawari is a free browser 3D driving simulator on real Hyderabad, Bengaluru and Mumbai roads, built from OpenStreetMap. Traffic keeps left, the car is a right-hand-drive automatic and the drive ends with a debrief listing every fault.
 
 ### Which routes can I drive?
 
@@ -2954,7 +2954,7 @@ Five: Tank Bund Road, Necklace Road, Charminar and Pathergatti, Cyber Towers to 
 
 ### Does it work on a phone?
 
-Yes. Hold the phone sideways and steer with an on-screen steering wheel; it also runs on tablets, laptops and PCs, with nothing to install. Tank Bund Road needs no sign-up; a free Google sign-in opens every route.
+Yes. Hold the phone sideways and steer with an on-screen steering wheel; it also runs on tablets, laptops and PCs, with nothing to install. One route in each city, such as Tank Bund Road, needs no sign-up; a free Google sign-in opens every route.
 
 ### Can I challenge a friend?
 
@@ -3076,7 +3076,7 @@ Our guide to driving in Hyderabad for beginners (https://sawari.airacode.online/
 
 ## Can a simulator help you practise first?
 
-It can help with the layout and the habits, not with the feel of a real car. Sawari is a free browser driving simulator on five real Hyderabad routes: Tank Bund Road, Necklace Road, Charminar and Pathergatti, Cyber Towers to Jubilee Hills over the Durgam Cheruvu cable bridge, and Banjara Hills Road No. 1. Those routes follow the same order as the plan above, from easy lakeside roads to the hard Old City.
+It can help with the layout and the habits, not with the feel of a real car. Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai. The five in Hyderabad are Tank Bund Road, Necklace Road, Charminar and Pathergatti, Cyber Towers to Jubilee Hills over the Durgam Cheruvu cable bridge, and Banjara Hills Road No. 1. Those routes follow the same order as the plan above, from easy lakeside roads to the hard Old City.
 
 It runs on a phone held sideways with an on-screen steering wheel, on a tablet, or on a laptop or PC. The car is an automatic, traffic keeps left and you can choose how heavy the traffic is. At the end, a debrief lists every fault, from a missed indicator to a red light, and you can send a friend a challenge to beat your score on the same route.
 
@@ -3201,7 +3201,7 @@ Build up one step at a time. Move on only when the current stage feels routine, 
 
 ### Rehearsing the same order in a simulator
 
-Sawari's routes (https://sawari.airacode.online/routes.html) follow this same order. Tank Bund Road and Necklace Road are the easy routes, Cyber Towers to Jubilee Hills and Banjara Hills Road No. 1 are medium, and the Charminar and Pathergatti route is hard. It is a free browser simulator on real Hyderabad roads with left-hand traffic, local traffic and a debrief that lists every fault, from missed indicators to red lights.
+Sawari's routes (https://sawari.airacode.online/routes.html) follow this same order. Tank Bund Road and Necklace Road are the easy routes, Cyber Towers to Jubilee Hills and Banjara Hills Road No. 1 are medium, and the Charminar and Pathergatti route is hard. It is a free browser simulator on real Hyderabad, Bengaluru and Mumbai roads with left-hand traffic, local traffic and a debrief that lists every fault, from missed indicators to red lights.
 
 It is practice only. It does not teach car control by feel, it has no mirrors, and it does not replace lessons or the official test. But driving a route on screen before you drive it for real means the layout, the turns and the busy spots are no surprise. Start with Tank Bund Road (https://sawari.airacode.online/play.html?route=tank-bund) and light traffic, and add more as you go.
 
@@ -3292,17 +3292,17 @@ If it needs a powerful computer, a large download or an account, you will use it
 
 ## How Sawari fits in
 
-Sawari is a free online driving simulator on real Hyderabad roads. Here is what it is, honestly.
+Sawari is a free online driving simulator on real Hyderabad, Bengaluru and Mumbai roads. Here is what it is, honestly.
 
 ### What it has
 
-- **Five real routes**, built from OpenStreetMap and elevation data: Tank Bund Road, Necklace Road, Cyber Towers to Jubilee Hills, Banjara Hills Road No. 1, and the Charminar and Pathergatti in the Old City. They run from easy to hard; the routes page (https://sawari.airacode.online/routes.html) has the details.
+- **Fifteen real routes in three cities**, built from OpenStreetMap and elevation data: Tank Bund Road, the HITEC City flyovers and the Charminar in Hyderabad; MG Road, the Hebbal flyover and Gandhi Bazaar in Bengaluru; Marine Drive, the Bandra–Worli Sea Link and Linking Road in Mumbai. Each city has five, from easy to hard; the routes page (https://sawari.airacode.online/routes.html) has the details.
 
 - **Left-hand traffic and a right-hand-drive car**, with a cockpit view from the driver's seat or a chase view.
 
 - **Local traffic** from none to dense: cars, SUVs, autos, buses, mini trucks, scooters and motorbikes, plus people on the footpath. Traffic obeys the signals.
 
-- **Guidance**: a blue band showing your lane, turn-by-turn directions with an optional voice, and a steering guide that warns you before you leave the road.
+- **Guidance**: a blue band showing your lane, turn-by-turn directions with an optional voice in English, Hindi, Telugu, Kannada or Marathi, and a steering guide that warns you before you leave the road.
 
 - **Rules feedback**: speeding, driving right of the centre line, wrong way on a one-way road, leaving the road, running a red light, collisions, taking a speed breaker too fast and turning without an indicator are all logged.
 
@@ -3326,13 +3326,13 @@ The features page (https://sawari.airacode.online/features.html) covers the rest
 
 - The routes are **not RTA test routes**, and Sawari is not affiliated with the RTA or any government body.
 
-It needs no install. Tank Bund Road needs no sign-up, and a free Google sign-in opens every route and saves your drives. Your settings and best scores are saved in your own browser only. If your computer is older, the Fast graphics setting and a lower traffic level help it run smoothly.
+It needs no install. One route in each city, Tank Bund Road, Vidhana Soudha and Cubbon Park, and Marine Drive, needs no sign-up, and a free Google sign-in opens every route and saves your drives. Your settings and best scores are saved in your own browser only. If your computer is older, the Fast graphics setting and a lower traffic level help it run smoothly.
 
 ## Getting the most out of simulator practice
 
 A few habits make simulator time count:
 
-- **Start easy.** Drive Tank Bund Road with light traffic until you can finish without faults. Then add traffic, then move to harder routes.
+- **Start easy.** Drive Tank Bund Road, Vidhana Soudha and Cubbon Park or Marine Drive with light traffic until you can finish without faults. Then add traffic, then move to harder routes.
 
 - **Read the debrief.** The point is not the score, it is the list of faults. Pick one and fix it on the next drive.
 
@@ -3360,7 +3360,7 @@ Yes, it is free and there is nothing to install. It runs in a modern browser suc
 Yes. Since version 1.6.0 phones and tablets get on-screen controls: hold the device sideways, steer with the slider on the left and use GO and BRAKE on the right. On a laptop or desktop you drive with a keyboard or a gamepad.
 
 **Does the simulator drive on the left like in India?**
-Yes. Sawari uses left-hand traffic and a right-hand-drive car, as in India, on real Hyderabad roads built from OpenStreetMap.
+Yes. Sawari uses left-hand traffic and a right-hand-drive car, as in India, on real roads in Hyderabad, Bengaluru and Mumbai built from OpenStreetMap.
 
 ---
 
@@ -3435,7 +3435,7 @@ You must hold your learner's licence for at least 30 days before you can take th
 
 Most people in Hyderabad take lessons from a driving school, which also provides a dual-control car. That is the safest way to learn clutch control, real braking and what it feels like when a bus pulls out in front of you. Lessons with a licensed instructor matter much more than any amount of reading.
 
-Between lessons, a simulator can help with the thinking side of driving: keeping left, indicating early, reading signals and junctions. Sawari (https://sawari.airacode.online/about.html) is a free browser simulator built on real Hyderabad roads, and it marks you on the faults that matter, such as running a red light or turning without an indicator. It is practice only, it is not connected to the RTA, and it does not replace a single lesson. Our post on driving in Hyderabad for beginners (https://sawari.airacode.online/blog/driving-in-hyderabad-for-beginners.html) suggests an order for building up to busier roads.
+Between lessons, a simulator can help with the thinking side of driving: keeping left, indicating early, reading signals and junctions. Sawari (https://sawari.airacode.online/about.html) is a free browser simulator built on real Hyderabad, Bengaluru and Mumbai roads, and it marks you on the faults that matter, such as running a red light or turning without an indicator. It is practice only, it is not connected to the RTA, and it does not replace a single lesson. Our post on driving in Hyderabad for beginners (https://sawari.airacode.online/blog/driving-in-hyderabad-for-beginners.html) suggests an order for building up to busier roads.
 
 ## Step 6: book and take the driving test
 
@@ -3634,7 +3634,7 @@ Our step-by-step guide to getting a driving licence in Hyderabad (https://sawari
 
 ### Seeing signs in context
 
-Signs make more sense when you see them on a real road. In Sawari (https://sawari.airacode.online/features.html), a free browser simulator on real Hyderabad routes, you drive through signals with stop lines and zebra crossings, over striped speed breakers and past U-turn signs at median openings, with the current speed limit shown on the dashboard. The debrief tells you when you ran a red or went over the limit. It is a practice aid only, not an official resource, and it does not cover every sign in the question bank. For the test itself, the official practice questions are what count.
+Signs make more sense when you see them on a real road. In Sawari (https://sawari.airacode.online/features.html), a free browser simulator on real routes in Hyderabad, Bengaluru and Mumbai, you drive through signals with stop lines and zebra crossings, over striped speed breakers and past U-turn signs at median openings, with the current speed limit shown on the dashboard. The debrief tells you when you ran a red or went over the limit. It is a practice aid only, not an official resource, and it does not cover every sign in the question bank. For the test itself, the official practice questions are what count.
 
 ## Frequently asked questions
 
@@ -3729,7 +3729,7 @@ Do full mock tests. Drive the course start to finish without coaching, then talk
 
 A driving simulator cannot teach clutch control, the bite point, or how hard to press a real brake pedal. It cannot test you on an RTA track. What it can do is drill the decisions that become habits, at home, as often as you like.
 
-Sawari (https://sawari.airacode.online/features.html) is a free browser simulator on real Hyderabad roads. It drives on the left with a right-hand-drive car and an automatic gearbox, and it logs faults as they happen: no indicator before a turn, running a red light, speeding, drifting right of the centre line, leaving the road, collisions and taking speed breakers too fast. The debrief at the end lists each one with advice. Repeating a route until the debrief is clean is a good way to make "signal before every turn" automatic.
+Sawari (https://sawari.airacode.online/features.html) is a free browser simulator on real Hyderabad, Bengaluru and Mumbai roads. It drives on the left with a right-hand-drive car and an automatic gearbox, and it logs faults as they happen: no indicator before a turn, running a red light, speeding, drifting right of the centre line, leaving the road, collisions and taking speed breakers too fast. The debrief at the end lists each one with advice. Repeating a route until the debrief is clean is a good way to make "signal before every turn" automatic.
 
 Be clear about what it is: practice only. It is not affiliated with the RTA, its routes are not test routes, it has no mirrors, and its score means nothing to an examiner. Use it between lessons, never instead of them. Our guide to free online driving simulators in India (https://sawari.airacode.online/blog/free-online-driving-simulator-india.html) explains more about what simulator practice can and cannot do.
 
@@ -3826,7 +3826,7 @@ Stop for children waiting at or on a zebra crossing, and follow the directions o
 
 ## Practise scanning for pedestrians
 
-Seeing people early is a skill. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, the streets have people on footpaths and zebra crossings, and the Old City route (https://sawari.airacode.online/routes.html#charminar) is a good place to practise slow, watchful driving.
+Seeing people early is a skill. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads, the streets have people on footpaths and zebra crossings, and the Old City route (https://sawari.airacode.online/routes.html#charminar) is a good place to practise slow, watchful driving.
 
 ## Frequently asked questions
 
@@ -3895,7 +3895,7 @@ Set the tyres to the **loaded** pressure on the sticker inside the driver's door
 
 - **Use a lower gear on climbs and descents**; see hill driving (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html).
 
-Heading out on a long drive? Our road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html) covers the rest. You can also try heavier vehicles, such as an SUV or a pickup, on real Hyderabad roads in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator.
+Heading out on a long drive? Our road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html) covers the rest. You can also try heavier vehicles, such as an SUV or a pickup, on real roads in Hyderabad, Bengaluru and Mumbai in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator.
 
 ## Frequently asked questions
 
@@ -4053,7 +4053,7 @@ Our guide to monsoon driving (https://sawari.airacode.online/blog/monsoon-drivin
 
 ## When to see a mechanic
 
-Service on time at an authorised centre or a trusted mechanic, and go sooner if you notice: a pull to one side, a wobble at speed, unusual noises, oil leaks, a warning light, or brakes that feel different. And always wear an ISI-marked helmet; see our motorbike riding tips (https://sawari.airacode.online/blog/motorbike-riding-tips-hyderabad.html). You can also ride a motorbike on real Hyderabad roads in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator.
+Service on time at an authorised centre or a trusted mechanic, and go sooner if you notice: a pull to one side, a wobble at speed, unusual noises, oil leaks, a warning light, or brakes that feel different. And always wear an ISI-marked helmet; see our motorbike riding tips (https://sawari.airacode.online/blog/motorbike-riding-tips-hyderabad.html). You can also ride a motorbike on real roads in Hyderabad, Bengaluru and Mumbai in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator.
 
 ## Frequently asked questions
 
@@ -4126,7 +4126,7 @@ If the AC suddenly blows warm air and the temperature gauge is rising, your car 
 
 ## Stay alert in a cool cabin
 
-A warm, stuffy cabin on recirculation can make you sleepy on long drives. Let fresh air in regularly and take breaks; see driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html). And for practice without the heat, try Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads.
+A warm, stuffy cabin on recirculation can make you sleepy on long drives. Let fresh air in regularly and take breaks; see driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html). And for practice without the heat, try Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads.
 
 ## Frequently asked questions
 
@@ -4195,7 +4195,7 @@ Many busy Hyderabad junctions have a separate right-turn phase, shown by a green
 
 ## Practise right turns safely
 
-Right turns are much easier once you have done hundreds of them. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, the Junctions and turns (https://sawari.airacode.online/play.html#lessons) chapter has a U-turn at a median gap, rush hour in HITEC City and a left, left, right route into Jubilee Hills, with AI traffic that gives way, and sometimes does not.
+Right turns are much easier once you have done hundreds of them. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads, the Junctions and turns (https://sawari.airacode.online/play.html#lessons) chapter has a U-turn at a median gap, rush hour in HITEC City and a left, left, right route into Jubilee Hills, with AI traffic that gives way, and sometimes does not.
 
 ## Frequently asked questions
 
@@ -4270,7 +4270,7 @@ Clean the glass inside and out with a glass cleaner and a separate cloth. A clea
 
 Hyderabad's strong sun fades paint and dries out rubber seals. Park in the shade or under cover when you can, use a windscreen sunshade, and apply a coat of car wax every two to three months to protect the paint. Our summer car care guide (https://sawari.airacode.online/blog/summer-car-care-hyderabad.html) covers the cabin and engine, and the maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html) lists the weekly checks to do while you wash.
 
-A clean car is nicer to drive, too. Take it out for some practice, or warm up first in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads.
+A clean car is nicer to drive, too. Take it out for some practice, or warm up first in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads.
 
 ## Frequently asked questions
 
@@ -4333,7 +4333,7 @@ If you are hit from behind or an incident turns ugly, a dash camera recording, i
 
 ## Practise keeping your distance
 
-Holding a steady gap in dense traffic is a habit you can build. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, the Faster roads (https://sawari.airacode.online/play.html#lessons) chapter includes a lesson on keeping your distance in dense traffic, and following too closely shows up in your results.
+Holding a steady gap in dense traffic is a habit you can build. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads, the Faster roads (https://sawari.airacode.online/play.html#lessons) chapter includes a lesson on keeping your distance in dense traffic, and following too closely shows up in your results.
 
 ## Frequently asked questions
 
@@ -4400,7 +4400,7 @@ Mobile network can drop on highway stretches outside the city. Download the area
 
 ## Learn the city's roads
 
-The less you rely on the app, the more attention you have for the road. Sawari (https://sawari.airacode.online/play.html) lets you drive five real Hyderabad routes in your browser, from Tank Bund (https://sawari.airacode.online/routes.html#tank-bund) to HITEC City and Jubilee Hills (https://sawari.airacode.online/routes.html#hitec-city), so you know the turns before you get there.
+The less you rely on the app, the more attention you have for the road. Sawari (https://sawari.airacode.online/play.html) lets you drive fifteen real routes in Hyderabad, Bengaluru and Mumbai in your browser, from Tank Bund (https://sawari.airacode.online/routes.html#tank-bund) to HITEC City and Jubilee Hills (https://sawari.airacode.online/routes.html#hitec-city), so you know the turns before you get there.
 
 ## Frequently asked questions
 
@@ -4473,7 +4473,7 @@ Defensive driving means expecting others to make mistakes and leaving yourself r
 
 ## Practise junctions
 
-Reading who will go next at a junction is a skill that comes with practice. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, AI traffic gives way at junctions, and the guided lessons (https://sawari.airacode.online/play.html#lessons) include traffic signals and junction after junction near Inorbit Mall.
+Reading who will go next at a junction is a skill that comes with practice. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads, AI traffic gives way at junctions, and the guided lessons (https://sawari.airacode.online/play.html#lessons) include traffic signals and junction after junction near Inorbit Mall.
 
 ## Frequently asked questions
 
@@ -4536,7 +4536,7 @@ Many pets dislike car journeys at first. Start with short, calm trips that end s
 
 ## Smooth driving helps everyone
 
-Gentle acceleration and braking make the ride calmer for pets and passengers alike. Practise smooth, steady driving on real Hyderabad roads in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator. The calm lakeside run of Tank Bund Road (https://sawari.airacode.online/routes.html#tank-bund) is a good place to start.
+Gentle acceleration and braking make the ride calmer for pets and passengers alike. Practise smooth, steady driving on real roads in Hyderabad, Bengaluru and Mumbai in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator. The calm lakeside run of Tank Bund Road (https://sawari.airacode.online/routes.html#tank-bund) is a good place to start.
 
 ## Frequently asked questions
 
@@ -4619,7 +4619,7 @@ Tell someone your route and when you expect to arrive, and share your live locat
 
 ## Warm up before you go
 
-If it has been a while since your last long drive, a short practice session helps. Sawari (https://sawari.airacode.online/play.html) lets you drive real Hyderabad routes, including the fast Necklace Road (https://sawari.airacode.online/routes.html#necklace-road) stretch, free in your browser.
+If it has been a while since your last long drive, a short practice session helps. Sawari (https://sawari.airacode.online/play.html) lets you drive real routes in Hyderabad, Bengaluru and Mumbai, including the fast Necklace Road (https://sawari.airacode.online/routes.html#necklace-road) stretch, free in your browser.
 
 ## Frequently asked questions
 
@@ -4696,7 +4696,7 @@ Our defensive driving guide (https://sawari.airacode.online/blog/defensive-drivi
 
 ## Practise calm driving
 
-Driving through dense traffic without leaning on the horn is a skill. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, you can drive the Old City route (https://sawari.airacode.online/routes.html#charminar) full of pedestrians, scooters and autos and practise reading the street early instead of reacting late.
+Driving through dense traffic without leaning on the horn is a skill. In Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads, you can drive the Old City route (https://sawari.airacode.online/routes.html#charminar) full of pedestrians, scooters and autos and practise reading the street early instead of reacting late.
 
 ## Frequently asked questions
 
@@ -4779,7 +4779,7 @@ If the coolant was simply low, you topped it up and the gauge stays normal, you 
 
 - In long jams, switching off the engine at very long stops reduces heat build-up, and a smooth, steady style helps; see our traffic jam tips (https://sawari.airacode.online/blog/driving-in-traffic-jams-tips.html).
 
-Keeping calm in a jam and reading the road ahead are skills you can practise. Sawari (https://sawari.airacode.online/play.html) puts you in dense traffic on real Hyderabad routes, from the HITEC City to Jubilee Hills drive (https://sawari.airacode.online/routes.html#hitec-city) to the Old City, free in your browser.
+Keeping calm in a jam and reading the road ahead are skills you can practise. Sawari (https://sawari.airacode.online/play.html) puts you in dense traffic on real routes in Hyderabad, Bengaluru and Mumbai, from the HITEC City to Jubilee Hills drive (https://sawari.airacode.online/routes.html#hitec-city) to the Old City, free in your browser.
 
 ## Frequently asked questions
 
@@ -4937,7 +4937,7 @@ Keep the engine running and drive for at least half an hour, ideally on open roa
 
 - Check the terminals for corrosion when you check your tyres and oil.
 
-If you cannot get the car going, move to safety and call your roadside assistance; our guide to what to do in a breakdown (https://sawari.airacode.online/blog/car-breakdown-what-to-do.html) covers the rest. And when the car is not available, you can still keep your road skills sharp in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads.
+If you cannot get the car going, move to safety and call your roadside assistance; our guide to what to do in a breakdown (https://sawari.airacode.online/blog/car-breakdown-what-to-do.html) covers the rest. And when the car is not available, you can still keep your road skills sharp in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads.
 
 ## Frequently asked questions
 
@@ -5014,7 +5014,7 @@ Rubber hardens with age and heat even on a car that is rarely driven. On the sid
 
 A slow puncture shows as one tyre needing air every few days. Most cars now run tubeless tyres, which usually lose air slowly and can be plugged at a puncture shop. If a tyre goes flat on the road, our step-by-step guide to changing a flat tyre (https://sawari.airacode.online/blog/how-to-change-a-flat-tyre.html) takes you through it safely.
 
-Good tyres give you the grip, but how you brake and steer decides how you use it. Practise smooth braking and taking breakers slowly in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads.
+Good tyres give you the grip, but how you brake and steer decides how you use it. Practise smooth braking and taking breakers slowly in Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads.
 
 ## Frequently asked questions
 
@@ -5095,7 +5095,7 @@ Do not park where you block a gateway, a shop entrance or the only passing place
 
 ## Practise the Old City before you drive it
 
-The Charminar and Pathergatti route (https://sawari.airacode.online/routes.html#charminar) in Sawari is the hardest of its five routes: Old City streets with nine turns, crowded with autos, scooters and pedestrians, in your browser for free. It is a safe place to practise slow, careful driving and indicating at every turn before you meet the real lanes. Read our Charminar driving guide (https://sawari.airacode.online/blog/charminar-old-city-driving-guide.html) for the street-by-street details.
+The Charminar and Pathergatti route (https://sawari.airacode.online/routes.html#charminar) in Sawari is the hardest of its Hyderabad routes: Old City streets with nine turns, crowded with autos, scooters and pedestrians, in your browser for free. It is a safe place to practise slow, careful driving and indicating at every turn before you meet the real lanes. Read our Charminar driving guide (https://sawari.airacode.online/blog/charminar-old-city-driving-guide.html) for the street-by-street details.
 
 ## Frequently asked questions
 
@@ -5170,7 +5170,7 @@ The hour after sunset brings its own problems: eyes adjusting, vehicles without 
 
 ## Practise at different times of day
 
-Sawari (https://sawari.airacode.online/play.html) lets you choose Morning, Midday, Evening or Night for each drive on real Hyderabad routes, in your browser. Driving the same road in low morning light and again in the evening is a good way to notice how much the light changes what you see, and to practise slowing down when it does.
+Sawari (https://sawari.airacode.online/play.html) lets you choose Morning, Midday, Evening or Night for each drive on real routes in Hyderabad, Bengaluru and Mumbai, in your browser. Driving the same road in low morning light and again in the evening is a good way to notice how much the light changes what you see, and to practise slowing down when it does.
 
 ## Frequently asked questions
 
@@ -5257,7 +5257,7 @@ If you are worried about a parent's driving, ride with them first and notice spe
 
 ## Refresh skills without pressure
 
-If you are getting back to driving after a break, or want to try a new car type, Sawari (https://sawari.airacode.online/play.html) lets you drive real Hyderabad roads in your browser with an automatic gearbox, in daylight or at night, with traffic as light or as heavy as you like. It is a gentle way to rehearse routes and habits before you take the real car out.
+If you are getting back to driving after a break, or want to try a new car type, Sawari (https://sawari.airacode.online/play.html) lets you drive real roads in Hyderabad, Bengaluru and Mumbai in your browser with an automatic gearbox, in daylight or at night, with traffic as light or as heavy as you like. It is a gentle way to rehearse routes and habits before you take the real car out.
 
 ## Frequently asked questions
 
@@ -5334,7 +5334,7 @@ Hyderabad Traffic Police sometimes set up green corridors for organ transport or
 
 ## Build the reflex in practice
 
-Pulling over smoothly depends on good mirror habits and confident lane changes, which come from practice. Sawari (https://sawari.airacode.online/play.html) lets you drive busy Hyderabad roads in your browser with traffic from None to Dense, use your indicators, and get a debrief on every fault, so checking mirrors and signalling before you move become automatic. These habits are also at the heart of defensive driving (https://sawari.airacode.online/blog/defensive-driving-tips-india.html).
+Pulling over smoothly depends on good mirror habits and confident lane changes, which come from practice. Sawari (https://sawari.airacode.online/play.html) lets you drive busy city roads in Hyderabad, Bengaluru and Mumbai in your browser with traffic from None to Dense, use your indicators, and get a debrief on every fault, so checking mirrors and signalling before you move become automatic. These habits are also at the heart of defensive driving (https://sawari.airacode.online/blog/defensive-driving-tips-india.html).
 
 ## Frequently asked questions
 
@@ -5413,7 +5413,7 @@ In Indian traffic the horn is part of communication. A short tap to say "I am he
 
 ## Practise calm driving
 
-Staying calm is easier when the basics feel automatic and dense traffic is familiar. Sawari (https://sawari.airacode.online/play.html) lets you drive real Hyderabad roads such as the HITEC City corridor in your browser, with traffic up to Dense, and its debrief lists every fault, including collisions, so you can practise patience without real-world consequences. Combine it with the habits in our defensive driving guide (https://sawari.airacode.online/blog/defensive-driving-tips-india.html).
+Staying calm is easier when the basics feel automatic and dense traffic is familiar. Sawari (https://sawari.airacode.online/play.html) lets you drive real roads in Hyderabad, Bengaluru and Mumbai, such as the HITEC City corridor, in your browser, with traffic up to Dense, and its debrief lists every fault, including collisions, so you can practise patience without real-world consequences. Combine it with the habits in our defensive driving guide (https://sawari.airacode.online/blog/defensive-driving-tips-india.html).
 
 ## Frequently asked questions
 
@@ -5646,7 +5646,7 @@ A passenger who stays awake and talks can spot the signs before the driver admit
 
 ## Practise when you are fresh
 
-The same rule applies to practice. A short, focused session is worth more than a long, tired one. If you are using Sawari (https://sawari.airacode.online/play.html) to learn a Hyderabad route, drive it when you are rested, and stop when your attention starts to wander.
+The same rule applies to practice. A short, focused session is worth more than a long, tired one. If you are using Sawari (https://sawari.airacode.online/play.html) to learn a route, drive it when you are rested, and stop when your attention starts to wander.
 
 ## Frequently asked questions
 
@@ -5804,7 +5804,7 @@ A floor mat can jam the pedal down. Press the clutch in a manual, or shift to N 
 
 ## Prevention beats reaction
 
-Almost every emergency stop is easier with more space. Keep at least a two-second gap (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html), more in the rain, and look well ahead. Have the brakes, brake fluid and tyres checked at every service, and get anything that feels different looked at straight away. Sawari (https://sawari.airacode.online/play.html), the free Hyderabad driving simulator, models tyre grip, weight transfer and ABS, so you can feel how much distance a hard stop takes at different speeds, safely in your browser.
+Almost every emergency stop is easier with more space. Keep at least a two-second gap (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html), more in the rain, and look well ahead. Have the brakes, brake fluid and tyres checked at every service, and get anything that feels different looked at straight away. Sawari (https://sawari.airacode.online/play.html), the free driving simulator on real Hyderabad, Bengaluru and Mumbai roads, models tyre grip, weight transfer and ABS, so you can feel how much distance a hard stop takes at different speeds, safely in your browser.
 
 ## Frequently asked questions
 
@@ -5885,7 +5885,7 @@ Many flats start with under-inflation, which makes the tyre flex and heat up, es
 
 ## Know where you can stop
 
-Knowing a road well means knowing where the safe places to pull over are, and where there are none. Driving a route first in Sawari (https://sawari.airacode.online/play.html), the free Hyderabad driving simulator, helps you learn its flyovers, narrow stretches and wide shoulders before you are on it for real.
+Knowing a road well means knowing where the safe places to pull over are, and where there are none. Driving a route first in Sawari (https://sawari.airacode.online/play.html), the free driving simulator on real Hyderabad, Bengaluru and Mumbai roads, helps you learn its flyovers, narrow stretches and wide shoulders before you are on it for real.
 
 ## Frequently asked questions
 
@@ -5964,7 +5964,7 @@ Shopping bags on the handlebar and a passenger on the back is a common sight, an
 
 ## Practise the route on your own first
 
-Ride a new route alone before you carry anyone on it, so you know where the humps, bad patches and tricky junctions are. In Sawari (https://sawari.airacode.online/play.html) you can choose the motorbike and ride real Hyderabad routes in your browser to learn the road first. Read our motorbike riding tips for Hyderabad (https://sawari.airacode.online/blog/motorbike-riding-tips-hyderabad.html) for the habits that keep solo riders safe too.
+Ride a new route alone before you carry anyone on it, so you know where the humps, bad patches and tricky junctions are. In Sawari (https://sawari.airacode.online/play.html) you can choose the motorbike and ride real routes in Hyderabad, Bengaluru and Mumbai in your browser to learn the road first. Read our motorbike riding tips for Hyderabad (https://sawari.airacode.online/blog/motorbike-riding-tips-hyderabad.html) for the habits that keep solo riders safe too.
 
 ## Frequently asked questions
 
@@ -6033,7 +6033,7 @@ Clips that plug into the buckle to silence the belt reminder, or belts buckled b
 
 ## Build the habit
 
-Good habits are built by repetition: belt on, mirrors, then move. Use any practice session, real or in Sawari (https://sawari.airacode.online/play.html), the free Hyderabad driving simulator, to rehearse that same order before every drive.
+Good habits are built by repetition: belt on, mirrors, then move. Use any practice session, real or in Sawari (https://sawari.airacode.online/play.html), the free driving simulator on real Hyderabad, Bengaluru and Mumbai roads, to rehearse that same order before every drive.
 
 ## Frequently asked questions
 
@@ -6454,7 +6454,7 @@ It is heavier, so the brakes have more energy to absorb. Modern SUVs stop well, 
 Their higher centre of gravity makes them lean more in fast bends, and electronic stability control helps a lot. Slow down before a bend and avoid sudden swerves.
 
 **Can I practise driving an SUV in Sawari?**
-Yes. Choose SUV in the Vehicle option. It is heavier, sits higher and has a diesel's strong pull at low revs, so you can get used to its size on real Hyderabad routes.
+Yes. Choose SUV in the Vehicle option. It is heavier, sits higher and has a diesel's strong pull at low revs, so you can get used to its size on real routes in Hyderabad, Bengaluru and Mumbai.
 
 ---
 
@@ -6990,7 +6990,7 @@ Tiredness slows reactions in much the same way as alcohol, and a few seconds of 
 
 ## Can you practise defensive habits in a simulator?
 
-You can practise the scanning, signalling and junction habits, though not the feel of real braking. Sawari is a free browser driving simulator on five real Hyderabad routes, with an automatic car and traffic that keeps left. It runs on a phone with an on-screen steering wheel, a tablet, a laptop or a PC.
+You can practise the scanning, signalling and junction habits, though not the feel of real braking. Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, with an automatic car and traffic that keeps left. It runs on a phone with an on-screen steering wheel, a tablet, a laptop or a PC.
 
 It checks keep-left, indicators, signals and speed breakers, and the debrief at the end lists every fault, including collisions. It has no mirrors and no weather, so it cannot train mirror checks or wet-road gaps. It is practice only. Try Cyber Towers to Jubilee Hills (https://sawari.airacode.online/play.html?route=hitec-city) in heavy traffic and see how many junctions you get through with a clean record.
 
@@ -7113,7 +7113,7 @@ The same thinking applies in town when someone cuts in: drop back and rebuild yo
 
 ## Does Sawari let you practise overtaking?
 
-Only in a limited way. Sawari is a free browser driving simulator on five real Hyderabad city routes, with an automatic car and traffic that keeps left. It runs on a phone with an on-screen steering wheel, a tablet, a laptop or a PC. The debrief lists faults such as a missing indicator, drifting right of the centre line, red lights and collisions, which helps with signalling and lane discipline when you pass slower traffic on city roads.
+Only in a limited way. Sawari is a free browser driving simulator on fifteen real city routes in Hyderabad, Bengaluru and Mumbai, with an automatic car and traffic that keeps left. It runs on a phone with an on-screen steering wheel, a tablet, a laptop or a PC. The debrief lists faults such as a missing indicator, drifting right of the centre line, red lights and collisions, which helps with signalling and lane discipline when you pass slower traffic on city roads.
 
 It has no mirrors and no highway routes, so it cannot teach you to judge oncoming traffic on a two-lane road. It is practice only. Try Banjara Hills Road No. 1 (https://sawari.airacode.online/play.html?route=banjara-hills) with heavy traffic to practise changing lanes around buses and autos.
 
@@ -7247,7 +7247,7 @@ Our guide to car insurance basics in India (https://sawari.airacode.online/blog/
 
 ## Can a simulator help you avoid accidents?
 
-It can help you build the habits that prevent many of them. Sawari is a free browser driving simulator on five real Hyderabad routes, and its debrief lists every fault, including collisions, red lights, missed indicators and speed breakers taken too fast. It runs on a phone with an on-screen steering wheel, a tablet, a laptop or a PC. It does not simulate crashes or what to do after them, and it is practice only. Try Tank Bund Road (https://sawari.airacode.online/play.html?route=tank-bund) at night with traffic on.
+It can help you build the habits that prevent many of them. Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, and its debrief lists every fault, including collisions, red lights, missed indicators and speed breakers taken too fast. It runs on a phone with an on-screen steering wheel, a tablet, a laptop or a PC. It does not simulate crashes or what to do after them, and it is practice only. Try Tank Bund Road (https://sawari.airacode.online/play.html?route=tank-bund) at night with traffic on.
 
 ## Frequently asked questions
 
@@ -7330,7 +7330,7 @@ Elevated roads catch more wind and can feel exposed in heavy rain. Water also ru
 
 ## Practising flyovers in Sawari
 
-Sawari is a free browser driving simulator on real Hyderabad roads, built from OpenStreetMap with real elevation data, so its flyovers rise and fall the way the ramps do. The Cyber Towers to Jubilee Hills route (https://sawari.airacode.online/routes.html#hitec-city) is the one to practise on. It runs from Cyber Towers past Inorbit Mall, across the Durgam Cheruvu cable bridge and along Road No. 36, with flyover ramps, lane choice before the bridge and merging traffic at Inorbit Mall.
+Sawari is a free browser driving simulator on real Hyderabad, Bengaluru and Mumbai roads, built from OpenStreetMap with real elevation data, so its flyovers rise and fall the way the ramps do. The Cyber Towers to Jubilee Hills route (https://sawari.airacode.online/routes.html#hitec-city) is the one to practise on. It runs from Cyber Towers past Inorbit Mall, across the Durgam Cheruvu cable bridge and along Road No. 36, with flyover ramps, lane choice before the bridge and merging traffic at Inorbit Mall.
 
 - **Follow the blue band.** It shows your lane and tells you early whether you want the ramp or the road below. Turn-by-turn directions, with an optional voice, give you the next instruction in time.
 
@@ -7435,7 +7435,7 @@ In real life, vehicle access around the Charminar has been restricted as the are
 
 ## Practising roundabouts in Sawari
 
-Sawari is a free browser driving simulator on real Hyderabad streets, and its hardest route, Charminar and Pathergatti (https://sawari.airacode.online/routes.html#charminar), takes you up Charminar Road, round the Charminar itself and north along Pathergatti Road. It is 2.1 km long with nine turns, tight streets, stalls and autos close to the kerb, and parked two-wheelers.
+Sawari is a free browser driving simulator on real Hyderabad, Bengaluru and Mumbai streets, and its hardest route, Charminar and Pathergatti (https://sawari.airacode.online/routes.html#charminar), takes you up Charminar Road, round the Charminar itself and north along Pathergatti Road. It is 2.1 km long with nine turns, tight streets, stalls and autos close to the kerb, and parked two-wheelers.
 
 - **Follow the blue band** round the monument. It shows the legal direction of travel, and going against a one-way road is logged as a fault.
 
@@ -7554,7 +7554,7 @@ Rules and enforcement change. When a sign, a road marking or a traffic officer t
 
 ## Practising the rules in Sawari
 
-Sawari is a free browser driving simulator on real Hyderabad streets. It is not a replacement for lessons, but it is a safe place to build the habits above before you need them on the road.
+Sawari is a free browser driving simulator on real Hyderabad, Bengaluru and Mumbai streets. It is not a replacement for lessons, but it is a safe place to build the habits above before you need them on the road.
 
 - **Keep left:** the blue route band shows your lane, and the game logs a fault if you drift right of the centre line or go the wrong way on a one-way road.
 
@@ -7685,7 +7685,7 @@ Expect scooters and motorbikes to filter between lanes. You cannot control that,
 
 ## Practising signals and lanes in Sawari
 
-Sawari, the free browser driving simulator on real Hyderabad roads, checks your indicators on every route turn. Press `Q` for the left indicator and `E` for the right. Like a real car, the indicator cancels itself after the turn, so you only need to remember to switch it on.
+Sawari, the free browser driving simulator on real Hyderabad, Bengaluru and Mumbai roads, checks your indicators on every route turn. Press `Q` for the left indicator and `E` for the right. Like a real car, the indicator cancels itself after the turn, so you only need to remember to switch it on.
 
 The game expects the indicator to be on well before the turn: if it was not on in the approach, the debrief records "No indicator before a turn" with the advice to signal at least 30 m before you turn. U-turns count as right turns. Gentle bends that only bear left or right are not checked, just as you would not normally signal to follow the road round a curve.
 
@@ -8024,7 +8024,7 @@ Respect no-horn zones, which are signed near hospitals and some schools. And tre
 
 ## Practising mixed traffic in Sawari
 
-In Sawari (https://sawari.airacode.online/play.html) you can set the traffic from None to Dense. At Dense there are about 120 vehicles around you, and the mix is drawn from what you see on Hyderabad roads: hatchbacks, sedans, SUVs, autos, mini trucks, buses and a large share of scooters and motorbikes. The features page (https://sawari.airacode.online/features.html) lists the details.
+In Sawari (https://sawari.airacode.online/play.html) you can set the traffic from None to Dense. At Dense there are about 120 vehicles around you, and the mix is drawn from what you see on Indian city roads: hatchbacks, sedans, SUVs, autos, mini trucks, buses and a large share of scooters and motorbikes. The features page (https://sawari.airacode.online/features.html) lists the details.
 
 The two-wheelers filter past slower vehicles on their right, so you will have bikes coming up beside you in queues. The AI drivers keep a following gap, stop at red lights, give way where their paths cross, slow for speed breakers and stop for people stepping across side-road mouths. Now and then one of them has a moment of inattention and there is a real collision ahead, which is a fair test of whether you left enough room. Larger vehicles like buses and lorries keep to the bigger roads.
 
@@ -8119,7 +8119,7 @@ If you are learning, it helps to get into the habit of glancing for a limit sign
 
 ## Practising speed breakers and limits in Sawari
 
-Sawari (https://sawari.airacode.online/play.html) is a free browser driving simulator set on real Hyderabad roads, and it checks both of these habits.
+Sawari (https://sawari.airacode.online/play.html) is a free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads, and it checks both of these habits.
 
 ### Speed breakers in the game
 
@@ -8214,9 +8214,9 @@ If you are behind someone waiting to turn, do not hoot them into a gap they do n
 
 ## Practising U-turns in Sawari
 
-Sawari is a free browser driving simulator built on real Hyderabad roads from OpenStreetMap, and its roads have medians with U-turn openings, each marked with a blue U-turn sign. Necklace Road (https://sawari.airacode.online/routes.html#necklace-road), the lakeside loop round Hussain Sagar, has openings in the median, and it is a gentle road to start on.
+Sawari is a free browser driving simulator built on real Hyderabad, Bengaluru and Mumbai roads from OpenStreetMap, and its roads have medians with U-turn openings, each marked with a blue U-turn sign. Necklace Road (https://sawari.airacode.online/routes.html#necklace-road), the lakeside loop round Hussain Sagar, has openings in the median, and it is a gentle road to start on.
 
-None of the five routes is planned around a U-turn, but the game treats one the way a real drive would. If you miss a turn or end up heading against the route, a banner tells you to make a U-turn at the next median opening and to look for the blue U-turn sign. You can also press `R` to return to the route if you would rather not.
+None of Sawari's routes is planned around a U-turn, but the game treats one the way a real drive would. If you miss a turn or end up heading against the route, a banner tells you to make a U-turn at the next median opening and to look for the blue U-turn sign. You can also press `R` to return to the route if you would rather not.
 
 A few ways to use it:
 
@@ -8589,7 +8589,7 @@ Check opening times before you go, and remember that some temples have dress cod
 
 - Download offline maps in case the network drops; see using navigation apps (https://sawari.airacode.online/blog/using-navigation-apps-while-driving.html).
 
-Before a long drive, it helps to get your eye in for faster roads. Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad roads, has a Faster roads (https://sawari.airacode.online/play.html#lessons) chapter on keeping your distance and lane discipline. For more trips, see weekend road trips from Hyderabad (https://sawari.airacode.online/blog/weekend-road-trips-from-hyderabad.html).
+Before a long drive, it helps to get your eye in for faster roads. Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator set on real Hyderabad, Bengaluru and Mumbai roads, has a Faster roads (https://sawari.airacode.online/play.html#lessons) chapter on keeping your distance and lane discipline. For more trips, see weekend road trips from Hyderabad (https://sawari.airacode.online/blog/weekend-road-trips-from-hyderabad.html).
 
 ## Frequently asked questions
 
@@ -8739,7 +8739,7 @@ FASTag rules, toll rates and payment options are revised from time to time. For 
 
 ## Practise the city roads first
 
-Toll plazas are easy once you have the city traffic before them sorted. Sawari (https://sawari.airacode.online/play.html) lets you drive five real Hyderabad routes in your browser, including the flyovers and the cable bridge on the HITEC City drive, with spoken directions and a debrief on every fault, free, with a free Google sign-in.
+Toll plazas are easy once you have the city traffic before them sorted. Sawari (https://sawari.airacode.online/play.html) lets you drive fifteen real routes in Hyderabad, Bengaluru and Mumbai in your browser, including the flyovers and the cable bridge on the HITEC City drive, with spoken directions and a debrief on every fault, free, with a free Google sign-in.
 
 ## Frequently asked questions
 
@@ -9180,7 +9180,7 @@ First, a quick map of who runs what.
 
 ## See these terms on real roads in Sawari
 
-Sawari is a free browser driving simulator on five real Hyderabad routes: Tank Bund, Necklace Road, Charminar and Pathergatti, Cyber Towers to Jubilee Hills over the Durgam Cheruvu cable bridge, and Banjara Hills Road No. 1. Its roads have medians with U-turn openings, flyovers, metro viaducts, autos and buses, and the debrief lists your faults. It works on phones held sideways with an on-screen steering wheel, tablets, laptops and PCs.
+Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai. The five in Hyderabad are Tank Bund, Necklace Road, Charminar and Pathergatti, Cyber Towers to Jubilee Hills over the Durgam Cheruvu cable bridge, and Banjara Hills Road No. 1. Sawari's roads have medians with U-turn openings, flyovers, metro viaducts, autos and buses, and the debrief lists your faults. It works on phones held sideways with an on-screen steering wheel, tablets, laptops and PCs.
 
 Sawari is for practice only. It does not replace lessons with a licensed instructor. On the road, follow the signs, signals and instructions from the traffic police.
 
@@ -9313,7 +9313,7 @@ Fake discount messages appear regularly, and they are often a lure to a payment 
 
 The best way to deal with challans is not to collect them. Most camera challans come from a few habits: stopping behind the stop line, not jumping an amber light, keeping to your lane and parking only where it is allowed. Our Hyderabad parking guide (https://sawari.airacode.online/blog/hyderabad-parking-guide.html) covers the last one.
 
-Sawari, a free browser driving simulator on five real Hyderabad routes, scores those same habits. It runs on a phone, tablet, laptop or PC, and the debrief at the end lists every red light, missed indicator and lane fault. It is practice only and cannot tell you about real challans, but a calm run through the signals on the HITEC City route (https://sawari.airacode.online/play.html?route=hitec-city) is a good rehearsal for the cameras.
+Sawari, a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, scores those same habits. It runs on a phone, tablet, laptop or PC, and the debrief at the end lists every red light, missed indicator and lane fault. It is practice only and cannot tell you about real challans, but a calm run through the signals on the HITEC City route (https://sawari.airacode.online/play.html?route=hitec-city) is a good rehearsal for the cameras.
 
 ## Frequently asked questions
 
@@ -9803,7 +9803,7 @@ Your driving licence is valid anywhere in India, though you can update the addre
 
 ## Getting to know Hyderabad roads in Sawari
 
-If you are moving from Bengaluru, Sawari can help you learn Hyderabad's road layout before you arrive. It is a free browser driving simulator on five real Hyderabad routes, including Cyber Towers to Jubilee Hills over the Durgam Cheruvu cable bridge, Tank Bund, Necklace Road, the Charminar area and Banjara Hills Road No. 1. You meet medians with U-turn openings, flyovers and metro viaducts, and the debrief lists every fault. It runs on phones held sideways with an on-screen steering wheel, tablets, laptops and PCs. Try the HITEC City route (https://sawari.airacode.online/routes.html#hitec-city) first.
+If you are moving from Bengaluru, Sawari can help you learn Hyderabad's road layout before you arrive. It is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, including Cyber Towers to Jubilee Hills over the Durgam Cheruvu cable bridge, Tank Bund, Necklace Road, the Charminar area and Banjara Hills Road No. 1. You meet medians with U-turn openings, flyovers and metro viaducts, and the debrief lists every fault. It runs on phones held sideways with an on-screen steering wheel, tablets, laptops and PCs. Try the HITEC City route (https://sawari.airacode.online/routes.html#hitec-city) first.
 
 Sawari is for practice only. It does not replace lessons with a licensed instructor or real driving experience. On the road, follow the signs, signals and instructions from the traffic police.
 
@@ -9936,7 +9936,7 @@ Return it on time, with the agreed fuel or charge, at the agreed place, and reco
 
 ## Get used to Hyderabad roads before you rent
 
-If the city is new to you, or you have not driven for a while, the first hour in an unfamiliar rental car in Hyderabad traffic is the hardest. Sawari is a free browser driving simulator on five real Hyderabad routes, including Tank Bund, Necklace Road, the Charminar area, Cyber Towers to Jubilee Hills over the Durgam Cheruvu cable bridge, and Banjara Hills Road No. 1. It runs on a phone held sideways with an on-screen steering wheel, or on a tablet, laptop or PC, and lists your faults at the end of each drive. It will not teach you a particular car, but it can make the roads feel familiar before you set off.
+If the city is new to you, or you have not driven for a while, the first hour in an unfamiliar rental car in Hyderabad traffic is the hardest. Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, including Tank Bund, Necklace Road, the Charminar area, Cyber Towers to Jubilee Hills over the Durgam Cheruvu cable bridge, and Banjara Hills Road No. 1. It runs on a phone held sideways with an on-screen steering wheel, or on a tablet, laptop or PC, and lists your faults at the end of each drive. It will not teach you a particular car, but it can make the roads feel familiar before you set off.
 
 Sawari is for practice only. It does not replace lessons with a licensed instructor or real driving experience. On the road, follow the signs, signals and instructions from the traffic police.
 
@@ -10053,7 +10053,7 @@ Our honest guide to whether driving in Hyderabad is hard (https://sawari.airacod
 
 ## Practising at any hour with Sawari
 
-Sawari is a free browser driving simulator on five real Hyderabad routes, from Tank Bund Road and Necklace Road to the Charminar and Pathergatti. You can pick the time of day and how heavy the traffic is, so you can rehearse a busy route in dense traffic before you face it at rush hour. It runs on phones held sideways, tablets, laptops and PCs, and the debrief lists every fault at the end.
+Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, from Tank Bund Road and Necklace Road to the Charminar and Pathergatti. You can pick the time of day and how heavy the traffic is, so you can rehearse a busy route in dense traffic before you face it at rush hour. It runs on phones held sideways, tablets, laptops and PCs, and the debrief lists every fault at the end.
 
 It has no rain and cannot predict a real jam, and it is practice only, not a substitute for lessons. Try Cyber Towers to Jubilee Hills (https://sawari.airacode.online/play.html?route=hitec-city) in dense traffic to get a feel for the IT corridor.
 
@@ -10148,7 +10148,7 @@ What is unlikely to change is the city's character: a four-hundred-year-old core
 
 ## Driving the layers in Sawari
 
-Sawari's five routes happen to cut through most of these layers. The streets are rebuilt from OpenStreetMap (https://www.openstreetmap.org/copyright) data, with real road layouts, one-way directions and flyovers:
+Sawari's five Hyderabad routes happen to cut through most of these layers. The streets are rebuilt from OpenStreetMap (https://www.openstreetmap.org/copyright) data, with real road layouts, one-way directions and flyovers:
 
 - **Charminar and Pathergatti**: the 1591 city and its one-way lanes.
 
@@ -10265,7 +10265,7 @@ In the monsoon, low spots on some approach roads can flood quickly. See monsoon 
 
 ## Getting ready with Sawari
 
-Sawari, our free browser driving simulator, does not have the airport, the expressway or the ORR. Its five routes are city streets, and it has no highways and no rain. What it can help with is the city part of the trip: the junctions, two-wheelers and lane changes you meet before you reach the fast roads.
+Sawari, our free browser driving simulator, does not have the airport, the expressway or the ORR. Its routes are city streets, and it has no highways and no rain. What it can help with is the city part of the trip: the junctions, two-wheelers and lane changes you meet before you reach the fast roads.
 
 If you start from the Masab Tank side, the Banjara Hills Road No. 1 route (https://sawari.airacode.online/routes.html#banjara-hills) is close to where many airport drives begin, with busy junctions and plenty of traffic. The Cyber Towers to Jubilee Hills route (https://sawari.airacode.online/play.html?route=hitec-city) covers the IT corridor roads many people drive before they turn towards the ORR. Use them to practise steady lane discipline and signalling, and use the night lighting to get used to reading the road in the dark. Then drive the real route with a calm passenger at a quiet time before you have a flight to catch.
 
@@ -10489,7 +10489,7 @@ An earlier plan for an airport express line from Raidurg, through the Financial 
 
 ## Practising metro-corridor roads in Sawari
 
-Sawari is a free browser driving simulator on five real Hyderabad routes, built from OpenStreetMap. It does not model the metro viaducts or stations, so it is not a replica of a metro corridor. What it does give you is busy multi-lane city traffic, with autos, buses and two-wheelers that pull in and out, and a debrief that shows every fault.
+Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, built from OpenStreetMap. It does not model the metro viaducts or stations, so it is not a replica of a metro corridor. What it does give you is busy multi-lane city traffic, with autos, buses and two-wheelers that pull in and out, and a debrief that shows every fault.
 
 The Cyber Towers to Jubilee Hills route (https://sawari.airacode.online/routes.html#hitec-city) runs through the same part of the city as the western end of the Blue Line, and is good for practising lane choice and watching the left lane with traffic set to Busy or Dense. Use it to sharpen habits, then apply them on the real road with full attention. Sawari is for practice only and does not replace real lessons.
 
@@ -10606,7 +10606,7 @@ The flip side is that some interchanges, such as Gachibowli and Nanakramguda, no
 
 ## Practising high-speed habits in Sawari
 
-Sawari does not include the ORR. It is a free browser driving simulator on five real Hyderabad routes, built from OpenStreetMap, and all five are city roads. What it can help with are the habits the ORR depends on: keeping to your lane, signalling every lane change, and planning moves early.
+Sawari does not include the ORR. It is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, built from OpenStreetMap, and all of them are city roads. What it can help with are the habits the ORR depends on: keeping to your lane, signalling every lane change, and planning moves early.
 
 The Cyber Towers to Jubilee Hills route (https://sawari.airacode.online/routes.html#hitec-city) is the closest match. It has wide multi-lane stretches, flyover ramps and merging traffic, and Sawari's debrief flags every lane change or turn you made without signalling (`Q` and `E`). Set traffic to Busy or Dense to practise finding gaps. Read our HITEC City to Jubilee Hills guide (https://sawari.airacode.online/blog/hitec-city-to-jubilee-hills-drive.html) first, then start the drive (https://sawari.airacode.online/play.html?route=hitec-city). Sawari is for practice only and is no substitute for real driving lessons.
 
@@ -10708,7 +10708,7 @@ For drivers, the habits needed will be the same as on the ORR: lane discipline, 
 
 ## Sawari and the RRR
 
-Sawari does not include the RRR, which does not exist yet, or the ORR. It is a free browser driving simulator on five real city routes in Hyderabad, built from OpenStreetMap. What it is good for is building the basics that make highway driving safe: steady lane keeping, signalling every lane change and reading traffic ahead.
+Sawari does not include the RRR, which does not exist yet, or the ORR. It is a free browser driving simulator on fifteen real city routes in Hyderabad, Bengaluru and Mumbai, built from OpenStreetMap. What it is good for is building the basics that make highway driving safe: steady lane keeping, signalling every lane change and reading traffic ahead.
 
 If you want to practise the merging and lane choice that ring roads demand, try the Cyber Towers to Jubilee Hills route (https://sawari.airacode.online/routes.html#hitec-city) with traffic set to Busy or Dense, and read our guide to indicators and lane discipline (https://sawari.airacode.online/blog/indicators-and-lane-discipline.html). Sawari is for practice only and does not replace real lessons.
 
@@ -10807,7 +10807,7 @@ Flyovers in Hyderabad are sometimes closed at night, on special occasions such a
 
 ## Flyovers in Sawari
 
-Sawari is a free browser driving simulator on five real Hyderabad routes, built from OpenStreetMap with real elevation, so its flyovers rise and fall as they do in life. Of the roads above, only the Durgam Cheruvu cable bridge and its approaches are in the game, on the Cyber Towers to Jubilee Hills route (https://sawari.airacode.online/routes.html#hitec-city), which also crosses flyover ramps and merges near Inorbit Mall. It is a good place to practise picking a lane before a ramp, with the blue lane band showing which way to go. Read our route guide (https://sawari.airacode.online/blog/hitec-city-to-jubilee-hills-drive.html) and start the drive (https://sawari.airacode.online/play.html?route=hitec-city). Sawari is for practice and does not replace real lessons.
+Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, built from OpenStreetMap with real elevation, so its flyovers rise and fall as they do in life. Of the roads above, only the Durgam Cheruvu cable bridge and its approaches are in the game, on the Cyber Towers to Jubilee Hills route (https://sawari.airacode.online/routes.html#hitec-city), which also crosses flyover ramps and merges near Inorbit Mall. It is a good place to practise picking a lane before a ramp, with the blue lane band showing which way to go. Read our route guide (https://sawari.airacode.online/blog/hitec-city-to-jubilee-hills-drive.html) and start the drive (https://sawari.airacode.online/play.html?route=hitec-city). Sawari is for practice and does not replace real lessons.
 
 ## Frequently asked questions
 
@@ -10920,7 +10920,7 @@ Sitting in traffic is not wasted time if you use it well: keep a steady gap to t
 
 ## Practising busy traffic in Sawari
 
-Sawari is a free browser driving simulator on five real Hyderabad routes. It cannot predict a real jam and it has no rain, but it lets you practise driving in heavy traffic without any risk. The Cyber Towers to Jubilee Hills route (https://sawari.airacode.online/routes.html#hitec-city) runs from the IT corridor, over the Durgam Cheruvu cable bridge and along Road No. 45 and Road No. 36, so it covers roads mentioned in this guide. See our route guide (https://sawari.airacode.online/blog/hitec-city-to-jubilee-hills-drive.html) for what to expect.
+Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai. It cannot predict a real jam and it has no rain, but it lets you practise driving in heavy traffic without any risk. The Cyber Towers to Jubilee Hills route (https://sawari.airacode.online/routes.html#hitec-city) runs from the IT corridor, over the Durgam Cheruvu cable bridge and along Road No. 45 and Road No. 36, so it covers roads mentioned in this guide. See our route guide (https://sawari.airacode.online/blog/hitec-city-to-jubilee-hills-drive.html) for what to expect.
 
 Set the traffic level to Dense and practise the habits that matter in a crawl: smooth braking, signalling with `Q` and `E`, checking around you with the mouse before a lane change, and leaving room for buses and autos that stop without warning. The debrief at the end lists every fault, so you can see whether you stayed calm and tidy.
 
@@ -11159,7 +11159,7 @@ For opening hours, accommodation and festival dates at each destination, start w
 
 ## Where Sawari fits in
 
-Sawari is a free browser driving simulator on five real Hyderabad routes. It has no highways, no ghat roads and no rain, so it cannot rehearse the trip itself. What it can do is build the city confidence you need for the first and last hour of every road trip: steady lane discipline, signalling, judging gaps and staying calm with buses and two-wheelers around you.
+Sawari is a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai. It has no highways, no ghat roads and no rain, so it cannot rehearse the trip itself. What it can do is build the city confidence you need for the first and last hour of every road trip: steady lane discipline, signalling, judging gaps and staying calm with buses and two-wheelers around you.
 
 Try the longer Cyber Towers to Jubilee Hills route (https://sawari.airacode.online/routes.html#hitec-city) with traffic set to Dense, and practise looking around with the mouse before each lane change, since the car has no mirrors. Then do your first real highway drive with an experienced driver beside you, on a short trip such as Pochampally or Yadagirigutta, before you take on Srisailam.
 
@@ -11293,7 +11293,7 @@ Parking is hard in Indiranagar, Koramangala, Jayanagar and the centre; use paid 
 
 ## Drive Bengaluru in Sawari
 
-Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator, has five real Bengaluru routes built from map data: Vidhana Soudha and Cubbon Park (https://sawari.airacode.online/routes.html#vidhana-soudha), MG Road and Brigade Road (https://sawari.airacode.online/routes.html#mg-road), Indiranagar 100 Feet Road (https://sawari.airacode.online/routes.html#indiranagar), Bellary Road and Hebbal flyover (https://sawari.airacode.online/routes.html#hebbal), and Basavanagudi and Gandhi Bazaar (https://sawari.airacode.online/routes.html#basavanagudi), with shop boards in Kannada and spoken directions in Kannada, English, Hindi or Telugu. It is a good way to learn the roads before your first real drive.
+Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator, has five real Bengaluru routes built from map data: Vidhana Soudha and Cubbon Park (https://sawari.airacode.online/routes.html#vidhana-soudha), MG Road and Brigade Road (https://sawari.airacode.online/routes.html#mg-road), Indiranagar 100 Feet Road (https://sawari.airacode.online/routes.html#indiranagar), Bellary Road and Hebbal flyover (https://sawari.airacode.online/routes.html#hebbal), and Basavanagudi and Gandhi Bazaar (https://sawari.airacode.online/routes.html#basavanagudi), with shop boards in Kannada and spoken directions in Kannada, English, Hindi, Telugu or Marathi. It is a good way to learn the roads before your first real drive.
 
 ## Frequently asked questions
 
@@ -11354,7 +11354,7 @@ Parking is tight in markets and older areas; use official parking lots and metro
 
 ## Practise for busy roads
 
-Fast merges, flyovers and dense traffic are skills you can practise. Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator on real Indian city roads, has flyovers in both Hyderabad and Bengaluru, including the Hebbal flyover (https://sawari.airacode.online/routes.html#hebbal), and guided lessons (https://sawari.airacode.online/play.html#lessons) on faster roads and night driving.
+Fast merges, flyovers and dense traffic are skills you can practise. Sawari (https://sawari.airacode.online/play.html), the free browser driving simulator on real Indian city roads, has flyovers in Hyderabad and Bengaluru, including the Hebbal flyover (https://sawari.airacode.online/routes.html#hebbal), and Mumbai's Bandra–Worli Sea Link (https://sawari.airacode.online/routes.html#sea-link), and guided lessons (https://sawari.airacode.online/play.html#lessons) on faster roads and night driving.
 
 ## Frequently asked questions
 
@@ -11661,25 +11661,28 @@ Keep to the left and middle lanes for normal driving, and use the right lane onl
 
 ---
 
-# What is Sawari? The free Hyderabad driving simulator, in key facts
+# What is Sawari? The free Indian city driving simulator, in key facts
 
 URL: https://sawari.airacode.online/blog/what-is-sawari.html
-Category: Behind the build · Published 2026-11-23 · Updated 2026-11-23
+Category: Behind the build · Published 2026-11-23 · Updated 2026-12-27
 
-Sawari is a free 3D driving simulator that runs in a web browser and puts you on five real Hyderabad roads, from Tank Bund to the Charminar and over the Durgam Cheruvu cable bridge. It plays on phones, tablets, laptops and PCs, scores every drive and explains each mistake, so new drivers can practise Hyderabad traffic before they meet it.
+Sawari is a free 3D driving simulator that runs in a web browser and puts you on fifteen real Indian city routes: five in Hyderabad, five in Bengaluru and five in Mumbai, from Tank Bund and the Charminar to MG Road, the Hebbal flyover, Marine Drive and the Bandra–Worli Sea Link. It plays on phones, tablets, laptops and PCs, scores every drive and explains each mistake, so new drivers can practise Indian traffic before they meet it.
 
 ## Sawari at a glance
 
 | Question | Answer |
 |---|---|
-| What is it? | A 3D driving simulator of real Hyderabad roads, in the browser |
-| Cost | Free; no download, no app. Tank Bund Road without signing in; every route with a free Google sign-in |
+| What is it? | A 3D driving simulator of real Indian city roads, in the browser |
+| Cities | Hyderabad, Bengaluru and Mumbai, with more on the way |
+| Cost | Free; no download, no app. One route in each city without signing in; every route with a free Google sign-in |
 | Devices | Phones and tablets (held sideways), laptops and desktop PCs |
 | Controls | On-screen steering wheel and pedals on touch screens; keyboard or gamepad on computers |
-| Routes | Five: Tank Bund Road, Necklace Road, Charminar and Pathergatti, Cyber Towers to Jubilee Hills, Banjara Hills Road No. 1 (about 18.8 km in all) |
+| Routes | Fifteen, five per city, about 44 km in all, each marked easy, medium or hard |
+| Lessons | 22 guided lessons, one skill each, in a practice town that is the same whichever city you choose |
 | Traffic | Left-hand traffic and a right-hand-drive car, with cars, autos, buses, lorries, scooters and motorbikes, from none to dense |
-| Feedback | A score out of 100, every fault with advice, and a personal best per route |
-| Website languages | English, Hindi, Urdu and Telugu |
+| Feedback | A score out of 100, every fault with advice, a personal best per route, badges and leaderboards |
+| Spoken directions | English, Hindi, Telugu, Kannada or Marathi |
+| Website languages | English, Hindi, Urdu, Telugu, Kannada and Marathi |
 | Made by | AiraCode Technologies (https://www.airacode.online) |
 | Map data | OpenStreetMap contributors (ODbL) and open elevation data |
 | Link | sawari.airacode.online/play.html (https://sawari.airacode.online/play.html) |
@@ -11690,25 +11693,55 @@ Sawari is made by AiraCode Technologies (https://www.airacode.online). New versi
 
 ## What does the name mean?
 
-Sawari is the Urdu word for a ride, and for a royal procession through the old city. It suits a simulator that takes you through Hyderabad's streets, from the Qutb Shahi Old City to the HITEC City flyovers.
+Sawari is the Urdu word for a ride, and for a royal procession through the old city. Sawari started in Hyderabad, in the Qutb Shahi Old City and on the HITEC City flyovers, and now rides through Bengaluru and Mumbai too.
 
 ## Which roads can you drive?
 
-Five routes, chosen to go from easy to hard:
+Five routes in each city, chosen to go from easy to hard. The routes page (https://sawari.airacode.online/routes.html) has a map and a picture of each one.
+
+### Hyderabad
 
 - **Tank Bund Road** (1.7 km, easy): the lakeside road along Hussain Sagar, with no turns. See the Tank Bund Road driving guide (https://sawari.airacode.online/blog/tank-bund-road-driving-guide.html).
 
 - **Necklace Road** (5.0 km, easy): the loop round the west and north shores of the lake. See the Necklace Road guide (https://sawari.airacode.online/blog/necklace-road-driving-guide.html).
 
-- **Cyber Towers to Jubilee Hills** (7.4 km, medium): HITEC City Road, Inorbit Mall Road, the Durgam Cheruvu cable bridge, Road No. 45 and Road No. 36. See the HITEC City drive (https://sawari.airacode.online/blog/hitec-city-to-jubilee-hills-drive.html).
+- **Cyber Towers to Jubilee Hills** (7.4 km, medium): HITEC City Road, the Durgam Cheruvu cable bridge and Road No. 45. See the HITEC City drive (https://sawari.airacode.online/blog/hitec-city-to-jubilee-hills-drive.html).
 
 - **Banjara Hills Road No. 1** (2.6 km, medium): the climb from Masab Tank through busy junctions. See the Banjara Hills guide (https://sawari.airacode.online/blog/banjara-hills-road-no-1-driving-guide.html).
 
 - **Charminar and Pathergatti** (2.1 km, hard): Old City streets round the Charminar, with nine turns. See the Charminar guide (https://sawari.airacode.online/blog/charminar-old-city-driving-guide.html).
 
+### Bengaluru
+
+- **Vidhana Soudha and Cubbon Park** (3.3 km, easy): wide, tree-lined roads past the state legislature.
+
+- **Indiranagar 100 Feet Road** (2.4 km, easy): a busy shopping street with signals and side roads.
+
+- **MG Road and Brigade Road** (1.9 km, medium): the city centre, under the metro line.
+
+- **Bellary Road and Hebbal Flyover** (3.3 km, medium): fast traffic and the long Hebbal flyover.
+
+- **Basavanagudi and Gandhi Bazaar** (1.9 km, hard): narrow old-Bengaluru streets full of shoppers.
+
+Our guide to driving in Bengaluru (https://sawari.airacode.online/blog/driving-in-bengaluru-guide.html) covers the city's roads for real.
+
+### Mumbai
+
+- **Marine Drive** (3.2 km, easy): the curve along the sea, beside the promenade.
+
+- **Juhu Tara Road** (2.6 km, easy): along Juhu beach.
+
+- **Fort and CSMT** (1.3 km, medium): the old heart of the city, past the station and the Municipal Corporation Building.
+
+- **Bandra–Worli Sea Link** (3.6 km, medium): the cable-stayed bridge over the sea.
+
+- **Linking Road, Bandra** (1.8 km, medium): a crowded shopping street.
+
+Our guide to driving in Mumbai (https://sawari.airacode.online/blog/driving-in-mumbai-guide.html) covers the city's roads for real.
+
 ## How realistic is it?
 
-The road layouts, lane counts, one-way streets, flyovers, buildings, lakes, signals and places of worship come from OpenStreetMap, and the ground follows real elevation data, so slopes such as the climb up Banjara Hills Road No. 1 are real. The car has tyre grip, weight transfer, an automatic gearbox and ABS. Some things are estimated where the map has no detail: speed breakers, U-turn openings, roadside stalls, parked vehicles, hoardings and most street lamps. The behind-the-build article (https://sawari.airacode.online/blog/how-we-built-hyderabad-in-3d.html) explains what is mapped and what is estimated.
+The road layouts, lane counts, one-way streets, flyovers, bridges, buildings, lakes, the sea, signals and places of worship come from OpenStreetMap, and the ground follows real elevation data, so slopes such as the climb up Banjara Hills Road No. 1 are real. The car has tyre grip, weight transfer, an automatic gearbox and ABS. Some things are estimated where the map has no detail: speed breakers, U-turn openings, roadside stalls, parked vehicles, hoardings and most street lamps. Shop boards are in the city's language, Telugu, Kannada or Marathi, with English, and number plates are TS, KA or MH. The behind-the-build article (https://sawari.airacode.online/blog/how-we-built-hyderabad-in-3d.html) explains what is mapped and what is estimated.
 
 ## What does a drive check?
 
@@ -11730,11 +11763,11 @@ Each drive is marked out of 100. The debrief lists every fault with the time it 
 
 - Turning without an indicator
 
-Spoken turn-by-turn directions guide you, in the most natural English voice your device has.
+Spoken turn-by-turn directions guide you, and a spoken warning tells you about each fault as it happens, in English, Hindi, Telugu, Kannada or Marathi.
 
 ## Who is it for?
 
-Mainly learner and new drivers in Hyderabad who want to get used to left-hand traffic, signals, indicators and local traffic before driving for real, and people who already drive but want to try an unfamiliar part of the city. It is also simply a free way to drive round Hyderabad's landmarks. Read how to make the most of it in driving in Hyderabad for beginners (https://sawari.airacode.online/blog/driving-in-hyderabad-for-beginners.html).
+Mainly learner and new drivers in Indian cities who want to get used to left-hand traffic, signals, indicators and local traffic before driving for real, people moving to a new city who want to learn its roads first, and drivers who want to try an unfamiliar part of town. It is also simply a free way to drive past some of India's best-known landmarks. Read how to make the most of it in common mistakes new drivers make (https://sawari.airacode.online/blog/common-mistakes-new-drivers.html) and driving in Hyderabad for beginners (https://sawari.airacode.online/blog/driving-in-hyderabad-for-beginners.html).
 
 ## Can you share your score?
 
@@ -11742,32 +11775,35 @@ Yes. After each drive you can share a score card picture made for WhatsApp statu
 
 ## What Sawari is not
 
-It is not a substitute for lessons with a licensed instructor or for the RTA driving test, and it is not affiliated with the Telangana Transport Department or the traffic police. It covers five routes, not the whole city, and it has no mirrors, no weather and no multiplayer.
+It is not a substitute for lessons with a licensed instructor or for the RTO driving test, and it is not affiliated with any transport department or the traffic police. It covers fifteen routes, not whole cities, and it has no mirrors, no weather and no multiplayer.
 
 Start driving in your browser (https://sawari.airacode.online/play.html).
 
 ## Frequently asked questions
 
 **Is Sawari free?**
-Yes. Sawari is free to play in a web browser, with no download and no app to install. Tank Bund Road in the car needs no sign-up; a free Google sign-in opens every route and vehicle.
+Yes. Sawari is free to play in a web browser, with no download and no app to install. One route in each city, Tank Bund Road in Hyderabad, Vidhana Soudha and Cubbon Park in Bengaluru and Marine Drive in Mumbai, plays in the car with no sign-up; a free Google sign-in opens every route and vehicle.
 
 **Does Sawari work on mobile?**
 Yes. Since version 1.6 Sawari runs on phones and tablets held sideways, with an on-screen steering wheel and GO and BRAKE pedals. On laptops and desktops you drive with a keyboard or a gamepad.
 
-**Are Sawari's routes the real roads of Hyderabad?**
-Yes. The five routes are built from OpenStreetMap road data and open elevation data, so the layouts, lanes, flyovers and gradients follow the real roads. Some details, such as shop stalls, speed breakers and most street lamps, are placed by rule where the map has no detail.
+**Which cities can I drive in Sawari?**
+Hyderabad, Bengaluru and Mumbai, with five real routes in each. You pick the city in the game's route list, and the shop boards and number plates follow it. More cities are on the way.
 
-**Can Sawari replace driving lessons or the RTA test?**
-No. Sawari is a practice simulator. It helps you learn habits such as keeping left and signalling, but it does not replace lessons with a licensed instructor or the official test, and it is not affiliated with the Telangana Transport Department.
+**Are Sawari's routes the real roads?**
+Yes. All fifteen routes are built from OpenStreetMap road data and open elevation data, so the layouts, lanes, flyovers and gradients follow the real roads. Some details, such as shop stalls, speed breakers and most street lamps, are placed by rule where the map has no detail.
+
+**Can Sawari replace driving lessons or the driving test?**
+No. Sawari is a practice simulator. It helps you learn habits such as keeping left and signalling, but it does not replace lessons with a licensed instructor or the official RTO test, and it is not affiliated with any transport department.
 
 ---
 
-# Sawari is now on phones and tablets: practise Hyderabad roads anywhere
+# Sawari is now on phones and tablets: practise real city roads anywhere
 
 URL: https://sawari.airacode.online/blog/play-sawari-on-phone-and-tablet.html
 Category: Behind the build · Published 2026-11-19 · Updated 2026-11-19
 
-Sawari, the free driving simulator built on real Hyderabad roads, now plays on phones and tablets as well as laptops and PCs. Open it in your browser, hold the device sideways and you are on Tank Bund, at the Charminar or crossing the Durgam Cheruvu cable bridge in seconds.
+Sawari, the free driving simulator built on real Hyderabad, Bengaluru and Mumbai roads, now plays on phones and tablets as well as laptops and PCs. Open it in your browser, hold the device sideways and you are on Tank Bund, on MG Road or crossing the Bandra–Worli Sea Link in seconds.
 
 Until now Sawari asked phone visitors to come back on a computer. Most people in India browse on a phone, so that shut the door on most of the people we built it for. From version 1.6.0, every device can drive.
 
@@ -11806,7 +11842,7 @@ You can also drag on the open road to look around, which is handy before a lane 
 
 - **Steer gently.** Most lane keeping needs only a small turn of the wheel. Full lock is for junctions and U-turns.
 
-- **Signal early.** Tap the arrow before the turn, not in it. The debrief marks a missed indicator. Our guide to indicators and lane discipline (https://sawari.airacode.online/blog/indicators-and-lane-discipline.html) explains why it matters on Hyderabad roads.
+- **Signal early.** Tap the arrow before the turn, not in it. The debrief marks a missed indicator. Our guide to indicators and lane discipline (https://sawari.airacode.online/blog/indicators-and-lane-discipline.html) explains why it matters on Indian roads.
 
 - **Sound on.** Spoken directions and the engine note help a lot. Tap once on the screen if you hear nothing at first; phones only start sound after a tap.
 
@@ -11816,7 +11852,7 @@ On an iPad or Android tablet you get the same controls, sized up for the bigger 
 
 ## Practice, not a test
 
-Whatever you play on, Sawari is a practice simulator. It helps you learn lane discipline, signals and the feel of real Hyderabad streets before you meet them, but it does not replace lessons with a licensed instructor or the RTA test. Read more about what a simulator can and cannot teach in our guide to free online driving simulators (https://sawari.airacode.online/blog/free-online-driving-simulator-india.html).
+Whatever you play on, Sawari is a practice simulator. It helps you learn lane discipline, signals and the feel of real Indian city streets before you meet them, but it does not replace lessons with a licensed instructor or the RTA test. Read more about what a simulator can and cannot teach in our guide to free online driving simulators (https://sawari.airacode.online/blog/free-online-driving-simulator-india.html).
 
 Ready? Open Sawari on your phone (https://sawari.airacode.online/play.html) and take a lap of Tank Bund.
 
@@ -11826,7 +11862,7 @@ Ready? Open Sawari on your phone (https://sawari.airacode.online/play.html) and 
 Yes. Open the Sawari website in your phone's browser, tap Start driving and hold the phone sideways. You steer by turning an on-screen steering wheel with your thumb and drive with GO and BRAKE pedals.
 
 **Do I need to download an app?**
-No. Sawari runs in the browser on phones, tablets, laptops and PCs. There is nothing to install, and Tank Bund Road needs no sign-up; a free Google sign-in opens every route.
+No. Sawari runs in the browser on phones, tablets, laptops and PCs. There is nothing to install, and one route in each city needs no sign-up; a free Google sign-in opens every route.
 
 **Which phones does it work on?**
 It needs a reasonably recent phone with a modern browser such as Chrome or Safari. On an older or slower phone, choose Fast graphics and lighter traffic on the start page.
@@ -11843,9 +11879,11 @@ Category: Behind the build · Published 2026-11-17 · Updated 2026-11-17
 
 Sawari's 3D Hyderabad is built from open data: the streets, flyovers and buildings come from OpenStreetMap, the hills from open elevation tiles, and everything is drawn in the browser with Three.js. This is how the pieces fit together, and where the map ends and our estimates begin.
 
+We started with Hyderabad, and the same pipeline now builds Bengaluru and Mumbai (https://sawari.airacode.online/routes.html) too. In Mumbai it also draws the sea, the Marine Drive promenade and Juhu beach from the coastline in the map, and the shop boards switch to Kannada or Marathi with the city.
+
 ## Starting from the map
 
-Each of the five routes is defined by a short list of waypoints: a latitude, a longitude, the name of the road and, where it matters, the direction of travel. That last part picks the correct side of a divided road. Everything else is worked out from the map.
+Each route is defined by a short list of waypoints: a latitude, a longitude, the name of the road and, where it matters, the direction of travel. That last part picks the correct side of a divided road. Everything else is worked out from the map.
 
 The script tools/fetch-osm.mjs takes those waypoints, draws a box round them with a margin of 450 metres, and asks the Overpass API for the OpenStreetMap data inside. There are several queries:
 
@@ -12000,6 +12038,10 @@ On wide roads that climb or fall, driving near the edge could feel like going do
 ## Landmarks clear of the road
 
 A few of the big landmark buildings reached a little way onto the road or its footpath, among them the Taj Krishna in Hyderabad and the Chinnaswamy Stadium in Bengaluru. Every landmark now stands off the road, moved the shortest way that clears it. The website's menu also fits on one line at every screen width, in every language.
+
+## A blog for all of India
+
+Added in 3.0.1: the blog and the articles on it now talk about all three cities, not only Hyderabad. The blog page is now "Driving guides and tips for India", our road-skill articles point you to routes in Hyderabad, Bengaluru and Mumbai, and What is Sawari? (https://sawari.airacode.online/blog/what-is-sawari.html) lists all fifteen routes. The account page and badge sharing now mention Marine Drive and Mumbai too.
 
 ---
 

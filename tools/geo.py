@@ -86,7 +86,7 @@ Key facts:
 - [Routes]({seo.SITE_URL}/routes.html): the fifteen routes in detail, by city, difficulty and what to watch for
 - [Features]({seo.SITE_URL}/features.html): car handling, traffic, dashboard and controls, time of day
 - [About and FAQ]({seo.SITE_URL}/about.html): how the cities are built, what is mapped and what is estimated, common questions
-- [Blog]({seo.SITE_URL}/blog/): Hyderabad driving guides, licence help, road skills and Hyderabad roads
+- [Blog]({seo.SITE_URL}/blog/): driving guides for Hyderabad, Bengaluru, Mumbai and the rest of India, licence help and road skills
 - Other languages: [Hindi]({seo.SITE_URL}/hi/), [Urdu]({seo.SITE_URL}/ur/), [Telugu]({seo.SITE_URL}/te/), [Kannada]({seo.SITE_URL}/kn/), [Marathi]({seo.SITE_URL}/mr/)
 """
 

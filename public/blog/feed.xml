@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Sawari blog: Hyderabad driving guides and tips</title>
+    <title>Sawari blog: driving guides and tips for India</title>
     <link>https://sawari.airacode.online/blog/</link>
     <atom:link href="https://sawari.airacode.online/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Route guides, licence help and road skills for driving in Hyderabad.</description>
+    <description>City guides, licence help and road skills for driving in India.</description>
     <language>en-in</language>
-    <lastBuildDate>Sat, 26 Dec 2026 03:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 03:30:00 +0000</lastBuildDate>
     <item>
       <title>Driving in India as a foreign visitor: licence, IDP, rules and road reality</title>
       <link>https://sawari.airacode.online/blog/driving-in-india-as-a-foreigner.html</link>
@@ -904,12 +904,12 @@
       <description>The best time to drive in Hyderabad is early morning, especially at weekends. Peak hours, the IT corridor, Old City, airport, monsoon and festival closures.</description>
     </item>
     <item>
-      <title>What is Sawari? The free Hyderabad driving simulator, in key facts</title>
+      <title>What is Sawari? The free Indian city driving simulator, in key facts</title>
       <link>https://sawari.airacode.online/blog/what-is-sawari.html</link>
       <guid isPermaLink="true">https://sawari.airacode.online/blog/what-is-sawari.html</guid>
       <pubDate>Mon, 23 Nov 2026 03:30:00 +0000</pubDate>
       <category>Behind the build</category>
-      <description>What Sawari is, in key facts: a free browser driving simulator on five real Hyderabad routes, on phones, tablets and PCs, built from OpenStreetMap data.</description>
+      <description>Sawari in key facts: a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, for phones, tablets and PCs, from open map data.</description>
     </item>
     <item>
       <title>Sawari 1.10.0: eleven new guides, a Hyderabad driving FAQ and glossary</title>
@@ -952,12 +952,12 @@
       <description>Sawari 1.9.0 makes every drive shareable: a score card for WhatsApp status and Instagram Stories, and a link that challenges a friend to beat your score.</description>
     </item>
     <item>
-      <title>Sawari is now on phones and tablets: practise Hyderabad roads anywhere</title>
+      <title>Sawari is now on phones and tablets: practise real city roads anywhere</title>
       <link>https://sawari.airacode.online/blog/play-sawari-on-phone-and-tablet.html</link>
       <guid isPermaLink="true">https://sawari.airacode.online/blog/play-sawari-on-phone-and-tablet.html</guid>
       <pubDate>Thu, 19 Nov 2026 03:30:00 +0000</pubDate>
       <category>Behind the build</category>
-      <description>Sawari, the free Hyderabad driving simulator, now plays on phones and tablets as well as laptops and PCs. How the touch controls work and tips for a smooth drive.</description>
+      <description>Sawari, the free driving simulator on real Hyderabad, Bengaluru and Mumbai roads, plays on phones and tablets. How the touch controls work, with tips.</description>
     </item>
     <item>
       <title>Sawari 1.5.0: the Durgam Cheruvu cable bridge, lit flyovers, real metro piers and smoother slopes</title>

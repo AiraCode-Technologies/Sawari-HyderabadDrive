@@ -19,9 +19,10 @@
 }
 -->
 <p class="lead">Sawari's 3D Hyderabad is built from open data: the streets, flyovers and buildings come from OpenStreetMap, the hills from open elevation tiles, and everything is drawn in the browser with Three.js. This is how the pieces fit together, and where the map ends and our estimates begin.</p>
+<p>We started with Hyderabad, and the same pipeline now builds <a href="/routes.html">Bengaluru and Mumbai</a> too. In Mumbai it also draws the sea, the Marine Drive promenade and Juhu beach from the coastline in the map, and the shop boards switch to Kannada or Marathi with the city.</p>
 
 <h2>Starting from the map</h2>
-<p>Each of the five routes is defined by a short list of waypoints: a latitude, a longitude, the name of the road and, where it matters, the direction of travel. That last part picks the correct side of a divided road. Everything else is worked out from the map.</p>
+<p>Each route is defined by a short list of waypoints: a latitude, a longitude, the name of the road and, where it matters, the direction of travel. That last part picks the correct side of a divided road. Everything else is worked out from the map.</p>
 <p>The script <em>tools/fetch-osm.mjs</em> takes those waypoints, draws a box round them with a margin of 450 metres, and asks the Overpass API for the OpenStreetMap data inside. There are several queries:</p>
 <ul>
 <li><strong>The main one:</strong> every road from residential lanes up to motorways and their slip roads, buildings, lakes, parks, mapped trees and traffic signals.</li>

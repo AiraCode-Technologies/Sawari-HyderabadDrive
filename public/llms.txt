@@ -22,7 +22,7 @@ Key facts:
 - [Routes](https://sawari.airacode.online/routes.html): the fifteen routes in detail, by city, difficulty and what to watch for
 - [Features](https://sawari.airacode.online/features.html): car handling, traffic, dashboard and controls, time of day
 - [About and FAQ](https://sawari.airacode.online/about.html): how the cities are built, what is mapped and what is estimated, common questions
-- [Blog](https://sawari.airacode.online/blog/): Hyderabad driving guides, licence help, road skills and Hyderabad roads
+- [Blog](https://sawari.airacode.online/blog/): driving guides for Hyderabad, Bengaluru, Mumbai and the rest of India, licence help and road skills
 - Other languages: [Hindi](https://sawari.airacode.online/hi/), [Urdu](https://sawari.airacode.online/ur/), [Telugu](https://sawari.airacode.online/te/), [Kannada](https://sawari.airacode.online/kn/), [Marathi](https://sawari.airacode.online/mr/)
 
 ## Route guides
@@ -165,8 +165,8 @@ Key facts:
 - [Mumbai–Pune Expressway driving guide: lanes, ghats, speed and safety](https://sawari.airacode.online/blog/mumbai-pune-expressway-driving-guide.html): How to drive the Mumbai–Pune Expressway safely: lane rules, speed limits and cameras, the ghats near Khandala and Lonavala, tolls, breaks, fog and monsoon.
 
 ## Behind the build
-- [What is Sawari? The free Hyderabad driving simulator, in key facts](https://sawari.airacode.online/blog/what-is-sawari.html): What Sawari is, in key facts: a free browser driving simulator on five real Hyderabad routes, on phones, tablets and PCs, built from OpenStreetMap data.
-- [Sawari is now on phones and tablets: practise Hyderabad roads anywhere](https://sawari.airacode.online/blog/play-sawari-on-phone-and-tablet.html): Sawari, the free Hyderabad driving simulator, now plays on phones and tablets as well as laptops and PCs. How the touch controls work and tips for a smooth drive.
+- [What is Sawari? The free Indian city driving simulator, in key facts](https://sawari.airacode.online/blog/what-is-sawari.html): Sawari in key facts: a free browser driving simulator on fifteen real routes in Hyderabad, Bengaluru and Mumbai, for phones, tablets and PCs, from open map data.
+- [Sawari is now on phones and tablets: practise real city roads anywhere](https://sawari.airacode.online/blog/play-sawari-on-phone-and-tablet.html): Sawari, the free driving simulator on real Hyderabad, Bengaluru and Mumbai roads, plays on phones and tablets. How the touch controls work, with tips.
 - [How we built Hyderabad in 3D from OpenStreetMap](https://sawari.airacode.online/blog/how-we-built-hyderabad-in-3d.html): How Sawari builds 3D Hyderabad: OpenStreetMap data via Overpass, flyovers, terrain from open elevation tiles, low-poly Three.js rendering and traffic AI.
 
 ## Release notes
