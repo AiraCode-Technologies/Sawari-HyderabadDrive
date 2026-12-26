@@ -465,7 +465,10 @@ T = {
 }
 
 # ---- Kannada (2.0.0): tools/site-translations-kn.py, merged in as the fourth language;
-# phrases added since carry all four in NEW (Hindi, Urdu, Telugu, Kannada)
+# phrases added since carry all four in NEW (Hindi, Urdu, Telugu, Kannada).
+# ---- Marathi (3.0.0): tools/site-translations-mr.py (MR), merged in last as the fifth language,
+# so every entry of T is (Hindi, Urdu, Telugu, Kannada, Marathi). A phrase with no Marathi line is
+# an old phrase the site no longer uses and is dropped (listed in DROPPED).
 import runpy as _rp
 from pathlib import Path as _P
 _d = _P(__file__).resolve().parent
@@ -474,4 +477,7 @@ _NEWMOD = _rp.run_path(str(_d / 'site-translations-new.py'))
 NEW = _NEWMOD['NEW']
 T = {k: (v if v is None or len(v) == 4 else (*v, KN[k])) for k, v in T.items()}
 T.update(NEW)
+MR = _rp.run_path(str(_d / 'site-translations-mr.py'))['MR']
+DROPPED = [k for k, v in T.items() if v is not None and k not in MR]
+T = {k: (None if v is None else (*v, MR[k])) for k, v in T.items() if v is None or k in MR}
 T.update(_NEWMOD['extra'](T))

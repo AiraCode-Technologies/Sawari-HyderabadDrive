@@ -19,11 +19,11 @@ mkdirSync(outDir, { recursive: true });
 const ATTRIBUTION = '© OpenStreetMap contributors (ODbL)';
 const r1 = (v) => Math.round(v * 10) / 10;
 const r2 = (v) => Math.round(v * 100) / 100; // road heights: centimetres, so gentle grades rise evenly
-// a road's name in Hindi, Telugu and Kannada where the map has it, for the spoken directions
+// a road's name in Hindi, Telugu, Kannada and Marathi where the map has it, for the spoken directions
 // (speech.js); null when it has none
 const langNames = (t) => {
   const out = {};
-  for (const l of ['hi', 'te', 'kn']) if ((t[`name:${l}`] || '').trim()) out[l] = t[`name:${l}`].trim();
+  for (const l of ['hi', 'te', 'kn', 'mr']) if ((t[`name:${l}`] || '').trim()) out[l] = t[`name:${l}`].trim();
   return Object.keys(out).length ? out : null;
 };
 
@@ -176,14 +176,106 @@ function assembleRings(ways) {
   return rings;
 }
 
+
+// The sea, from OSM's coastline lines (land on the left of each line, water on its right):
+// the lines are joined, clipped to the rectangle `rc` {x0, y0, x1, y1}, and closed along its
+// edge, going clockwise, from where a line leaves the rectangle to where the next one enters.
+// Islands (closed lines wholly inside) become holes. Returns [{ outer, holes }].
+function seaAreas(lines, rc) {
+  const key = (p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+  // join the ways into chains
+  const chains = lines.map((l) => l.slice());
+  for (let merged = true; merged; ) {
+    merged = false;
+    for (let i = 0; i < chains.length && !merged; i++) {
+      for (let j = 0; j < chains.length && !merged; j++) {
+        if (i === j) continue;
+        if (key(chains[i].at(-1)) === key(chains[j][0])) {
+          chains[i] = chains[i].concat(chains[j].slice(1));
+          chains.splice(j, 1);
+          merged = true;
+        }
+      }
+    }
+  }
+  const W = rc.x1 - rc.x0, H = rc.y1 - rc.y0, PER = 2 * (W + H);
+  const inside = (p) => p[0] >= rc.x0 && p[0] <= rc.x1 && p[1] >= rc.y0 && p[1] <= rc.y1;
+  // position along the edge, clockwise from the top-left corner
+  const param = (p) => {
+    const e = 1e-6;
+    if (Math.abs(p[1] - rc.y1) < e) return p[0] - rc.x0;
+    if (Math.abs(p[0] - rc.x1) < e) return W + (rc.y1 - p[1]);
+    if (Math.abs(p[1] - rc.y0) < e) return W + H + (rc.x1 - p[0]);
+    return 2 * W + H + (p[1] - rc.y0);
+  };
+  const corners = [[0, [rc.x0, rc.y1]], [W, [rc.x1, rc.y1]], [W + H, [rc.x1, rc.y0]], [2 * W + H, [rc.x0, rc.y0]]];
+  // Liang-Barsky: the part of segment a-b inside the rectangle, as [t0, t1] or null
+  const clip = (a, b) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    let t0 = 0, t1 = 1;
+    for (const [pp, q] of [[-dx, a[0] - rc.x0], [dx, rc.x1 - a[0]], [-dy, a[1] - rc.y0], [dy, rc.y1 - a[1]]]) {
+      if (pp === 0) { if (q < 0) return null; continue; }
+      const r = q / pp;
+      if (pp < 0) { if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; }
+    }
+    return [t0, t1];
+  };
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const pieces = [], islands = [];
+  for (const c of chains) {
+    const closed = c.length > 3 && key(c[0]) === key(c.at(-1));
+    if (closed && c.every(inside)) { islands.push(c); continue; }
+    let cur = inside(c[0]) ? { pts: [c[0]], tin: null } : null;
+    for (let i = 1; i < c.length; i++) {
+      const a = c[i - 1], b = c[i], t = clip(a, b);
+      if (!t) continue;
+      if (!cur) { const p = lerp(a, b, t[0]); cur = { pts: [p], tin: param(p) }; }
+      if (t[1] < 1) {
+        const p = lerp(a, b, t[1]);
+        cur.pts.push(p);
+        cur.tout = param(p);
+        pieces.push(cur);
+        cur = null;
+      } else cur.pts.push(b);
+    }
+    // a line that ends inside the rectangle (the data stops there): left out
+  }
+  const open = pieces.filter((p) => p.tin != null && p.tout != null);
+  const rings = [];
+  const used = new Set();
+  for (const start of open) {
+    if (used.has(start)) continue;
+    const ring = [];
+    let p = start;
+    for (let guard = 0; guard < 200; guard++) {
+      used.add(p);
+      ring.push(...p.pts);
+      // the next entry clockwise from where this piece left
+      const gap = (q) => ((q.tin - p.tout) % PER + PER) % PER || PER;
+      const next = open.filter((q) => !used.has(q) || q === start).sort((a, b) => gap(a) - gap(b))[0];
+      if (!next) break;
+      const g = gap(next);
+      // the rectangle's corners passed on the way, in clockwise order
+      corners.map(([ct, cp]) => [((ct - p.tout) % PER + PER) % PER, cp]).filter(([d]) => d > 0 && d < g).sort((a, b) => a[0] - b[0]).forEach(([, cp]) => ring.push(cp));
+      if (next === start) break;
+      p = next;
+    }
+    if (ring.length >= 3) rings.push({ outer: ring, holes: [] });
+  }
+  for (const isl of islands) rings.find((r) => pointInPolygon(isl[0], r.outer))?.holes.push(isl);
+  return rings;
+}
+
 // ---------- per-route build ----------
 // the language a city's boards and street names are written in, beside English
-const CITY_LANG = { hyderabad: 'te', bengaluru: 'kn', none: 'kn' }; // the practice town: Kannada names for the Kannada voice
+const CITY_LANG = { hyderabad: 'te', bengaluru: 'kn', mumbai: 'mr', none: 'kn' }; // the practice town: Kannada names for the Kannada voice
 function buildRoute(def) {
   const lang = CITY_LANG[def.city] || 'te';
   const raw = JSON.parse(readFileSync(join(rawDir, `${def.id}.json`), 'utf8')).elements;
   const waterFile = join(rawDir, `${def.id}.water.json`);
   const waterRel = existsSync(waterFile) ? JSON.parse(readFileSync(waterFile, 'utf8')).elements : [];
+  const coastFile = join(rawDir, `${def.id}.coast.json`);
+  const coast = existsSync(coastFile) ? JSON.parse(readFileSync(coastFile, 'utf8')).elements.filter((e) => e.geometry) : [];
 
   const [lat0, lon0] = def.waypoints[0];
   const kx = 111320 * Math.cos((lat0 * Math.PI) / 180), ky = 110574;
@@ -848,9 +940,18 @@ function buildRoute(def) {
     if (t.natural === 'water') water.push({ outer: ring, holes: [] });
     else if (t.leisure || t.landuse) parks.push(ring);
   }
+  // the sea, where the coast is near (Marine Drive, Juhu, the Sea Link)
+  if (coast.length) {
+    const xs = routePts.map((p) => p[0]), ys = routePts.map((p) => p[1]), M = 1400;
+    const rc = { x0: Math.min(...xs) - M, y0: Math.min(...ys) - M, x1: Math.max(...xs) + M, y1: Math.max(...ys) + M };
+    const sea = seaAreas(coast.map((e) => geo(e.geometry)), rc);
+    for (const w of sea) { w.sea = true; water.push(w); }
+    if (sea.length) console.log(`   sea: ${sea.length} area${sea.length === 1 ? '' : 's'} from ${coast.length} coastline ways`);
+  }
   const waterNear = water.filter((w) => w.outer.some((p) => routeDist(p, 2500) < 2500));
   const parksNear = parks.filter((p) => routeDist(centroid(p)) < KEEP);
   const inWater = (p) => waterNear.some((w) => pointInPolygon(p, w.outer) && !w.holes.some((h) => pointInPolygon(p, h)));
+  const inSea = (p) => waterNear.some((w) => w.sea && pointInPolygon(p, w.outer) && !w.holes.some((h) => pointInPolygon(p, h)));
 
   // ---- long bridges and elevated corridors keep clear of what they cross ----
   // A deck spanning straight between its two ends cut into the hills of Jubilee Hills on
@@ -1973,7 +2074,7 @@ function buildRoute(def) {
   // a mapped car park is paved. Each becomes a land-use area (the ground is coloured from
   // these), and the lawns and verges get trees and shrubs.
   {
-    let lawns = 0, verges = 0, parking = 0, lawnTrees = 0, vergeShrubs = 0;
+    let lawns = 0, verges = 0, parking = 0, lawnTrees = 0, vergeShrubs = 0, seafront = 0;
     const quad = (a, b, dir, o0, o1, side) => {
       const nxA = Math.cos(dir) * side, nyA = -Math.sin(dir) * side;
       return [[a[0] + nxA * o0, a[1] + nyA * o0], [b[0] + nxA * o0, b[1] + nyA * o0], [b[0] + nxA * o1, b[1] + nyA * o1], [a[0] + nxA * o1, a[1] + nyA * o1]].map((q) => [r1(q[0]), r1(q[1])]);
@@ -1998,14 +2099,14 @@ function buildRoute(def) {
         if (routeDist(A.p) > 400) continue;
         for (const side of [-1, 1]) {
           const nx = Math.cos(A.dir) * side, ny = -Math.sin(A.dir) * side;
-          let reach = 0, toRail = 0, built = false;
+          let reach = 0, toRail = 0, built = false, sea = false;
           // (up to 90 m to the water; on open shore with nothing built, up to 160 m)
           for (let k = o0 + 4; k <= 160; k += 4) {
             const q = [A.p[0] + nx * k, A.p[1] + ny * k];
             if (railDist(q, 20) < 17) { toRail = k; break; } // the railway's verge starts here
             if (inBuildingAt(q) || !clearOfRoads(q, 0.5)) built = true; // (a lawn runs on past a kiosk or a promenade lane)
             if (built && k > 90) break;
-            if (inWater(q)) { reach = k + 3; break; } // a little past the edge: no dry seam
+            if (inWater(q)) { reach = k + 3; sea = inSea(q); break; } // a little past the edge: no dry seam
           }
           // the open land between the road and a railway running alongside: green verge too
           if (!reach && !built && toRail >= o0 + 8) {
@@ -2020,6 +2121,13 @@ function buildRoute(def) {
           }
           if (reach < o0 + 6) continue;
           const ring = quad(A.p, B.p, A.dir, o0, reach, side);
+          // by the sea: a paved promenade to the sea wall (Marine Drive), or where the shore is
+          // wide, a sandy beach (Juhu); no lawn and no trees
+          if (sea) {
+            X.landuse.push({ k: reach - o0 > 40 ? 'sand' : 'promenade', p: ring });
+            seafront++;
+            continue;
+          }
           X.landuse.push({ k: 'grass', p: ring });
           lawns++;
           // a tree every ~250 m² or so, more near the road (the promenade's shade)
@@ -2095,7 +2203,7 @@ function buildRoute(def) {
       trees.push([r1(q[0]), r1(q[1]), r1(0.7 + rand() * 0.6), roll < 0.35 ? 0 : roll < 0.6 ? 1 : roll < 0.8 ? 3 : 2]);
       lawnTrees++;
     }
-    console.log(`   ground cover: ${lawns} lakefront lawn strips (${lawnTrees} trees), ${verges} railway verge strips (${vergeShrubs} shrubs), ${parking} car parks`);
+    console.log(`   ground cover: ${lawns} lakefront lawn strips (${lawnTrees} trees), ${verges} railway verge strips (${vergeShrubs} shrubs), ${parking} car parks, ${seafront} sea-front strips`);
   }
 
   // ---- traffic signals ----
@@ -2235,6 +2343,37 @@ function buildRoute(def) {
       }
     }
   }
+  // ---- landmark: the Bandra–Worli Sea Link's main tower ----
+  // OSM has the decks but not the tower: the main cable-stayed tower stands over the Bandra
+  // channel (about 19.0368 N, 72.8177 E), between the two decks, with 250 m spans each way.
+  const seaLink = roadsNear.filter((r) => /Sea Link/i.test(r.name) && r.bridge);
+  if (seaLink.length) {
+    const want = proj(19.0368, 72.8177);
+    let best = null;
+    for (const r of seaLink)
+      for (let k = 1; k < r.pts.length; k++) {
+        const d = segDist(want, r.pts[k - 1], r.pts[k]);
+        if (!best || d < best.d) best = { d, r, k };
+      }
+    if (best && best.d < 200) {
+      const { r, k } = best, a = r.pts[k - 1], b = r.pts[k], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1;
+      const t = Math.max(0, Math.min(1, ((want[0] - a[0]) * dx + (want[1] - a[1]) * dy) / l2));
+      const p = [a[0] + dx * t, a[1] + dy * t], dir = Math.atan2(dx, dy);
+      // the other deck alongside: the tower stands on the median between them
+      let pair = null;
+      for (const o of seaLink) {
+        if (o === r) continue;
+        for (let j = 1; j < o.pts.length; j++) {
+          const dd = segDist(p, o.pts[j - 1], o.pts[j]);
+          if (dd < 40 && (!pair || dd < pair.dd)) pair = { dd, o, j };
+        }
+      }
+      const c = pair ? (() => { const q0 = pair.o.pts[pair.j - 1], q1 = pair.o.pts[pair.j], ex = q1[0] - q0[0], ey = q1[1] - q0[1], m2 = ex * ex + ey * ey || 1; const u = Math.max(0, Math.min(1, ((p[0] - q0[0]) * ex + (p[1] - q0[1]) * ey) / m2)); return [(p[0] + q0[0] + ex * u) / 2, (p[1] + q0[1] + ey * u) / 2]; })() : p;
+      const w = pair ? pair.dd + r.width : r.width;
+      landmarks.push({ type: 'pylon', x: r1(c[0]), y: r1(c[1]), dir: r1(dir), w: r1(w), h: r1(r.h[Math.min(k, r.h.length - 1)]), span: 0, toMid: 0, top: 95, reach: 230 });
+      console.log(`   Sea Link tower ${Math.round(best.d)} m from the published position`);
+    }
+  }
   const tankBund = roadsNear.filter((r) => /^Tank Bund Road$/i.test(r.name));
   for (const r of tankBund) {
     const len = polylineLength(r.pts);
@@ -2337,6 +2476,25 @@ function buildRoute(def) {
     if (inside >= Math.max(3, r.pts.length * 0.25)) hiddenRamps.add(r);
   }
   if (hiddenRamps.size) console.log(`   ${hiddenRamps.size} ramps left out (under or squeezed against the route's roads)`);
+  // a service road through a famous building's plot (a station or palace yard): the model
+  // stands over it, so traffic would drive through the walls. Left out unless the route uses it.
+  let throughFamous = 0;
+  for (const r of roadsNear) {
+    if (r.cls !== 'service' || routeRoadSet.has(r) || hiddenRamps.has(r)) continue;
+    const inside = (p) => landmarks.some((l) => {
+      if (l.type !== 'famous' || l.style === 'gateway') return false;
+      const dx = p[0] - l.x, dy = p[1] - l.y;
+      const u = dx * Math.cos(l.a) - dy * Math.sin(l.a), v = dx * Math.sin(l.a) + dy * Math.cos(l.a);
+      return Math.abs(u) < l.w / 2 - 3 && Math.abs(v) < l.d / 2 - 3;
+    });
+    let hit = false;
+    for (let i = 1; i < r.pts.length && !hit; i++) {
+      const a = r.pts[i - 1], b = r.pts[i], n = Math.max(1, Math.ceil(dist(a, b) / 2));
+      for (let k = 0; k <= n && !hit; k++) hit = inside([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+    }
+    if (hit) { hiddenRamps.add(r); throughFamous++; }
+  }
+  if (throughFamous) console.log(`   ${throughFamous} service roads through a famous building's plot left out`);
   const outRoads = roadsNear.filter((r) => !hiddenRamps.has(r)).map((r) => {
     const o = {
       n: r.name, k: r.cls, w: r1(r.width), l: r.lanes, o: r.oneway ? 1 : 0, s: r.speed,

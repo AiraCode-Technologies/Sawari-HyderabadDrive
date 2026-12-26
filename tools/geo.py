@@ -62,32 +62,32 @@ def _md(body):
 
 def _intro(routes, total_km, posts):
     names = ', '.join(f'{r["name"]} ({r["length"] / 1000:.1f} km, {r["difficulty"].lower()})' for r in routes)
-    return f"""# Sawari: Hyderabad and Bengaluru driving simulator
+    return f"""# Sawari: Hyderabad, Bengaluru and Mumbai driving simulator
 
-> Sawari is a free 3D driving simulator that runs in a web browser on phones, tablets, laptops and PCs. It recreates ten real routes, five in Hyderabad (Telangana) and five in Bengaluru (Karnataka), India, from OpenStreetMap and elevation data, with left-hand traffic, a right-hand-drive car, traffic signals, local traffic (autos, buses, two-wheelers), pedestrians, spoken turn-by-turn directions and a debrief that scores each drive and explains every fault. Guided lessons, one skill each, are driven in a practice town that is the same whichever city you choose. It is for practice and does not replace driving lessons or the RTO test.
+> Sawari is a free 3D driving simulator that runs in a web browser on phones, tablets, laptops and PCs. It recreates fifteen real routes, five each in Hyderabad (Telangana), Bengaluru (Karnataka) and Mumbai (Maharashtra), India, from OpenStreetMap and elevation data, with left-hand traffic, a right-hand-drive car, traffic signals, local traffic (autos, buses, two-wheelers), pedestrians, spoken turn-by-turn directions and a debrief that scores each drive and explains every fault. Guided lessons, one skill each, are driven in a practice town that is the same whichever city you choose. It is for practice and does not replace driving lessons or the RTO test.
 
 Key facts:
-- Name: Sawari (Urdu for "a ride"); tagline "Drive Hyderabad and Bengaluru". Website: {seo.SITE_URL}/
+- Name: Sawari (Urdu for "a ride"); tagline "Drive Hyderabad, Bengaluru and Mumbai". Website: {seo.SITE_URL}/
 - Made by: AiraCode Technologies (https://www.airacode.online)
-- Price: free; no download. Tank Bund Road (Hyderabad) and Vidhana Soudha and Cubbon Park (Bengaluru) in the car play without signing in; a free Google sign-in opens every route and vehicle and saves your drives; plays at {seo.SITE_URL}/play.html
+- Price: free; no download. Tank Bund Road (Hyderabad), Vidhana Soudha and Cubbon Park (Bengaluru) and Marine Drive (Mumbai) in the car play without signing in; a free Google sign-in opens every route and vehicle and saves your drives; plays at {seo.SITE_URL}/play.html
 - Devices: phones and tablets (held sideways, on-screen steering wheel and GO/BRAKE pedals), laptops and desktops (keyboard or gamepad)
 - Routes ({len(routes)}, {total_km:.1f} km in all): {names}
 - Car: automatic gearbox with ABS; chase view or driver's seat; morning, midday, evening and night
-- Cities: chosen in the game's settings. Shop boards are in Telugu in Hyderabad and Kannada in Bengaluru, with KA or TS number plates; in Bengaluru the spoken directions can be in Kannada or English
+- Cities: chosen in the game's route list. Shop boards are in Telugu in Hyderabad, Kannada in Bengaluru and Marathi in Mumbai, with TS, KA or MH number plates; in any city the spoken directions can be in English, Hindi, Telugu, Kannada or Marathi
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu, Telugu and Kannada; blog ({len(posts)} articles) in English
+- Languages: website in English, Hindi, Urdu, Telugu, Kannada and Marathi; blog ({len(posts)} articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with any state transport department (RTA or RTO) or the traffic police
 
 ## Main pages
 - [Home]({seo.SITE_URL}/): what Sawari is and how it works
 - [Play]({seo.SITE_URL}/play.html): the simulator
-- [Routes]({seo.SITE_URL}/routes.html): the ten routes in detail, by city, difficulty and what to watch for
+- [Routes]({seo.SITE_URL}/routes.html): the fifteen routes in detail, by city, difficulty and what to watch for
 - [Features]({seo.SITE_URL}/features.html): car handling, traffic, dashboard and controls, time of day
 - [About and FAQ]({seo.SITE_URL}/about.html): how the cities are built, what is mapped and what is estimated, common questions
 - [Blog]({seo.SITE_URL}/blog/): Hyderabad driving guides, licence help, road skills and Hyderabad roads
-- Other languages: [Hindi]({seo.SITE_URL}/hi/), [Urdu]({seo.SITE_URL}/ur/), [Telugu]({seo.SITE_URL}/te/), [Kannada]({seo.SITE_URL}/kn/)
+- Other languages: [Hindi]({seo.SITE_URL}/hi/), [Urdu]({seo.SITE_URL}/ur/), [Telugu]({seo.SITE_URL}/te/), [Kannada]({seo.SITE_URL}/kn/), [Marathi]({seo.SITE_URL}/mr/)
 """
 
 

@@ -66,7 +66,7 @@ export function previewHorn(type) {
   stop(previewCtx.currentTime + 0.7);
 }
 
-// The best voice for `lang` ('en' or 'kn'): for English, Indian English first, then British,
+// The best voice for `lang` ('en', 'hi', 'te', 'kn' or 'mr'): for English, Indian English first, then British,
 // Australian and American; in every language the neural / natural / online / enhanced voices
 // (Edge's Microsoft Natural voices, Chrome's and Android's Google voices, Apple's enhanced
 // ones) ahead of the basic built-in ones; novelty voices never.
@@ -407,7 +407,7 @@ export class Audio {
     return 'speechSynthesis' in window && speechSynthesis.speaking && this.speaking !== kind;
   }
 
-  // `text` is a string, or { en, hi, te, kn } for a phrase written in each language (speech.js);
+  // `text` is a string, or { en, hi, te, kn, mr } for a phrase written in each language (speech.js);
   // `kind` says what it is ('fault' for a warning), and saying anything stops what was being said
   say(text, kind = 'guide') {
     if (!this.voiceOn || this.muted || !('speechSynthesis' in window)) return;

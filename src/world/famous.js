@@ -478,6 +478,49 @@ S.stadium = (l, P, signs) => {
   signs.push(sg);
 };
 
+// Where a famous model stands clear of every road at ground level, with a footpath's width to
+// spare: moves l.x, l.y the shortest way that clears (up to 20 m) and returns the scale to draw
+// it at (1 unless even that fails; then the placement that reaches least onto the roads).
+// X0..Z1: the drawn extent, in the model's own axes.
+const FOOTPATH = 2;
+function clearOfRoads(l, index, T, X0, X1, Z0, Z1) {
+  if (l.style === 'gateway') return 1;
+  const fx = Math.sin(l.a), fy = Math.cos(l.a), rx = Math.cos(l.a), ry = -Math.sin(l.a);
+  const oval = l.style === 'stadium';
+  const ax = Math.min(l.w, 200) / 2, az = Math.min(l.d, 180) / 2;
+  const pts = [], step = 2;
+  for (let a = X0; a <= X1 + 1e-6; a += Math.min(step, X1 - X0)) for (let z = Z0; z <= Z1 + 1e-6; z += Math.min(step, Z1 - Z0)) {
+    if (oval && (a / ax) ** 2 + (z / az) ** 2 > 1) continue;
+    pts.push([rx * a - fx * z, ry * a - fy * z]);
+  }
+  // how badly a placement sits on the roads: 10 for each point on a carriageway, 1 for each
+  // within a footpath's width of one; gives up counting past `limit`
+  const cost = (cx, cy, s, limit) => {
+    let c = 0;
+    for (const [u, v] of pts) {
+      const x = cx + u * s, y = cy + v * s, h = T.at(x, y);
+      if (!index.carriagewayAt(x, y, h, FOOTPATH, -3, 3)) continue;
+      c += index.carriagewayAt(x, y, h, 0, -3, 3) ? 10 : 1;
+      if (c >= limit) return c;
+    }
+    return c;
+  };
+  let best = { c: cost(l.x, l.y, 1, Infinity), x: l.x, y: l.y, s: 1 };
+  if (best.c === 0) return 1;
+  // the largest size first, and at each size the shortest move
+  search: for (const s of [1, 0.9, 0.8, 0.7, 0.6]) {
+    for (let r = 0; r <= 20; r++) for (let k = 0; k < (r ? 16 : 1); k++) {
+      const t = (k / 16) * TAU, cx = l.x + Math.cos(t) * r, cy = l.y + Math.sin(t) * r;
+      const c = cost(cx, cy, s, best.c);
+      if (c < best.c) best = { c, x: cx, y: cy, s };
+      if (best.c === 0) break search;
+    }
+  }
+  // nowhere fully clear: the placement that reaches least onto the roads
+  l.x = best.x; l.y = best.y;
+  return best.s;
+}
+
 export function buildFamous(list0, group, quality, T, index) {
   for (const l of list0) {
     if (l.type !== 'famous' || !S[l.style]) continue;
@@ -499,8 +542,16 @@ export function buildFamous(list0, group, quality, T, index) {
     const bb = geom.boundingBox;
     const X0 = Math.max(-l.w / 2, bb.min.x), X1 = Math.min(l.w / 2, bb.max.x);
     const Z0 = Math.max(-l.d / 2, bb.min.z), Z1 = Math.min(l.d / 2, bb.max.z);
+    // Off the roads, footpath included. The data steps each plot back off the roads, but only
+    // tests a coarse grid on it, so a big plot can still reach over a road between the points
+    // (the Municipal Corporation Building stood 3 m into D N Road). Test what is drawn, every
+    // 3 m, at ground level (a flyover above does not count); if it reaches a road, move it the
+    // shortest way that clears, up to 20 m, and only if that fails draw it smaller.
+    const sc = index ? clearOfRoads(l, index, T, X0, X1, Z0, Z1) : 1;
+    if (sc !== 1) g.scale.set(sc, 1, sc);
+    l.drawn = [X0 * sc, X1 * sc, Z0 * sc, Z1 * sc]; // what stands on the ground, in its own axes (tests)
     // local x runs along (rx, ry); local -z is the front, along (fx, fy)
-    const corners = [[X0, Z0], [X1, Z0], [X1, Z1], [X0, Z1]].map(([a, z]) => [l.x + rx * a - fx * z, l.y + ry * a - fy * z]);
+    const corners = [[X0, Z0], [X1, Z0], [X1, Z1], [X0, Z1]].map(([a, z]) => [l.x + rx * a * sc - fx * z * sc, l.y + ry * a * sc - fy * z * sc]);
     const gs = corners.map(([x, y]) => T.at(x, y)).concat(T.at(l.x, l.y));
     // on a slope it is set into the hill: floor at the average ground, a plinth down to the lowest
     const low = Math.min(...gs), base = gs.reduce((a, v) => a + v, 0) / gs.length, top = base;
@@ -518,7 +569,7 @@ export function buildFamous(list0, group, quality, T, index) {
         for (const s of [-1, 1]) index.ring(l.x + rx * s * l.w / 2, l.y + ry * s * l.w / 2, 0.8, top + 7, 'post');
       } else if (l.style === 'stadium') {
         // the oval bowl, not its bounding box (no invisible corners)
-        const ax = Math.min(l.w, 200) / 2, az = Math.min(l.d, 180) / 2, N = 24;
+        const ax = (Math.min(l.w, 200) / 2) * sc, az = (Math.min(l.d, 180) / 2) * sc, N = 24;
         const pt = (k) => { const t = (k / N) * TAU; return [l.x + rx * Math.cos(t) * ax + fx * Math.sin(t) * az, l.y + ry * Math.cos(t) * ax + fy * Math.sin(t) * az]; };
         for (let k = 0; k < N; k++) { const a = pt(k), b = pt(k + 1); index.addWall(a[0], a[1], b[0], b[1], top + l.h, 'building'); }
       } else {

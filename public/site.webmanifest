@@ -1,7 +1,7 @@
 {
-  "name": "Sawari · Drive Hyderabad and Bengaluru",
+  "name": "Sawari · Drive Hyderabad, Bengaluru and Mumbai",
   "short_name": "Sawari",
-  "description": "Practise driving on real Hyderabad and Bengaluru roads in your browser. A free 3D driving simulator with ten routes, local traffic, road rules and guided lessons.",
+  "description": "Practise driving on real Hyderabad, Bengaluru and Mumbai roads in your browser. A free 3D simulator with fifteen routes, local traffic and guided lessons.",
   "lang": "en",
   "start_url": "/",
   "display": "standalone",

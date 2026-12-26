@@ -132,25 +132,26 @@ function buddha(x, y, quality) {
 function pylon(l, quality) {
   const g = new THREE.Group();
   const white = new THREE.MeshLambertMaterial({ color: '#eceae4', flatShading: true });
-  const deck = l.h, top = deck + 38, off = l.w / 2 + 1.4;
+  // (`top`: the tower's height above the deck; `reach`: how far its stays fan out each way)
+  const deck = l.h, top = deck + (l.top || 38), off = l.w / 2 + 1.4;
   for (const s of [-1, 1]) {
     // legs, a little slimmer towards the top
     const leg = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.5, top, 4, 1).rotateY(Math.PI / 4).scale(1, 1, 1.4), white);
     leg.position.set(s * off, top / 2, 0);
     g.add(leg);
   }
-  for (const y of [deck - 1.6, top - 5, top - 0.8]) {
+  for (const y of l.top ? [deck - 1.6, deck + (top - deck) * 0.55, top - 5, top - 0.8] : [deck - 1.6, top - 5, top - 0.8]) {
     const beam = new THREE.Mesh(new THREE.BoxGeometry(off * 2 + 2, y > deck ? 1.6 : 2.2, 2.2), white);
     beam.position.y = y;
     g.add(beam);
   }
   // stay cables as slim rods (a line would be one pixel wide and vanish at a distance)
-  const main = l.span ? l.span / 2 - 6 : 45, back = l.span ? 90 : 45;
+  const main = l.reach || (l.span ? l.span / 2 - 6 : 45), back = l.reach || (l.span ? 90 : 45);
   const n = 11, ends = [];
   const forward = l.toMid ? -l.toMid : 1; // local z towards the middle of the lake
   for (const s of [-1, 1])
     for (let k = 1; k <= n; k++) {
-      const hA = top - 16 + (k / n) * 13; // anchors spread down the leg
+      const hA = l.top ? top - 6 - (top - deck) * 0.35 * (1 - k / n) : top - 16 + (k / n) * 13; // anchors spread down the leg
       for (const [dirz, reach] of [[forward, main], [-forward, back]]) {
         const z = dirz * (12 + (reach - 12) * (k / n));
         ends.push([new THREE.Vector3(s * (off - 0.6), hA, 0), new THREE.Vector3(s * (l.w / 2 - 0.4), deck + 1.0, z)]);

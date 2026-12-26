@@ -204,7 +204,7 @@ export class Game {
     root.addEventListener('pointerdown', this.unlockAudio);
     this.audio.voiceOn = settings.voice !== 'off';
     // directions in Kannada in Bengaluru (and the practice town, when Bengaluru is the city)
-    this.audio.voiceLang = ['hi', 'te', 'kn'].includes(settings.speechLang) ? settings.speechLang : 'en';
+    this.audio.voiceLang = ['hi', 'te', 'kn', 'mr'].includes(settings.speechLang) ? settings.speechLang : 'en';
     this.audio.hornType = owns('horns') && HORNS[settings.horn] ? settings.horn : 'twin';
     this.audio.engineType = owns('engines') && ENGINES[settings.engine] ? settings.engine : 'petrol4';
 
@@ -618,7 +618,7 @@ export class Game {
       // a cue for something already passed (several came at once) is dropped
       if (!(c.unlessLights && this.lighting.headlights) && p - c.at < 50) {
         this.hud.coach(c.text);
-        this.coachSpeech = { text: c.kn || c.hi || c.te ? { en: c.text, hi: c.hi, te: c.te, kn: c.kn } : c.text, wait: 3 };
+        this.coachSpeech = { text: c.kn || c.hi || c.te || c.mr ? { en: c.text, hi: c.hi, te: c.te, kn: c.kn, mr: c.mr } : c.text, wait: 3 };
         this.coachGap = 3.5;
       }
     }

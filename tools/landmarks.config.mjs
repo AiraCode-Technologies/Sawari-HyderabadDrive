@@ -4,7 +4,7 @@
 //   match  the stricter test a found place's name must pass
 //   style  the 3D model (see src/world/famous.js)
 //   name / te  the name on its signs, in English and the city's language (`te` holds Kannada
-//          for a Bengaluru place: it is the local-language line, whatever the language)
+//          for a Bengaluru place and Marathi for a Mumbai one: it is the local-language line)
 //   routes which routes it belongs to (it must also be near that route)
 //   h      overall height in metres; size [w, d] when the map has only a point
 // Map data © OpenStreetMap contributors, ODbL.
@@ -59,4 +59,16 @@ export const FAMOUS = [
   { id: 'bulltemple', osm: 'Dodda Basavana|Bull Temple|Nandi Temple', match: /dodda basavana|bull temple|nandi temple/i, style: 'gopuram', name: 'Bull Temple', te: 'ದೊಡ್ಡ ಬಸವನ ಗುಡಿ', routes: ['basavanagudi'], h: 16, size: [24, 30] },
   { id: 'doddaganapathi', osm: 'Dodda Ganapathi|Dodda Ganesha', match: /dodda gana(pathi|pati|esha)/i, style: 'gopuram', name: 'Dodda Ganapathi Temple', te: 'ದೊಡ್ಡ ಗಣಪತಿ ದೇವಸ್ಥಾನ', routes: ['basavanagudi'], h: 12, size: [18, 24] },
   { id: 'buglerock', park: true, osm: 'Bugle Rock', match: /bugle rock/i, style: 'gateway', name: 'Bugle Rock Park', te: 'ಬ್ಯೂಗಲ್ ರಾಕ್ ಉದ್ಯಾನ', routes: ['basavanagudi'] },
+
+  // ================================================================ Mumbai
+  // ---- Fort and CSMT ----
+  { id: 'csmt', osm: 'Chhatrapati Shivaji Maharaj Terminus|Chhatrapati Shivaji Terminus|Victoria Terminus', match: /chhatrapati shivaji (maharaj )?terminus|victoria terminus/i, style: 'indo-saracenic', name: 'Chhatrapati Shivaji Maharaj Terminus', te: 'छत्रपती शिवाजी महाराज टर्मिनस', routes: ['fort-csmt'], h: 48, size: [200, 90] },
+  { id: 'bmc', osm: 'Municipal Corporation|BMC', match: /municipal corporation (of greater mumbai|building)|^bmc/i, style: 'indo-saracenic', name: 'Municipal Corporation Building', te: 'मुंबई महानगरपालिका', routes: ['fort-csmt'], h: 40, size: [90, 60] },
+  { id: 'hutatma', osm: 'Hutatma|Flora Fountain', match: /hutatma|flora fountain/i, style: 'flame', name: 'Hutatma Chowk', te: 'हुतात्मा चौक', routes: ['fort-csmt'], h: 9, size: [10, 10] },
+  // ---- Marine Drive ----
+  { id: 'wankhede', osm: 'Wankhede', match: /wankhede stadium/i, style: 'stadium', name: 'Wankhede Stadium', te: 'वानखेडे स्टेडियम', routes: ['marine-drive'], h: 30 },
+  { id: 'ncpa', osm: 'National Centre for the Performing Arts|NCPA|Jamshed Bhabha', match: /national centre for the performing arts|^ncpa|jamshed bhabha/i, style: 'drum', name: 'NCPA', te: 'एनसीपीए', routes: ['marine-drive'], h: 22, size: [70, 70] },
+  { id: 'tridentmumbai', osm: 'Trident|Oberoi', match: /^(the )?(trident|oberoi)/i, style: 'hotel-tower', name: 'Trident Nariman Point', te: 'ट्रायडंट', routes: ['marine-drive'], h: 110 },
+  // ---- Juhu ----
+  { id: 'jwjuhu', osm: 'JW Marriott', match: /jw marriott/i, style: 'hotel-tower', name: 'JW Marriott Juhu', te: 'जेडब्ल्यू मॅरियट', routes: ['juhu'], h: 40 },
 ];
