@@ -273,6 +273,99 @@
     "moving-your-car-to-another-state": [
       "dash-cam",
       "car-care"
+    ],
+    "driving-in-chennai-guide": [
+      "dash-cam",
+      "phone-mount",
+      "sunshade"
+    ],
+    "driving-in-kolkata-guide": [
+      "dash-cam",
+      "phone-mount",
+      "car-charger"
+    ],
+    "driving-in-pune-guide": [
+      "dash-cam",
+      "rider-helmet",
+      "phone-mount"
+    ],
+    "driving-in-goa-guide": [
+      "rider-helmet",
+      "pillion-helmet",
+      "sunglasses"
+    ],
+    "mumbai-to-goa-drive": [
+      "tyre-inflator",
+      "first-aid",
+      "goibibo-hotels"
+    ],
+    "delhi-to-agra-yamuna-expressway-drive": [
+      "tyre-inflator",
+      "dash-cam",
+      "mmt-hotels"
+    ],
+    "bengaluru-to-mysuru-expressway-drive": [
+      "dash-cam",
+      "car-charger",
+      "cleartrip"
+    ],
+    "chennai-to-pondicherry-ecr-drive": [
+      "sunshade",
+      "sunglasses",
+      "itc-hotels"
+    ],
+    "road-trip-to-ladakh-by-car": [
+      "tyre-inflator",
+      "puncture-kit",
+      "first-aid"
+    ],
+    "ev-road-trips-and-highway-charging-india": [
+      "car-charger",
+      "phone-mount",
+      "tyre-inflator"
+    ],
+    "national-highway-driving-tips-india": [
+      "warning-triangle",
+      "dash-cam",
+      "first-aid"
+    ],
+    "driving-past-trucks-and-buses-safely": [
+      "dash-cam",
+      "warning-triangle"
+    ],
+    "driving-in-snow-and-ice-india": [
+      "tyre-inflator",
+      "first-aid",
+      "warning-triangle"
+    ],
+    "car-sickness-tips-for-passengers": [
+      "child-seat",
+      "car-vacuum",
+      "sunshade"
+    ],
+    "speed-limits-in-india": [
+      "dash-cam",
+      "phone-mount"
+    ],
+    "traffic-fines-india-motor-vehicles-act": [
+      "dash-cam",
+      "rider-helmet"
+    ],
+    "number-plate-colours-india": [
+      "dash-cam",
+      "car-care"
+    ],
+    "high-security-registration-plates-hsrp": [
+      "car-care",
+      "dash-cam"
+    ],
+    "international-driving-permit-india": [
+      "phone-mount",
+      "cleartrip"
+    ],
+    "how-to-choose-a-driving-school-india": [
+      "game-controller",
+      "phone-mount"
     ]
   },
   "cuelinksVerification": "VERIFY-CL-FNLQOKDY",
