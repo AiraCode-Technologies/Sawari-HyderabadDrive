@@ -12,7 +12,7 @@ Key facts:
 - Cities: chosen in the game's route list. Shop boards are in Telugu in Hyderabad, Kannada in Bengaluru and Marathi in Mumbai, with TS, KA or MH number plates; in any city the spoken directions can be in English, Hindi, Telugu, Kannada or Marathi
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu, Telugu, Kannada and Marathi; blog (177 articles) in English
+- Languages: website in English, Hindi, Urdu, Telugu, Kannada and Marathi; blog (197 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with any state transport department (RTA or RTO) or the traffic police
 
@@ -581,6 +581,301 @@ Stopping in a running lane is unsafe and can get you fined. If you want to enjoy
 
 **Can I practise Tank Bund Road before driving it?**
 Yes. Sawari has a free Tank Bund Road route in your browser on a phone, tablet, laptop or desktop. It is practice only and does not replace lessons with a licensed instructor.
+
+---
+
+# Changing the address on your driving licence and RC in India
+
+URL: https://sawari.airacode.online/blog/change-address-on-driving-licence-india.html
+Category: Learning to drive · Published 2026-12-30 · Updated 2026-12-30
+
+When you move house, within your city or to another state, your driving licence and your vehicle's registration certificate (RC) should be updated with the new address. A driving licence is valid all over India, so you do not need a new one, only an address change. Most of the process is now online through the Parivahan service.
+
+## Your driving licence
+
+Your licence stays valid in every state. To change the address:
+
+- Go to the Sarathi section of the Parivahan (https://parivahan.gov.in/parivahan/) site and choose the state of your **new** address.
+
+- Choose the driving licence services and the change of address option.
+
+- Enter your licence number and date of birth.
+
+- Upload proof of your new address and a photo and signature if asked.
+
+- Pay the fee online, and book a visit to the RTO if your state needs one.
+
+- The updated licence is posted to your new address, or shown in DigiLocker and mParivahan.
+
+## Documents you usually need
+
+- Your current driving licence.
+
+- Proof of new address: Aadhaar, passport, a rent agreement, a utility bill or similar, as your state accepts.
+
+- Passport-size photographs, if asked.
+
+- A no-objection certificate (NOC) from the old RTO, in some states, when moving between states.
+
+## Your vehicle's RC
+
+The RC must show your current address, and the law expects you to tell the registering authority within 30 days of moving. Without it, challans, insurance letters and notices go to your old address.
+
+Apply through the Vahan section of Parivahan, with the RC, insurance, a valid PUC, proof of the new address and the fee. If you move within the same state, it is a simple change of address. If you move to another state and keep the car there for long, you may also need to re-register it; read moving your car to another state (https://sawari.airacode.online/blog/moving-your-car-to-another-state.html) and the BH series (https://sawari.airacode.online/blog/bh-series-number-plate-explained.html).
+
+## Other things to update
+
+- **Insurance**: tell your insurer, or a claim may be delayed. See making a claim (https://sawari.airacode.online/blog/car-insurance-claim-process-india.html).
+
+- **FASTag**: update your contact details with the issuing bank.
+
+- **Mobile number**: make sure your licence and RC are linked to your current number, so e-challans and alerts reach you.
+
+## When renewing
+
+If your licence is close to expiring, you can often change the address at the same time as renewal. See our licence renewal guide (https://sawari.airacode.online/blog/driving-licence-renewal-telangana.html). For your first licence, start with how to get a driving licence in India (https://sawari.airacode.online/blog/how-to-get-driving-licence-india.html).
+
+## Frequently asked questions
+
+**Do I need a new driving licence if I move to another state?**
+No. An Indian driving licence is valid across the country. You can update the address on it through the Parivahan service, and the RTO for your new address handles the change.
+
+**How do I change the address on my driving licence online?**
+Go to the Sarathi section of the Parivahan site, choose your state and the change of address service, enter your licence details, upload proof of your new address, pay the fee and book a visit if your RTO asks for one.
+
+**Do I also need to change the address on my car's RC?**
+Yes. The registration certificate must show your current address, and the law expects you to tell the registering authority within 30 days of moving. You apply through the Vahan section of Parivahan.
+
+---
+
+# Commercial driving licence in India: taxis, trucks and buses
+
+URL: https://sawari.airacode.online/blog/commercial-driving-licence-india.html
+Category: Learning to drive · Published 2026-12-30 · Updated 2026-12-30
+
+If you want to drive for a living, as a taxi, delivery, truck or bus driver, you need to understand transport licences. They cover vehicles that carry goods or passengers for money, the ones with yellow plates. The rules have changed in recent years, and they vary between states, so this guide gives you the picture and tells you what to check.
+
+## Private and transport vehicles
+
+Indian licences are for classes of vehicle, such as motorcycles, light motor vehicles (LMV) and heavy goods or passenger vehicles. Transport vehicles carry goods or passengers for hire and have yellow or, for electric vehicles, green plates with yellow letters. See number plate colours (https://sawari.airacode.online/blog/number-plate-colours-india.html).
+
+## What an ordinary car licence covers
+
+In 2024 the Supreme Court held that a person with an LMV licence can drive a transport vehicle whose gross weight is under 7,500 kg, such as a taxi or a small goods vehicle, without a separate transport licence. Many states and operators still require a badge, a police verification, a permit for the vehicle and other checks for commercial drivers. Ask your RTO and the operator before you start.
+
+## Heavy vehicles
+
+Trucks, buses and other heavy vehicles need a licence for those classes. The usual steps are:
+
+- Hold a light vehicle licence, often for a minimum period.
+
+- Train at a driving school approved for heavy vehicles; see choosing a driving school (https://sawari.airacode.online/blog/how-to-choose-a-driving-school-india.html).
+
+- Get a learner's licence for the heavy class.
+
+- Pass a driving test in a heavy vehicle at the RTO or an accredited centre.
+
+Age and experience rules differ by vehicle class and state. Check with your RTO or the Sarathi section of the Parivahan (https://parivahan.gov.in/parivahan/) site.
+
+## Medical fitness and renewal
+
+Transport licences need a medical certificate from a registered doctor when you apply and when you renew, and they usually need renewing more often than private licences. Eyesight, hearing and general fitness all matter when you spend all day behind the wheel.
+
+## Driving for a living, safely
+
+Professional drivers face long hours, night driving and pressure to keep to schedules. Take proper breaks, never drive tired, and never drink and drive. Read driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html), national highway tips (https://sawari.airacode.online/blog/national-highway-driving-tips-india.html) and trucks and buses (https://sawari.airacode.online/blog/driving-past-trucks-and-buses-safely.html). For the basics of a first licence, see how to get a driving licence in India (https://sawari.airacode.online/blog/how-to-get-driving-licence-india.html).
+
+## Frequently asked questions
+
+**Do I need a commercial licence to drive a taxi?**
+The rules have changed over time. In 2024 the Supreme Court held that a person with a light motor vehicle licence can drive a transport vehicle in the light category, under 7,500 kg. State rules on badges and permits for taxi drivers still apply, so check with your RTO and the taxi operator.
+
+**What vehicles need a heavy vehicle licence?**
+Heavy goods and passenger vehicles, such as trucks and buses, need a licence for those classes. Getting one usually needs a light vehicle licence held for some time, training at an approved school, and a test in the vehicle.
+
+**Do commercial licences need a medical certificate?**
+Yes. Transport licences need a medical certificate when you apply and at renewal, and they usually have to be renewed more often than private licences.
+
+---
+
+# How to make a car insurance claim in India
+
+URL: https://sawari.airacode.online/blog/car-insurance-claim-process-india.html
+Category: Learning to drive · Published 2026-12-30 · Updated 2026-12-30
+
+Making a car insurance claim in India is mostly about acting quickly and keeping good records. Tell the insurer straight away, take photos, file a police report when needed, and let the surveyor inspect before repairs start. Here is the process step by step.
+
+## At the scene
+
+- **Make it safe**: switch on hazard lights, check for injuries and call 112 if needed. See what to do after an accident (https://sawari.airacode.online/blog/what-to-do-after-car-accident-hyderabad.html).
+
+- **Take photos and video** of the scene, the damage, the other vehicles and their number plates, and the road.
+
+- **Note details**: names, phone numbers and insurance details of others involved, and witnesses.
+
+- **Do not move the car** more than needed for safety before photographing it.
+
+## Tell the insurer
+
+Inform your insurer as soon as you can, ideally the same day, through its app, website or helpline. You will get a claim number. Keep your policy number, RC and driving licence ready.
+
+## When you need a police report
+
+File an FIR or police report for theft, for any crash involving injury or death, and for damage to someone else's vehicle or property. For theft, the insurer will also need the keys and, later, the police's final report.
+
+## Survey and repairs
+
+- Take the car to a garage, preferably one in the insurer's network for a cashless claim.
+
+- A surveyor from the insurer inspects the damage and approves the estimate. Do not start repairs before this.
+
+- **Cashless**: the insurer pays the network garage; you pay the deductible and anything not covered, such as depreciation on parts unless you have a zero-depreciation add-on.
+
+- **Reimbursement**: you pay a garage of your choice and submit the bills, and the insurer repays the approved amount.
+
+## Common reasons claims are rejected
+
+- Driving without a valid licence, or under the influence of alcohol.
+
+- Using a private car commercially; see plate colours (https://sawari.airacode.online/blog/number-plate-colours-india.html).
+
+- Late notice, or repairs before the survey.
+
+- Restarting a car stalled in floodwater, which causes engine damage often excluded without an engine protection add-on; see flooded roads (https://sawari.airacode.online/blog/driving-through-flooded-roads.html).
+
+- An expired policy or wrong details on it.
+
+## The no claim bonus
+
+Each claim-free year earns a no claim bonus, a discount on your own-damage premium that grows over the years. A claim usually resets it. For small damage, paying yourself may be cheaper. Our guide to car insurance basics (https://sawari.airacode.online/blog/car-insurance-basics-india.html) explains policies and add-ons. A dash cam recording can help settle disputes over who was at fault.
+
+## Frequently asked questions
+
+**How soon should I tell my insurer about an accident?**
+As soon as possible, ideally the same day. Most policies require prompt notice, and delays can lead to a claim being questioned or rejected. Use the insurer's app, website or helpline.
+
+**Do I need an FIR for a car insurance claim?**
+For theft, a crash involving injury or death, or damage to someone else's property, you need an FIR or police report. For minor damage to your own car only, many insurers do not ask for one, but check with yours.
+
+**What is the difference between a cashless and a reimbursement claim?**
+In a cashless claim, the car is repaired at a network garage and the insurer pays the garage directly, while you pay only the deductible and anything not covered. In a reimbursement claim, you pay the garage and the insurer repays you after checking the bills.
+
+**Should I claim for small damage?**
+Not always. A claim usually resets your no claim bonus, the discount you earn for each claim-free year. For small repairs, paying yourself can work out cheaper over time.
+
+---
+
+# Lost your driving licence? How to get a duplicate in India
+
+URL: https://sawari.airacode.online/blog/duplicate-driving-licence-india.html
+Category: Learning to drive · Published 2026-12-30 · Updated 2026-12-30
+
+Losing your driving licence is a hassle, but not a disaster. Your licence record stays on the national database, so you can show a digital copy straight away and apply for a duplicate card online. The duplicate has the same number and expiry date as the original.
+
+## Straight away
+
+- **Use a digital copy**: your licence in DigiLocker or mParivahan is accepted by traffic police as valid. See documents to carry (https://sawari.airacode.online/blog/car-documents-to-carry-india.html).
+
+- **Report the loss**: many states ask for a police report or a lost-document report, which you can usually file online with your state police. Keep the copy.
+
+- **Note your licence number** from DigiLocker, an old photocopy or a past challan; it speeds up the application.
+
+## Applying for a duplicate
+
+- Go to the Sarathi section of the Parivahan (https://parivahan.gov.in/parivahan/) site and choose the state that issued your licence.
+
+- Choose the driving licence services and the option for a duplicate licence.
+
+- Enter your licence number and date of birth.
+
+- Fill in the form, upload the police report and any documents asked for, and pay the fee online.
+
+- Book a slot at the RTO if your state asks for a visit, for a photo and signature.
+
+- The duplicate card is posted to you.
+
+## Documents you usually need
+
+- The police or lost-document report, or a declaration.
+
+- Proof of identity and address, such as Aadhaar.
+
+- Passport-size photographs, if asked.
+
+- A copy of the lost licence, if you have one.
+
+If your licence was damaged, not lost, take the damaged card with you instead of a police report. If it has expired, apply for renewal instead; see licence renewal (https://sawari.airacode.online/blog/driving-licence-renewal-telangana.html).
+
+## At the same time
+
+If you have moved, you can often update the address in the same application; see changing your licence address (https://sawari.airacode.online/blog/change-address-on-driving-licence-india.html). Make sure your mobile number on the licence is current, so OTPs and e-challans reach you.
+
+## If you find the original
+
+Once a duplicate is issued, use only the duplicate. If you find the original later, return it to the RTO or destroy it, so there is only one card in use.
+
+## Avoiding a repeat
+
+Keep your licence in DigiLocker, keep a photocopy somewhere safe at home, and do not hand the original to anyone unless you must. If you were stopped and asked to show it, see what to do when stopped by police (https://sawari.airacode.online/blog/stopped-by-traffic-police-what-to-do.html).
+
+## Frequently asked questions
+
+**Can I drive if I have lost my driving licence?**
+Yes, if your licence is still valid, you can show it in DigiLocker or mParivahan, which traffic police accept as valid. Apply for a duplicate card as soon as you can.
+
+**Do I need a police report for a lost driving licence?**
+Many states ask for a police report or a lost-document report, which you can usually file online with your state police. Some accept a simple declaration instead. Check your state's rules.
+
+**How long does a duplicate driving licence take?**
+It usually arrives by post within a few weeks, depending on the state. The duplicate has the same number and validity as your original licence.
+
+---
+
+# Old vehicles in India: the 15-year rule, fitness tests and scrappage
+
+URL: https://sawari.airacode.online/blog/old-vehicle-scrappage-policy-india.html
+Category: Learning to drive · Published 2026-12-30 · Updated 2026-12-30
+
+Every vehicle in India eventually reaches the age when its registration runs out. For a private car that is 15 years. You can keep it on the road if it passes a fitness test and is re-registered, except in places with stricter rules, such as Delhi. Or you can scrap it at an authorised facility and claim benefits on your next vehicle.
+
+## The 15-year registration
+
+A private car's registration certificate is valid for 15 years from the date of registration. After that, you can apply to re-register it for five years at a time, if it passes a fitness test at an authorised centre and you pay the re-registration fee. Re-registration fees for old vehicles have been raised to encourage scrapping. Check your RC for the validity date, and apply in time.
+
+## Fitness tests
+
+Commercial vehicles need regular fitness certificates throughout their life, and private vehicles need one to be re-registered after 15 years. The test checks brakes, lights, steering, emissions and the body. More and more states are moving fitness testing to automated testing stations. Keep your PUC current too; see maintenance and PUC (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html).
+
+## Delhi and the NCR
+
+In Delhi and the surrounding NCR, under court and tribunal orders, diesel vehicles older than 10 years and petrol vehicles older than 15 years are not allowed on the roads, and can be seized. Owners can move them out of the region with a no-objection certificate, or scrap them. See driving in Delhi (https://sawari.airacode.online/blog/driving-in-delhi-guide.html).
+
+## The scrappage policy
+
+The national vehicle scrappage policy set up registered vehicle scrapping facilities, which dismantle old vehicles safely and recycle their materials. When you scrap a car there:
+
+- You receive the scrap value.
+
+- You get a **certificate of deposit**, and the vehicle's registration is cancelled.
+
+- Presenting the certificate when you buy a new vehicle can bring a **road tax concession** in many states, and many makers give a **discount**.
+
+Use only a registered facility. A car sold to an unregistered scrap dealer may stay registered in your name, so challans or misuse can come back to you.
+
+## Selling instead
+
+If your car is still in good shape, you can sell it before it reaches the age limit. Make sure the RC is transferred to the buyer; see selling your car (https://sawari.airacode.online/blog/selling-your-car-rc-transfer-telangana.html). If you are choosing a new one, our guide to hatchback, sedan or SUV (https://sawari.airacode.online/blog/hatchback-sedan-or-suv-first-car.html) can help.
+
+## Frequently asked questions
+
+**Do I have to scrap my car after 15 years?**
+Not everywhere. A private car's registration is valid for 15 years, after which it can be re-registered for five years at a time if it passes a fitness test. Delhi and the NCR have stricter rules on older diesel and petrol vehicles.
+
+**What do I get for scrapping my car?**
+At a registered scrapping facility you get the scrap value and a certificate of deposit. Presenting it when you buy a new vehicle can bring a concession on road tax in many states and a discount from many makers.
+
+**What is a registered vehicle scrapping facility?**
+It is a scrapyard authorised under the government's scrappage rules to dismantle vehicles safely and issue a certificate of deposit. Only these facilities can issue the certificate that cancels the registration and unlocks the benefits.
 
 ---
 
@@ -4134,6 +4429,428 @@ Rules and office practice on this can change, so check with the Telangana Transp
 
 **Does practising on a driving simulator help with the RTA test?**
 It can help with habits such as indicating, keeping left and stopping at the line, but it cannot teach clutch control or the feel of a real car. Use it alongside lessons with a licensed instructor, not instead of them.
+
+---
+
+# ADAS and cruise control in Indian cars: what they do and their limits
+
+URL: https://sawari.airacode.online/blog/adas-and-cruise-control-india.html
+Category: Road skills · Published 2026-12-30 · Updated 2026-12-30
+
+Many new cars in India now come with ADAS, advanced driver-assistance systems that can brake, steer and hold speed for you in some situations. They can make long highway drives less tiring and can step in to prevent some crashes. But they are aids, not autopilots, and Indian roads test them hard.
+
+## The common features
+
+- **Cruise control**: holds a set speed without your foot on the accelerator.
+
+- **Adaptive cruise control**: also slows down to keep a set gap to the vehicle ahead.
+
+- **Automatic emergency braking (AEB)**: brakes if it detects an imminent collision.
+
+- **Forward collision warning**: beeps or flashes if you are closing in too fast.
+
+- **Lane departure warning and lane keep assist**: warn you, or gently steer you back, if you drift out of your lane.
+
+- **Blind-spot monitoring**: lights in the mirrors show a vehicle in your blind spot.
+
+- **Auto high beam**: switches to dipped beam when it sees oncoming lights.
+
+## Where they help
+
+On expressways and good highways, adaptive cruise and lane keeping make long drives far less tiring, and keeping a steady gap is safer. AEB and collision warnings can step in if you are distracted for a second. See our guide to expressways (https://sawari.airacode.online/blog/expressways-in-india-guide.html).
+
+## Why Indian roads are hard for them
+
+- **Faded or missing lane markings** confuse lane keeping.
+
+- **Two-wheelers cutting in** close in front can trigger sudden braking.
+
+- **Animals, people and carts** may not be recognised.
+
+- **Vehicles stopped in a lane** on a highway may be detected late at speed.
+
+- **Dirt, heavy rain, fog or glare** on the cameras and radar can switch features off.
+
+These systems assist you; they do not drive the car. Keep both hands on the wheel and your eyes on the road. Avoid adaptive cruise in heavy city traffic, rain and fog, and on two-lane highways with oncoming traffic.
+
+## Using them well
+
+- Read the manual to learn what your car's systems do and when they switch off.
+
+- Set the adaptive cruise gap to the longest setting; see stopping distance (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html).
+
+- Keep the windscreen camera area and front radar sensor clean.
+
+- Do not let them make you lazy: keep checking mirrors and over your shoulder.
+
+For the safety basics every car should have, see car safety features explained (https://sawari.airacode.online/blog/car-safety-features-explained.html). Sawari's guided lessons (https://sawari.airacode.online/play.html#lessons) help you build the habits that matter with or without ADAS: steady gaps, mirror checks and lane discipline.
+
+## Frequently asked questions
+
+**Is ADAS useful on Indian roads?**
+It can help on expressways and well-marked highways, where adaptive cruise and lane keeping reduce fatigue. In city traffic, with faded lane markings, two-wheelers, animals and people crossing anywhere, the systems often struggle, and you must stay fully in control.
+
+**Can a car with ADAS drive itself?**
+No. The ADAS in cars sold in India are driver-assist systems. You must keep your hands on the wheel and your eyes on the road at all times, and you are responsible for the car.
+
+**What is the difference between cruise control and adaptive cruise control?**
+Ordinary cruise control holds a set speed. Adaptive cruise control also uses radar or cameras to slow down and keep a gap to the vehicle in front, and some systems can stop and restart in traffic.
+
+---
+
+# Car battery care: making your battery last longer
+
+URL: https://sawari.airacode.online/blog/car-battery-care-india.html
+Category: Road skills · Published 2026-12-30 · Updated 2026-12-30
+
+A flat battery is one of the most common reasons cars break down in India. Most car batteries last three to five years, but heat, short trips and cars left standing can kill them much sooner. A few simple habits help yours last, and spotting the warning signs saves you from a morning when the car will not start.
+
+## Signs your battery is failing
+
+- The engine turns over slowly when you start it.
+
+- Headlights dim at idle and brighten when you rev.
+
+- The battery warning light comes on; see dashboard warning lights (https://sawari.airacode.online/blog/car-dashboard-warning-lights.html).
+
+- Power windows, the infotainment or the clock behave oddly.
+
+- White or blue crust on the terminals, or a swollen case.
+
+- The battery is more than three years old.
+
+## Habits that help
+
+- **Drive for at least 20 to 30 minutes** at a time when you can. Short trips use more charge to start than they put back.
+
+- **Use the car every week**, or connect a battery maintainer if it stands unused.
+
+- **Switch off lights, AC and accessories** before turning off the engine.
+
+- **Do not run the music or AC** for long with the engine off.
+
+- **Park in the shade** in summer: heat shortens battery life more than cold.
+
+## Cleaning the terminals
+
+Corrosion on the terminals stops current flowing. With the engine off, disconnect the negative (black, minus) cable first, then the positive. Clean the terminals with a brush and a little baking soda in water, dry them, refit positive first and negative last, and tighten firmly. Wear gloves and eye protection.
+
+Battery acid burns skin and eyes, and batteries can give off flammable gas. Never smoke or make sparks near a battery, and never let a spanner touch both terminals at once.
+
+## Replacing the battery
+
+- Buy the size and rating listed in the manual.
+
+- Check the manufacturing date, and buy a fresh one.
+
+- Keep the warranty card and invoice; most batteries have a free-replacement period followed by a pro-rata warranty.
+
+- Hand the old battery back to the shop for recycling. Lead-acid batteries must not go in household waste.
+
+- Some newer cars need the system reset after a battery change. Let the shop do it.
+
+## If it goes flat
+
+A jump start usually gets you going; see how to jump-start a car (https://sawari.airacode.online/blog/jump-start-car-dead-battery.html). If it goes flat again soon after, have the battery and charging system tested. Our maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html) covers the other regular checks.
+
+## Frequently asked questions
+
+**How long does a car battery last in India?**
+Usually three to five years. Heat, lots of short trips, cars left unused for long periods and high electrical loads all shorten that. Have it tested once a year after the second year.
+
+**What are the signs of a weak car battery?**
+The engine cranks slowly when you start it, the headlights dim when idling, the battery warning light comes on, electrical features misbehave, or the battery case looks swollen. Get it tested before it leaves you stranded.
+
+**How do I keep a battery healthy if I do not use the car much?**
+Drive it for at least 20 to 30 minutes once a week, or use a battery maintainer. Short trips of a few minutes do not recharge the battery fully.
+
+---
+
+# Driving in a heatwave: keeping you and your car safe
+
+URL: https://sawari.airacode.online/blog/driving-in-extreme-heat-india.html
+Category: Road skills · Published 2026-12-30 · Updated 2026-12-30
+
+Indian summers are getting hotter, with heatwaves across the plains often pushing temperatures past 45°C. Heat is hard on cars, with overheating, tyre bursts and weak batteries, and harder still on people. Here is how to keep both safe.
+
+## Never leave anyone in a parked car
+
+A closed car in the sun heats up very fast and can pass 60°C inside within half an hour. Never leave a child, an elderly person or a pet in a parked car, even for a minute with the windows open a little. Lock the car when you leave so children cannot climb in.
+
+## Tyres
+
+Hot roads and high speeds are a dangerous mix for tyres. Check pressures in the morning when the tyres are cold, and keep them at the maker's figure. Never let air out because the tyre "looks full" when hot. Look for cracks, bulges and worn tread. See tyre care (https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html) and what to do if a tyre bursts (https://sawari.airacode.online/blog/tyre-burst-what-to-do.html).
+
+## Engine and battery
+
+- **Coolant**: check the level when the engine is cold. See checking oil and coolant (https://sawari.airacode.online/blog/how-to-check-engine-oil-and-coolant.html).
+
+- **Temperature gauge**: if it climbs into the red, pull over and switch off. See car overheating (https://sawari.airacode.online/blog/car-overheating-what-to-do.html).
+
+- **Battery**: heat shortens battery life more than cold. Have it tested before summer. See battery care (https://sawari.airacode.online/blog/car-battery-care-india.html).
+
+## What not to leave inside
+
+Power banks, phones and lighters can swell or catch fire, aerosol cans and sanitiser can burst, medicines can spoil, and plastic water bottles soften in the heat. Take them with you, and use a windscreen sunshade to keep the cabin cooler.
+
+## Looking after yourself
+
+- Drink water often, even if you are not thirsty, and carry extra.
+
+- Avoid driving in the middle of the day when you can.
+
+- Cool the car before setting off: open the doors for a minute, then run the AC. See using the AC efficiently (https://sawari.airacode.online/blog/using-car-ac-efficiently.html).
+
+- Headache, dizziness, confusion or nausea can be signs of heat exhaustion. Stop somewhere cool, drink water and rest.
+
+- Wear sunglasses against glare; see sun glare (https://sawari.airacode.online/blog/driving-into-sun-glare.html).
+
+## Dust storms
+
+In Rajasthan, Delhi and the north-west, summer dust storms can cut visibility to a few metres in minutes. Slow down, switch on dipped headlights, and if you cannot see, pull fully off the road, switch on hazard lights and wait. Keep the windows and air vents closed. Our summer car care guide (https://sawari.airacode.online/blog/summer-car-care-hyderabad.html) has more.
+
+## Frequently asked questions
+
+**How hot does a parked car get in an Indian summer?**
+Very hot. In direct sun on a 40°C day, the inside of a closed car can pass 60°C within half an hour, and the dashboard and seats get hotter still. That is deadly for a child or a pet, even for a few minutes.
+
+**What should I not leave in a hot car?**
+Power banks, phones, lighters, aerosol cans, sanitiser, medicines and plastic water bottles. Batteries and aerosols can swell, leak or catch fire, and medicines can spoil.
+
+**Should I lower tyre pressure in summer?**
+No. Keep tyres at the pressure the car maker recommends, checked when the tyres are cold. Under-inflated tyres flex more and heat up, which is the main cause of tyre bursts in summer.
+
+---
+
+# Driving through flooded roads: when to go, when to turn back
+
+URL: https://sawari.airacode.online/blog/driving-through-flooded-roads.html
+Category: Road skills · Published 2026-12-30 · Updated 2026-12-30
+
+Every monsoon, Indian cities from Mumbai to Chennai to Gurugram see cars stranded in waterlogged roads and underpasses. Most of those breakdowns, and some deaths, come from one decision: driving into water whose depth the driver could not see. Here is how to judge it, how to drive through shallow water, and what to do if things go wrong.
+
+## Should you go in?
+
+- **If you cannot see the bottom**, the kerb or the road markings, do not go in.
+
+- **Above the middle of your wheels**, or the bottom of the doors, is too deep for most cars.
+
+- **Moving water** is far more dangerous: as little as 30 cm of flowing water can push a car sideways.
+
+- **Underpasses** fill fastest and are deeper than they look. Avoid them in heavy rain.
+
+- **Watch other vehicles**, especially cars like yours, but do not assume a bus or SUV that made it means you will.
+
+## How to drive through shallow water
+
+- Drive in first or second gear at a slow, steady pace, around walking speed.
+
+- Keep the engine revs up slightly so water does not enter the exhaust; in a manual, use the clutch to control speed.
+
+- Make a small bow wave and keep going without stopping or changing gear.
+
+- Go one at a time, and do not drive fast past others: your wave can swamp their car.
+
+- Afterwards, brake gently a few times to dry the brakes.
+
+## If the engine stalls
+
+Do not restart a car that has stalled in water. Water drawn into the engine cannot be compressed, and restarting can bend parts inside it, a costly failure called hydrolock. Switch on hazard lights, get out if the water is not rising fast, and call for a flatbed tow.
+
+## If water rises around you
+
+Your life matters more than the car. If water is rising, unbuckle, open the window or door early while the electrics still work, and get out to higher ground. If the doors will not open, wait for the water level inside to rise, which makes it easier to open a door, or break a side window with a glass-breaking tool kept within reach.
+
+## After the flood
+
+- Have the car towed to a garage and inspected before starting it.
+
+- Photograph the water level and damage, and inform your insurer quickly. See making an insurance claim (https://sawari.airacode.online/blog/car-insurance-claim-process-india.html).
+
+- Check electrics, brakes and the interior for damp, which causes later faults and smells.
+
+Electric cars are sealed against water, but deep water can still damage them. Follow the same rules. For more on monsoon driving, read monsoon driving tips (https://sawari.airacode.online/blog/monsoon-driving-hyderabad.html).
+
+## Frequently asked questions
+
+**How deep is too deep to drive through?**
+For most cars, water above the middle of the wheels, or above the bottom of the doors, is too deep. If you cannot see the kerb, the road markings or how deep it is, do not drive in.
+
+**What should I do if my car stalls in water?**
+Do not try to restart it. Water may have entered the engine, and restarting can wreck it. Switch on the hazard lights, get out if it is safe, push or tow the car out, and call your insurer or a flatbed tow.
+
+**Does car insurance cover flood damage?**
+Comprehensive insurance usually covers flood damage to the car, but engine damage from restarting a flooded engine is often excluded unless you have an engine protection add-on. Read your policy.
+
+---
+
+# How to check your car's engine oil, coolant and other fluids
+
+URL: https://sawari.airacode.online/blog/how-to-check-engine-oil-and-coolant.html
+Category: Road skills · Published 2026-12-30 · Updated 2026-12-30
+
+Checking your car's fluids takes five minutes and needs no tools. Low engine oil or coolant can wreck an engine, and low brake fluid can mean a dangerous leak. Do these checks once a month and before every long drive.
+
+## Before you start
+
+- Park on level ground with the engine off and the handbrake on.
+
+- For oil, wait a few minutes after switching off; for coolant, wait until the engine is cold.
+
+- Find each item using the owner's manual. Caps are usually marked with symbols and often coloured yellow or blue.
+
+## Engine oil
+
+- Pull out the dipstick, usually with a yellow or orange handle, and wipe it clean.
+
+- Push it back in fully, then pull it out again.
+
+- The oil should be between the two marks, MIN and MAX, or the two dots.
+
+- If it is near or below MIN, add a little of the grade in the manual through the oil filler cap, wait, and check again. Do not overfill.
+
+Fresh oil is amber and darkens with use. Milky, gritty or burnt-smelling oil needs a mechanic. If you have to top up often, have the car checked for leaks or burning oil.
+
+## Coolant
+
+Never open the radiator or coolant cap on a hot engine. The system is under pressure, and hot coolant can spray out and scald you.
+
+With the engine cold, look at the see-through coolant reservoir. The level should be between MIN and MAX. Top up with the coolant type in the manual, mixed as it says. Do not use plain water except in an emergency. If the level keeps dropping, there is a leak. See car overheating (https://sawari.airacode.online/blog/car-overheating-what-to-do.html).
+
+## Brake fluid
+
+The brake fluid reservoir is usually near the back of the engine bay on the driver's side. The level should be between the marks. Brake fluid drops slowly as the pads wear, but a sudden drop can mean a leak. Do not drive with very low brake fluid: have it checked straight away. Brake fluid should be changed at the intervals in the manual.
+
+## Washer fluid and others
+
+- **Windscreen washer**: top up with water and a washer additive, especially before the monsoon; see monsoon driving (https://sawari.airacode.online/blog/monsoon-driving-hyderabad.html).
+
+- **Power steering fluid**: on older cars with hydraulic steering. Most new cars use electric steering and have none.
+
+- **Look underneath**: drips under the parked car can show a leak. Green, orange or pink is often coolant; brown or black, oil; clear water from the AC is normal.
+
+Add these checks to your maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html) and your road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html).
+
+## Frequently asked questions
+
+**How often should I check my engine oil?**
+Once a month, and before every long trip. Check it with the car on level ground, a few minutes after switching off the engine, or as the manual says.
+
+**Can I open the coolant cap when the engine is hot?**
+No. The cooling system is under pressure when hot, and opening it can spray scalding coolant. Check the level on the see-through reservoir, and open caps only when the engine is cold.
+
+**What colour should engine oil be?**
+Fresh oil is amber or golden. It darkens with use, which is normal. Oil that is milky, very thick, gritty or smells burnt is a sign of a problem, and a mechanic should look at it.
+
+---
+
+# Towing a car in India: tow ropes, flatbeds and police towing
+
+URL: https://sawari.airacode.online/blog/towing-a-car-india.html
+Category: Road skills · Published 2026-12-30 · Updated 2026-12-30
+
+If your car breaks down, getting it to a garage often means a tow. A friend with a tow rope is fine for a short distance in some cars, but automatics, electric cars and four-wheel drives usually need a flatbed truck. And in Indian cities, your car may be towed away by the traffic police if it is parked in the wrong place.
+
+## Rope, bar or flatbed?
+
+- **Tow rope**: fine for a short tow of a manual car, if the brakes and steering of the towed car work.
+
+- **Rigid tow bar**: safer than a rope, because it keeps the gap fixed and the towed car cannot run into the towing car.
+
+- **Flatbed truck**: the safest choice, and usually the only right one for automatics, electric cars, four-wheel drives, and cars with damaged wheels, brakes or steering.
+
+Your insurer, car maker or roadside assistance will usually send a flatbed. Check what your policy includes; see car insurance basics (https://sawari.airacode.online/blog/car-insurance-basics-india.html).
+
+Many automatic gearboxes and almost all electric cars can be seriously damaged if towed with their driven wheels on the road. Check the owner's manual before any tow, and use a flatbed if in doubt.
+
+## Towing with a rope safely
+
+- Fix the rope only to the towing eyes, which are often a screw-in hook kept with the spare wheel. Never tie it to the bumper or suspension.
+
+- Keep the gap short but safe, and tie a bright cloth to the middle of the rope so others can see it.
+
+- Switch on the towed car's ignition so the steering unlocks and the lights work, and put it in neutral.
+
+- Switch on the hazard lights on both cars, and agree on signals before you start.
+
+- Drive slowly and smoothly, with no sudden starts or stops, and keep the rope taut.
+
+## Driving the towed car
+
+The towed car's brakes and steering will feel heavy with the engine off, because the power assistance is gone. Press the brake firmly and early, keep the rope taut by braking gently, and follow the towing car's line exactly. Only a licensed driver should steer the towed car.
+
+## When police tow your car
+
+In many cities, cars parked in no-parking zones are towed by the traffic police. If your car is missing, look for a notice or chalked number, call the local traffic police, and go to the yard with your licence and the RC. You pay the towing charge and the fine before collecting it. Avoid it by using proper parking; see our parking guide (https://sawari.airacode.online/blog/hyderabad-parking-guide.html).
+
+## Before calling for a tow
+
+A flat battery may only need a jump start; see how to jump-start a car (https://sawari.airacode.online/blog/jump-start-car-dead-battery.html). For a safe stop on the roadside, read what to do if your car breaks down (https://sawari.airacode.online/blog/car-breakdown-what-to-do.html).
+
+## Frequently asked questions
+
+**Can I tow an automatic car with a rope?**
+It is usually not recommended. Many automatic gearboxes can be damaged if the car is towed with its driven wheels on the road, especially over longer distances. Check the manual, and use a flatbed if in doubt.
+
+**Can an electric car be towed with a rope?**
+Generally no. Most electric cars should be moved on a flatbed, because turning the wheels can drive the motor and damage the system. Check the manual and call the maker's roadside assistance.
+
+**What should I do if police tow my parked car?**
+Contact the local traffic police or check the notice or chalked number where your car was parked, find out which yard it was taken to, and go there with your licence and the vehicle's RC to pay the towing charge and fine.
+
+---
+
+# What to do if a tyre bursts while driving
+
+URL: https://sawari.airacode.online/blog/tyre-burst-what-to-do.html
+Category: Road skills · Published 2026-12-30 · Updated 2026-12-30
+
+A tyre burst at highway speed is frightening: a loud bang, then the car pulls hard to one side or the back starts to sway. What you do in the next few seconds matters most. The instinct is to brake hard, and that is usually the worst thing to do.
+
+## What to do
+
+- **Hold the steering wheel firmly** with both hands, and keep the car pointing straight.
+
+- **Do not brake hard.** Ease your foot off the accelerator and let the car slow down by itself.
+
+- **Switch on the hazard lights.**
+
+- **Once the car is under control and slower**, brake gently and steer smoothly to the side of the road.
+
+- **Stop well off the road**, on level ground if you can, even if it means driving slowly on the flat tyre for a short way.
+
+Do not stop in a lane on a highway or expressway. Get off the carriageway, put out a warning triangle well behind the car, and wait behind the barrier while you call for help or change the wheel.
+
+## Changing the wheel
+
+Only change the wheel if you are safely away from traffic. Otherwise, call the highway helpline 1033 on national highways or your roadside assistance. Our guide to changing a flat tyre (https://sawari.airacode.online/blog/how-to-change-a-flat-tyre.html) takes you through it, and what to do if your car breaks down (https://sawari.airacode.online/blog/car-breakdown-what-to-do.html) covers staying safe.
+
+## Why tyres burst
+
+- **Under-inflation**: the biggest cause. The tyre flexes, overheats and fails, especially at speed in summer.
+
+- **Overloading** the car; see loading your car safely (https://sawari.airacode.online/blog/loading-your-car-safely.html).
+
+- **Old tyres**: rubber hardens and cracks with age, even with good tread.
+
+- **Damage** from potholes and kerbs, which can cause hidden bulges; see bad roads (https://sawari.airacode.online/blog/driving-over-potholes-bad-roads.html).
+
+- **Sustained high speed** on hot roads.
+
+## Prevention
+
+Check tyre pressures every two weeks and before every long trip, cold, at the figure on the door frame or in the manual, using the higher figure for a full load. Look for bulges, cuts and cracks, and replace tyres that are worn or old. Our tyre care guide (https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html) explains the checks, and skids and emergency braking (https://sawari.airacode.online/blog/emergency-braking-skids-brake-failure.html) covers other emergencies.
+
+## Frequently asked questions
+
+**Should I brake hard when a tyre bursts?**
+No. Braking hard straight away can make the car swerve or spin. Hold the steering firmly, ease off the accelerator, keep the car straight, and brake gently only once the car is under control and has slowed.
+
+**Why do tyres burst on Indian highways?**
+The most common causes are under-inflation, overloading, old or worn tyres, damage from potholes, and sustained high speed in hot weather. Under-inflated tyres flex and overheat until they fail.
+
+**Is a front tyre burst worse than a rear one?**
+Both are dangerous. A front burst pulls the steering hard to one side, while a rear burst can make the back of the car sway or slide. The response is the same: hold firm, stay off the brake and slow down gradually.
 
 ---
 
@@ -11785,6 +12502,395 @@ Only overtake where you can see a long, clear stretch of road ahead, never on a 
 
 ---
 
+# Bengaluru to Ooty by road: Bandipur, Mudumalai and the ghats
+
+URL: https://sawari.airacode.online/blog/bengaluru-to-ooty-drive.html
+Category: India roads · Published 2026-12-30 · Updated 2026-12-30
+
+The drive from Bengaluru to Ooty is one of South India's favourite road trips. In about 270 km you go from the city, down the expressway to Mysuru, through the forests of Bandipur and Mudumalai, and up a steep ghat into the Nilgiris. The forest stretch closes at night and has wild elephants, and the ghat has dozens of hairpin bends, so it needs planning.
+
+## The route
+
+- **Bengaluru to Mysuru** on the expressway, about two hours; see our expressway guide (https://sawari.airacode.online/blog/bengaluru-to-mysuru-expressway-drive.html).
+
+- **Mysuru to Gundlupet** on a two-lane highway through farmland.
+
+- **Bandipur and Mudumalai**: the road runs through two tiger reserves on the Karnataka-Tamil Nadu border.
+
+- **Up into the Nilgiris**: by the steep Kallatti ghat from Masinagudi, which may be restricted for outside vehicles, or by the longer, gentler route via Gudalur.
+
+## The forest and the night ban
+
+The highway through Bandipur and Mudumalai is closed to most traffic at night, generally from 9 pm to 6 am. Inside the reserves, do not stop, get out, feed animals or play loud music. Elephants on the road have right of way: stop well back, keep the engine running and wait.
+
+Speed limits through the forest are low, with speed breakers, and are enforced. Deer, gaur, monkeys and elephants all cross the road. See animals on the road (https://sawari.airacode.online/blog/stray-animals-on-the-road.html).
+
+## The ghat climb
+
+The Kallatti ghat is short but very steep, with many hairpin bends, and has seen many crashes, so it is sometimes restricted. The Gudalur route is longer but gentler. On any ghat, climb in a low gear, come down in a low gear, and never ride the brakes. Give way to buses on hairpins. Read our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html) and hill starts (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html).
+
+## E-pass and parking in Ooty
+
+At busy times, vehicles entering the Nilgiris have needed an e-pass, and parking in Ooty fills up fast. Check the current rules on the official Nilgiris district site, book your stay with parking if you can, and avoid long weekends. Mist and rain are common, so use dipped headlights; see fog driving (https://sawari.airacode.online/blog/driving-in-fog-winter-mornings-hyderabad.html).
+
+## Timing
+
+Leave Bengaluru by 6 am to clear the forest and climb the ghat in daylight. On the way back, pass through the reserves before the evening closure. Practise Bengaluru roads first on Sawari's Basavanagudi route (https://sawari.airacode.online/routes.html#basavanagudi).
+
+## Frequently asked questions
+
+**Is there a night traffic ban on the Bengaluru to Ooty road?**
+Yes. The highway through the Bandipur and Mudumalai tiger reserves is closed to most traffic at night, generally from 9 pm to 6 am, to protect wildlife. Plan to clear the forest well before the gates close.
+
+**How long does it take to drive from Bengaluru to Ooty?**
+It is roughly 270 km and usually takes six to seven hours, including the Bengaluru-Mysuru Expressway, the forest stretch and the ghat climb. Weekends and holidays are slower near Ooty.
+
+**Do I need an e-pass to drive to Ooty?**
+In recent years, vehicles entering the Nilgiris have needed an e-pass at busy times, under court orders to manage tourist numbers. Rules change, so check the current requirement on the official Nilgiris district site before you go.
+
+**Can I stop to see elephants in Bandipur?**
+No. Stopping, getting out, feeding or photographing animals from the road inside the reserves is not allowed and can be dangerous. Drive slowly, keep your windows up near elephants and keep moving.
+
+---
+
+# Chennai to Bengaluru by road: NH48, timings and stops
+
+URL: https://sawari.airacode.online/blog/chennai-to-bengaluru-drive.html
+Category: India roads · Published 2026-12-30 · Updated 2026-12-30
+
+Chennai to Bengaluru is a straightforward highway drive of roughly 330 to 350 km. NH48 is a busy, mostly six-lane road through Sriperumbudur, Vellore, Krishnagiri and Hosur, climbing gradually onto the Deccan plateau. A new expressway is opening in sections. The hardest parts are usually the two ends: getting out of Chennai and into Bengaluru.
+
+## The route on NH48
+
+- **Chennai to Sriperumbudur**: heavy traffic around the industrial belt. Leave early.
+
+- **Vellore and Ambur**: good places for a break, with food courts and fuel.
+
+- **Krishnagiri**: where the highway south to Salem branches off, with heavy truck traffic; see trucks and buses (https://sawari.airacode.online/blog/driving-past-trucks-and-buses-safely.html).
+
+- **Hosur into Bengaluru**: via the elevated Hosur Road to Electronic City, which can be slow at peak hours.
+
+## The new expressway
+
+The Chennai-Bengaluru Expressway is a new access-controlled road on a different line, opening in stages. Where sections are open, they are faster and calmer, with no village traffic, but fewer places to stop. Check which sections are open before you go, and follow the highway signs. Read our guide to driving on expressways (https://sawari.airacode.online/blog/expressways-in-india-guide.html).
+
+## Highway hazards
+
+- Wrong-side traffic and sudden crossings near median gaps.
+
+- Slow trucks climbing the gradual ghat sections between Vellore and Krishnagiri.
+
+- Tyre bursts at sustained speed in summer: check pressures cold before you leave. See what to do if a tyre bursts (https://sawari.airacode.online/blog/tyre-burst-what-to-do.html).
+
+- Drowsiness on long straight sections; stop every two hours.
+
+Our national highway tips (https://sawari.airacode.online/blog/national-highway-driving-tips-india.html) cover these in more detail.
+
+The highway is tolled, with FASTag at every plaza. Keep a balance for the round trip. See our FASTag guide (https://sawari.airacode.online/blog/fastag-guide-hyderabad.html).
+
+## Timing
+
+Leave Chennai by 6 am to beat the traffic around Sriperumbudur, and aim to reach Bengaluru's edge before the evening rush. On Sunday evenings, traffic into both cities is heavy. In the north-east monsoon, roughly October to December, the Chennai end can have heavy rain and waterlogging; see flooded roads (https://sawari.airacode.online/blog/driving-through-flooded-roads.html).
+
+## Arriving in Bengaluru
+
+Read our Bengaluru driving guide (https://sawari.airacode.online/blog/driving-in-bengaluru-guide.html) before you arrive, and practise the city's traffic on Sawari's MG Road (https://sawari.airacode.online/routes.html#mg-road) and Indiranagar (https://sawari.airacode.online/routes.html#indiranagar) routes. For the start of the trip, see driving in Chennai (https://sawari.airacode.online/blog/driving-in-chennai-guide.html).
+
+## Frequently asked questions
+
+**How long does it take to drive from Chennai to Bengaluru?**
+It is about 330 to 350 km on NH48 and usually takes six to seven hours, depending on traffic leaving Chennai and entering Bengaluru. The city ends are usually the slowest part.
+
+**Is the Chennai-Bengaluru Expressway open?**
+The new access-controlled expressway has been opening in sections. Check which stretches are open before you travel; the highway signs will direct you onto open sections.
+
+**Where can I stop between Chennai and Bengaluru?**
+Vellore, Ambur, Krishnagiri and Hosur are the usual stops, with food courts and fuel along NH48. Vellore Fort and the Golden Temple at Sripuram make a good break.
+
+---
+
+# Delhi to Jaipur by road: routes, timings and tips
+
+URL: https://sawari.airacode.online/blog/delhi-to-jaipur-drive.html
+Category: India roads · Published 2026-12-30 · Updated 2026-12-30
+
+Delhi to Jaipur is one of North India's most driven routes, about 270 to 300 km depending on how you go. You can take the long-established NH48 through Gurugram and Neemrana, or use part of the newer Delhi-Mumbai Expressway. Either way, start early to clear the Delhi-Gurugram traffic, and plan for a lot of trucks.
+
+## Route 1: NH48
+
+NH48 runs south-west from Delhi through Gurugram, Manesar, Dharuhera, Behror and Shahpura to Jaipur. It is mostly six lanes, with many dhabas, fuel stations and hotels along the way. It carries very heavy truck traffic, and some sections near towns and the state border are slow. Watch for wrong-side vehicles near median gaps; read our national highway tips (https://sawari.airacode.online/blog/national-highway-driving-tips-india.html).
+
+## Route 2: the Delhi-Mumbai Expressway
+
+You can join the Delhi-Mumbai Expressway near Sohna, south of Gurugram, and follow it south-west before taking a link road to Jaipur. Being access-controlled, it is quicker and calmer, with fewer trucks and no village traffic, but there are fewer stops and the tolls are higher. It is closed to two-wheelers and slow vehicles. See driving on expressways (https://sawari.airacode.online/blog/expressways-in-india-guide.html).
+
+## Timing
+
+- **Leave early**, before 7 am, to clear Gurugram before office traffic.
+
+- **Avoid Friday evening** out of Delhi and **Sunday evening** back into it.
+
+- **Winter fog**: in December and January, dense fog is common until mid-morning. Wait for it to lift if you can; see fog tips (https://sawari.airacode.online/blog/driving-in-fog-winter-mornings-hyderabad.html).
+
+- **Summer heat**: check tyres and coolant; see driving in extreme heat (https://sawari.airacode.online/blog/driving-in-extreme-heat-india.html).
+
+## Stops on the way
+
+Neemrana, with its hilltop fort hotel, is the classic halfway stop on NH48. Plenty of dhabas and food courts line the highway too. Stop every two hours. See driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html).
+
+Both routes are tolled and use FASTag. Keep it topped up, as the expressway tolls can add up. See our FASTag guide (https://sawari.airacode.online/blog/fastag-guide-hyderabad.html).
+
+## Arriving in Jaipur
+
+The highway brings you in from the north, past Amer. If you are visiting the fort, stop there first before heading into the city. For the city itself, read our Jaipur driving guide (https://sawari.airacode.online/blog/driving-in-jaipur-guide.html). To warm up for a long highway day, practise steady speed and lane discipline on Sawari's Sea Link route (https://sawari.airacode.online/routes.html#sea-link).
+
+## Frequently asked questions
+
+**How long does it take to drive from Delhi to Jaipur?**
+About 270 to 300 km, depending on the route. It usually takes four and a half to six hours, with most of the uncertainty in getting out of Delhi and Gurugram.
+
+**Should I take NH48 or the Delhi-Mumbai Expressway to Jaipur?**
+NH48 through Gurugram, Neemrana and Shahpura is the direct route and has plenty of places to stop, but it is busy with trucks. The Delhi-Mumbai Expressway, joined near Sohna, is faster and calmer for much of the way, then links to Jaipur. Check the current links and tolls before you go.
+
+**Is it safe to drive from Delhi to Jaipur at night?**
+Daylight is safer. At night the highway carries heavy truck traffic, and in December and January dense fog is common in the early hours. If you must drive at night, take more breaks and slow down.
+
+---
+
+# Delhi to Manali by road: route, tunnels and mountain tips
+
+URL: https://sawari.airacode.online/blog/delhi-to-manali-drive.html
+Category: India roads · Published 2026-12-30 · Updated 2026-12-30
+
+Delhi to Manali is the classic North Indian road trip into the mountains, about 530 km. The first half is fast highway across the plains of Haryana and Punjab. The second half climbs along the Beas river through Mandi and Kullu, with tunnels, bends and the risk of landslides. It is a long day, so many people split it in two.
+
+## The route
+
+- **Delhi to Ambala** on NH44, a busy six-lane highway through Panipat and Karnal.
+
+- **Past Chandigarh to Kiratpur**, on roads that skirt the city; see driving in Chandigarh (https://sawari.airacode.online/blog/driving-in-chandigarh-guide.html).
+
+- **Kiratpur to Manali** on the hill highway through Bilaspur, Mandi and Kullu, with new tunnels that have shortened the climb.
+
+## The plains: NH44
+
+The first 250 km are fast, but very busy, with trucks, buses, tractors and wrong-side traffic near towns. Keep left except to overtake, keep a long gap and use the many dhabas for breaks. See our national highway tips (https://sawari.airacode.online/blog/national-highway-driving-tips-india.html). In December and January, the plains are often blanketed in dense fog until late morning.
+
+## The hills: Mandi to Manali
+
+From Kiratpur the road climbs through tunnels and along the river gorge. Expect slow trucks, buses taking bends wide, rockfall and roadworks. Use low gears downhill, stay on your side on bends, and do not overtake blind. Read our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html).
+
+In the monsoon, roughly July to August, this valley has seen severe landslides and floods that closed the highway for days. Check road status and weather alerts before you go, drive only in daylight, and do not stop under unstable slopes.
+
+## Winter and snow
+
+Manali itself can get snow from December to February, and roads beyond it close after heavy snowfall. Carry chains or hire them locally, and read our snow and ice tips (https://sawari.airacode.online/blog/driving-in-snow-and-ice-india.html). Engines and batteries struggle in the cold; see car battery care (https://sawari.airacode.online/blog/car-battery-care-india.html).
+
+## Beyond Manali
+
+The Atal Tunnel leads to the Lahaul valley, and the Rohtang Pass road needs an online permit with daily limits. Further on, the road continues to Leh; see our Ladakh road trip guide (https://sawari.airacode.online/blog/road-trip-to-ladakh-by-car.html). Practise climbing and winding roads on Sawari's Banjara Hills route (https://sawari.airacode.online/routes.html#banjara-hills) before you go.
+
+## Frequently asked questions
+
+**How long does it take to drive from Delhi to Manali?**
+It is about 530 km and usually takes 11 to 14 hours. Many people split it with a night in Chandigarh, Mandi or Kullu, or drive overnight on the plains and do the hills in daylight.
+
+**When is the best time to drive to Manali?**
+March to June and September to November are usually best. The monsoon, July to August, brings landslides and road closures, and in winter snow can close roads beyond Manali and make the town's roads icy.
+
+**Do I need a permit to drive beyond Manali?**
+Driving up to the Rohtang Pass needs an online permit with limits on numbers, while the Atal Tunnel to Lahaul is open without one. Rules change, so check the Himachal authorities' current rules before you go.
+
+---
+
+# Driving in Ahmedabad: BRTS lanes, SG Highway and the old city
+
+URL: https://sawari.airacode.online/blog/driving-in-ahmedabad-guide.html
+Category: India roads · Published 2026-12-30 · Updated 2026-12-30
+
+Ahmedabad's roads are wide by Indian standards, and the city is fairly easy to find your way around. Three local things matter most: keep out of the BRTS bus lanes, take care in the narrow lanes of the old city, and respect the summer heat. In January, the kite festival adds one more danger for riders.
+
+## BRTS lanes
+
+The Janmarg BRTS runs on dedicated lanes in the middle of many main roads, separated by railings, with stations in the centre. These lanes are for BRTS buses only. Entering them is an offence and is dangerous, because buses run fast and there is nowhere to go. Turn only where signals allow, and watch for people walking to and from the stations at junctions.
+
+## Main roads
+
+- **SG Highway** (Sarkhej-Gandhinagar Highway): the busy western spine with offices, malls and flyovers. Fast in places, with sudden slowdowns at junctions and U-turns.
+
+- **Ashram Road** and the **Sabarmati Riverfront** roads: central and busy, but well laid out.
+
+- **SP Ring Road**: the outer ring, used by heavy trucks. See our trucks and buses guide (https://sawari.airacode.online/blog/driving-past-trucks-and-buses-safely.html).
+
+## The old city
+
+East of the river, the old walled city has narrow lanes, gated neighbourhoods called pols, markets and many people walking. A car is slow here. Park outside and walk, or go very slowly with your mirrors folded. Our guide to narrow lanes (https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html) helps.
+
+## Heat and Uttarayan
+
+Summer temperatures often pass 45°C. Check your coolant and tyre pressures, never leave children or pets in a parked car, and keep water in the car. See driving in extreme heat (https://sawari.airacode.online/blog/driving-in-extreme-heat-india.html).
+
+During Uttarayan in mid-January, sharp kite strings can stretch across roads and badly injure riders. If you ride, fit a wire guard to the front of your two-wheeler, cover your neck, and ride slowly, especially on flyovers.
+
+## Rules and cameras
+
+Ahmedabad uses many traffic cameras, and e-challans for signal jumping, no helmet and wrong-side driving are common. Stop behind the line, keep to your lane and wear a seat belt. See traffic fines in India (https://sawari.airacode.online/blog/traffic-fines-india-motor-vehicles-act.html).
+
+## Practise first
+
+Sawari has no Ahmedabad routes, but the HITEC City route in Hyderabad (https://sawari.airacode.online/routes.html#hitec-city) has the same wide roads and flyovers, and the Charminar route (https://sawari.airacode.online/routes.html#charminar) has old-city lanes like the pols.
+
+## Frequently asked questions
+
+**Can cars drive in the BRTS lane in Ahmedabad?**
+No. The Janmarg BRTS corridors are for the city's rapid-transit buses only, and private vehicles entering them can be fined. They are also dangerous: buses run fast in them, and the stations sit in the middle of the road.
+
+**Why are kite strings dangerous for riders in Ahmedabad?**
+During Uttarayan in January, sharp kite strings can stretch across roads and cut riders' necks. Many riders fit a wire guard to the front of their two-wheeler and wrap a scarf around their neck at this time of year.
+
+**When is the best time to drive in Ahmedabad?**
+Early morning and late evening, outside office hours. From April to June, midday temperatures can pass 45°C, which is hard on drivers, tyres and engines.
+
+---
+
+# Driving in Chandigarh: sectors, roundabouts and strict police
+
+URL: https://sawari.airacode.online/blog/driving-in-chandigarh-guide.html
+Category: India roads · Published 2026-12-30 · Updated 2026-12-30
+
+Chandigarh is India's best-known planned city, and it drives like one. Wide, tree-lined roads, a grid of numbered sectors and many roundabouts make it calm and easy to find your way around. The flip side is that its traffic police are known for strict enforcement, so the rules matter here more than almost anywhere.
+
+## Finding your way by sector
+
+The city is divided into numbered sectors, each a block bounded by main roads, with shops and services in the middle. Addresses give the house number and sector. Once you know where a few sectors are, the pattern makes the rest easy to find. The main roads between sectors carry fast traffic, while the roads inside them are slow and residential.
+
+## Roundabouts
+
+Chandigarh has many roundabouts on its main roads. Slow down on the approach, give way to traffic already on the roundabout, coming from your right, and pick your lane early for your exit. Indicate left before you leave. Our guide to roundabouts (https://sawari.airacode.online/blog/roundabouts-how-to-drive-india.html) explains each step.
+
+## Strict enforcement
+
+Stopping beyond the stop line, jumping a signal, changing lanes without indicating, riding without a helmet and not wearing a seat belt are all routinely fined in Chandigarh, often through cameras. Do it right even when the road is empty.
+
+Lane discipline is expected too. Keep to your lane, indicate every change, and do not block the free left. See indicators and lane discipline (https://sawari.airacode.online/blog/indicators-and-lane-discipline.html).
+
+## Cyclists and walkers
+
+Many roads have cycle tracks and wide footpaths, and cyclists use them a lot, especially in the mornings. Watch for cyclists crossing at roundabouts and junctions, and give way to people at zebra crossings. See zebra crossings (https://sawari.airacode.online/blog/zebra-crossings-and-pedestrians.html).
+
+## Parking and the Tricity
+
+Most sector markets have paid parking; use it rather than stopping on the road. Mohali and Panchkula, which form the Tricity with Chandigarh, are busier and less orderly, so expect a change in driving style as you cross the boundary. Winter mornings can bring thick fog; see fog driving (https://sawari.airacode.online/blog/driving-in-fog-winter-mornings-hyderabad.html).
+
+## Gateway to the hills
+
+Chandigarh is the starting point for many trips into Himachal Pradesh. Read our Delhi to Manali guide (https://sawari.airacode.online/blog/delhi-to-manali-drive.html), which passes through. To practise calm, rule-following city driving, try Sawari's Tank Bund route (https://sawari.airacode.online/routes.html#tank-bund).
+
+## Frequently asked questions
+
+**How do Chandigarh's sectors work?**
+Chandigarh is laid out in a grid of numbered sectors, each roughly a square bounded by main roads. Sector numbers increase in a pattern across the city, so once you know where a few are, finding others is easy. Addresses give the sector and house number.
+
+**Are Chandigarh traffic police strict?**
+Chandigarh is known for strict enforcement. Cameras and police check for signal jumping, stopping beyond the stop line, lane violations, no helmet and no seat belt. Follow the rules exactly, even when the roads are empty.
+
+**Who has right of way at Chandigarh roundabouts?**
+Give way to traffic already on the roundabout, coming from your right, and enter when there is a safe gap. Use your indicators to show where you are leaving.
+
+---
+
+# Driving in Jaipur: the walled city, bazaars and Amer Road
+
+URL: https://sawari.airacode.online/blog/driving-in-jaipur-guide.html
+Category: India roads · Published 2026-12-30 · Updated 2026-12-30
+
+Jaipur mixes a modern city with one of India's best-kept old walled cities. The new parts, such as Malviya Nagar and Tonk Road, have wide roads and flyovers. Inside the pink walls, the bazaars are crowded and slow. Add camels, carts and tourist buses, and the summer heat, and Jaipur rewards a patient, unhurried driver.
+
+## The walled city
+
+The old city is entered through its historic gates, such as Sanganeri Gate, Ajmeri Gate and Chandpole. Inside, roads such as Johari Bazaar and Tripolia Bazaar are lined with shops and busy all day. Some streets are one way. Go slowly, give way to people on foot, and watch for scooters coming out of side lanes. Better still, park at one of the car parks near the gates and walk; see our guide to narrow lanes (https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html).
+
+## Animals and slow vehicles
+
+Cows, dogs and sometimes camels and carts share Jaipur's roads, and on the city's edges you meet tractors and camel carts. Slow down and pass with a wide gap. Never honk hard at animals; they may move the wrong way. See animals on the road (https://sawari.airacode.online/blog/stray-animals-on-the-road.html).
+
+## Amer and the forts
+
+Amer Fort is about 11 km north on the Delhi road. Tourist buses and traffic build up by mid-morning. Leave early, use the official parking, and expect a narrow, winding road if you continue to Jaigarh or Nahargarh, which need low gears and care on the bends. See hill starts (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html).
+
+## Heat and dust
+
+From April to June temperatures can pass 45°C, and dust storms sometimes cut visibility. Check coolant and tyres, carry water, and pull over safely if a dust storm makes it hard to see, with hazard lights on. Read driving in extreme heat (https://sawari.airacode.online/blog/driving-in-extreme-heat-india.html).
+
+Jaipur traffic police enforce helmet and seat belt rules strictly, and many junctions have cameras. Wrong-side driving near median gaps is a common cause of crashes on the city's wider roads.
+
+## Driving in from Delhi
+
+Most visitors drive in from Delhi. Read our Delhi to Jaipur road guide (https://sawari.airacode.online/blog/delhi-to-jaipur-drive.html), and for longer trips the road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html). To get used to old-city streets first, try Sawari's Charminar route (https://sawari.airacode.online/routes.html#charminar).
+
+## Frequently asked questions
+
+**Is it easy to drive in Jaipur's old city?**
+It is slow. The walled city's bazaars are busy with shoppers, two-wheelers, autos, cycle rickshaws and handcarts, and parking is scarce. Most visitors park at a car park near a gate and walk.
+
+**How do I drive to Amer Fort?**
+Amer is about 11 km north of the old city on the Delhi road. Traffic builds by mid-morning, and parking near the fort fills up. Go early, park in the official parking and walk or take the jeep up.
+
+**Is Jaipur a good base for a Rajasthan road trip?**
+Yes. Jaipur is well connected by highway to Delhi, Agra, Ajmer and Pushkar, and onward to Jodhpur and Udaipur. Drive in daylight, carry water, and watch for animals and slow vehicles on rural stretches.
+
+---
+
+# Driving in Kerala: narrow highways, private buses and two monsoons
+
+URL: https://sawari.airacode.online/blog/driving-in-kerala-guide.html
+Category: India roads · Published 2026-12-30 · Updated 2026-12-30
+
+Kerala is one of India's loveliest places for a road trip, with backwaters, beaches, tea hills and forests close together. The roads, though, are mostly narrow two-lane highways running through one town after another, shared with fast private buses, two-wheelers and people on foot. Plan for slow average speeds and take your time.
+
+## Highways that never leave town
+
+Much of Kerala is so densely settled that its highways pass shops, schools and junctions almost all the way. Expect speed breakers, sudden turns into side roads and people crossing everywhere. Plan on 40 km or so in an hour, and do not try to make up time by overtaking in risky places. See how to overtake safely (https://sawari.airacode.online/blog/how-to-overtake-safely-india.html).
+
+## Private buses
+
+Kerala's private buses keep tight timetables and are driven fast, overtaking and pulling in at stops with little warning. Give them room, do not race them, and let them pass when they want to. Watch for passengers stepping off on the road side. Our guide to trucks and buses (https://sawari.airacode.online/blog/driving-past-trucks-and-buses-safely.html) helps.
+
+## Ghat roads to the hills
+
+- **Munnar**: winding roads through tea estates, with narrow sections, tourist traffic and mist.
+
+- **Wayanad**: the Thamarassery ghat climbs through a series of hairpin bends, often slow with trucks.
+
+- **Thekkady and Vagamon**: more hill driving with sharp bends.
+
+Use low gears downhill and give way to uphill traffic. Read our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html).
+
+## Two monsoons
+
+The south-west monsoon, about June to September, brings very heavy rain, waterlogging and landslides on hill roads. Check alerts before driving into the hills in the rain, and turn back if a road is flooded. See driving through flooded roads (https://sawari.airacode.online/blog/driving-through-flooded-roads.html).
+
+## Cameras and rules
+
+Kerala has a large network of road cameras that catch riders without helmets, unbelted drivers and passengers, phone use and more, with challans sent automatically. Kerala police also check for drink driving. See traffic fines (https://sawari.airacode.online/blog/traffic-fines-india-motor-vehicles-act.html).
+
+## Kochi and the cities
+
+Kochi, Thiruvananthapuram and Kozhikode have busy centres with narrow roads, one-way systems and limited parking. In Kochi, the metro and water metro are often easier than driving. Practise city traffic on Sawari's Necklace Road route (https://sawari.airacode.online/routes.html#necklace-road), which runs beside the water, and the guided lessons (https://sawari.airacode.online/play.html#lessons).
+
+## Frequently asked questions
+
+**Why does driving in Kerala feel slow?**
+Most of Kerala's highways are two-lane roads through an almost continuous line of towns and villages, with shops, schools and junctions all the way. Average speeds are low, so plan for about 40 km in an hour on many routes.
+
+**When are the monsoons in Kerala?**
+Kerala gets two monsoons: the south-west monsoon from about June to September, which is the heavier, and the north-east monsoon from about October to November. Hill roads can have landslides in heavy rain.
+
+**Does Kerala have traffic cameras?**
+Yes. Kerala has a large network of road cameras that detect offences such as riding without a helmet, not wearing a seat belt and using a phone, and challans are sent automatically. Follow the rules everywhere, not only at junctions.
+
+---
+
 # Bengaluru to Mysuru on the expressway: a driving guide
 
 URL: https://sawari.airacode.online/blog/bengaluru-to-mysuru-expressway-drive.html
@@ -13186,6 +14292,10 @@ Added in 3.0.3: the picture on a challenge link now says "Drive Mumbai", "Drive 
 ## Twenty new guides for all of India
 
 Added in 3.0.4: twenty new articles for drivers across India. City guides to Chennai (https://sawari.airacode.online/blog/driving-in-chennai-guide.html), Kolkata (https://sawari.airacode.online/blog/driving-in-kolkata-guide.html), Pune (https://sawari.airacode.online/blog/driving-in-pune-guide.html) and Goa (https://sawari.airacode.online/blog/driving-in-goa-guide.html); road trips from Mumbai to Goa (https://sawari.airacode.online/blog/mumbai-to-goa-drive.html), Delhi to Agra on the Yamuna Expressway (https://sawari.airacode.online/blog/delhi-to-agra-yamuna-expressway-drive.html), Bengaluru to Mysuru on the expressway (https://sawari.airacode.online/blog/bengaluru-to-mysuru-expressway-drive.html), Chennai to Puducherry on the ECR (https://sawari.airacode.online/blog/chennai-to-pondicherry-ecr-drive.html), Ladakh by car (https://sawari.airacode.online/blog/road-trip-to-ladakh-by-car.html) and electric car road trips (https://sawari.airacode.online/blog/ev-road-trips-and-highway-charging-india.html); road skills for national highways (https://sawari.airacode.online/blog/national-highway-driving-tips-india.html), trucks and buses (https://sawari.airacode.online/blog/driving-past-trucks-and-buses-safely.html), snow and ice (https://sawari.airacode.online/blog/driving-in-snow-and-ice-india.html) and car sickness (https://sawari.airacode.online/blog/car-sickness-tips-for-passengers.html); and the rules on speed limits (https://sawari.airacode.online/blog/speed-limits-in-india.html), traffic fines (https://sawari.airacode.online/blog/traffic-fines-india-motor-vehicles-act.html), number plate colours (https://sawari.airacode.online/blog/number-plate-colours-india.html), HSRP plates (https://sawari.airacode.online/blog/high-security-registration-plates-hsrp.html), the International Driving Permit (https://sawari.airacode.online/blog/international-driving-permit-india.html) and choosing a driving school (https://sawari.airacode.online/blog/how-to-choose-a-driving-school-india.html).
+
+## Twenty more guides for India
+
+Added in 3.0.5: twenty more articles: city guides to Ahmedabad (https://sawari.airacode.online/blog/driving-in-ahmedabad-guide.html), Jaipur (https://sawari.airacode.online/blog/driving-in-jaipur-guide.html), Kerala (https://sawari.airacode.online/blog/driving-in-kerala-guide.html) and Chandigarh (https://sawari.airacode.online/blog/driving-in-chandigarh-guide.html); road trips from Delhi to Jaipur (https://sawari.airacode.online/blog/delhi-to-jaipur-drive.html), Bengaluru to Ooty (https://sawari.airacode.online/blog/bengaluru-to-ooty-drive.html), Delhi to Manali (https://sawari.airacode.online/blog/delhi-to-manali-drive.html) and Chennai to Bengaluru (https://sawari.airacode.online/blog/chennai-to-bengaluru-drive.html); road skills and car care for heatwaves (https://sawari.airacode.online/blog/driving-in-extreme-heat-india.html), flooded roads (https://sawari.airacode.online/blog/driving-through-flooded-roads.html), ADAS and cruise control (https://sawari.airacode.online/blog/adas-and-cruise-control-india.html), tyre bursts (https://sawari.airacode.online/blog/tyre-burst-what-to-do.html), towing (https://sawari.airacode.online/blog/towing-a-car-india.html), car batteries (https://sawari.airacode.online/blog/car-battery-care-india.html) and checking oil and coolant (https://sawari.airacode.online/blog/how-to-check-engine-oil-and-coolant.html); the paperwork for changing your licence address (https://sawari.airacode.online/blog/change-address-on-driving-licence-india.html), a lost licence (https://sawari.airacode.online/blog/duplicate-driving-licence-india.html), commercial licences (https://sawari.airacode.online/blog/commercial-driving-licence-india.html), old vehicles and scrappage (https://sawari.airacode.online/blog/old-vehicle-scrappage-policy-india.html) and insurance claims (https://sawari.airacode.online/blog/car-insurance-claim-process-india.html).
 
 ---
 
