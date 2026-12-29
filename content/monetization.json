@@ -366,6 +366,99 @@
     "how-to-choose-a-driving-school-india": [
       "game-controller",
       "phone-mount"
+    ],
+    "driving-in-ahmedabad-guide": [
+      "dash-cam",
+      "sunshade",
+      "phone-mount"
+    ],
+    "driving-in-jaipur-guide": [
+      "sunshade",
+      "sunglasses",
+      "dash-cam"
+    ],
+    "driving-in-kerala-guide": [
+      "rain-gear",
+      "dash-cam",
+      "mmt-hotels"
+    ],
+    "driving-in-chandigarh-guide": [
+      "dash-cam",
+      "phone-mount"
+    ],
+    "delhi-to-jaipur-drive": [
+      "tyre-inflator",
+      "dash-cam",
+      "goibibo-hotels"
+    ],
+    "bengaluru-to-ooty-drive": [
+      "first-aid",
+      "tyre-inflator",
+      "mmt-hotels"
+    ],
+    "delhi-to-manali-drive": [
+      "tyre-inflator",
+      "first-aid",
+      "cleartrip"
+    ],
+    "chennai-to-bengaluru-drive": [
+      "tyre-inflator",
+      "dash-cam",
+      "car-charger"
+    ],
+    "driving-in-extreme-heat-india": [
+      "sunshade",
+      "tyre-inflator",
+      "sunglasses"
+    ],
+    "driving-through-flooded-roads": [
+      "first-aid",
+      "warning-triangle",
+      "rain-gear"
+    ],
+    "adas-and-cruise-control-india": [
+      "dash-cam",
+      "obd-scanner"
+    ],
+    "tyre-burst-what-to-do": [
+      "tyre-inflator",
+      "warning-triangle",
+      "puncture-kit"
+    ],
+    "towing-a-car-india": [
+      "warning-triangle",
+      "first-aid"
+    ],
+    "car-battery-care-india": [
+      "obd-scanner",
+      "car-care"
+    ],
+    "how-to-check-engine-oil-and-coolant": [
+      "obd-scanner",
+      "car-care",
+      "tyre-inflator"
+    ],
+    "change-address-on-driving-licence-india": [
+      "phone-mount",
+      "dash-cam"
+    ],
+    "duplicate-driving-licence-india": [
+      "phone-mount",
+      "dash-cam"
+    ],
+    "commercial-driving-licence-india": [
+      "dash-cam",
+      "phone-mount",
+      "car-charger"
+    ],
+    "old-vehicle-scrappage-policy-india": [
+      "car-care",
+      "obd-scanner"
+    ],
+    "car-insurance-claim-process-india": [
+      "dash-cam",
+      "warning-triangle",
+      "first-aid"
     ]
   },
   "cuelinksVerification": "VERIFY-CL-FNLQOKDY",
