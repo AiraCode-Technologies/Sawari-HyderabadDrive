@@ -552,6 +552,96 @@
     "road-tax-india-explained": [
       "dash-cam",
       "car-care"
+    ],
+    "driving-in-mysuru-guide": [
+      "dash-cam",
+      "phone-mount",
+      "goibibo-hotels"
+    ],
+    "driving-in-coimbatore-guide": [
+      "dash-cam",
+      "phone-mount",
+      "mmt-hotels"
+    ],
+    "driving-in-nagpur-guide": [
+      "sunshade",
+      "sunglasses",
+      "tyre-inflator"
+    ],
+    "driving-in-bhopal-guide": [
+      "dash-cam",
+      "phone-mount"
+    ],
+    "bengaluru-to-chikmagalur-drive": [
+      "tyre-inflator",
+      "first-aid",
+      "mmt-hotels"
+    ],
+    "ahmedabad-to-udaipur-drive": [
+      "tyre-inflator",
+      "dash-cam",
+      "goibibo-hotels"
+    ],
+    "delhi-to-nainital-drive": [
+      "tyre-inflator",
+      "first-aid",
+      "cleartrip"
+    ],
+    "kochi-to-munnar-drive": [
+      "rain-gear",
+      "first-aid",
+      "mmt-hotels"
+    ],
+    "road-markings-india": [
+      "dash-cam",
+      "phone-mount"
+    ],
+    "car-fire-what-to-do": [
+      "first-aid",
+      "warning-triangle"
+    ],
+    "driving-on-gravel-and-unpaved-roads": [
+      "tyre-inflator",
+      "puncture-kit",
+      "first-aid"
+    ],
+    "reading-tyre-size-codes": [
+      "tyre-inflator",
+      "puncture-kit"
+    ],
+    "clutch-wear-signs": [
+      "obd-scanner",
+      "car-care"
+    ],
+    "suspension-problems-signs": [
+      "obd-scanner",
+      "tyre-inflator"
+    ],
+    "getting-back-to-driving-after-a-break": [
+      "dash-cam",
+      "phone-mount",
+      "game-controller"
+    ],
+    "check-vehicle-details-by-number": [
+      "dash-cam",
+      "car-care"
+    ],
+    "duplicate-rc-india": [
+      "phone-mount",
+      "dash-cam"
+    ],
+    "transfer-car-insurance-when-selling": [
+      "dash-cam",
+      "car-care"
+    ],
+    "no-claim-bonus-ncb-explained": [
+      "dash-cam",
+      "warning-triangle"
+    ],
+    "car-loan-basics-india": [
+      "dash-cam",
+      "car-care",
+      "phone-mount"
     ]
   },
   "cuelinksVerification": "VERIFY-CL-FNLQOKDY",
