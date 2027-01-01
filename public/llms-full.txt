@@ -12,7 +12,7 @@ Key facts:
 - Cities: chosen in the game's route list. Shop boards are in Telugu in Hyderabad, Kannada in Bengaluru and Marathi in Mumbai, with TS, KA or MH number plates; in any city the spoken directions can be in English, Hindi, Telugu, Kannada or Marathi
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu, Telugu, Kannada and Marathi; blog (217 articles) in English
+- Languages: website in English, Hindi, Urdu, Telugu, Kannada and Marathi; blog (237 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with any state transport department (RTA or RTO) or the traffic police
 
@@ -584,6 +584,64 @@ Yes. Sawari has a free Tank Bund Road route in your browser on a phone, tablet, 
 
 ---
 
+# Car loan basics in India: what to know before you borrow
+
+URL: https://sawari.airacode.online/blog/car-loan-basics-india.html
+Category: Learning to drive · Published 2027-01-02 · Updated 2027-01-02
+
+Most new cars in India are bought with a loan. A car loan makes buying easier, but it is a commitment for years. Understanding the basics helps you choose a loan you can afford and avoid surprises.
+
+## The key terms
+
+- **Loan amount**: what you borrow. Lenders often finance a large share of the car's price.
+
+- **Down payment**: what you pay yourself. A bigger down payment means a smaller loan.
+
+- **Interest rate**: the cost of borrowing. Fixed or floating, depending on the lender.
+
+- **Tenure**: how long you repay, often several years.
+
+- **EMI**: the fixed monthly payment.
+
+## Tenure and EMI
+
+A longer tenure lowers the EMI but increases the total interest you pay. A shorter tenure raises the EMI but saves money overall. Choose the shortest tenure with an EMI that fits comfortably in your monthly budget, leaving room for fuel, insurance, servicing and parking.
+
+## Fees and charges
+
+- Processing fees.
+
+- Charges for paying off the loan early.
+
+- Late payment charges.
+
+- Insurance or other products bundled with the loan.
+
+Ask for every charge in writing.
+
+Compare offers from banks and lenders, not only the one at the dealer. Look at the total cost over the whole loan, not just the interest rate or the EMI.
+
+## The full cost of the car
+
+Borrowing is based on the car's price, but you also pay road tax, registration and insurance. Read the on-road price of a car (https://sawari.airacode.online/blog/on-road-price-of-a-car-india.html). Still choosing? See hatchback, sedan or SUV (https://sawari.airacode.online/blog/hatchback-sedan-or-suv-first-car.html).
+
+## After the last EMI
+
+The lender's name stays on your RC until you remove it. Get the NOC and apply to the RTO; see removing hypothecation from your RC (https://sawari.airacode.online/blog/hypothecation-removal-from-rc.html).
+
+## Frequently asked questions
+
+**Does a car loan cover the on-road price?**
+Many lenders finance a share of the car's price, and some include parts of the on-road cost. You usually pay the rest as a down payment. Check what your lender covers.
+
+**Is a longer car loan better?**
+A longer tenure gives a lower EMI but you pay more interest in total. A shorter tenure costs more each month but less overall. Choose an EMI you can comfortably afford.
+
+**What happens after I finish paying the car loan?**
+The lender sends an NOC. You then apply to remove the lender's name, called hypothecation, from your RC.
+
+---
+
 # DigiLocker and mParivahan: carrying your licence and RC on your phone
 
 URL: https://sawari.airacode.online/blog/digilocker-and-mparivahan-documents.html
@@ -686,6 +744,214 @@ No. LMV covers cars, jeeps and similar light vehicles. To ride a two-wheeler you
 
 **How do I add a new class to my driving licence?**
 You apply for a learner's licence for the new class, wait the required period, then pass a driving test for that class. You can start the process on the Parivahan Sarathi service.
+
+---
+
+# Getting back to driving after a long break
+
+URL: https://sawari.airacode.online/blog/getting-back-to-driving-after-a-break.html
+Category: Learning to drive · Published 2027-01-02 · Updated 2027-01-02
+
+Many people stop driving for a while: after moving cities, having a baby, an illness, or simply relying on cabs. Getting back behind the wheel can feel scary, but the skills come back faster than you expect if you build up step by step.
+
+## Check the paperwork
+
+- Check your driving licence has not expired. If it has, renew it first.
+
+- Make sure the car's insurance and PUC certificate are valid.
+
+- Keep the documents in the car, or on DigiLocker; see DigiLocker and mParivahan (https://sawari.airacode.online/blog/digilocker-and-mparivahan-documents.html).
+
+## Get the car ready
+
+If the car has been standing, check the battery, tyre pressures, brakes and fluids, or have a mechanic do it. Then set up your seat, mirrors and steering before every drive. See seat and steering setup (https://sawari.airacode.online/blog/driving-position-seat-and-steering-setup.html).
+
+## Start small
+
+- Drive on quiet roads or an empty parking area first, early in the morning.
+
+- Practise the basics: smooth starts and stops, turning, reversing and parking.
+
+- Take short, regular drives rather than one long one.
+
+- Add busier roads, then peak traffic and night driving, as you feel ready.
+
+Take an experienced, calm driver with you for the first few drives. They can help with navigation and spot things you miss, without taking over.
+
+## Refresher lessons
+
+A few lessons with an instructor can speed things up and fix old habits. Our guide to choosing a driving school (https://sawari.airacode.online/blog/how-to-choose-a-driving-school-india.html) helps you find a good one.
+
+## Practise at home
+
+A simulator cannot replace real driving, but it can help you get used to reading junctions, signals and traffic again. The guided lessons in Sawari (https://sawari.airacode.online/play.html#lessons) run in your browser for free. For more on building confidence, read learning to drive as an adult (https://sawari.airacode.online/blog/learning-to-drive-as-an-adult.html) and first solo drive tips (https://sawari.airacode.online/blog/first-solo-drive-tips.html).
+
+## Frequently asked questions
+
+**Is my driving licence still valid after years of not driving?**
+Not driving does not cancel a licence, but licences do expire. Check the validity date on yours, and renew it if needed before you drive.
+
+**Should I take refresher lessons?**
+If you have not driven for a long time, or you are nervous, a few refresher lessons with an instructor are a good idea. Many driving schools offer them.
+
+**How long does it take to get confident again?**
+It varies. Most people feel much more comfortable after a few short, regular drives on quiet roads before moving to busier traffic.
+
+---
+
+# How to check vehicle details by number plate in India
+
+URL: https://sawari.airacode.online/blog/check-vehicle-details-by-number.html
+Category: Learning to drive · Published 2027-01-02 · Updated 2027-01-02
+
+Every vehicle registered in India is recorded in the national vehicle database. Using official services, you can look up basic details of a vehicle by its registration number. It is useful when buying a used car, checking your own records, or confirming a vehicle's details.
+
+## What you can see
+
+A public search usually shows:
+
+- the make and model, and the fuel type,
+
+- the registration date and the registering RTO,
+
+- whether insurance, fitness and PUC are valid, and until when,
+
+- the owner's name, partly hidden for privacy.
+
+The exact details shown can change. Addresses and phone numbers are not shown.
+
+## How to check
+
+- Go to the vehicle services on the official Parivahan portal (https://parivahan.gov.in/parivahan/), or open the mParivahan app.
+
+- Find the option to search by registration number.
+
+- Enter the full number, such as the letters and digits on the plate, and submit.
+
+Use only official government services. Some unofficial apps and websites show data that may be wrong or out of date, or collect your own details. Do not pay anyone for a basic vehicle lookup.
+
+## Buying a used car
+
+Check that the model, registration date and fuel type match what the seller says, and that insurance is valid. Then check the physical RC, the chassis and engine numbers on the car, and whether there is a bank loan recorded against it. See hypothecation on the RC (https://sawari.airacode.online/blog/hypothecation-removal-from-rc.html) and our guide to buying a used car (https://sawari.airacode.online/blog/buying-a-used-car-hyderabad.html).
+
+## Your own vehicle
+
+Looking up your own vehicle is a quick way to check when your insurance, PUC or registration expire. You can also keep your RC in DigiLocker; see DigiLocker and mParivahan (https://sawari.airacode.online/blog/digilocker-and-mparivahan-documents.html).
+
+## Use it responsibly
+
+These services are for legitimate uses such as checking a vehicle you are buying or your own records. Do not use them to track or harass people.
+
+## Frequently asked questions
+
+**Can I check a car's details using its number plate?**
+Yes. Official services on the Parivahan portal and the mParivahan app let you search by registration number and see basic details such as the model, registration date, fuel type and the status of insurance and fitness.
+
+**Will I see the owner's full name and address?**
+No. To protect privacy, public searches usually show only limited details, with the owner's name partly hidden and no address.
+
+**Why should I check before buying a used car?**
+It helps you confirm the model, age and fuel type match what the seller says, and whether insurance and registration are valid. It does not replace a full check of the RC, loan status and the car itself.
+
+---
+
+# Lost your RC? How to get a duplicate registration certificate in India
+
+URL: https://sawari.airacode.online/blog/duplicate-rc-india.html
+Category: Learning to drive · Published 2027-01-02 · Updated 2027-01-02
+
+The registration certificate (RC) proves your vehicle is registered and who owns it. If it is lost, stolen or badly damaged, you can apply for a duplicate from the transport office where the vehicle is registered.
+
+## Step 1: Report the loss
+
+If the RC is lost or stolen, report it to the police, in person or online where your state allows. Keep a copy of the report or acknowledgement. If the RC is only damaged, keep the damaged card to hand in.
+
+## Step 2: Apply for the duplicate
+
+The application is usually made on Form 26. Many states let you apply online through the vehicle services on the Parivahan portal (https://parivahan.gov.in/parivahan/). You usually need:
+
+- Form 26.
+
+- The police report, or the damaged RC.
+
+- Valid insurance and PUC certificate.
+
+- ID and address proof.
+
+- An NOC from the lender if there is a loan on the vehicle.
+
+Pay the fee, and visit the RTO if your state asks you to. The exact steps and fees vary by state.
+
+## Step 3: Get the new RC
+
+Once approved, the duplicate RC is sent by post or collected from the RTO. Check all the details carefully when it arrives.
+
+Keep your RC in DigiLocker. If you lose the card, you can still show the digital copy, and it makes the duplicate process easier. See DigiLocker and mParivahan (https://sawari.airacode.online/blog/digilocker-and-mparivahan-documents.html).
+
+## Lost your licence too?
+
+The process for a licence is similar; see how to get a duplicate driving licence (https://sawari.airacode.online/blog/duplicate-driving-licence-india.html). For the documents to keep in the car, read car documents to carry in India (https://sawari.airacode.online/blog/car-documents-to-carry-india.html).
+
+## Frequently asked questions
+
+**What should I do first if I lose my RC?**
+Report the loss to the police and keep a copy of the report or acknowledgement. You will need it to apply for a duplicate RC, and it protects you if the RC is misused.
+
+**Which form is used for a duplicate RC?**
+The application is usually made on Form 26, at the RTO where the vehicle is registered or online through the Parivahan portal where your state allows.
+
+**Can I drive while waiting for the duplicate RC?**
+Carrying a copy of the police report and the application receipt can help, and you can show your RC through DigiLocker or mParivahan if it is available there. Check your state's rules.
+
+---
+
+# No-claim bonus (NCB) in car insurance explained
+
+URL: https://sawari.airacode.online/blog/no-claim-bonus-ncb-explained.html
+Category: Learning to drive · Published 2027-01-02 · Updated 2027-01-02
+
+The no-claim bonus, or NCB, is a reward for not making insurance claims. Each year you go without a claim, the own-damage part of your car insurance premium gets cheaper. Over a few years it can add up to a big saving.
+
+## How it works
+
+The bonus is a discount on the own-damage part of your premium, not on third-party cover. It commonly grows with each claim-free year, often starting around 20% and rising up to about 50% after several years. Check your insurer's exact scale.
+
+## Losing the bonus
+
+- An own-damage claim usually resets the bonus to zero at the next renewal.
+
+- Letting the policy lapse for too long can also cost you the bonus. Renew on time.
+
+For small scratches and dents, compare the repair bill with the bonus you would lose. Sometimes paying for a minor repair yourself is cheaper over the next few years.
+
+## NCB protection
+
+Many insurers offer an NCB protection add-on. It lets you make a limited number of claims without losing the bonus. It costs extra, so it suits people with a high bonus who want peace of mind.
+
+## The bonus belongs to you
+
+The NCB is linked to the policy holder, not the car. When you sell a car:
+
+- Ask your insurer for an NCB certificate or retention letter.
+
+- Use it on the policy for your next car.
+
+The buyer of your old car does not get your bonus. See transferring car insurance when selling (https://sawari.airacode.online/blog/transfer-car-insurance-when-selling.html).
+
+## Keeping it
+
+The best way to keep the bonus is to avoid accidents in the first place. Good habits help: a safe gap, smooth braking and careful parking. Read defensive driving tips (https://sawari.airacode.online/blog/defensive-driving-tips-india.html). If you do need to claim, see the car insurance claim process (https://sawari.airacode.online/blog/car-insurance-claim-process-india.html).
+
+## Frequently asked questions
+
+**How much is the no-claim bonus?**
+It is commonly a discount on the own-damage part of the premium that grows with each claim-free year, often starting around 20% and rising up to 50% after several years. Check your insurer's exact scale.
+
+**Do I lose my NCB if I make a claim?**
+Usually, yes. An own-damage claim generally resets the bonus unless you have an NCB protection add-on. For small damage, it can be cheaper to pay yourself than to lose the bonus.
+
+**Can I move my NCB to a new car?**
+Yes. The bonus belongs to you, not the car. When you sell a car, ask the insurer for an NCB certificate and use it on the policy for your next car.
 
 ---
 
@@ -800,6 +1066,60 @@ Yes. You cannot transfer ownership easily while a lender's name is still on the 
 
 ---
 
+# Road markings in India: what the white and yellow lines mean
+
+URL: https://sawari.airacode.online/blog/road-markings-india.html
+Category: Learning to drive · Published 2027-01-02 · Updated 2027-01-02
+
+Road markings are instructions painted on the road. In India they are not always fresh or complete, but where they exist, they tell you where to stop, which lane to use and when you may overtake. They also come up in the learner's licence test.
+
+## White lines
+
+- **Broken white line**: marks lanes or the centre of a road. You may cross it to change lanes or overtake, when it is safe.
+
+- **Solid white line**: do not cross it. You may see it near junctions, bridges and bends.
+
+- **Edge line**: a solid line along the edge of the carriageway, marking the side of the road.
+
+## Yellow lines
+
+- **Solid yellow centre line**: on many roads, it means no overtaking. Stay on your side.
+
+- **Double solid yellow lines**: a stricter no-overtaking marking. Never cross them.
+
+- **Solid and broken together**: you may cross only from the side with the broken line.
+
+Crossing into oncoming traffic on a bend or hill is one of the most dangerous things on Indian roads. Where the centre line is solid, stay in your lane. Driving on the wrong side is also a fault in Sawari.
+
+## At junctions and crossings
+
+- **Stop line**: a solid white line across your lane at a signal or stop sign. Stop behind it, not on it.
+
+- **Zebra crossing**: white stripes for people on foot. Stop before it and let them cross. See zebra crossings and pedestrians (https://sawari.airacode.online/blog/zebra-crossings-and-pedestrians.html).
+
+- **Yellow box**: a criss-cross box at some busy junctions. Enter only if your exit is clear.
+
+## Arrows and words
+
+Arrows in a lane show which way it goes: straight, left, right or U-turn. Choose your lane early, before the arrows end. Words such as STOP, SLOW or BUS may also be painted on the road. Our guide to indicators and lane discipline (https://sawari.airacode.online/blog/indicators-and-lane-discipline.html) explains how to pick a lane.
+
+## Markings and signs together
+
+Markings work with road signs. If they disagree, follow the sign, and drive for the conditions. To learn the signs too, read road signs for the learner's licence test (https://sawari.airacode.online/blog/road-signs-india-learner-licence-test.html), and practise in the free guided lessons in Sawari (https://sawari.airacode.online/play.html#lessons).
+
+## Frequently asked questions
+
+**What does a solid yellow line in the middle of the road mean?**
+On many Indian roads, a solid yellow line in the centre means you must not cross it to overtake. Double solid lines mean the same, more strictly. Stay on your side.
+
+**Can I cross a broken white line?**
+Yes. Broken white lines mark lanes and the centre of the road where you may change lanes or overtake, when it is safe and after signalling.
+
+**What is a yellow box junction?**
+Some cities paint a yellow criss-cross box at busy junctions. You should not enter the box unless your exit is clear, so that you do not block the junction.
+
+---
+
 # Road tax in India explained: how it works and what you pay
 
 URL: https://sawari.airacode.online/blog/road-tax-india-explained.html
@@ -845,6 +1165,54 @@ If you move the car to another state for good, you usually have to register it t
 
 **Is road tax lower for electric cars?**
 Many states have cut or waived road tax for electric vehicles to encourage them. The discounts differ by state and can change, so check your state's current rules.
+
+---
+
+# Transferring car insurance when you buy or sell a used car
+
+URL: https://sawari.airacode.online/blog/transfer-car-insurance-when-selling.html
+Category: Learning to drive · Published 2027-01-02 · Updated 2027-01-02
+
+When a used car is sold, its RC moves to the new owner, and so should its insurance. If the policy stays in the seller's name, the new owner may struggle to claim after an accident, and the seller may be pulled into claims for a car they no longer own.
+
+## For the seller
+
+- Transfer the RC to the new owner first; see selling your car and RC transfer (https://sawari.airacode.online/blog/selling-your-car-rc-transfer-telangana.html).
+
+- Tell your insurer you have sold the car.
+
+- Ask for your **no-claim bonus** certificate, so you can use the discount on your next car.
+
+- Keep copies of the sale papers and the date you handed over the car.
+
+## For the buyer
+
+- Check the current policy is valid before you buy.
+
+- Apply to the insurer to transfer the policy into your name soon after the sale, ideally within a couple of weeks.
+
+- Submit the documents the insurer asks for, usually the proposal form, the old policy, the sale papers and the new RC or transfer proof.
+
+- Pay any difference in premium, as the seller's no-claim bonus does not pass to you.
+
+You can also choose to buy a new policy in your name instead. Compare the cover and price.
+
+Do not drive the car for long with insurance still in the seller's name. If there is an accident, the claim can become complicated. Sort out the RC and insurance transfer together.
+
+## The no-claim bonus
+
+The no-claim bonus is a discount for claim-free years, and it belongs to the owner, not the car. Read the no-claim bonus explained (https://sawari.airacode.online/blog/no-claim-bonus-ncb-explained.html) for how it works. For the basics of cover, see car insurance basics (https://sawari.airacode.online/blog/car-insurance-basics-india.html).
+
+## Frequently asked questions
+
+**Does car insurance transfer automatically with the car?**
+Not completely. Third-party cover is linked to the vehicle, but the new owner should apply to the insurer to transfer the policy into their name soon after the sale, with the new RC or transfer papers.
+
+**Does the no-claim bonus go to the new owner?**
+No. The no-claim bonus belongs to the person, not the car. The seller can keep it and use it on their next car, and the new owner's premium is recalculated.
+
+**What documents are needed to transfer car insurance?**
+Insurers usually ask for the proposal form, the old policy, the RC or transfer papers showing the new owner, the sale documents such as Form 29 and 30, and an inspection if needed.
 
 ---
 
@@ -4756,6 +5124,60 @@ Dust storms are most common before the monsoon, roughly April to June, especiall
 
 ---
 
+# Driving on gravel, mud and unpaved roads
+
+URL: https://sawari.airacode.online/blog/driving-on-gravel-and-unpaved-roads.html
+Category: Road skills · Published 2027-01-02 · Updated 2027-01-02
+
+Many drives in India, to a village, a farmhouse, a temple or a homestay, end on a kacha road: gravel, dirt or mud. Road works and diversions also put you on loose surfaces. These need slower, gentler driving than tarmac.
+
+## Slow down
+
+Gravel and dirt give much less grip than tar. It takes longer to stop and the car may slide in a turn. Slow down before you leave the tar, and keep your speed low. Leave a bigger gap to the car in front, whose wheels will also throw up stones and dust.
+
+## Smooth inputs
+
+- **Steering**: turn gently and early. Sharp turns can make the front slide.
+
+- **Braking**: brake gently and in a straight line, before the bend, not in it.
+
+- **Accelerating**: pull away gently so the wheels do not spin.
+
+## Ruts, rocks and ground clearance
+
+Deep ruts and rocks can hit the underside of low cars. Drive with one wheel on the raised middle and one on the edge if the ruts are deep, or straddle obstacles rather than driving over them. Cross bumps and gullies at an angle, slowly. If it looks too rough, stop and walk ahead to check, or turn back. See driving over potholes and bad roads (https://sawari.airacode.online/blog/driving-over-potholes-bad-roads.html).
+
+## Mud
+
+Mud is slippery and can hide deep holes. Keep a steady, slow speed in a low gear and avoid stopping in the middle. If you get stuck:
+
+- Stop spinning the wheels.
+
+- Straighten the steering.
+
+- Rock gently between first and reverse.
+
+- Put stones, branches or mats under the driven wheels.
+
+Unpaved roads along hillsides can have soft edges that give way, especially after rain. Keep away from the edge, and do not drive on a road that is washed out or cracked.
+
+## After the drive
+
+Check the tyres for cuts and stones, and wash mud from the wheel arches and underbody. If the steering pulls afterwards, have the wheel alignment checked; see wheel alignment and balancing (https://sawari.airacode.online/blog/wheel-alignment-and-balancing-india.html).
+
+## Frequently asked questions
+
+**How fast should I drive on a gravel road?**
+Much slower than on tar. Loose gravel gives far less grip, so braking and steering take longer to work. Drive at a speed where you could stop well within the distance you can see.
+
+**Can a normal hatchback drive on unpaved roads?**
+On most dry, smooth dirt roads, yes, if you go slowly. Deep ruts, rocks and mud can damage low cars, so ask locals about the road and turn back if it looks too rough.
+
+**What should I do if my car gets stuck in mud?**
+Do not spin the wheels hard, which digs them deeper. Straighten the steering, try gently rocking between first and reverse, and put stones, branches or floor mats under the driven wheels for grip.
+
+---
+
 # Engine braking explained: slowing down with the gears
 
 URL: https://sawari.airacode.online/blog/engine-braking-explained.html
@@ -4805,6 +5227,69 @@ Yes. Many automatics have a manual mode, L, 2 or a B mode that holds a lower gea
 
 **Do brake lights come on when engine braking?**
 Usually not, because you are not pressing the brake pedal. If you need to slow down a lot with traffic behind you, touch the brake lightly so drivers behind know.
+
+---
+
+# How to read a tyre: size, load, speed rating and age
+
+URL: https://sawari.airacode.online/blog/reading-tyre-size-codes.html
+Category: Road skills · Published 2027-01-02 · Updated 2027-01-02
+
+The side of every tyre is covered in numbers and letters. They tell you its size, how much weight it can carry, how fast it can safely go and when it was made. Knowing how to read them helps you buy the right tyres and spot old ones.
+
+## The size code
+
+A typical car tyre might say **185/65 R15 88H**.
+
+| Part | Meaning |
+|---|---|
+| 185 | Width of the tyre in millimetres. |
+| 65 | Aspect ratio: sidewall height as a percentage of the width. |
+| R | Radial construction, used on almost all car tyres. |
+| 15 | Rim diameter in inches. |
+| 88 | Load index: how much weight each tyre can carry. |
+| H | Speed rating: the highest speed the tyre is built for. |
+
+## Load and speed
+
+The load index and speed rating should be at least as high as the car maker recommends. You can find the right values in the owner's manual or on a sticker, often on the driver's door frame or fuel flap. Never fit tyres with a lower rating.
+
+## How old is the tyre?
+
+Find the four-digit date code on the sidewall. The first two digits are the week, and the last two are the year. **2524** means week 25 of 2024.
+
+Rubber ages even if the tyre is not used. Many makers advise having tyres checked carefully after about five years and replacing them by around ten years from manufacture, whatever the tread. Check the spare too.
+
+## Other markings
+
+- **Tubeless**: most modern car tyres are tubeless.
+
+- **Tread wear indicators**: small raised bars in the grooves. When the tread is level with them, replace the tyre.
+
+- **Rotation arrows**: on some tyres, they show which way the tyre should turn.
+
+## When buying tyres
+
+- Buy the size and ratings your car maker recommends.
+
+- Check the date code: do not accept tyres that are already years old.
+
+- Replace tyres in pairs on the same axle.
+
+- Have wheel balancing done after fitting; see wheel alignment and balancing (https://sawari.airacode.online/blog/wheel-alignment-and-balancing-india.html).
+
+Then keep them in shape with regular tyre pressure checks (https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html).
+
+## Frequently asked questions
+
+**What does 185/65 R15 mean on a tyre?**
+185 is the tyre's width in millimetres, 65 is the height of the sidewall as a percentage of the width, R means radial construction, and 15 is the wheel rim size in inches.
+
+**How do I find out how old my tyres are?**
+Look for a four-digit code on the sidewall. The first two digits are the week and the last two are the year it was made. For example, 2524 means week 25 of 2024.
+
+**Can I fit a different size tyre on my car?**
+Only sizes approved by the car maker. Check the owner's manual or the sticker on the door frame, and ask a trusted tyre shop. The wrong size can affect safety, the speedometer and your insurance.
 
 ---
 
@@ -4866,6 +5351,68 @@ Dooring is when a driver or passenger opens a car door into the path of a cyclis
 
 ---
 
+# Signs of car suspension problems on Indian roads
+
+URL: https://sawari.airacode.online/blog/suspension-problems-signs.html
+Category: Road skills · Published 2027-01-02 · Updated 2027-01-02
+
+Your car's suspension keeps the tyres on the road and the ride comfortable. Potholes, speed breakers and broken roads in India give it a hard life. Worn suspension makes the car less stable and less safe, so it is worth knowing the signs.
+
+## What to listen for
+
+- **Knocking or clunking** over bumps and speed breakers.
+
+- **Creaking or squeaking** when going over bumps or turning.
+
+- **Rattling** from a corner of the car on rough roads.
+
+## How the car feels
+
+- The car bounces or floats after a bump instead of settling quickly.
+
+- The nose dips a lot when you brake.
+
+- The car leans a lot in corners.
+
+- It pulls to one side or the steering feels vague.
+
+## What to look at
+
+- One corner of the car sitting lower than the others when parked.
+
+- Oil leaking from a shock absorber.
+
+- Uneven or patchy tyre wear.
+
+A simple test: press down hard on one corner of the parked car and let go. If it keeps bouncing, that shock absorber may be worn.
+
+Worn suspension makes braking distances longer and the car harder to control in an emergency. If you notice these signs, get the car checked soon, not at the next service.
+
+## How to make it last
+
+- Slow right down for speed breakers and cross them straight, not at an angle. See speed breakers and speed limits (https://sawari.airacode.online/blog/speed-breakers-speed-limits-hyderabad.html).
+
+- Avoid potholes where you safely can; read driving over potholes (https://sawari.airacode.online/blog/driving-over-potholes-bad-roads.html).
+
+- Do not overload the car.
+
+- Get the suspension checked at each service.
+
+After suspension work, have the wheel alignment checked; see wheel alignment and balancing (https://sawari.airacode.online/blog/wheel-alignment-and-balancing-india.html).
+
+## Frequently asked questions
+
+**How can I tell if my shock absorbers are worn?**
+A simple test is to press down hard on one corner of the parked car and let go. If it bounces more than once or twice, the shock absorber may be worn. A mechanic can check properly.
+
+**Why does my car knock over speed breakers?**
+A knock or clunk over bumps often comes from worn suspension parts such as bushes, links or mountings. Have it checked, as worn parts can affect steering and braking.
+
+**Is it safe to drive with bad suspension?**
+Worn suspension makes the car less stable, especially when braking or turning, and it can wear tyres faster. Have it checked soon, and drive gently until it is fixed.
+
+---
+
 # Signs your car brakes need attention
 
 URL: https://sawari.airacode.online/blog/brake-wear-warning-signs.html
@@ -4924,6 +5471,68 @@ No. A soft or spongy pedal can mean air in the brake lines, a fluid leak or low 
 
 ---
 
+# Signs your clutch is wearing out, and how to make it last
+
+URL: https://sawari.airacode.online/blog/clutch-wear-signs.html
+Category: Road skills · Published 2027-01-02 · Updated 2027-01-02
+
+In a manual car, the clutch is one of the parts that wears most, and stop-start Indian traffic is hard on it. Knowing the signs of a worn clutch lets you fix it before it fails, and a few good habits can make it last much longer.
+
+## Signs of a worn clutch
+
+- **Slipping**: the engine revs rise but the car does not speed up to match, especially in a high gear or uphill.
+
+- **High biting point**: the clutch only engages near the top of the pedal's travel.
+
+- **Burning smell**: a sharp smell, often after a hill start or heavy traffic.
+
+- **Hard gear changes**: gears crunch or are hard to select.
+
+- **Judder**: the car shakes as you pull away.
+
+- **Pedal feel**: the pedal feels soft, sticky, very heavy or makes noises.
+
+If you notice these, have a mechanic check the clutch.
+
+## Habits that wear the clutch
+
+- Riding the clutch: keeping it half pressed in traffic.
+
+- Resting your foot on the pedal while driving.
+
+- Holding the car on a hill with the clutch instead of the brake or handbrake.
+
+- Revving high and releasing the clutch slowly to pull away.
+
+- Sitting at signals in gear with the clutch pressed.
+
+## Habits that make it last
+
+- Pull away with gentle revs and a smooth release.
+
+- At long stops, shift to neutral and take your foot off the clutch.
+
+- Use the handbrake for hill starts; see hill starts (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html).
+
+- In slow traffic, leave a gap and creep in first gear rather than constantly slipping the clutch. Read driving in traffic jams (https://sawari.airacode.online/blog/driving-in-traffic-jams-tips.html).
+
+- Keep your left foot on the floor when you are not changing gear.
+
+Good clutch control is one of the first things a learner practises. Our guide to driving a manual car (https://sawari.airacode.online/blog/how-to-drive-a-manual-car-clutch-control.html) explains the biting point step by step.
+
+## Frequently asked questions
+
+**How do I know if my clutch is slipping?**
+If the engine revs rise when you press the accelerator but the car does not speed up as it should, especially in a high gear or uphill, the clutch may be slipping.
+
+**How long does a clutch last?**
+It depends greatly on how and where you drive. Heavy city traffic and hill driving wear a clutch faster. Good clutch habits can make it last much longer.
+
+**Is it bad to rest my foot on the clutch pedal?**
+Yes. Even light pressure can partly disengage the clutch and wear it faster. Keep your left foot on the floor or the footrest when you are not changing gear.
+
+---
+
 # Toll plazas in India: how to drive through safely and quickly
 
 URL: https://sawari.airacode.online/blog/toll-plazas-how-to-drive-through.html
@@ -4973,6 +5582,68 @@ National highway toll plazas are set up for FASTag. Without a valid tag, you usu
 
 **How fast can I drive through a toll plaza?**
 Slow right down. Most toll lanes have barriers that open only after the tag is read, so approach at walking pace and stop if the barrier does not lift.
+
+---
+
+# What to do if your car catches fire
+
+URL: https://sawari.airacode.online/blog/car-fire-what-to-do.html
+Category: Road skills · Published 2027-01-02 · Updated 2027-01-02
+
+Car fires are rare, but they happen, especially in the heat of an Indian summer. The most important thing is simple: get everyone out and away from the car quickly. A car can be replaced; people cannot.
+
+## Warning signs
+
+- Smoke from under the bonnet or the dashboard.
+
+- A smell of burning plastic, rubber or fuel.
+
+- The temperature gauge rising quickly, or warning lights coming on.
+
+- Fuses blowing again and again, or lights flickering.
+
+## If you see smoke or fire
+
+- Signal, pull over to a safe place off the road, away from fuel stations, buildings and dry grass if you can.
+
+- Switch off the engine.
+
+- Get everyone out at once. Help children and older passengers first. Do not stop for bags.
+
+- Move at least 30 metres away, and keep other people back.
+
+- Call 112, or 101 for the fire service.
+
+Do not open the bonnet. The rush of air can make a small fire suddenly much bigger. Only use a fire extinguisher if the fire is very small, you have a clear way to escape, and you can do it without opening the bonnet fully.
+
+## On an expressway
+
+Stop on the shoulder, as far left as you can, and switch on your hazard lights. Get everyone out on the side away from traffic and stand behind the barrier. Call 112, and the expressway helpline if there is one.
+
+## Preventing car fires
+
+- Service the car regularly, and fix fuel or oil leaks at once.
+
+- Use an authorised fitter for CNG kits and extra electrical accessories.
+
+- Do not ignore overheating; see what to do if your car overheats (https://sawari.airacode.online/blog/car-overheating-what-to-do.html).
+
+- Do not leave lighters, aerosols, sanitiser or spare fuel in a hot car.
+
+- Carry a small car fire extinguisher, and learn how it works.
+
+Keep the emergency numbers handy; see emergency numbers for drivers (https://sawari.airacode.online/blog/emergency-numbers-for-drivers-hyderabad.html). For other problems on the road, read what to do if your car breaks down (https://sawari.airacode.online/blog/car-breakdown-what-to-do.html).
+
+## Frequently asked questions
+
+**Should I open the bonnet if there is smoke?**
+No. Opening the bonnet lets in air that can make a fire flare up. Get everyone away from the car and call for help.
+
+**Which number do I call for a car fire in India?**
+Call 112, the national emergency number, or 101 for the fire service. Tell them where you are as exactly as you can.
+
+**What causes most car fires?**
+Common causes include fuel or oil leaks, electrical faults, badly fitted aftermarket wiring or CNG kits, and overheating. Regular servicing and using authorised fitters lower the risk.
 
 ---
 
@@ -13178,6 +13849,110 @@ Only overtake where you can see a long, clear stretch of road ahead, never on a 
 
 ---
 
+# Ahmedabad to Udaipur by car: route, stops and driving tips
+
+URL: https://sawari.airacode.online/blog/ahmedabad-to-udaipur-drive.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Udaipur, the city of lakes in Rajasthan, is an easy weekend drive from Ahmedabad. The road is a busy national highway that crosses from Gujarat into Rajasthan and climbs through the Aravalli hills, so expect trucks and a few ghat sections.
+
+## The route
+
+- **Ahmedabad to Himmatnagar**: head north-east out of the city on the national highway towards Udaipur.
+
+- **Himmatnagar to Shamlaji**: Shamlaji, with its old temple, is near the Gujarat–Rajasthan border.
+
+- **Shamlaji to Udaipur**: the road goes into Rajasthan and through the Aravalli hills, with some winding sections.
+
+Udaipur is roughly 250 to 260 km from Ahmedabad. Allow about five hours.
+
+## Leaving Ahmedabad
+
+Getting out of the city can be slow at peak hours. Start early. Our guide to driving in Ahmedabad (https://sawari.airacode.online/blog/driving-in-ahmedabad-guide.html) covers the city's main roads.
+
+## Trucks on the highway
+
+This highway is a major freight route, so trucks are everywhere, especially at night. Overtake only where you can see well ahead, do not sit in a truck's blind spot, and watch for trucks stopped on the shoulder. See driving past trucks and buses (https://sawari.airacode.online/blog/driving-past-trucks-and-buses-safely.html).
+
+Some hill sections have sharp bends and slow, heavy trucks climbing. Do not overtake on bends or near the crest of a hill, where you cannot see what is coming.
+
+## Arriving in Udaipur
+
+The old city around the City Palace and Lake Pichola has narrow, steep lanes built long before cars. Park at your hotel or a paid lot, and walk or take an auto. The newer parts of the city have wider roads and easier parking.
+
+## When to go
+
+October to March is the best time, with pleasant weather. Summers are very hot, and the monsoon can make the hill sections slippery. For more Rajasthan driving, read driving in Jaipur (https://sawari.airacode.online/blog/driving-in-jaipur-guide.html).
+
+## Frequently asked questions
+
+**How far is Udaipur from Ahmedabad?**
+Udaipur is roughly 250 to 260 km from Ahmedabad by road. The drive usually takes about five hours with a break.
+
+**Which route should I take from Ahmedabad to Udaipur?**
+Most people take the national highway north through Himmatnagar and Shamlaji, crossing into Rajasthan and through the Aravalli hills to Udaipur.
+
+**Is it easy to park in Udaipur's old city?**
+No. The lanes around the City Palace and Lake Pichola are narrow and crowded. Park at your hotel or a paid lot and walk or take an auto.
+
+---
+
+# Bengaluru to Chikmagalur by car: route, coffee country and hill roads
+
+URL: https://sawari.airacode.online/blog/bengaluru-to-chikmagalur-drive.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Chikmagalur is Karnataka's coffee country: green estates, misty hills and the state's highest peak. It is a popular weekend drive from Bengaluru, with a good highway most of the way and narrow hill roads at the end.
+
+## The route
+
+- **Bengaluru to Hassan**: head west on the Bengaluru–Mangaluru highway through Kunigal and Channarayapatna. It is a wide highway with tolls.
+
+- **Hassan to Chikmagalur**: turn north-west through Belur, known for its Hoysala temple, a good place to stop.
+
+- **Into the hills**: from town, narrow roads lead to the estates, Mullayanagiri and Baba Budangiri.
+
+Chikmagalur is roughly 240 to 250 km from Bengaluru. Allow about five hours.
+
+## Leaving Bengaluru
+
+Traffic out of the city on Tumakuru Road and the western highway can be slow on Friday evenings and weekend mornings. Start early. You can practise on the north Bengaluru route in Sawari, Hebbal (https://sawari.airacode.online/routes.html#hebbal).
+
+## Hill roads and Mullayanagiri
+
+The road to Mullayanagiri, Karnataka's highest peak, is narrow and winding, with sharp drops at the edge. In places only one car fits.
+
+- Go early, before the tourist traffic.
+
+- The vehicle going uphill usually has priority; be ready to reverse to a wider spot if needed.
+
+- Use a low gear coming down.
+
+- Local rules sometimes limit vehicles on busy days; check before you go.
+
+Read driving in narrow lanes (https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html) and our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html).
+
+## Estate stays
+
+Many homestays are on coffee estates down rough, steep tracks. Ask your host how to reach them, whether a small car can make it, and where to park.
+
+In the monsoon, the hills get very heavy rain, thick mist and sometimes landslides. Drive only in daylight, slow right down and check local news before you set out.
+
+For another coffee-country weekend, see Bengaluru to Coorg (https://sawari.airacode.online/blog/bengaluru-to-coorg-drive.html).
+
+## Frequently asked questions
+
+**How far is Chikmagalur from Bengaluru?**
+Chikmagalur town is roughly 240 to 250 km from Bengaluru. The drive usually takes about five hours with a break, more on long weekends.
+
+**Is the road to Mullayanagiri difficult?**
+The last stretch to Mullayanagiri, Karnataka's highest peak, is narrow and winding, with room for only one vehicle in places. Go early, drive slowly and be ready to reverse to a wider spot to let others pass.
+
+**When is the best time to visit Chikmagalur by car?**
+October to March usually has dry roads and cool weather. The monsoon is green and beautiful, but the hill roads get very heavy rain, mist and occasional landslides.
+
+---
+
 # Bengaluru to Coorg by car: route, stops and driving tips
 
 URL: https://sawari.airacode.online/blog/bengaluru-to-coorg-drive.html
@@ -13234,6 +14009,62 @@ The hill roads around Madikeri get very heavy rain in the monsoon, with mist, sl
 
 ---
 
+# Delhi to Nainital by car: route, hill roads and parking
+
+URL: https://sawari.airacode.online/blog/delhi-to-nainital-drive.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Nainital, built around a lake in the Kumaon hills, is one of the classic drives from Delhi. The trip is mostly flat highway through Uttar Pradesh, followed by a winding climb from Kathgodam into Uttarakhand.
+
+## The route
+
+- **Delhi to Moradabad**: head east on the highway through Hapur and Garhmukteshwar, crossing the Ganga.
+
+- **Moradabad to Haldwani**: north through Rampur and Rudrapur.
+
+- **Haldwani and Kathgodam to Nainital**: the road climbs about 35 km of hill road with many bends.
+
+Nainital is roughly 300 km from Delhi. Allow seven to eight hours, more on weekends.
+
+## Leaving Delhi
+
+Crossing east Delhi at peak hours can add a lot of time. Start early in the morning. Read our guide to driving in Delhi (https://sawari.airacode.online/blog/driving-in-delhi-guide.html) for the city's main roads.
+
+## The climb from Kathgodam
+
+- Use a low gear on the way down, and do not ride the brakes.
+
+- Keep to your side on bends, and honk lightly before blind corners.
+
+- Let faster local taxis pass when it is safe.
+
+- Do not stop on bends for photos; use marked viewpoints.
+
+Our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html) cover hill roads in more detail.
+
+## Parking and traffic in Nainital
+
+Nainital's lakeside Mall Road and the roads around it are narrow, and parking is very limited. On busy weekends and in summer, traffic can back up for hours, and the town has at times restricted vehicle entry or charged to enter. Book a hotel with parking, and walk around town.
+
+In winter, Nainital and the roads above it may get snow or frost. Roads can be icy in the early morning. Drive up in daylight and check the weather. See driving in snow and ice (https://sawari.airacode.online/blog/driving-in-snow-and-ice-india.html).
+
+## Nearby lakes
+
+Bhimtal, Sattal and Naukuchiatal are nearby and less crowded. For another Himalayan drive from Delhi, read Delhi to Rishikesh (https://sawari.airacode.online/blog/delhi-to-rishikesh-drive.html).
+
+## Frequently asked questions
+
+**How far is Nainital from Delhi?**
+Nainital is roughly 300 km from Delhi. The drive usually takes seven to eight hours, including the climb into the hills from Kathgodam.
+
+**Is parking a problem in Nainital?**
+Yes, especially on weekends and in the summer season. Parking near the lake is limited, and the town has at times restricted vehicle entry. Book a hotel with parking and check local rules before you go.
+
+**Does it snow on the road to Nainital?**
+Nainital gets snow on some winter days, usually in December or January. Roads can be slippery or closed briefly. Check the weather and local news before driving up in winter.
+
+---
+
 # Delhi to Rishikesh by car: route via Haridwar, stops and tips
 
 URL: https://sawari.airacode.online/blog/delhi-to-rishikesh-drive.html
@@ -13279,6 +14110,96 @@ The usual route goes east out of Delhi towards Meerut, then north through Muzaff
 
 **When should I avoid driving to Haridwar and Rishikesh?**
 Avoid big festival days and the Kanwar Yatra season, usually in July or August, when huge crowds and traffic diversions can close or slow the highway.
+
+---
+
+# Driving in Bhopal: the city of lakes, old city lanes and hilly roads
+
+URL: https://sawari.airacode.online/blog/driving-in-bhopal-guide.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Bhopal, the capital of Madhya Pradesh, is known as the city of lakes. Its newer areas have wide roads and green hills, while the old city is a maze of markets and narrow lanes. It is a pleasant city to drive in if you know where to slow down.
+
+## The lakes
+
+The Upper Lake and the Lower Lake sit in the middle of the city. Roads along the Upper Lake are popular in the evenings, with people walking, stopping for snacks and taking photos. Drive slowly there, and never stop in the traffic lane. If you like lakeside drives, try the Necklace Road route (https://sawari.airacode.online/routes.html#necklace-road) in Sawari.
+
+## The old city
+
+The old city, north of the lakes, has crowded markets, narrow lanes and lots of two-wheelers and handcarts. Park outside and walk if you can. If you must drive in, read driving in narrow lanes and blind corners (https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html).
+
+## Newer areas and hills
+
+The newer parts of the city spread south and east, with wide roads, government buildings and planned neighbourhoods. Some areas are on hills, with steep roads and tight corners. Be ready for hill starts; see hill starts and steep roads (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html).
+
+In Bhopal, as in many Indian cities, cameras at signals send e-challans for jumping lights, speeding and not wearing a seat belt. Stop at the line and keep to the limit.
+
+## Day trips
+
+- **Sanchi**: the ancient Buddhist stupas, a short drive from the city.
+
+- **Bhimbetka**: rock shelters with prehistoric paintings, south of Bhopal.
+
+Start early in summer, carry water, and watch for slow trucks and tractors on the highways. For Madhya Pradesh's other big city, read driving in Indore (https://sawari.airacode.online/blog/driving-in-indore-guide.html).
+
+## Frequently asked questions
+
+**Is Bhopal easy to drive in?**
+The newer parts of Bhopal have wide roads and moderate traffic. The old city is crowded, with narrow lanes and markets, and some areas are hilly, so take care there.
+
+**Can I drive around the Upper Lake?**
+Several roads run along the Upper Lake, and they are popular in the evenings. Drive slowly, watch for people walking and stopping, and park only in marked places.
+
+**What day trips can I drive from Bhopal?**
+Popular trips include Sanchi, with its ancient stupas, and the rock shelters at Bhimbetka. Both are a short drive away. Start early in summer to avoid the heat.
+
+---
+
+# Driving in Coimbatore: Avinashi Road, traffic and the way to the hills
+
+URL: https://sawari.airacode.online/blog/driving-in-coimbatore-guide.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Coimbatore is one of Tamil Nadu's biggest cities and the gateway to the Nilgiris. Its main roads are wide and traffic is usually easier than in Chennai, but junctions are busy, two-wheelers fill every gap, and the drives out of town climb some of South India's steepest ghat roads.
+
+## The main roads
+
+- **Avinashi Road**: the city's main road, running east towards the airport. It is wide and fast in places but busy at peak hours.
+
+- **Trichy Road and Mettupalayam Road**: other busy main roads out of the city, with shops, junctions and buses.
+
+- **Town Hall and Gandhipuram**: the older centre and main bus stand area, crowded and slow.
+
+## Junctions and two-wheelers
+
+Big junctions get heavy traffic at peak hours, with buses, autos and lots of two-wheelers. Stop behind the line, check mirrors before you turn, and expect riders on both sides. Our guide on sharing the road (https://sawari.airacode.online/blog/sharing-the-road-autos-buses-two-wheelers.html) covers the habits that help.
+
+## Parking
+
+Parking is easier than in the biggest cities, but it fills up in Gandhipuram, around the big malls and near the markets. Use paid parking, and do not block gates or side roads.
+
+## Drives into the hills
+
+- **Ooty**: roughly 85 km, via Mettupalayam and a ghat road with many hairpin bends.
+
+- **Coonoor**: on the same road, a little lower than Ooty.
+
+- **Valparai**: a climb of around 40 hairpin bends through tea estates and forest, where elephants and other animals may be on the road.
+
+On forest roads, never stop to feed or photograph wild animals, and do not get out of the car. If an elephant is on the road, stop well back and wait, with the engine running, until it moves away.
+
+Read our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html) before any of these drives. For Tamil Nadu's capital, see driving in Chennai (https://sawari.airacode.online/blog/driving-in-chennai-guide.html).
+
+## Frequently asked questions
+
+**Is Coimbatore a good city to drive in?**
+Coimbatore is generally easier than Chennai or Bengaluru. Main roads such as Avinashi Road are wide, but they get busy at peak hours, and two-wheelers are everywhere.
+
+**How far is Ooty from Coimbatore?**
+Ooty is roughly 85 km from Coimbatore, via Mettupalayam and the ghat road up the Nilgiris. The climb has many hairpin bends, so allow about three hours.
+
+**Is the Valparai road difficult?**
+The road to Valparai climbs through around 40 hairpin bends. It is narrow in places and wild animals may be on the road. Drive in daylight, slowly, and do not stop or get out near animals.
 
 ---
 
@@ -13426,6 +14347,108 @@ Lucknow is a starting point for several Uttar Pradesh expressways, including the
 
 ---
 
+# Driving in Mysuru: palace roads, Dasara traffic and day trips
+
+URL: https://sawari.airacode.online/blog/driving-in-mysuru-guide.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Mysuru is a relaxed city to drive in compared with Bengaluru: wide tree-lined roads, a ring road around the city and far fewer traffic jams. It is also a base for drives to Chamundi Hills, Srirangapatna, Coorg and Ooty.
+
+## Getting there
+
+Most visitors drive from Bengaluru on the fast, tolled expressway. Read our guide to the Bengaluru–Mysuru expressway (https://sawari.airacode.online/blog/bengaluru-to-mysuru-expressway-drive.html) before you go.
+
+## Around the city
+
+- **Palace area**: the roads around Mysuru Palace are busy with tourists, buses and tongas. Drive slowly and watch for people crossing.
+
+- **Markets**: the streets around Devaraja Market are crowded. Park nearby and walk.
+
+- **Ring road**: the outer ring road lets you get around the city quickly, but watch for trucks and cars joining from side roads.
+
+## Dasara
+
+Mysuru's Dasara festival, usually in September or October, is one of the biggest in India. The palace is lit up and the city fills with visitors. Roads near the palace and the procession route are closed or diverted, and parking is very hard.
+
+During Dasara, check the police traffic advisories, park on the edge of the city and walk or take local transport to the palace.
+
+## Chamundi Hills
+
+A winding road climbs to the Chamundeshwari temple on Chamundi Hills, with views over the city. Go early on weekends, use a low gear coming down, and do not stop on bends. Our guide to engine braking (https://sawari.airacode.online/blog/engine-braking-explained.html) explains how to control your speed on the way down.
+
+## Day trips
+
+- **Srirangapatna**: the historic island town on the Kaveri, on the way from Bengaluru.
+
+- **Coorg**: hill roads and coffee estates; see Bengaluru to Coorg (https://sawari.airacode.online/blog/bengaluru-to-coorg-drive.html).
+
+- **Ooty**: through the Bandipur forest and up the ghats; see Bengaluru to Ooty (https://sawari.airacode.online/blog/bengaluru-to-ooty-drive.html).
+
+To practise Karnataka city driving at home, try the Bengaluru routes in Sawari, such as Basavanagudi (https://sawari.airacode.online/routes.html#basavanagudi).
+
+## Frequently asked questions
+
+**Is Mysuru easy to drive in?**
+Mysuru is one of the easier cities in Karnataka to drive in, with wide roads and less traffic than Bengaluru. The area around the palace and the markets is busy, and Dasara brings very heavy crowds.
+
+**How bad is traffic in Mysuru during Dasara?**
+During the Dasara festival, usually in September or October, the city fills with visitors. Roads near the palace and the procession route are closed or diverted. Park further out and walk or use local transport.
+
+**Can I drive up Chamundi Hills?**
+Yes. A winding road climbs to the temple on top. It is busy on weekends and festival days, so go early, use a low gear on the way down and park only in marked places.
+
+---
+
+# Driving in Nagpur: wide roads, summer heat and the Samruddhi expressway
+
+URL: https://sawari.airacode.online/blog/driving-in-nagpur-guide.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Nagpur sits near the geographic centre of India and is known for its oranges, its wide roads and its very hot summers. Driving in the city is fairly easy, and it is the start of one of India's longest expressways and of drives to several tiger reserves.
+
+## City roads
+
+Many of Nagpur's main roads are wide, with dividers and flyovers. The city also has a metro line running above some roads. The older commercial areas, such as Sitabuldi and Itwari, are more crowded, with narrow streets and heavy two-wheeler traffic, so park and walk there.
+
+## Summer heat
+
+Nagpur is one of the hottest cities in India, often well above 45°C in May. Heat is hard on the driver and the car.
+
+- Avoid long drives in the afternoon.
+
+- Carry plenty of water and keep the car's coolant topped up.
+
+- Check tyre pressure when the tyres are cold.
+
+- Park in shade and use a sunshade.
+
+Read our full guide to driving in extreme heat (https://sawari.airacode.online/blog/driving-in-extreme-heat-india.html).
+
+## The Samruddhi Mahamarg
+
+The Samruddhi Mahamarg links Nagpur and Mumbai with a long, fast, tolled expressway. Its long straight stretches make it easy to get sleepy or to drive too fast.
+
+On long expressways, tyre bursts and driver tiredness cause many crashes. Check your tyres before you leave, keep to the limit, and stop for a break every two hours. See driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html) and what to do if a tyre bursts (https://sawari.airacode.online/blog/tyre-burst-what-to-do.html).
+
+## Drives to tiger reserves
+
+Nagpur is a base for trips to tiger reserves such as Tadoba, Pench and Umred-Karhandla. Roads near the parks may pass through forest. Drive slowly, follow the rules on timings, and never stop to get out near animals.
+
+For more on fast roads, read our guide to India's expressways (https://sawari.airacode.online/blog/expressways-in-india-guide.html).
+
+## Frequently asked questions
+
+**Is Nagpur easy to drive in?**
+Nagpur has many wide roads and is easier to drive in than India's biggest cities. The older areas such as Sitabuldi and Itwari are crowded, and summer heat can be extreme.
+
+**What is the Samruddhi Mahamarg?**
+It is the long expressway between Nagpur and Mumbai, officially the Hindu Hrudaysamrat Balasaheb Thackeray Maharashtra Samruddhi Mahamarg. It is fast and tolled, and long straight stretches make rest breaks important.
+
+**How hot does it get when driving in Nagpur?**
+Nagpur is one of the hottest cities in India in summer, with temperatures that can go well above 45°C in May. Avoid driving in the afternoon heat, carry water and check your coolant.
+
+---
+
 # Driving in Visakhapatnam: Beach Road, the hills and the drive to Araku
 
 URL: https://sawari.airacode.online/blog/driving-in-visakhapatnam-guide.html
@@ -13475,6 +14498,56 @@ Araku Valley is roughly 110 to 120 km from the city. The last part is a winding 
 
 **Is it safe to drive to Araku in the monsoon?**
 The ghat road can be slippery and misty in heavy rain. Drive slowly, use low beams in mist, and check local news for landslides or closures before you set out.
+
+---
+
+# Kochi to Munnar by car: route, tea hills and monsoon driving
+
+URL: https://sawari.airacode.online/blog/kochi-to-munnar-drive.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Munnar, with its rolling tea estates in the Western Ghats, is Kerala's most famous hill station. The drive from Kochi is short in kilometres but slow in time, with winding roads, waterfalls and heavy rain for much of the year.
+
+## The route
+
+- **Kochi to Kothamangalam**: head east through Perumbavoor or Muvattupuzha on busy town roads.
+
+- **Kothamangalam to Adimali**: the road starts to climb, passing waterfalls such as Cheeyappara and Valara.
+
+- **Adimali to Munnar**: a winding climb with many bends through forest and tea estates.
+
+Munnar is roughly 125 to 130 km from Kochi. Allow about four hours.
+
+## Town roads first
+
+The first part of the drive goes through busy Kerala towns, with buses stopping often, two-wheelers and people crossing. Kerala's private buses are known for driving fast; give them room. Our guide to driving in Kerala (https://sawari.airacode.online/blog/driving-in-kerala-guide.html) explains more.
+
+## The hill road
+
+- Use a low gear on the way down.
+
+- Honk lightly before blind bends, and keep to your side.
+
+- Stop at waterfalls only where there is space to park off the road.
+
+- Watch for tourist buses and jeeps on tight bends.
+
+Kerala's monsoon, roughly June to September, brings very heavy rain. Landslides have blocked hill roads in the past. Check weather alerts and local news, drive in daylight, and do not cross water on the road when you cannot see its depth. See driving through flooded roads (https://sawari.airacode.online/blog/driving-through-flooded-roads.html).
+
+## Around Munnar
+
+Roads around Munnar lead to viewpoints, dams and estates. They are narrow and can be misty in the morning. Drive slowly with low beams on in mist, and park only in marked places. Read our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html) before you go.
+
+## Frequently asked questions
+
+**How far is Munnar from Kochi?**
+Munnar is roughly 125 to 130 km from Kochi. Although it is not far, the hill roads are slow, so the drive usually takes about four hours.
+
+**Is the Kochi to Munnar road safe in the monsoon?**
+The road is open, but Kerala's monsoon brings very heavy rain, mist and the risk of landslides. Drive in daylight, slow down and check local news and weather alerts before you go.
+
+**Where can I stop on the way to Munnar?**
+Popular stops include the waterfalls along the road near Adimali, such as Cheeyappara and Valara. Park only where it is safe and off the road.
 
 ---
 
@@ -15384,6 +16457,10 @@ Added in 3.0.5: twenty more articles: city guides to Ahmedabad (https://sawari.a
 ## Twenty new Indian road guides
 
 Added in 3.0.6: twenty more articles: city guides to Lucknow (https://sawari.airacode.online/blog/driving-in-lucknow-guide.html), Guwahati (https://sawari.airacode.online/blog/driving-in-guwahati-guide.html), Visakhapatnam (https://sawari.airacode.online/blog/driving-in-visakhapatnam-guide.html) and Indore (https://sawari.airacode.online/blog/driving-in-indore-guide.html); road trips from Bengaluru to Coorg (https://sawari.airacode.online/blog/bengaluru-to-coorg-drive.html), Pune to Mahabaleshwar (https://sawari.airacode.online/blog/pune-to-mahabaleshwar-drive.html), Delhi to Rishikesh (https://sawari.airacode.online/blog/delhi-to-rishikesh-drive.html) and Kolkata to Darjeeling (https://sawari.airacode.online/blog/kolkata-to-darjeeling-drive.html); road skills and car care for dust storms (https://sawari.airacode.online/blog/driving-in-dust-storms-india.html), toll plazas (https://sawari.airacode.online/blog/toll-plazas-how-to-drive-through.html), brake wear (https://sawari.airacode.online/blog/brake-wear-warning-signs.html), windscreens and wipers (https://sawari.airacode.online/blog/windscreen-and-wiper-care.html), engine braking (https://sawari.airacode.online/blog/engine-braking-explained.html), sharing the road with cyclists (https://sawari.airacode.online/blog/sharing-the-road-with-cyclists.html) and wheel alignment (https://sawari.airacode.online/blog/wheel-alignment-and-balancing-india.html); the paperwork for clearing a car loan from your RC (https://sawari.airacode.online/blog/hypothecation-removal-from-rc.html), licence classes (https://sawari.airacode.online/blog/driving-licence-categories-india.html), digital documents (https://sawari.airacode.online/blog/digilocker-and-mparivahan-documents.html), on-road prices (https://sawari.airacode.online/blog/on-road-price-of-a-car-india.html) and road tax (https://sawari.airacode.online/blog/road-tax-india-explained.html).
+
+## More road guides from across India
+
+Added in 3.0.7: twenty more articles: city guides to Mysuru (https://sawari.airacode.online/blog/driving-in-mysuru-guide.html), Coimbatore (https://sawari.airacode.online/blog/driving-in-coimbatore-guide.html), Nagpur (https://sawari.airacode.online/blog/driving-in-nagpur-guide.html) and Bhopal (https://sawari.airacode.online/blog/driving-in-bhopal-guide.html); road trips from Bengaluru to Chikmagalur (https://sawari.airacode.online/blog/bengaluru-to-chikmagalur-drive.html), Ahmedabad to Udaipur (https://sawari.airacode.online/blog/ahmedabad-to-udaipur-drive.html), Delhi to Nainital (https://sawari.airacode.online/blog/delhi-to-nainital-drive.html) and Kochi to Munnar (https://sawari.airacode.online/blog/kochi-to-munnar-drive.html); road skills and car care for road markings (https://sawari.airacode.online/blog/road-markings-india.html), car fires (https://sawari.airacode.online/blog/car-fire-what-to-do.html), unpaved roads (https://sawari.airacode.online/blog/driving-on-gravel-and-unpaved-roads.html), tyre codes (https://sawari.airacode.online/blog/reading-tyre-size-codes.html), clutch wear (https://sawari.airacode.online/blog/clutch-wear-signs.html), suspension problems (https://sawari.airacode.online/blog/suspension-problems-signs.html) and driving again after a break (https://sawari.airacode.online/blog/getting-back-to-driving-after-a-break.html); the paperwork for checking a vehicle by its number (https://sawari.airacode.online/blog/check-vehicle-details-by-number.html), a lost RC (https://sawari.airacode.online/blog/duplicate-rc-india.html), moving insurance to a new owner (https://sawari.airacode.online/blog/transfer-car-insurance-when-selling.html), the no-claim bonus (https://sawari.airacode.online/blog/no-claim-bonus-ncb-explained.html) and car loans (https://sawari.airacode.online/blog/car-loan-basics-india.html).
 
 ---
 
