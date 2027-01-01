@@ -459,6 +459,99 @@
       "dash-cam",
       "warning-triangle",
       "first-aid"
+    ],
+    "driving-in-lucknow-guide": [
+      "dash-cam",
+      "phone-mount",
+      "sunshade"
+    ],
+    "driving-in-guwahati-guide": [
+      "rain-gear",
+      "dash-cam",
+      "mmt-hotels"
+    ],
+    "driving-in-visakhapatnam-guide": [
+      "dash-cam",
+      "sunglasses",
+      "goibibo-hotels"
+    ],
+    "driving-in-indore-guide": [
+      "dash-cam",
+      "phone-mount",
+      "car-charger"
+    ],
+    "bengaluru-to-coorg-drive": [
+      "tyre-inflator",
+      "first-aid",
+      "mmt-hotels"
+    ],
+    "pune-to-mahabaleshwar-drive": [
+      "tyre-inflator",
+      "dash-cam",
+      "goibibo-hotels"
+    ],
+    "delhi-to-rishikesh-drive": [
+      "tyre-inflator",
+      "first-aid",
+      "cleartrip"
+    ],
+    "kolkata-to-darjeeling-drive": [
+      "tyre-inflator",
+      "first-aid",
+      "mmt-hotels"
+    ],
+    "driving-in-dust-storms-india": [
+      "sunglasses",
+      "first-aid",
+      "warning-triangle"
+    ],
+    "toll-plazas-how-to-drive-through": [
+      "dash-cam",
+      "phone-mount"
+    ],
+    "brake-wear-warning-signs": [
+      "obd-scanner",
+      "warning-triangle"
+    ],
+    "windscreen-and-wiper-care": [
+      "wiper-blades",
+      "car-care",
+      "sunshade"
+    ],
+    "engine-braking-explained": [
+      "dash-cam",
+      "obd-scanner"
+    ],
+    "sharing-the-road-with-cyclists": [
+      "dash-cam",
+      "first-aid"
+    ],
+    "wheel-alignment-and-balancing-india": [
+      "tyre-inflator",
+      "puncture-kit",
+      "obd-scanner"
+    ],
+    "hypothecation-removal-from-rc": [
+      "dash-cam",
+      "car-care"
+    ],
+    "driving-licence-categories-india": [
+      "rider-helmet",
+      "riding-gloves",
+      "dash-cam"
+    ],
+    "digilocker-and-mparivahan-documents": [
+      "phone-mount",
+      "car-charger"
+    ],
+    "on-road-price-of-a-car-india": [
+      "dash-cam",
+      "car-care",
+      "phone-mount"
+    ],
+    "road-tax-india-explained": [
+      "dash-cam",
+      "car-care"
     ]
   },
   "cuelinksVerification": "VERIFY-CL-FNLQOKDY",

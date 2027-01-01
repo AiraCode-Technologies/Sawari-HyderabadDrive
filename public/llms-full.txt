@@ -12,7 +12,7 @@ Key facts:
 - Cities: chosen in the game's route list. Shop boards are in Telugu in Hyderabad, Kannada in Bengaluru and Marathi in Mumbai, with TS, KA or MH number plates; in any city the spoken directions can be in English, Hindi, Telugu, Kannada or Marathi
 - Rules checked: speeding, keeping left, wrong way on one-way roads, leaving the road, red lights, collisions, speed breakers taken too fast, turns without an indicator
 - Sharing: a score card picture after each drive and a "challenge a friend" link with the score to beat
-- Languages: website in English, Hindi, Urdu, Telugu, Kannada and Marathi; blog (197 articles) in English
+- Languages: website in English, Hindi, Urdu, Telugu, Kannada and Marathi; blog (217 articles) in English
 - Data: map data © OpenStreetMap contributors (ODbL); terrain from open terrain tiles
 - Not affiliated with any state transport department (RTA or RTO) or the traffic police
 
@@ -581,6 +581,270 @@ Stopping in a running lane is unsafe and can get you fined. If you want to enjoy
 
 **Can I practise Tank Bund Road before driving it?**
 Yes. Sawari has a free Tank Bund Road route in your browser on a phone, tablet, laptop or desktop. It is practice only and does not replace lessons with a licensed instructor.
+
+---
+
+# DigiLocker and mParivahan: carrying your licence and RC on your phone
+
+URL: https://sawari.airacode.online/blog/digilocker-and-mparivahan-documents.html
+Category: Learning to drive · Published 2027-01-02 · Updated 2027-01-02
+
+You no longer have to carry a paper driving licence and RC everywhere. The government's DigiLocker and mParivahan apps can show verified digital copies on your phone, which traffic police and transport officials are advised to accept. Here is how to set them up and what to watch out for.
+
+## DigiLocker
+
+DigiLocker (https://www.digilocker.gov.in/) is the government's digital document wallet. Once you sign in, you can fetch your driving licence and your vehicle's RC straight from the transport department's records. These are issued documents, not uploaded photos.
+
+- Install DigiLocker and sign up with your mobile number and Aadhaar.
+
+- Search for the driving licence service and enter your licence number.
+
+- Search for the registration certificate and enter your vehicle details.
+
+- Save both to your issued documents.
+
+## mParivahan
+
+mParivahan is the transport ministry's own app. It can show a virtual licence and RC, and it is also useful for looking up vehicle details and other transport services.
+
+## Are they accepted?
+
+The Ministry of Road Transport and Highways has advised states that documents shown through DigiLocker or mParivahan should be treated like the originals. If you are stopped, open the app and show the document. Our guide on being stopped by traffic police (https://sawari.airacode.online/blog/stopped-by-traffic-police-what-to-do.html) explains what else to expect.
+
+A photo, screenshot or scanned PDF on your phone is not the same as the verified document in these apps, and may not be accepted. Use DigiLocker or mParivahan, or carry the original.
+
+## Tips
+
+- Set up the apps at home, not at the roadside.
+
+- Keep your phone charged, and check the documents open without network.
+
+- Keep insurance and PUC certificates up to date; many can also be found digitally.
+
+- Keep a set of copies in the car anyway, in case your phone is lost or dead.
+
+See car documents to carry in India (https://sawari.airacode.online/blog/car-documents-to-carry-india.html) for the full list.
+
+## Frequently asked questions
+
+**Is a driving licence in DigiLocker valid?**
+The Ministry of Road Transport and Highways has advised that licences and RCs shown through DigiLocker or mParivahan are to be accepted like the originals. Keep the app signed in and working.
+
+**Can I show a photo of my licence to the police?**
+A photo or scan is not the same as the verified document in DigiLocker or mParivahan, and it may not be accepted. Use one of the official apps, or carry the original.
+
+**What if my phone has no battery or network?**
+Download the documents in the app beforehand, and keep your phone charged. It is still a good idea to keep copies or originals of key documents in the car.
+
+---
+
+# Driving licence categories in India: MCWG, LMV and more explained
+
+URL: https://sawari.airacode.online/blog/driving-licence-categories-india.html
+Category: Learning to drive · Published 2027-01-02 · Updated 2027-01-02
+
+An Indian driving licence does not just say you can drive. It lists the classes of vehicle you are allowed to drive, with codes such as MCWG and LMV. Driving a vehicle your licence does not cover counts as driving without a valid licence, so it is worth knowing what each one means.
+
+## The common classes
+
+| Class | What it covers |
+|---|---|
+| MCWOG | Motorcycle without gear: gearless scooters and mopeds. |
+| MCWG | Motorcycle with gear: geared motorcycles, and usually gearless ones too. |
+| LMV | Light motor vehicle: cars, jeeps, SUVs and similar private vehicles. |
+| Transport classes | Commercial vehicles such as taxis, goods vehicles, buses and heavy trucks. |
+
+The exact names and codes can vary a little between states and over time. Check your licence and your state transport department for the classes that apply to you.
+
+## Two-wheelers and cars are separate
+
+An LMV licence does not let you ride a motorcycle, and a two-wheeler class does not let you drive a car. Many people apply for both at once. If you ride, see our motorbike riding tips (https://sawari.airacode.online/blog/motorbike-riding-tips-hyderabad.html).
+
+## Transport vehicles
+
+To drive vehicles for hire or carry goods, you may need a transport class, which often has extra conditions such as age, experience and training. Our guide to commercial driving licences (https://sawari.airacode.online/blog/commercial-driving-licence-india.html) explains more.
+
+## Adding a new class
+
+- Apply for a learner's licence for the new class.
+
+- Practise with the learner's licence for the required period.
+
+- Book and pass the driving test for that class.
+
+You can start online on the Parivahan Sarathi service, reached from the Parivahan portal (https://parivahan.gov.in/parivahan/). For the full first-time process, read how to get a driving licence in India (https://sawari.airacode.online/blog/how-to-get-driving-licence-india.html).
+
+Before the test, practise the skills it checks. The guided lessons in Sawari (https://sawari.airacode.online/play.html#lessons) cover junctions, signals and lane discipline in a free browser simulator.
+
+## Frequently asked questions
+
+**What does MCWG mean on a driving licence?**
+MCWG stands for motorcycle with gear. It lets you ride geared motorcycles. MCWOG, motorcycle without gear, covers gearless scooters.
+
+**Does an LMV licence let me ride a motorcycle?**
+No. LMV covers cars, jeeps and similar light vehicles. To ride a two-wheeler you need a two-wheeler class, such as MCWG or MCWOG, on your licence too.
+
+**How do I add a new class to my driving licence?**
+You apply for a learner's licence for the new class, wait the required period, then pass a driving test for that class. You can start the process on the Parivahan Sarathi service.
+
+---
+
+# On-road price of a car in India: what you actually pay
+
+URL: https://sawari.airacode.online/blog/on-road-price-of-a-car-india.html
+Category: Learning to drive · Published 2027-01-02 · Updated 2027-01-02
+
+The price in a car advert is usually the ex-showroom price. What you actually pay, the on-road price, can be much higher. Knowing what goes into it helps you compare offers and spot charges you do not need.
+
+## The parts of the on-road price
+
+| Item | What it is |
+|---|---|
+| Ex-showroom price | The car's price, including GST and any cess. |
+| Road tax and registration | Paid to the state. Often the biggest extra, and it varies a lot by state. |
+| Insurance | The first year's policy, with third-party cover for longer. |
+| TCS | Tax collected at source on cars above a certain price. You can usually claim it back against your income tax. |
+| FASTag and small fees | The tag for tolls and small charges such as the number plates. |
+| Optional extras | Accessories, extended warranty and service packages. |
+
+## Road tax
+
+Road tax is set by each state. It is often a percentage of the car's price, and it can change with the price, fuel type and state. Some states charge less for electric cars. Read our guide to road tax (https://sawari.airacode.online/blog/road-tax-india-explained.html) for more.
+
+## Insurance
+
+The dealer will offer insurance, but you can buy it elsewhere. Compare the cover, add-ons and price, and make sure the policy starts before you drive the car away. See car insurance basics (https://sawari.airacode.online/blog/car-insurance-basics-india.html).
+
+## Extras to question
+
+- **Accessories**: dealer packs can cost more than buying the same items yourself.
+
+- **Extended warranty**: useful for some buyers, but read what it covers.
+
+- **Handling or other unclear charges**: ask what they are for, and ask for a written, itemised quote.
+
+Always ask for the full on-road price in writing from more than one dealer. It makes it easy to compare offers and to see which costs are optional.
+
+## After you buy
+
+Check the car carefully before you take delivery; our new car delivery checklist (https://sawari.airacode.online/blog/new-car-delivery-checklist.html) lists what to look at. Still deciding what to buy? Read hatchback, sedan or SUV (https://sawari.airacode.online/blog/hatchback-sedan-or-suv-first-car.html).
+
+## Frequently asked questions
+
+**What is the difference between ex-showroom and on-road price?**
+Ex-showroom is the price of the car with GST, as the maker sets it. On-road adds the costs of putting it on the road: road tax and registration, insurance and other charges.
+
+**Can I buy car insurance from somewhere other than the dealer?**
+Yes. You do not have to take the dealer's insurance. Compare quotes, but make sure the policy is active before you take delivery.
+
+**Why is the on-road price different in another city?**
+Road tax and registration charges are set by each state, so the same car can cost quite a bit more or less on-road in a different state.
+
+---
+
+# Removing hypothecation from your RC after paying off a car loan
+
+URL: https://sawari.airacode.online/blog/hypothecation-removal-from-rc.html
+Category: Learning to drive · Published 2027-01-02 · Updated 2027-01-02
+
+When you buy a car on a loan, the bank's name goes on the registration certificate (RC). This is called hypothecation. Paying off the last instalment does not remove it by itself: you need to apply to the transport office to get a clean RC in your name only.
+
+## Why it matters
+
+- You cannot easily sell or transfer the car while the lender is on the RC.
+
+- An insurance claim payout may go to the lender if their name is still recorded.
+
+- Moving the car to another state is harder with a lender still listed.
+
+## Step 1: Get the NOC from the lender
+
+After your last payment, ask the lender for a No Objection Certificate (NOC) and Form 35 signed by them. Many lenders send these automatically. Check the car's details are correct. Some NOCs are valid only for a limited time, so apply soon after you get it.
+
+## Step 2: Apply to the transport office
+
+Many states let you apply online through the Parivahan portal (https://parivahan.gov.in/parivahan/), under the vehicle-related services. You usually need:
+
+- Form 35, signed by you and the lender.
+
+- The lender's NOC.
+
+- Your RC.
+
+- Valid insurance and PUC certificate.
+
+- ID and address proof.
+
+Pay the fee online, then visit the RTO if your state asks for it. The exact steps and fees vary by state, so check your transport department's website.
+
+## Step 3: Get the new RC
+
+Once approved, you will receive a new RC without the lender's name, by post or to collect. Check it carefully when it arrives.
+
+Tell your insurer too. Send them the new RC or the NOC and ask them to remove the lender from the policy, so any claim is paid to you.
+
+## If you are selling the car
+
+Remove hypothecation before you sell. Then follow the normal transfer steps; our guide to selling your car and RC transfer (https://sawari.airacode.online/blog/selling-your-car-rc-transfer-telangana.html) covers them. Keep copies of the NOC and Form 35 in case anyone asks later. Read car documents to carry (https://sawari.airacode.online/blog/car-documents-to-carry-india.html) for what should be in the car.
+
+## Frequently asked questions
+
+**What is hypothecation on an RC?**
+When you buy a car on a loan, the lender's name is recorded on the registration certificate. This shows the car is pledged to the lender until the loan is paid. Removing it is often called HP termination.
+
+**What documents do I need to remove hypothecation?**
+You usually need the lender's NOC, Form 35 signed by you and the lender, your RC, insurance, PUC and ID proof. Your state's transport department may ask for more.
+
+**Do I need to remove hypothecation before selling my car?**
+Yes. You cannot transfer ownership easily while a lender's name is still on the RC. Remove it first, or ask the buyer's lender and yours to arrange it together.
+
+---
+
+# Road tax in India explained: how it works and what you pay
+
+URL: https://sawari.airacode.online/blog/road-tax-india-explained.html
+Category: Learning to drive · Published 2027-01-02 · Updated 2027-01-02
+
+Road tax is one of the biggest costs when you buy a car in India, after the car itself. It is paid to the state where the car is registered, and it works differently from state to state. Here is how it works and what to watch for.
+
+## Who sets road tax?
+
+Road tax is a state tax. Each state decides its own rates and rules, so the same car can cost quite a different amount to register in two states. This is one reason the on-road price (https://sawari.airacode.online/blog/on-road-price-of-a-car-india.html) changes between cities.
+
+## How it is worked out
+
+- It is usually a percentage of the car's price, often higher for more expensive cars.
+
+- Fuel type can matter, with some states charging differently for diesel, petrol, CNG and electric cars.
+
+- Private and commercial vehicles are taxed differently.
+
+For most private cars, the tax is paid once, when the car is first registered, and covers it for the long term.
+
+## Electric cars
+
+Many states offer lower or no road tax on electric vehicles. The offers differ and can end, so check your state transport department's current rules before you buy.
+
+## Moving to another state
+
+If you move your car to another state for good, you usually need to register it there and pay that state's road tax. You may be able to claim back part of the tax you paid in the first state, for the years left. Our guide to moving your car to another state (https://sawari.airacode.online/blog/moving-your-car-to-another-state.html) covers the steps.
+
+If you move states often for work, the BH series may suit you. BH-registered cars pay road tax every two years instead of all at once. Read the BH series explained (https://sawari.airacode.online/blog/bh-series-number-plate-explained.html) to see who can apply.
+
+## Where to check
+
+Rates and rules change, so check your state transport department's website, or the vehicle services on the Parivahan portal (https://parivahan.gov.in/parivahan/), before you buy or move.
+
+## Frequently asked questions
+
+**Is road tax paid once or every year?**
+For most private cars, road tax is paid once, for the long term, when the car is first registered. Commercial vehicles often pay more often. The rules vary by state.
+
+**Do I have to pay road tax again if I move to another state?**
+If you move the car to another state for good, you usually have to register it there and pay that state's road tax. You may be able to claim a partial refund from the original state.
+
+**Is road tax lower for electric cars?**
+Many states have cut or waived road tax for electric vehicles to encourage them. The discounts differ by state and can change, so check your state's current rules.
 
 ---
 
@@ -4429,6 +4693,418 @@ Rules and office practice on this can change, so check with the Telangana Transp
 
 **Does practising on a driving simulator help with the RTA test?**
 It can help with habits such as indicating, keeping left and stopping at the line, but it cannot teach clutch control or the feel of a real car. Use it alongside lessons with a licensed instructor, not instead of them.
+
+---
+
+# Driving in a dust storm: what to do when visibility drops
+
+URL: https://sawari.airacode.online/blog/driving-in-dust-storms-india.html
+Category: Road skills · Published 2027-01-02 · Updated 2027-01-02
+
+In the hot months before the monsoon, dust storms can sweep across north and west India with almost no warning. In a few minutes a clear road can turn brown, with strong winds, flying debris and visibility down to a few metres. Knowing what to do keeps you and the drivers around you safe.
+
+## Where and when they happen
+
+Dust storms, often called andhi, are most common from roughly April to June in Rajasthan, Punjab, Haryana, Delhi and Uttar Pradesh. They usually come in the afternoon or evening, sometimes followed by thunder and rain. Check the weather forecast before long drives in these months.
+
+## If a storm is coming
+
+- If you see a wall of dust ahead, think about stopping somewhere safe before it arrives, such as a fuel station or dhaba.
+
+- Close the windows and switch the AC to recirculate so dust does not come in.
+
+- Switch on your low beams so others can see you.
+
+## Driving in the storm
+
+- Slow down smoothly. Do not brake hard, as the car behind may not see you.
+
+- Leave a much bigger gap than usual; see stopping distance and following gap (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html).
+
+- Use low beams, not high beams, which bounce off the dust and make it harder to see.
+
+- Hold the wheel firmly. Side winds can push the car, especially on open highways and bridges.
+
+- Watch for fallen branches, signboards and two-wheelers that have stopped in the road.
+
+## When to pull over
+
+If you can no longer see the edge of the road or the car in front, stop. Signal, move as far off the road as you safely can, away from trees, hoardings and power lines, and stop. Then switch on your hazard lights, keep your seat belt on and wait until it passes. Our guide to headlights and hazard lights (https://sawari.airacode.online/blog/headlights-high-beam-hazard-lights.html) explains when to use each.
+
+Never stop in a traffic lane in a dust storm. Drivers behind you cannot see you until it is too late. Get fully off the road, or keep moving slowly until you find a safe place.
+
+## After the storm
+
+- Wash the windscreen with plenty of water before you use the wipers, or the dust will scratch the glass.
+
+- Check the engine air filter and cabin filter, which clog quickly after a storm.
+
+- Look for damage from flying debris.
+
+Dust storms often come in the hottest weeks of the year, so also read our guide to driving in extreme heat (https://sawari.airacode.online/blog/driving-in-extreme-heat-india.html).
+
+## Frequently asked questions
+
+**Should I stop driving in a dust storm?**
+If you can no longer see the road clearly, yes. Slow down, move as far off the road as you safely can, switch off your driving lights, and wait. Keep your seat belt on.
+
+**Should I use hazard lights while driving in a dust storm?**
+Keep your low beams on while you drive. Hazard lights on a moving car can confuse others about whether you have stopped. Use them once you are parked off the road.
+
+**When are dust storms common in India?**
+Dust storms are most common before the monsoon, roughly April to June, especially in Rajasthan, Punjab, Haryana, Delhi and Uttar Pradesh. They can arrive suddenly in the afternoon or evening.
+
+---
+
+# Engine braking explained: slowing down with the gears
+
+URL: https://sawari.airacode.online/blog/engine-braking-explained.html
+Category: Road skills · Published 2027-01-02 · Updated 2027-01-02
+
+When you lift your foot off the accelerator in gear, the car slows down by itself. This is engine braking. Used well, it gives you smoother control, saves your brakes on long downhill roads, and can save fuel.
+
+## How it works
+
+When the car is in gear and you lift off the accelerator, the wheels keep turning the engine. The engine resists, and this slows the car. The lower the gear, the stronger the effect. In most modern cars, fuel is also cut off while you coast in gear like this.
+
+## Using it in a manual car
+
+- Lift off the accelerator early as you see a reason to slow down.
+
+- Let the car slow in its current gear.
+
+- Change down a gear when the speed suits it, releasing the clutch smoothly.
+
+- Use the brakes as well when you need to slow more quickly or stop.
+
+If clutch control is still new to you, read our guide to driving a manual car (https://sawari.airacode.online/blog/how-to-drive-a-manual-car-clutch-control.html).
+
+## Using it in an automatic
+
+An automatic also slows when you lift off, but less. On long downhill roads, use the manual or sport mode, or the L, 2 or B position if your car has one, to hold a lower gear. See your owner's manual, and our guide to driving an automatic car (https://sawari.airacode.online/blog/how-to-drive-automatic-car-india.html).
+
+## Why it matters on hills
+
+On long ghat roads, holding the brakes all the way down can overheat them until they stop working well. This is called brake fade. Choose a low gear at the top, usually the same gear you would use to climb, and let the engine hold the car's speed. Touch the brakes only when you need to. Our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html) explain more.
+
+Do not coast downhill in neutral or with the clutch pressed. You lose engine braking and have less control, and your brakes have to do all the work.
+
+## In city traffic
+
+In stop-start traffic, looking ahead and lifting off early lets engine braking do much of the work. It is smoother for passengers, saves fuel and wears your brakes less. Because your brake lights do not come on, touch the brake lightly if traffic is close behind.
+
+Good brakes still matter; read signs your brakes need attention (https://sawari.airacode.online/blog/brake-wear-warning-signs.html). You can practise smooth slowing in the free guided lessons in Sawari (https://sawari.airacode.online/play.html#lessons).
+
+## Frequently asked questions
+
+**Is engine braking bad for the car?**
+No. Used normally, engine braking is fine for the engine and gearbox, and it saves wear on the brakes. Just avoid changing down into a gear that makes the engine rev too high.
+
+**Can I use engine braking in an automatic car?**
+Yes. Many automatics have a manual mode, L, 2 or a B mode that holds a lower gear on long downhill roads. Check the owner's manual for your car.
+
+**Do brake lights come on when engine braking?**
+Usually not, because you are not pressing the brake pedal. If you need to slow down a lot with traffic behind you, touch the brake lightly so drivers behind know.
+
+---
+
+# Sharing the road with cyclists: how to drive safely around bikes
+
+URL: https://sawari.airacode.online/blog/sharing-the-road-with-cyclists.html
+Category: Road skills · Published 2027-01-02 · Updated 2027-01-02
+
+Cyclists are among the most at-risk people on Indian roads. Workers, students, delivery riders and weekend riders share the road with cars and trucks, often with no protection but a helmet. A few habits from drivers make a big difference to their safety.
+
+## Who you will meet
+
+- **Workers and students**, often on heavy bicycles, sometimes carrying loads.
+
+- **Delivery riders** on bicycles and e-bikes.
+
+- **Sport and weekend riders**, often in groups and at speed, early in the morning.
+
+## Overtaking cyclists
+
+- Slow down as you approach.
+
+- Wait until there is room to pass with a wide gap, ideally at least a metre and more at speed.
+
+- Do not overtake just before a junction or turn where you will cut across them.
+
+- Do not honk loudly right beside them; it can make them wobble.
+
+See how to overtake safely (https://sawari.airacode.online/blog/how-to-overtake-safely-india.html) for the full method.
+
+## Turning and junctions
+
+Before you turn left, check your left mirror and blind spot for a cyclist coming up beside you. At junctions, cyclists can be hidden behind other vehicles. Our guide to mirrors and blind spots (https://sawari.airacode.online/blog/mirrors-and-blind-spots.html) explains how to check.
+
+## Opening doors
+
+Before you or a passenger open a door on the road side, check your mirror and look over your shoulder. A door opened suddenly can knock a cyclist into traffic. Many drivers open the door with the hand furthest from it, which makes you turn and look.
+
+## At night
+
+Many bicycles in India have no lights or reflectors. At night, and at dawn and dusk, drive slower on roads where cyclists ride, and dip your headlights for them as you would for a car. Look for the shape of a rider, not just lights.
+
+## Cycle lanes
+
+Some Indian cities have cycle lanes or cycle tracks. Do not drive or park in them, even for a minute, and watch for cyclists rejoining the road where the lane ends.
+
+For more on sharing space with smaller vehicles, read sharing the road with autos, buses and two-wheelers (https://sawari.airacode.online/blog/sharing-the-road-autos-buses-two-wheelers.html).
+
+## Frequently asked questions
+
+**How much space should I give a cyclist when overtaking?**
+Give as much room as you can, ideally at least a metre and more at higher speeds. If the road is too narrow to pass safely, wait behind until there is space.
+
+**Why do cyclists ride away from the edge of the road?**
+The edge is often broken, full of potholes, gravel or drains. Cyclists ride a little further out to avoid them and to be seen. Give them that space.
+
+**What is dooring?**
+Dooring is when a driver or passenger opens a car door into the path of a cyclist or two-wheeler. Always check your mirror and look over your shoulder before opening a door.
+
+---
+
+# Signs your car brakes need attention
+
+URL: https://sawari.airacode.online/blog/brake-wear-warning-signs.html
+Category: Road skills · Published 2027-01-02 · Updated 2027-01-02
+
+Brakes wear out slowly, so it is easy not to notice until they are in bad shape. Learning the early signs, sounds, feelings and warning lights, lets you get them fixed before they become dangerous. In stop-start Indian city traffic, brakes work hard and wear faster.
+
+## Sounds to listen for
+
+- **High-pitched squeal**: many brake pads have a small metal tab that squeals when the pad is getting thin.
+
+- **Grinding or scraping**: the pad may be worn through, with metal rubbing on the disc. Have it checked at once.
+
+- **Clicking or knocking**: parts may be loose.
+
+A short squeak after rain or a car wash is often nothing to worry about.
+
+## How the pedal feels
+
+- **Soft or spongy**: the pedal sinks further than usual. This can mean air in the lines, a leak or low fluid.
+
+- **Hard**: the pedal needs much more force. There may be a problem with the brake booster.
+
+- **Vibration**: a pulsing pedal or shaking wheel when braking can mean warped discs.
+
+## How the car behaves
+
+If the car pulls to one side when you brake, one brake may be working harder than the other, or a tyre may be low. If it takes longer to stop than before, have the brakes checked. Our guide to stopping distance (https://sawari.airacode.online/blog/stopping-distance-and-following-gap.html) explains why every metre matters.
+
+## Warning lights and fluid
+
+Most cars have a brake warning light, and many have an ABS light. If either comes on while you drive, have the car checked soon. See car dashboard warning lights (https://sawari.airacode.online/blog/car-dashboard-warning-lights.html) for what each means. You can also check the brake fluid reservoir under the bonnet: the level should be between the marks.
+
+If your brakes suddenly feel very soft or stop working well, slow down with the gears, use the handbrake gently, and get off the road safely. Our guide to emergency braking and brake failure (https://sawari.airacode.online/blog/emergency-braking-skids-brake-failure.html) explains the steps.
+
+## Making brakes last
+
+- Look further ahead and ease off early, so you brake gently instead of hard.
+
+- On long downhill roads, use a lower gear instead of riding the brakes.
+
+- Have the brakes checked at every service.
+
+Keep all of this in your regular car maintenance checklist (https://sawari.airacode.online/blog/car-maintenance-checklist-puc.html).
+
+## Frequently asked questions
+
+**How often should car brake pads be changed?**
+It depends on the car, the pads and how you drive. City driving in heavy traffic wears brakes faster than highway driving. Have them checked at every service and follow the maker's advice.
+
+**Why do my brakes squeak?**
+A light squeak can come from dust or moisture, especially after rain. A constant high-pitched squeal often means the pads are worn. Grinding means they may be worn right down, so have them checked at once.
+
+**Is it safe to drive with a soft brake pedal?**
+No. A soft or spongy pedal can mean air in the brake lines, a fluid leak or low fluid. Drive slowly to a garage or call for help, and do not make a long trip until it is fixed.
+
+---
+
+# Toll plazas in India: how to drive through safely and quickly
+
+URL: https://sawari.airacode.online/blog/toll-plazas-how-to-drive-through.html
+Category: Road skills · Published 2027-01-02 · Updated 2027-01-02
+
+On India's highways and expressways you will pass many toll plazas. Most now use FASTag, so the barrier lifts as you roll up. They can still be dangerous places: cars swerve between lanes at the last moment, trucks crawl out slowly, and people stop suddenly when a tag fails.
+
+## Before you reach the plaza
+
+- Make sure your FASTag is recharged and stuck firmly on the windscreen behind the mirror. Our FASTag guide (https://sawari.airacode.online/blog/fastag-guide-hyderabad.html) covers how it works.
+
+- Watch for the signs a few hundred metres before the plaza and slow down early.
+
+- Choose your lane early. Lanes on the left are often used by trucks and buses.
+
+## Driving through
+
+- Slow to walking pace as you enter the lane.
+
+- Keep a gap of a car length or more behind the vehicle in front, so the reader picks up the right tag.
+
+- Wait for the barrier to lift completely before moving forward.
+
+- Pull away gently, and watch for cars merging from other lanes after the plaza.
+
+Do not follow the car in front too closely. If its tag fails, it will stop suddenly. If you are too close, the barrier may also come down on your car.
+
+## If your tag fails
+
+Stay calm and stop. The operator may scan the tag with a handheld reader. If the tag is not valid or has no balance, you may have to pay another way, often at a higher rate. Do not reverse out of the lane; there will be traffic behind you. Keep your tag topped up to avoid the problem.
+
+## Avoiding the rush
+
+Toll plazas near cities get long queues on Friday evenings, Sunday evenings and before holidays. If you can, time your trip to avoid them. Plan your stops so you are not tired or in a hurry when you reach the plaza.
+
+## Toll roads and expressways
+
+Toll plazas are usually at the start or end of expressways and on busy national highways. Read our guides to India's expressways (https://sawari.airacode.online/blog/expressways-in-india-guide.html) and national highway driving (https://sawari.airacode.online/blog/national-highway-driving-tips-india.html) before a long trip. For current toll rates and rules, see the official NHAI website (https://nhai.gov.in/).
+
+## Frequently asked questions
+
+**What happens if my FASTag does not work at a toll plaza?**
+The operator may try to scan the tag by hand. If the tag is not valid or has no balance, you may have to pay in another way, often at a higher rate. Keep your tag recharged and stuck on properly.
+
+**Can I drive through a toll plaza without a FASTag?**
+National highway toll plazas are set up for FASTag. Without a valid tag, you usually pay a higher charge. Check the current rules from NHAI before you travel.
+
+**How fast can I drive through a toll plaza?**
+Slow right down. Most toll lanes have barriers that open only after the tag is read, so approach at walking pace and stop if the barrier does not lift.
+
+---
+
+# Wheel alignment and balancing: what they are and when to get them
+
+URL: https://sawari.airacode.online/blog/wheel-alignment-and-balancing-india.html
+Category: Road skills · Published 2027-01-02 · Updated 2027-01-02
+
+Potholes, speed breakers and rough roads are part of driving in India, and they take a toll on your wheels. Two simple services, wheel alignment and wheel balancing, keep the car driving straight and smoothly and make your tyres last longer.
+
+## Wheel alignment
+
+Alignment is about the angles of the wheels. When they are set correctly, all four wheels point the right way and the car runs straight. A hard hit from a pothole or kerb can knock them out.
+
+Signs your car needs alignment:
+
+- The car pulls to one side on a straight, flat road.
+
+- The steering wheel is off-centre when driving straight.
+
+- The tyres wear unevenly, more on the inner or outer edge.
+
+## Wheel balancing
+
+Balancing is about weight. A wheel and tyre are never perfectly even, so garages add small weights to the rim so it spins smoothly.
+
+Signs your wheels need balancing:
+
+- The steering wheel or seat vibrates at certain speeds, often on the highway.
+
+- You have just fitted new tyres or had a tyre repaired.
+
+- A balancing weight has fallen off.
+
+## How Indian roads affect them
+
+Hitting potholes and speed breakers fast is the main cause of alignment problems. Slow down for them, and try not to hit them at an angle. Our guides to driving over potholes (https://sawari.airacode.online/blog/driving-over-potholes-bad-roads.html) and speed breakers (https://sawari.airacode.online/blog/speed-breakers-speed-limits-hyderabad.html) explain how. In Sawari, crossing a speed breaker too fast counts as a fault, which is a good habit to learn.
+
+A car that pulls to one side is not always an alignment problem. Check the tyre pressures first: a soft tyre can cause the same pull. See tyre pressure and tyre care (https://sawari.airacode.online/blog/tyre-pressure-and-tyre-care-india.html).
+
+## How often
+
+Many garages suggest checking alignment every 5,000 to 10,000 km, and balancing when tyres are fitted, repaired or rotated. Get both checked after any hard hit on a pothole or kerb. Follow your car maker's schedule for the exact numbers.
+
+## Why it is worth it
+
+- Tyres last longer and wear evenly.
+
+- The car is more stable and safer at speed.
+
+- Steering feels lighter and more precise.
+
+- Fuel use can be slightly better when the wheels roll true.
+
+## Frequently asked questions
+
+**How often should I get wheel alignment done?**
+Many garages suggest checking alignment every 5,000 to 10,000 km, and whenever you fit new tyres or hit a big pothole. Follow your car maker's advice.
+
+**What is the difference between alignment and balancing?**
+Alignment sets the angle of the wheels so they point straight and true. Balancing adds small weights so each wheel spins smoothly without vibration. They fix different problems.
+
+**Why is my steering wheel shaking at high speed?**
+A steering wheel that shakes at highway speeds is often a sign that the wheels need balancing. It can also come from a bent wheel or a damaged tyre, so have it checked.
+
+---
+
+# Windscreen and wiper care: a clear view in rain, dust and glare
+
+URL: https://sawari.airacode.online/blog/windscreen-and-wiper-care.html
+Category: Road skills · Published 2027-01-02 · Updated 2027-01-02
+
+You cannot avoid what you cannot see. A dirty windscreen, worn wipers or a misty screen can turn ordinary driving into guesswork, especially in heavy rain, at night or when driving into the sun. A few simple habits keep the view clear.
+
+## Keeping the glass clean
+
+- Clean the windscreen inside and out regularly. The inside collects a greasy film that causes glare at night.
+
+- Use plenty of water first to wash off dust, so you do not scratch the glass.
+
+- Clean the mirrors and side windows too.
+
+See our guide to washing your car at home (https://sawari.airacode.online/blog/how-to-wash-and-clean-your-car-at-home.html) for more.
+
+## Wiper blades
+
+Wiper blades are cheap, but they matter. In Indian summers, heat and sun harden the rubber quickly. Replace them if they:
+
+- leave streaks or patches of water,
+
+- skip or judder across the glass,
+
+- squeak, or have torn or cracked rubber.
+
+The best time to check is before the monsoon. Our monsoon driving guide (https://sawari.airacode.online/blog/monsoon-driving-hyderabad.html) lists other things to check.
+
+Never run the wipers on a dry, dusty windscreen. The dust acts like sandpaper on the glass and wears out the blades. Spray washer fluid first.
+
+## Washer fluid
+
+Keep the washer tank full. Plain water works, but a washer fluid removes grease and insects better. Check the jets are pointing at the glass and are not blocked.
+
+## Demisting
+
+In rain or on cold mornings, the inside of the windscreen can fog up quickly.
+
+- Switch on the AC; it dries the air.
+
+- Direct the air to the windscreen.
+
+- Use fresh air mode, not recirculate.
+
+- Switch on the rear demister if your car has one.
+
+## Chips and cracks
+
+A stone from a truck can chip the windscreen. Get small chips repaired soon, before heat or bumps spread them into a crack. A large crack in front of the driver should be fixed before you drive far. Check whether your insurance covers glass.
+
+## Sun glare
+
+A dirty or scratched windscreen makes sun glare much worse. Keep it clean and use the sun visor. Read driving into sun glare (https://sawari.airacode.online/blog/driving-into-sun-glare.html) for more tips.
+
+## Frequently asked questions
+
+**How often should I change my wiper blades?**
+Many makers suggest about once a year, but in hot Indian summers the rubber can harden faster. Change them before the monsoon if they streak, skip or squeak.
+
+**How do I stop my windscreen fogging up?**
+Switch on the AC, direct the air to the windscreen, and use fresh air rather than recirculate. Open a window slightly if the AC is not working. A clean windscreen also fogs less.
+
+**Can a small windscreen chip be repaired?**
+Often yes, if it is small and not in the driver's line of sight. Get it repaired quickly, as heat, bumps and cold water can turn a small chip into a long crack.
 
 ---
 
@@ -12502,6 +13178,414 @@ Only overtake where you can see a long, clear stretch of road ahead, never on a 
 
 ---
 
+# Bengaluru to Coorg by car: route, stops and driving tips
+
+URL: https://sawari.airacode.online/blog/bengaluru-to-coorg-drive.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Coorg, or Kodagu, is one of the most popular weekend drives from Bengaluru: coffee estates, misty hills and cool weather a few hours from the city. The drive starts on a fast expressway and ends on winding hill roads, so it needs two kinds of driving.
+
+## The route
+
+- **Bengaluru to Mysuru**: take the Bengaluru–Mysuru expressway. It is fast and tolled; read our guide to the expressway (https://sawari.airacode.online/blog/bengaluru-to-mysuru-expressway-drive.html).
+
+- **Mysuru to Kushalnagar**: a two-lane or four-lane highway through Hunsur or Periyapatna, with villages, speed breakers and slower traffic.
+
+- **Kushalnagar to Madikeri**: the road climbs into the hills. Near Kushalnagar is Bylakuppe, with its large Tibetan settlement and monastery, a good place to stop.
+
+Madikeri is roughly 250 to 270 km from Bengaluru. Allow five to six hours, more on a holiday weekend.
+
+## Getting out of Bengaluru
+
+The slowest part of the trip is often leaving the city. Start early on a weekend morning to beat the traffic heading out towards Mysuru Road. You can practise city driving on Bengaluru routes in Sawari, such as Basavanagudi (https://sawari.airacode.online/routes.html#basavanagudi), which is on the south side of the city.
+
+## Hill roads in Coorg
+
+Around Madikeri, the roads are narrow and winding, often with no barrier at the edge. Estates and homestays may be down steep, rough tracks.
+
+- Use a low gear on long downhill stretches, and do not ride the brakes.
+
+- Honk lightly before blind bends and keep to your side.
+
+- Check how to reach your homestay before you arrive; some tracks need a car with good ground clearance.
+
+Our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html) cover these roads in more detail.
+
+Coorg gets very heavy rain from June to September. Roads can be slippery and misty, and landslides have closed roads in the past. Drive in daylight, slow down, and check local news before you set out.
+
+## When to go
+
+October to March is the most comfortable time, with dry roads and cool weather. The monsoon is beautiful but harder to drive in. On long weekends, expect heavy traffic and book your stay early.
+
+## Before you leave
+
+Check tyres, brakes and wipers, and carry water and a first-aid kit. Our road trip checklist (https://sawari.airacode.online/blog/road-trip-checklist-car.html) has the full list.
+
+## Frequently asked questions
+
+**How far is Coorg from Bengaluru?**
+Madikeri, the main town in Coorg, is roughly 250 to 270 km from Bengaluru depending on where you start. The drive usually takes five to six hours with a break.
+
+**Which is the best route from Bengaluru to Coorg?**
+Most people take the expressway to Mysuru, then go on through Hunsur or Periyapatna to Kushalnagar and Madikeri. Check a navigation app on the day, as road works can change the best route.
+
+**Is the Coorg drive safe in the monsoon?**
+The hill roads around Madikeri get very heavy rain in the monsoon, with mist, slippery roads and the risk of landslides. Drive in daylight, slow down, and check local news before you go.
+
+---
+
+# Delhi to Rishikesh by car: route via Haridwar, stops and tips
+
+URL: https://sawari.airacode.online/blog/delhi-to-rishikesh-drive.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Rishikesh, on the Ganga at the foot of the Himalayas, is one of the most popular drives from Delhi. The road is mostly flat highway through western Uttar Pradesh, and the last stretch passes through Haridwar before reaching the hills.
+
+## The route
+
+- **Delhi to Meerut**: leave east on the Delhi–Meerut Expressway. It is fast and tolled.
+
+- **Meerut to Roorkee**: a four-lane highway through Muzaffarnagar, with towns, dhabas and slower traffic.
+
+- **Roorkee to Haridwar and Rishikesh**: the road enters Uttarakhand, passes Haridwar and follows the river up to Rishikesh.
+
+Rishikesh is roughly 240 km from central Delhi. Allow five to six hours with a break, and more on weekends.
+
+## Leaving Delhi
+
+Getting across Delhi to the expressway can take a long time at peak hours. Start early in the morning. Our guide to driving in Delhi (https://sawari.airacode.online/blog/driving-in-delhi-guide.html) covers the city's main roads.
+
+## Festivals and crowds
+
+Haridwar and Rishikesh are pilgrimage towns. On big festival days, and during the Kanwar Yatra, usually in July or August, huge numbers of pilgrims walk along the highway. Police then divert or close roads, and traffic can slow to a crawl. Check the dates before you plan the trip.
+
+During the Kanwar Yatra, pilgrims walk along the road day and night. If you must drive, go slowly, do not honk aggressively, and follow police diversions.
+
+## Parking in Rishikesh
+
+The areas around Laxman Jhula and Ram Jhula are crowded, with narrow lanes that are best walked. Park at your hotel or a paid lot, and walk or take a local auto. On weekends, parking fills early.
+
+## Going further into the hills
+
+Beyond Rishikesh, the roads climb into the Himalayas towards Devprayag, Tehri and the Char Dham towns. These are proper mountain roads with landslides in the monsoon. Read our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html) first, and check the weather and road status before you go. For a longer Himalayan trip, see our Delhi to Manali guide (https://sawari.airacode.online/blog/delhi-to-manali-drive.html).
+
+## Frequently asked questions
+
+**How far is Rishikesh from Delhi?**
+Rishikesh is roughly 240 km from central Delhi, and Haridwar is about 25 km before it. The drive usually takes five to six hours, depending on traffic.
+
+**Which is the best route from Delhi to Rishikesh?**
+The usual route goes east out of Delhi towards Meerut, then north through Muzaffarnagar and Roorkee to Haridwar and Rishikesh. Check a navigation app, as new expressway sections keep opening.
+
+**When should I avoid driving to Haridwar and Rishikesh?**
+Avoid big festival days and the Kanwar Yatra season, usually in July or August, when huge crowds and traffic diversions can close or slow the highway.
+
+---
+
+# Driving in Guwahati: hills, GS Road and the gateway to the Northeast
+
+URL: https://sawari.airacode.online/blog/driving-in-guwahati-guide.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Guwahati is the largest city in the Northeast and the starting point for most road trips to Meghalaya, Arunachal Pradesh and beyond. The city sits between the Brahmaputra and a ring of hills, so its driving mixes busy main roads with steep, narrow lanes.
+
+## The main roads
+
+GS Road is the city's main commercial road, lined with shops, malls and offices. It is wide but very busy, with buses stopping often and cars turning in and out of side roads. The areas along the river, such as Pan Bazaar and Fancy Bazaar, are older and more crowded. The airport is to the west of the city, so allow extra time to cross town for a flight.
+
+## Hills and steep lanes
+
+Many neighbourhoods in Guwahati climb the hills around the city. Side roads can be steep, narrow and winding, with cars parked on both sides. Use a low gear going down, and be ready for a hill start on the way up. If you drive a manual, our guide to hill starts and driving uphill and downhill (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html) will help.
+
+## Rain and waterlogging
+
+The monsoon brings very heavy rain to Assam, and low-lying parts of Guwahati are known for waterlogging. A road that was fine in the morning can be under water by the evening. Check traffic updates before you drive in heavy rain, and do not enter water when you cannot see the road. Read driving through flooded roads (https://sawari.airacode.online/blog/driving-through-flooded-roads.html) for what to do if you are caught.
+
+In hill areas, heavy rain can cause landslides that block roads for hours. On road trips out of Guwahati in the monsoon, start early, check the forecast and local news, and carry water and snacks in case you are held up.
+
+## Crossing the Brahmaputra
+
+Bridges over the Brahmaputra link Guwahati to the north bank, and traffic on them can be slow at peak hours. On the approach roads, keep to your lane and watch for heavy trucks, which use these routes to reach the rest of the Northeast.
+
+## Road trips from Guwahati
+
+- **Shillong**: roughly 100 km on a good highway that climbs into the Meghalaya hills.
+
+- **Kaziranga**: a longer drive east through Assam, with stretches where wildlife may cross the road. Slow down where signs tell you to.
+
+- **Tawang and Arunachal Pradesh**: long mountain roads that need careful planning and, for many visitors, a permit. Check the official rules before you go.
+
+Before any of these, read our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html). To practise the basics at home first, try the free guided lessons in Sawari (https://sawari.airacode.online/play.html#lessons).
+
+## Frequently asked questions
+
+**Is driving in Guwahati difficult?**
+The main roads are busy at peak hours, and many side roads climb steep hills. If you are comfortable with hill starts and heavy traffic, Guwahati is manageable. Avoid waterlogged roads in heavy rain.
+
+**Does Guwahati flood during the monsoon?**
+Parts of the city are known for waterlogging after heavy rain, especially low-lying areas. Check local news and traffic updates, and never drive into water when you cannot see how deep it is.
+
+**Can I drive from Guwahati to Shillong?**
+Yes. It is a popular drive of roughly 100 km on a good highway that climbs into the hills of Meghalaya. Start in daylight, watch for trucks on the climbs, and check the weather in the monsoon.
+
+---
+
+# Driving in Indore: a guide to the city's roads, traffic and food streets
+
+URL: https://sawari.airacode.online/blog/driving-in-indore-guide.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Indore is the biggest city in Madhya Pradesh and is well known for its clean streets and its food. It is easier to drive in than India's largest metros, but the old city is crowded, two-wheelers are everywhere, and the food streets are packed late into the night.
+
+## The old city and Rajwada
+
+Rajwada, the old palace, sits at the heart of the old city, surrounded by busy markets. The lanes here are narrow and full of shoppers, handcarts and two-wheelers. Driving in is slow and parking is hard, so it is usually better to leave the car in a paid lot and walk. Read driving in narrow lanes (https://sawari.airacode.online/blog/driving-in-narrow-lanes-blind-corners.html) if you do need to go in.
+
+## Newer roads
+
+Much of the newer city has wide roads with dividers, and traffic moves faster. Watch for cars and two-wheelers cutting across gaps in the divider, and for vehicles coming the wrong way on the service lanes. At signals, stop behind the line and expect two-wheelers to creep forward around you.
+
+## Two-wheelers everywhere
+
+Like most Indian cities, Indore has far more two-wheelers than cars. They pass on both sides and fill every gap. Check your mirrors and blind spots before every turn or lane change, signal early, and never open your door without looking. Our guide on sharing the road with two-wheelers (https://sawari.airacode.online/blog/sharing-the-road-autos-buses-two-wheelers.html) has more.
+
+## Food streets at night
+
+Indore's famous night food markets draw big crowds late in the evening. People walk in the road, cars stop to pick up food, and parking fills quickly. Drive slowly near them, park a little way off, and walk. On the way home, remember that other drivers may be tired, and read our night driving tips (https://sawari.airacode.online/blog/night-driving-hyderabad-tips.html).
+
+Many cities in India, including Indore, use traffic cameras to send e-challans for signal jumping, speeding and not wearing a seat belt. Follow the rules even when the road looks empty.
+
+## Day trips from Indore
+
+- **Mandu**: a hilltop fort town with ruins and viewpoints.
+
+- **Maheshwar**: a temple town on the Narmada, known for its ghats and handloom saris.
+
+- **Omkareshwar**: a temple island on the Narmada, busy on festival days.
+
+Each is a few hours away. Start early, carry water, and check the route before you go. To brush up on junctions and lane discipline first, try the guided lessons in Sawari (https://sawari.airacode.online/play.html#lessons).
+
+## Frequently asked questions
+
+**Is it hard to drive in Indore?**
+Indore is a medium-sized city with many wide roads, so it is easier than the biggest metros. The old city around Rajwada is crowded and slow, and two-wheelers are everywhere, so stay alert.
+
+**Where should I park near Rajwada?**
+The streets around Rajwada are narrow and crowded. Use a paid parking lot nearby and walk in, rather than trying to drive into the market lanes.
+
+**What day trips can I drive from Indore?**
+Popular drives include Mandu, Maheshwar and Omkareshwar. Each is a few hours away. Start early and check the route, as some roads pass through hilly or rural areas.
+
+---
+
+# Driving in Lucknow: a guide to the city's roads and traffic
+
+URL: https://sawari.airacode.online/blog/driving-in-lucknow-guide.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Lucknow mixes two very different kinds of driving. The newer parts of the city have wide roads, flyovers and long straight stretches, while the old city around Aminabad and Chowk is a slow maze of markets, e-rickshaws and people on foot. If you know which is which, the city is not hard to drive in.
+
+## How the city is laid out
+
+The Gomti river runs through Lucknow. Hazratganj, the main shopping street, sits near the centre south of the river. The old city, with Aminabad, Chowk and the Imambaras, lies to the west. Gomti Nagar and the newer residential areas spread east along the river, and the airport is to the south near Amausi.
+
+- **Gomti Nagar and the ring roads**: wide roads where traffic moves faster. Watch for cars turning across you at gaps in the divider.
+
+- **Hazratganj**: busy but organised. Expect one-way stretches and strict parking enforcement.
+
+- **Old city**: narrow lanes, cycle-rickshaws, handcarts and shoppers. It is often easier to park outside and walk.
+
+## E-rickshaws and two-wheelers
+
+Battery e-rickshaws are everywhere in Lucknow. They are slow, stop suddenly to pick people up, and often pull out without signalling. Give them space and do not try to squeeze past in a narrow lane. Two-wheelers will pass you on both sides, so check your mirrors before every turn. Our guide on sharing the road with autos, buses and two-wheelers (https://sawari.airacode.online/blog/sharing-the-road-autos-buses-two-wheelers.html) covers the habits that help.
+
+## Peak hours and trouble spots
+
+Traffic builds in the mornings and evenings on the roads around Charbagh railway station, Hazratganj and the bridges over the Gomti. School hours add to the queues. Festivals and big events in the old city can close roads at short notice, so check a navigation app before you set out.
+
+Lucknow's winter mornings can be very foggy. If you drive early between December and January, use low beams or fog lamps, slow right down and leave a big gap. See driving in fog (https://sawari.airacode.online/blog/driving-in-fog-winter-mornings-hyderabad.html) for more.
+
+## Driving out of Lucknow
+
+Lucknow is a starting point for long, fast expressways, such as the Agra–Lucknow Expressway to the west and the Purvanchal Expressway to the east. They are smooth, but long straight roads make it easy to get sleepy or to drive too fast. Take breaks, keep to the limit, and read our guide to India's expressways (https://sawari.airacode.online/blog/expressways-in-india-guide.html) before you go.
+
+## Practise before you drive
+
+If city traffic makes you nervous, practise the basics first. The guided lessons in Sawari (https://sawari.airacode.online/play.html#lessons) cover junctions, lane discipline and busy streets in a free browser simulator, so you can build habits before you face Lucknow's markets.
+
+## Frequently asked questions
+
+**Is it easy to drive in Lucknow?**
+Newer areas such as Gomti Nagar have wide, fairly orderly roads. The older parts of the city around Aminabad, Chowk and Charbagh are much busier, with narrow lanes, e-rickshaws and heavy foot traffic, so drive slowly there.
+
+**Where can I park in Hazratganj?**
+Hazratganj has paid parking, including multi-level parking near the main market. Parking on the street is limited, and cars left in the wrong place may be towed, so use a marked lot.
+
+**Which expressways start near Lucknow?**
+Lucknow is a starting point for several Uttar Pradesh expressways, including the Agra–Lucknow Expressway to the west and the Purvanchal Expressway to the east. Check current toll rates and rest stops before a long drive.
+
+---
+
+# Driving in Visakhapatnam: Beach Road, the hills and the drive to Araku
+
+URL: https://sawari.airacode.online/blog/driving-in-visakhapatnam-guide.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Visakhapatnam, or Vizag, is one of the nicest big cities in India to drive in. It sits between the Bay of Bengal and a line of green hills, with a long seafront road, a busy port, and the winding ghat road up to the Araku Valley a few hours away.
+
+## Beach Road
+
+Beach Road runs along the coast past RK Beach and on towards Rushikonda and Bheemili. It is a lovely drive, especially early in the morning, but it is also where people stop, walk and take photos. Slow down near the beaches, watch for people crossing, and do not stop in the traffic lane to look at the view. If you like seafront driving, you can try the Marine Drive route (https://sawari.airacode.online/routes.html#marine-drive) in Sawari.
+
+## City roads and hills
+
+The city is spread out, with the older areas near the port and newer areas along the national highway to the north. Some neighbourhoods are on hills, so you will meet short steep climbs and tight corners. Main roads are fairly wide, but traffic builds near the railway station and the big junctions at peak hours.
+
+## Port and industrial traffic
+
+Vizag has a major port and large industries, so heavy trucks and tankers are common on the roads around the port and the highway. Do not sit in a truck's blind spot, leave extra room when one turns, and overtake only when you can see well ahead. Our guide to driving past trucks and buses (https://sawari.airacode.online/blog/driving-past-trucks-and-buses-safely.html) explains how.
+
+## The drive to Araku Valley
+
+Araku is a popular hill getaway roughly 110 to 120 km from the city. The last stretch climbs through the Eastern Ghats on a road with many hairpin bends.
+
+- Start early so you drive the ghat section in daylight.
+
+- Use a low gear going downhill instead of riding the brakes.
+
+- Honk lightly before blind bends, and keep well to your side of the road.
+
+- Expect buses and tourist cars, and do not overtake on bends.
+
+Mist and rain can cut visibility on the ghat road, especially in the monsoon and on winter mornings. Slow down, use low beams, and check for landslides or closures before you go.
+
+## Cyclone season
+
+The Andhra coast can be hit by cyclones, usually around the monsoon and in October and November. When a warning is issued, avoid Beach Road and stay off the roads if you can. Follow official advice from the local authorities.
+
+For more on hill roads, read our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html).
+
+## Frequently asked questions
+
+**Is driving in Vizag easy?**
+Visakhapatnam is generally easier to drive in than India's biggest cities. The main roads are wide and Beach Road is a pleasant drive, but watch for heavy trucks near the port and steep roads in hilly areas.
+
+**How far is Araku Valley from Visakhapatnam?**
+Araku Valley is roughly 110 to 120 km from the city. The last part is a winding ghat road with many bends, so allow three hours or more and drive it in daylight.
+
+**Is it safe to drive to Araku in the monsoon?**
+The ghat road can be slippery and misty in heavy rain. Drive slowly, use low beams in mist, and check local news for landslides or closures before you set out.
+
+---
+
+# Kolkata to Darjeeling by car: route, the hill roads and tips
+
+URL: https://sawari.airacode.online/blog/kolkata-to-darjeeling-drive.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Driving from Kolkata to Darjeeling is a long trip: a full day on the plains of Bengal, then a steep climb into the Himalayan foothills. It is best done in two days, with a night around Siliguri so you drive the hills fresh and in daylight.
+
+## The route
+
+- **Kolkata to Siliguri**: head north on the national highway through towns such as Krishnanagar, Baharampur and Malda. It is a long drive of several hundred kilometres, with busy towns, trucks and some slower stretches.
+
+- **Siliguri to Darjeeling**: the road climbs steeply into the hills. It is only around 60 to 70 km, but it takes about three hours.
+
+The whole trip is roughly 600 km. Plan for two days.
+
+## The long day on the plains
+
+Much of the first day is highway driving with heavy trucks and towns where the road narrows. Start early, take a break every two hours, and switch drivers if you can. Read our guides to driver fatigue (https://sawari.airacode.online/blog/driver-fatigue-drowsy-driving.html) and driving past trucks and buses (https://sawari.airacode.online/blog/driving-past-trucks-and-buses-safely.html) before you go. To leave the city, see our guide to driving in Kolkata (https://sawari.airacode.online/blog/driving-in-kolkata-guide.html).
+
+## Climbing to Darjeeling
+
+There is more than one road up from Siliguri. The old Hill Cart Road is famous because the Darjeeling Himalayan Railway, the toy train, runs alongside it and crosses it many times.
+
+- Watch for the toy train at crossings, and give way to it.
+
+- Use a low gear on steep sections, in both directions.
+
+- Honk lightly before blind bends, and keep to your side.
+
+- Local shared jeeps drive these roads every day and know them well; let them pass.
+
+The hills around Darjeeling get heavy rain in the monsoon, and landslides can close roads. Check local news before you go, drive only in daylight, and carry water and snacks in case you are held up.
+
+## Parking and driving in Darjeeling
+
+Darjeeling is built on steep hillsides with narrow roads and limited parking. Ask your hotel about parking before you arrive, and walk around town rather than driving. If your car is a manual, be ready for steep hill starts; see hill starts and steep roads (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html).
+
+## Before you leave
+
+Check brakes, tyres and coolant, and carry warm clothes even in spring. Our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html) cover the rest.
+
+## Frequently asked questions
+
+**How far is Darjeeling from Kolkata by road?**
+Darjeeling is roughly 600 km from Kolkata by road. Most people split the drive, with a night in or near Siliguri before the climb into the hills.
+
+**Can I do Kolkata to Darjeeling in one day?**
+It is possible but tiring, with 12 hours or more on the road and a mountain climb at the end. It is safer to break the journey at Siliguri and drive up to Darjeeling in daylight.
+
+**When is the best time to drive to Darjeeling?**
+Spring and autumn usually have the clearest roads and views. The monsoon brings heavy rain and landslides in the hills, and winter mornings can be very cold and misty.
+
+---
+
+# Pune to Mahabaleshwar by car: route, ghat roads and tips
+
+URL: https://sawari.airacode.online/blog/pune-to-mahabaleshwar-drive.html
+Category: India roads · Published 2027-01-02 · Updated 2027-01-02
+
+Mahabaleshwar and Panchgani are Pune's favourite hill stations: strawberries, viewpoints and cool air, about three hours away. The drive follows a busy highway and then climbs a winding ghat road, so plan for both.
+
+## The route
+
+- **Pune to the Wai turn-off**: head south on the Pune–Satara highway. It is wide and tolled, with the Khambatki ghat on the way.
+
+- **Up to Panchgani**: turn off towards Wai, then climb the Pasarni ghat, a winding road with fine views over the Krishna valley.
+
+- **Panchgani to Mahabaleshwar**: a shorter climb through the hills to the town.
+
+The whole trip is roughly 120 km. Allow about three hours, and more on weekends.
+
+## Leaving Pune
+
+Getting out of the city towards Katraj and the Satara road can be slow at peak hours. Start early in the morning, especially on weekends. Our guide to driving in Pune (https://sawari.airacode.online/blog/driving-in-pune-guide.html) covers the city's busy roads.
+
+## Driving the Pasarni ghat
+
+- Use a low gear on the way down, and let the engine slow the car instead of holding the brakes.
+
+- Stay on your side on bends; buses and tourist cars come the other way.
+
+- Stop only at safe, marked viewpoints, not on the bend itself.
+
+- On the way up, be ready for hill starts in slow traffic. See hill starts and steep roads (https://sawari.airacode.online/blog/hill-start-uphill-downhill-driving.html).
+
+Mahabaleshwar is one of the wettest places in Maharashtra. In the monsoon, mist can cut visibility to a few metres. Drive with low beams on, slow right down, and avoid the ghat after dark.
+
+## Weekend traffic
+
+On long weekends and in the summer holidays, the roads into Panchgani and Mahabaleshwar can back up for hours, and parking in town fills up quickly. If you can, go on a weekday, start early, and park at your hotel and walk or take local transport to the viewpoints.
+
+## Before you go
+
+Check your brakes and tyres before any ghat drive, and carry water. Read our mountain driving tips (https://sawari.airacode.online/blog/mountain-driving-tips-india.html) for more.
+
+## Frequently asked questions
+
+**How far is Mahabaleshwar from Pune?**
+Mahabaleshwar is roughly 120 km from Pune. The drive usually takes about three hours, but weekend and holiday traffic can make it much longer.
+
+**Which route is best from Pune to Mahabaleshwar?**
+The usual route follows the Pune–Satara highway south, then turns off towards Wai, climbs the Pasarni ghat to Panchgani, and goes on to Mahabaleshwar.
+
+**Is the Mahabaleshwar road safe in the monsoon?**
+Mahabaleshwar gets very heavy rain and thick mist in the monsoon. The roads are open but visibility can be very poor. Drive slowly with low beams on, and avoid driving after dark.
+
+---
+
 # Bengaluru to Ooty by road: Bandipur, Mudumalai and the ghats
 
 URL: https://sawari.airacode.online/blog/bengaluru-to-ooty-drive.html
@@ -14296,6 +15380,10 @@ Added in 3.0.4: twenty new articles for drivers across India. City guides to Che
 ## Twenty more guides for India
 
 Added in 3.0.5: twenty more articles: city guides to Ahmedabad (https://sawari.airacode.online/blog/driving-in-ahmedabad-guide.html), Jaipur (https://sawari.airacode.online/blog/driving-in-jaipur-guide.html), Kerala (https://sawari.airacode.online/blog/driving-in-kerala-guide.html) and Chandigarh (https://sawari.airacode.online/blog/driving-in-chandigarh-guide.html); road trips from Delhi to Jaipur (https://sawari.airacode.online/blog/delhi-to-jaipur-drive.html), Bengaluru to Ooty (https://sawari.airacode.online/blog/bengaluru-to-ooty-drive.html), Delhi to Manali (https://sawari.airacode.online/blog/delhi-to-manali-drive.html) and Chennai to Bengaluru (https://sawari.airacode.online/blog/chennai-to-bengaluru-drive.html); road skills and car care for heatwaves (https://sawari.airacode.online/blog/driving-in-extreme-heat-india.html), flooded roads (https://sawari.airacode.online/blog/driving-through-flooded-roads.html), ADAS and cruise control (https://sawari.airacode.online/blog/adas-and-cruise-control-india.html), tyre bursts (https://sawari.airacode.online/blog/tyre-burst-what-to-do.html), towing (https://sawari.airacode.online/blog/towing-a-car-india.html), car batteries (https://sawari.airacode.online/blog/car-battery-care-india.html) and checking oil and coolant (https://sawari.airacode.online/blog/how-to-check-engine-oil-and-coolant.html); the paperwork for changing your licence address (https://sawari.airacode.online/blog/change-address-on-driving-licence-india.html), a lost licence (https://sawari.airacode.online/blog/duplicate-driving-licence-india.html), commercial licences (https://sawari.airacode.online/blog/commercial-driving-licence-india.html), old vehicles and scrappage (https://sawari.airacode.online/blog/old-vehicle-scrappage-policy-india.html) and insurance claims (https://sawari.airacode.online/blog/car-insurance-claim-process-india.html).
+
+## Twenty new Indian road guides
+
+Added in 3.0.6: twenty more articles: city guides to Lucknow (https://sawari.airacode.online/blog/driving-in-lucknow-guide.html), Guwahati (https://sawari.airacode.online/blog/driving-in-guwahati-guide.html), Visakhapatnam (https://sawari.airacode.online/blog/driving-in-visakhapatnam-guide.html) and Indore (https://sawari.airacode.online/blog/driving-in-indore-guide.html); road trips from Bengaluru to Coorg (https://sawari.airacode.online/blog/bengaluru-to-coorg-drive.html), Pune to Mahabaleshwar (https://sawari.airacode.online/blog/pune-to-mahabaleshwar-drive.html), Delhi to Rishikesh (https://sawari.airacode.online/blog/delhi-to-rishikesh-drive.html) and Kolkata to Darjeeling (https://sawari.airacode.online/blog/kolkata-to-darjeeling-drive.html); road skills and car care for dust storms (https://sawari.airacode.online/blog/driving-in-dust-storms-india.html), toll plazas (https://sawari.airacode.online/blog/toll-plazas-how-to-drive-through.html), brake wear (https://sawari.airacode.online/blog/brake-wear-warning-signs.html), windscreens and wipers (https://sawari.airacode.online/blog/windscreen-and-wiper-care.html), engine braking (https://sawari.airacode.online/blog/engine-braking-explained.html), sharing the road with cyclists (https://sawari.airacode.online/blog/sharing-the-road-with-cyclists.html) and wheel alignment (https://sawari.airacode.online/blog/wheel-alignment-and-balancing-india.html); the paperwork for clearing a car loan from your RC (https://sawari.airacode.online/blog/hypothecation-removal-from-rc.html), licence classes (https://sawari.airacode.online/blog/driving-licence-categories-india.html), digital documents (https://sawari.airacode.online/blog/digilocker-and-mparivahan-documents.html), on-road prices (https://sawari.airacode.online/blog/on-road-price-of-a-car-india.html) and road tax (https://sawari.airacode.online/blog/road-tax-india-explained.html).
 
 ---
 
